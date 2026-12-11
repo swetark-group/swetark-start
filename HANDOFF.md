@@ -1,7 +1,7 @@
 # STDP Development Handover
 
 **Updated:** 11 December 2026 — end of Phase 01 development session
-**Branch:** `feature/phase-01-foundation` (local repository) · **Commit:** see §13
+**Branch:** `feature/phase-01-foundation` (local repository) · **Phase 01 commit:** `b42e28a`
 **Next session starts here.** Read `CLAUDE.md` first.
 
 ---
@@ -119,7 +119,8 @@ Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; id
 ## 13. GitHub commit reference
 
 - Local repository only. Branches: `main` (initial empty commit), `develop`, `feature/phase-01-foundation` (all Phase 01 work).
-- Phase 01 commit: recorded in the follow-up commit on the same branch (`git log --oneline`).
+- Phase 01 commit: `b42e28a661a1167bf9c993aac94a0082b6165e54` — *feat(phase-01): application, database, auth and governance foundation*; followed by a docs commit recording this reference.
+- Base: `ca45e48` *chore: initialise STDP repository* (`main`, `develop`).
 - **Remote: none. Nothing has been pushed. No PR exists.**
 
 ## 14. Next steps (in order)
