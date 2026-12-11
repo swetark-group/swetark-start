@@ -1,0 +1,59 @@
+# Module Development Register
+
+**Updated:** 11 December 2026 — end of Phase 01 session.
+**Rule:** a module or feature is never marked complete because a screen or navigation item exists. "Tested" below means automated tests were actually executed in this session; "Deployed" is used only after a verified live URL.
+Keep in sync with `src/modules/registry.ts`.
+
+## Module status
+
+| Module | Name | Planned phase | Status |
+| --- | --- | --- | --- |
+| M01 | Application Administration | 01–02 | Development in Progress |
+| M02 | Talent Registration and Participant Management | 01, 03 | Development in Progress |
+| M03 | Digital Skill Passport | 03 | Development Pending |
+| M04 | Skill and Competency Intelligence | 04 | Development Pending |
+| M05 | Professional Learning Management | 05 | Development Pending |
+| M06 | Faculty Management | 06 | Development Pending |
+| M07 | Institutional and Knowledge Partnerships | 06 | Development Pending |
+| M08 | Assessment and Examination | 07 | Development Pending |
+| M09 | Certification Management | 07 | Development Pending |
+| M10 | Learning Progress and Milestone Management | 08 | Development Pending |
+| M11 | Adaptive Learning and Remedial Development | 08 | Awaiting Approval (9E not evidenced) |
+| M12 | Employer and Employment Management | 09 | Development Pending |
+| M13 | Commercial and Revenue Management | 10 | Development Pending |
+| M14 | Artificial Intelligence and Automation | 11 | Development Pending |
+| M15 | Management Intelligence | 12 | Development Pending |
+| M16 | Governance, Security and Compliance | 01–02 | Development in Progress |
+
+## Phase 01 feature status
+
+| Feature | Module | Status | Evidence |
+| --- | --- | --- | --- |
+| React/TS/Vite app, Tailwind v4, shadcn/ui components, routing | — | Tested (build, unit, e2e) | `npm run build`, Vitest, Playwright |
+| Environment templates and validation (refuses secret keys) | M16 | Tested | `src/lib/env.test.ts` |
+| Supabase client integration (PKCE) | — | Developed — **live integration untested** (no Supabase project access) | Mocked in tests |
+| Migration structure + 6 migrations | M01/M16 | Tested on PostgreSQL 16 + shim; **untested on Supabase** | `npm run test:db` (93 assertions) |
+| Organisation / profile / membership / role / permission model | M01 | Tested (database) | `03`, `04` DB tests |
+| RLS + column privileges + enforcement triggers | M16 | Tested (database) | `01`–`06` DB tests |
+| Append-only audit trail | M16 | Tested (database) | `06_audit_and_context.test.sql` |
+| Central system settings (registration, MFA switch) | M16 | Tested (database); no admin UI yet | `02`, `03` DB tests |
+| Self-registration → profile + participant role | M02 | Tested (database trigger; UI with mocked client) | `02_registration`, `routing.test.tsx` |
+| Login, registration, forgot/reset password, e-mail verification notice, logout | M01 | Tested with mocked Supabase; **live e-mail flows untested** | `routing.test.tsx`, e2e smoke |
+| Protected routes, account-status gate | M01 | Tested | `routing.test.tsx`, e2e smoke |
+| Authenticated layout (collapsible sidebar, header, breadcrumbs, notification centre shell, user menu) | M01 | Tested (render/e2e); visually reviewed | screenshots in session |
+| Role-based navigation and workspace switching (one identity, many workspaces) | M01 | Tested | `access-utils.test.ts`, `routing.test.tsx` |
+| Administrator dashboard (live counts, recent audit, build status) | M01/M15 | Developed; data queries untested against live DB | — |
+| People & roles (list, grant/revoke role, suspend/reactivate) | M01 | Developed; DB rules tested; UI flow untested against live DB | `03` DB tests |
+| Organisations list | M01 | Developed | — |
+| Audit trail viewer | M16 | Developed | — |
+| Participant dashboard | M02 | Tested (render, mocked) | `routing.test.tsx` |
+| Profile page (name, phone) | M02 | Developed; DB rules tested | `03` DB tests |
+| Private document upload/list/download/withdraw | M02 | Developed; storage/RLS rules tested on shim; **live Storage untested** | `05_storage_and_documents` |
+| Module register and per-module status pages | — | Tested | `registry.test.ts` |
+| Synthetic seed data | — | Tested (applied in every DB test run) | `supabase/seed.sql` |
+| GitHub Actions CI (quality, database, e2e, Supabase integration) | — | Written; **not yet executed on GitHub** | `.github/workflows/ci.yml` |
+| Vercel configuration (SPA rewrites, headers) | — | Developed; SPA deep-links verified with `vite preview`; **not deployed** | `vercel.json`, e2e smoke |
+| Notification management | M01 | Development Pending (Phase 02) | Shell only, labelled |
+| Adding existing people to organisations / invitations | M01 | Development Pending (Phase 02) | Labelled in UI |
+| Administrator MFA enrolment UI | M01 | Development Pending | DB gate exists (off) |
+| Malware scanning / quarantine | M16 | Development Pending (pre-production) | — |

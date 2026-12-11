@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test'
+
+test.describe('single-URL application shell', () => {
+  for (const path of [
+    '/admin',
+    '/admin/people',
+    '/participant/documents',
+    '/audit',
+    '/modules/M03',
+    '/workspace/faculty',
+  ]) {
+    test(`deep link ${path} loads the SPA and requires sign-in`, async ({ page }) => {
+      const response = await page.goto(path)
+      expect(response?.status()).toBe(200)
+      await expect(page).toHaveURL(/\/login$/)
+      await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+    })
+  }
+
+  test('refreshing a public route keeps the route', async ({ page }) => {
+    await page.goto('/forgot-password')
+    await page.reload()
+    await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible()
+  })
+
+  test('unknown routes show the not-found page', async ({ page }) => {
+    await page.goto('/this/does/not/exist')
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+  })
+})
+
+test.describe('authentication pages', () => {
+  test('sign-in validates input client-side', async ({ page }) => {
+    await page.goto('/login')
+    await page.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page.getByText('Enter your e-mail address')).toBeVisible()
+    await expect(page.getByText('Enter your password')).toBeVisible()
+  })
+
+  test('registration enforces the password policy', async ({ page }) => {
+    await page.goto('/register')
+    await page.getByLabel('Full name').fill('Synthetic Person')
+    await page.getByLabel('E-mail address').fill('synthetic@stdp.test')
+    await page.getByLabel('Password', { exact: true }).fill('weakpass')
+    await page.getByLabel('Confirm password').fill('different')
+    await page.getByRole('button', { name: 'Create account' }).click()
+    await expect(page.getByText(/at least 10 characters/i).first()).toBeVisible()
+    await expect(page.getByText('Passwords do not match')).toBeVisible()
+  })
+
+  test('navigation between auth pages', async ({ page }) => {
+    await page.goto('/login')
+    await page.getByRole('link', { name: 'Create an account' }).click()
+    await expect(page).toHaveURL(/\/register$/)
+    await page.getByRole('link', { name: 'Sign in' }).click()
+    await page.getByRole('link', { name: 'Forgot password?' }).click()
+    await expect(page.getByRole('heading', { name: 'Reset your password' })).toBeVisible()
+  })
+
+  test('no secret key material is shipped to the browser', async ({ page }) => {
+    const scripts: string[] = []
+    page.on('response', async (r) => {
+      if (r.url().endsWith('.js')) scripts.push(await r.text())
+    })
+    await page.goto('/login')
+    await page.waitForLoadState('networkidle')
+    const bundle = scripts.join('\n')
+    // Report booleans only, so a failure never prints the bundle.
+    expect(/sb_secret_[A-Za-z0-9_-]{10,}/.test(bundle), 'secret API key in bundle').toBe(false)
+    expect(/eyJ[\w-]{10,}\.eyJ[\w-]{10,}\.[\w-]{10,}/.test(bundle), 'JWT-shaped key in bundle').toBe(false)
+    expect(bundle.includes('postgresql://'), 'database URL in bundle').toBe(false)
+  })
+})

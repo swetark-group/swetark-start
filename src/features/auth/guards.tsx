@@ -1,0 +1,82 @@
+import { useEffect, type ReactNode } from 'react'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { LoadingScreen } from '@/components/common/LoadingScreen'
+import { ErrorState } from '@/components/common/States'
+import { useAccess } from '@/features/access/AccessProvider'
+import { membershipForWorkspace, membershipHasPermission } from '@/features/access/access-utils'
+import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
+import { AccessDeniedPage } from '@/pages/system/AccessDeniedPage'
+import { AccountStatusPage } from '@/pages/system/AccountStatusPage'
+import { ConfigurationRequiredPage } from '@/pages/system/ConfigurationRequiredPage'
+import { useAuth } from './AuthProvider'
+
+/** Rejects unauthenticated visitors; remembers where they were going. */
+export function RequireAuth() {
+  const { status } = useAuth()
+  const location = useLocation()
+  if (status === 'unconfigured') return <ConfigurationRequiredPage />
+  if (status === 'loading') return <LoadingScreen label="Checking your session…" />
+  if (status === 'unauthenticated') {
+    return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />
+  }
+  return <Outlet />
+}
+
+/** For login/register: signed-in people go straight to their workspace. */
+export function RedirectIfAuthenticated() {
+  const { status, recoveryMode } = useAuth()
+  if (status === 'unconfigured') return <ConfigurationRequiredPage />
+  if (status === 'loading') return <LoadingScreen />
+  if (status === 'authenticated' && !recoveryMode) return <Navigate to="/app" replace />
+  return <Outlet />
+}
+
+/** Loads the access context and blocks inactive accounts. */
+export function RequireActiveAccount({ children }: { children?: ReactNode }) {
+  const { query, context } = useAccess()
+  if (query.isPending) return <LoadingScreen label="Loading your workspaces…" />
+  if (query.isError) {
+    return (
+      <div className="p-6">
+        <ErrorState error={query.error} onRetry={() => query.refetch()} />
+      </div>
+    )
+  }
+  if (!context?.profile) {
+    return (
+      <div className="p-6">
+        <ErrorState error="Your STDP profile could not be found. Please contact support." />
+      </div>
+    )
+  }
+  if (!context.account_active) return <AccountStatusPage status={context.profile.account_status} />
+  return children ?? <Outlet />
+}
+
+/** Ensures the person holds the workspace, switching organisation if needed. */
+export function RequireWorkspace({ workspace }: { workspace: WorkspaceKey }) {
+  const { context, activeMembership, activeWorkspace, select } = useAccess()
+  const target = membershipForWorkspace(context, workspace, activeMembership?.membership_id ?? null)
+  const aligned =
+    !!target && activeWorkspace?.key === workspace && activeMembership?.membership_id === target.membership_id
+
+  useEffect(() => {
+    if (target && !aligned) select(target.membership_id, workspace)
+  }, [target, aligned, select, workspace])
+
+  if (!target) {
+    const def = getWorkspace(workspace)
+    return <AccessDeniedPage detail={`Your roles do not include the ${def?.label ?? workspace} workspace.`} />
+  }
+  if (!aligned) return <LoadingScreen label="Switching workspace…" />
+  return <Outlet />
+}
+
+/** Permission check within the active organisation. */
+export function RequirePermission({ permission }: { permission: string }) {
+  const { activeMembership } = useAccess()
+  if (!membershipHasPermission(activeMembership, permission)) {
+    return <AccessDeniedPage detail="Your role in this organisation does not include this function." />
+  }
+  return <Outlet />
+}

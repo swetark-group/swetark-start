@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Placeholder public values for builds/tests that never contact a backend.
+  VITE_SUPABASE_URL: http://127.0.0.1:54321
+  VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+  VITE_APP_ENV: development
+
+jobs:
+  quality:
+    name: Lint · typecheck · unit tests · build · secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run secrets:check
+      - run: npm audit --omit=dev --audit-level=high
+
+  database:
+    name: Migrations + RLS tests (PostgreSQL 16 + Supabase shim)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: stdp_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Apply migrations from a clean database and run RLS tests
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/stdp_test
+          STDP_APPLY_SHIM: '1'
+          VERBOSE: '1'
+        run: bash scripts/db-test.sh
+
+  e2e:
+    name: End-to-end smoke tests (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  supabase-integration:
+    name: Real Supabase stack (migrations, seed, RLS tests, authenticated E2E)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [quality, database]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Start local Supabase (Docker) and apply migrations + seed
+        run: |
+          npx supabase start
+          npx supabase db reset
+      - name: Database tests against real Supabase auth/storage schemas
+        run: |
+          export DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          bash scripts/db-test.sh
+      - name: Generated types match committed types
+        run: |
+          npx supabase gen types typescript --local --schema public > /tmp/types.ts
+          npx prettier --stdin-filepath src/types/database.types.ts < /tmp/types.ts > /tmp/types.formatted.ts
+          tail -n +2 src/types/database.types.ts | diff -q - /tmp/types.formatted.ts || echo "::warning::Committed database types differ from generated types — run npm run db:types"
+      - run: npx playwright install --with-deps chromium
+      - name: Authenticated journeys
+        run: |
+          eval "$(npx supabase status -o env | grep -E '^(API_URL|ANON_KEY|PUBLISHABLE_KEY)=')"
+          export VITE_SUPABASE_URL="$API_URL"
+          export VITE_SUPABASE_ANON_KEY="${PUBLISHABLE_KEY:-$ANON_KEY}"
+          E2E_SUPABASE=1 npm run test:e2e -- --project=desktop

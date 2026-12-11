@@ -1,0 +1,170 @@
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
+import {
+  RedirectIfAuthenticated,
+  RequireAuth,
+  RequirePermission,
+  RequireWorkspace,
+} from '@/features/auth/guards'
+import { getWorkspace } from '@/features/access/workspaces'
+import { AuthLayout } from '@/layouts/AuthLayout'
+import type { RouteHandle } from '@/layouts/Breadcrumbs'
+import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
+import { LoginPage } from '@/pages/auth/LoginPage'
+import { RegisterPage } from '@/pages/auth/RegisterPage'
+import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
+import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
+import { NotFoundPage } from '@/pages/system/NotFoundPage'
+import { AppHome } from './AppHome'
+import { AuthenticatedShell } from './AuthenticatedShell'
+import { GenericWorkspaceRoute } from './GenericWorkspaceRoute'
+import { RouteError } from './RouteError'
+
+/** Code-split authenticated pages; each loads on first visit. */
+function page<M extends Record<string, unknown>>(load: () => Promise<M>, name: keyof M & string) {
+  return async () => {
+    const m = await load()
+    return { Component: m[name] as React.ComponentType }
+  }
+}
+
+const crumb = (c: RouteHandle['crumb']): RouteHandle => ({ crumb: c })
+
+/**
+ * Single application, single URL space. Every module is added here under the
+ * same domain — no separate standalone sites (Master Instruction §21).
+ */
+export const routes: RouteObject[] = [
+  {
+    errorElement: <RouteError />,
+    children: [
+      {
+        element: <AuthLayout />,
+        children: [
+          {
+            element: <RedirectIfAuthenticated />,
+            children: [
+              { path: 'login', element: <LoginPage /> },
+              { path: 'register', element: <RegisterPage /> },
+              { path: 'forgot-password', element: <ForgotPasswordPage /> },
+              { path: 'verify-email', element: <VerifyEmailPage /> },
+            ],
+          },
+          // Reached from the e-mailed recovery link (a recovery session exists).
+          { path: 'reset-password', element: <ResetPasswordPage /> },
+        ],
+      },
+      {
+        element: <RequireAuth />,
+        children: [
+          { index: true, element: <Navigate to="/app" replace /> },
+          {
+            element: <AuthenticatedShell />,
+            children: [
+              { path: 'app', element: <AppHome /> },
+              {
+                path: 'admin',
+                element: <RequireWorkspace workspace="admin" />,
+                handle: crumb('Administration'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(() => import('@/pages/admin/AdminDashboardPage'), 'AdminDashboardPage'),
+                  },
+                  {
+                    element: <RequirePermission permission="admin.users.read" />,
+                    children: [
+                      {
+                        path: 'people',
+                        lazy: page(() => import('@/pages/admin/AdminPeoplePage'), 'AdminPeoplePage'),
+                        handle: crumb('People & roles'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.organisations.read" />,
+                    children: [
+                      {
+                        path: 'organisations',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminOrganisationsPage'),
+                          'AdminOrganisationsPage',
+                        ),
+                        handle: crumb('Organisations'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'participant',
+                element: <RequireWorkspace workspace="participant" />,
+                handle: crumb('Participant'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(
+                      () => import('@/pages/participant/ParticipantDashboardPage'),
+                      'ParticipantDashboardPage',
+                    ),
+                  },
+                  {
+                    element: <RequirePermission permission="documents.self.manage" />,
+                    children: [
+                      {
+                        path: 'documents',
+                        lazy: page(() => import('@/pages/participant/DocumentsPage'), 'DocumentsPage'),
+                        handle: crumb('My documents'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'audit',
+                element: <RequirePermission permission="audit.read" />,
+                handle: crumb('Audit trail'),
+                children: [
+                  { index: true, lazy: page(() => import('@/pages/audit/AuditTrailPage'), 'AuditTrailPage') },
+                ],
+              },
+              {
+                path: 'workspace/:workspaceKey',
+                element: <GenericWorkspaceRoute />,
+                handle: crumb((p) => getWorkspace(p.workspaceKey)?.label ?? 'Workspace'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(() => import('@/pages/workspace/WorkspaceHomePage'), 'WorkspaceHomePage'),
+                  },
+                ],
+              },
+              {
+                path: 'account/profile',
+                lazy: page(() => import('@/pages/account/ProfilePage'), 'ProfilePage'),
+                handle: crumb('My profile'),
+              },
+              {
+                path: 'modules',
+                handle: crumb('Module register'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(() => import('@/pages/modules/ModuleRegisterPage'), 'ModuleRegisterPage'),
+                  },
+                  {
+                    path: ':moduleCode',
+                    lazy: page(() => import('@/pages/modules/ModuleDetailPage'), 'ModuleDetailPage'),
+                    handle: crumb((p) => p.moduleCode ?? 'Module'),
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      { path: '*', element: <NotFoundPage /> },
+    ],
+  },
+]
+
+export const createRouter = () => createBrowserRouter(routes)

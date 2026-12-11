@@ -1,0 +1,49 @@
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+
+# Environment files — NEVER commit real values. Only .env.example is tracked.
+.env
+.env.*
+!.env.example
+*.local
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+supabase/.env
+
+# Vercel local state
+.vercel
+
+# Test output
+test-results
+playwright-report
+blob-report
+playwright/.cache
+
+# Local database scratch (scripts/db-test-local.sh)
+.tmp
+.pgdata
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.sw?
+
+# Never commit real operational or participant files
+uploads/
+*.pem
+*.key
+*.p12
