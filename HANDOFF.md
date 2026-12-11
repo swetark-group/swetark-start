@@ -16,7 +16,8 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 - **GitHub: connected.** Private repository `swetark-group/swetark-talent-development-programme`; branches `main`, `develop`, `feature/phase-01-foundation` pushed and verified on the remote. See §13 for the pull request.
 - **Supabase: connected.** Project `stdp-dev` (Swetark Group organisation, Free plan, region ap-southeast-2, PostgreSQL 17.12). All six migrations applied; migration history aligned with repository versions; synthetic seed loaded; the full 93-assertion security suite **passed on the live database**. Details: `docs/deployment/ENVIRONMENTS.md`.
 - **Vercel / hosting: deliberately not used** (Project Authority instruction, 11 Dec 2026). No public URL exists; the app runs on a developer computer against `stdp-dev`.
-- **Not yet verified live:** sign-in/registration e-mails, Storage API uploads and the admin screens against `stdp-dev` from a browser — this workspace cannot reach `*.supabase.co`. Run them locally (§14).
+- **CI on GitHub: all 4 jobs green** on PR #1 (quality; PostgreSQL + shim DB tests; Playwright smoke; full Supabase stack in Docker with migrations, seed, 93 DB assertions, type check and 4 authenticated browser journeys — participant sign-in & admin denial, org-admin people view isolation, multi-role workspace switch, session refresh & sign-out).
+- **Not yet verified:** sign-up/reset e-mail delivery, browser document upload through the Storage API, and any browser use against the cloud `stdp-dev` project (this workspace cannot reach `*.supabase.co`). Run them locally (§14).
 - Approved decisions from the handovers are registered with IDs; none were changed.
 
 ## 3. Active files (where things live)
@@ -83,6 +84,7 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 | *(resolved)* Supabase project | Connector linked 11 Dec 2026 | Migrations applied via the Supabase connector |
 | Connector recorded migrations under new timestamps | `apply_migration` assigns its own versions | History rows updated to repository versions (equivalent of `supabase migration repair`) so `supabase db push` stays consistent |
 | Storage delete test failed on live Supabase | Supabase's `storage.protect_delete` trigger rejects direct SQL deletes (stricter than expected) | Test now accepts "refused" or "no rows" — both mean participants cannot delete (`tests.denied_or_no_rows`) |
+| First CI run: 1 authenticated journey failed | Test assumed a cross-organisation person would be hidden, but every registrant also joins the participant community; then matched 'Student' in the person's name | Journey corrected to assert organisation-scoped roles and selector; app behaviour was correct |
 | Removing temporary test helpers (`drop schema tests`) | Supabase asked for confirmation of a destructive statement; no answer within the time limit | **Pending:** re-run with approval. Harmless meanwhile (schema not exposed via API) |
 | GitHub repository creation/push | No GitHub account linked to this workspace; `GH_TOKEN` in the environment is not valid for github.com | Owner links GitHub (claude.ai → Settings → Connectors) and grants access to the Swetark organisation repo, or pushes the delivered repository themselves |
 | Supabase project / live testing | `supabase.com` blocked by workspace network policy; Docker daemon not running | Provide project access (or allow the domain) / run locally with Docker |
@@ -122,15 +124,15 @@ Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; id
 | `npm test` | 57/57 passed |
 | `npm run test:e2e` (smoke) | 24/24 passed (desktop + mobile) |
 | lint / typecheck / build / format / secret scan | Passed |
-| Authenticated e2e journeys & live e-mail/Storage API flows | **Not executed** — `*.supabase.co` unreachable from the build workspace; run locally |
-| GitHub Actions CI | Triggered by the pull request — check the PR's *Checks* tab |
+| GitHub Actions CI on PR #1 (commit `02673b1`) | **4/4 jobs passed**, incl. real Supabase stack: 93/93 DB assertions, types match, 4/4 authenticated journeys |
+| E-mail delivery, browser Storage uploads, browser use of cloud `stdp-dev` | **Not executed** — run locally (§14) |
 
 ## 13. GitHub reference
 
 - Remote: `https://github.com/swetark-group/swetark-talent-development-programme` (private).
 - `main` and `develop`: `ca45e48` *chore: initialise STDP repository*.
 - `feature/phase-01-foundation`: Phase 01 `b42e28a`, handoff `b28d6f1`, Supabase connection commit (latest on the branch — see `git log`).
-- Pull request `feature/phase-01-foundation → develop`: see the PR list on GitHub.
+- Pull request **#1** `feature/phase-01-foundation → develop`: https://github.com/swetark-group/swetark-talent-development-programme/pull/1 — CI 4/4 green at `02673b1`.
 
 ## 14. Next steps (in order)
 

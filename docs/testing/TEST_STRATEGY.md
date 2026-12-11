@@ -33,8 +33,8 @@ Database tests run every statement **as the impersonated user** (role `authentic
 | Unit + integration (`npm test`) | **57 / 57 tests passed** (7 files) | Node 22, jsdom |
 | E2E smoke (`npm run test:e2e`) | **24 / 24 passed** (12 specs × desktop + mobile) | Production build via `vite preview`, Google Chrome |
 | Database security suite on **live Supabase `stdp-dev`** | **93 / 93 passed** (6 files) | Supabase PostgreSQL 17.12, real `auth` and `storage` schemas, run via the Supabase connector; each file rolled back |
-| E2E authenticated journeys | **Not executed** — `*.supabase.co` unreachable from the build workspace; run locally against `stdp-dev` | — |
-| CI workflow | Runs on GitHub for the pull request (results on the PR) | GitHub Actions |
+| E2E authenticated journeys | **4/4 passed in CI** against a local Supabase stack (Docker); not yet run against cloud `stdp-dev` | GitHub Actions |
+| CI workflow on PR #1 | **4/4 jobs passed** (commit `02673b1`) — quality, PostgreSQL+shim DB tests, Playwright smoke, full Supabase stack (93/93 DB assertions, types match, **4/4 authenticated journeys**) | GitHub Actions, `ubuntu-latest` |
 | Lint / typecheck / build / secret scan | Passed | — |
 
 Verified on real Supabase: migrations on PostgreSQL 17, auth trigger behaviour, RLS/column privileges, storage policies (via SQL). Supabase additionally blocks direct SQL deletes from storage (`storage.protect_delete`); the test accepts either refusal or zero rows. Still untested from a browser: GoTrue e-mail flows, Storage API uploads (bucket MIME/size limits, signed URLs) and the PostgREST queries used by the admin screens. The `supabase-integration` CI job covers these once GitHub is connected.
