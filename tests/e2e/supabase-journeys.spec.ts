@@ -32,7 +32,9 @@ test.describe('@supabase journeys', () => {
     await page.getByRole('link', { name: 'People & roles' }).first().click()
     await expect(page.getByText('participant@stdp.test')).toBeVisible()
     // The organisation selector offers only organisations this admin may manage.
-    await expect(page.getByRole('combobox', { name: 'Organisation' })).not.toContainText('Demo Partner University')
+    await expect(page.getByRole('combobox', { name: 'Organisation' })).not.toContainText(
+      'Demo Partner University',
+    )
     // unistudent@stdp.test belongs to both organisations (every registrant joins the
     // participant community). This admin must see only this organisation's roles.
     const row = page.getByRole('row').filter({ hasText: 'unistudent@stdp.test' })
