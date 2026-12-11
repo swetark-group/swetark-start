@@ -38,8 +38,9 @@ test.describe('@supabase journeys', () => {
     // unistudent@stdp.test belongs to both organisations (every registrant joins the
     // participant community). This admin must see only this organisation's roles.
     const row = page.getByRole('row').filter({ hasText: 'unistudent@stdp.test' })
-    await expect(row).toContainText('Participant')
-    await expect(row).not.toContainText('Student')
+    await expect(row.getByText('Participant', { exact: true })).toBeVisible()
+    // The person's display name contains "Student"; match the role badge exactly.
+    await expect(row.getByText('Student', { exact: true })).toHaveCount(0)
   })
 
   test('multi-role person switches between participant and faculty workspaces', async ({ page }) => {
