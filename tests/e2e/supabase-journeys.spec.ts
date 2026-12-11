@@ -31,7 +31,13 @@ test.describe('@supabase journeys', () => {
     await expect(page).toHaveURL(/\/admin$/)
     await page.getByRole('link', { name: 'People & roles' }).first().click()
     await expect(page.getByText('participant@stdp.test')).toBeVisible()
-    await expect(page.getByText('unistudent@stdp.test')).toHaveCount(0)
+    // The organisation selector offers only organisations this admin may manage.
+    await expect(page.getByRole('combobox', { name: 'Organisation' })).not.toContainText('Demo Partner University')
+    // unistudent@stdp.test belongs to both organisations (every registrant joins the
+    // participant community). This admin must see only this organisation's roles.
+    const row = page.getByRole('row').filter({ hasText: 'unistudent@stdp.test' })
+    await expect(row).toContainText('Participant')
+    await expect(row).not.toContainText('Student')
   })
 
   test('multi-role person switches between participant and faculty workspaces', async ({ page }) => {
