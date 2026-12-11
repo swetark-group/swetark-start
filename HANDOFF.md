@@ -85,7 +85,7 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 | Connector recorded migrations under new timestamps | `apply_migration` assigns its own versions | History rows updated to repository versions (equivalent of `supabase migration repair`) so `supabase db push` stays consistent |
 | Storage delete test failed on live Supabase | Supabase's `storage.protect_delete` trigger rejects direct SQL deletes (stricter than expected) | Test now accepts "refused" or "no rows" — both mean participants cannot delete (`tests.denied_or_no_rows`) |
 | First CI run: 1 authenticated journey failed | Test assumed a cross-organisation person would be hidden, but every registrant also joins the participant community; then matched 'Student' in the person's name | Journey corrected to assert organisation-scoped roles and selector; app behaviour was correct |
-| Removing temporary test helpers (`drop schema tests`) | Supabase asked for confirmation of a destructive statement; no answer within the time limit | **Pending:** re-run with approval. Harmless meanwhile (schema not exposed via API) |
+| Removing temporary test helpers (`drop schema tests`) | Supabase asked for confirmation of a destructive statement; first prompt timed out | **Resolved 11 Dec 2026:** removed with the Project Authority's approval; verified absent; no test data left |
 | GitHub repository creation/push | No GitHub account linked to this workspace; `GH_TOKEN` in the environment is not valid for github.com | Owner links GitHub (claude.ai → Settings → Connectors) and grants access to the Swetark organisation repo, or pushes the delivered repository themselves |
 | Supabase project / live testing | `supabase.com` blocked by workspace network policy; Docker daemon not running | Provide project access (or allow the domain) / run locally with Docker |
 | Vercel deployment | `api.vercel.com` blocked; no account access | Provide Vercel access, or follow `docs/deployment/DEPLOYMENT.md` |
@@ -97,7 +97,6 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 
 ## 9. Known issues and limitations
 
-- Temporary `tests` schema still present on `stdp-dev` until the drop is approved (see §8).
 - Supabase advisor (11 Dec 2026): *leaked-password protection disabled* (dashboard setting — enable if available on the plan); two SECURITY DEFINER RPCs callable by signed-in users (`get_my_access_context`, `admin_set_account_status`) — **intended**, both scope to the caller and enforce permissions; 15 informational unindexed audit-column foreign keys (`created_by`/`updated_by`/…) — add covering indexes in Phase 02.
 - Synthetic accounts on `stdp-dev` use a password stored in the repository — keep `stdp-dev` synthetic-only (`docs/deployment/ENVIRONMENTS.md`).
 - Live Supabase behaviour (GoTrue e-mails, Storage API, PostgREST embedding used by admin screens, PostgreSQL 17) is **untested** until a Supabase stack is available. The `supabase-integration` CI job and `tests/e2e/supabase-journeys.spec.ts` cover this.
@@ -136,7 +135,7 @@ Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; id
 
 ## 14. Next steps (in order)
 
-1. **Approve removal of the temporary test helpers** on `stdp-dev` (`drop schema tests cascade`).
+1. ~~Remove temporary test helpers~~ — done 11 Dec 2026.
 2. **Supabase dashboard settings for `stdp-dev`** (Authentication): Site URL `http://localhost:5173`; Redirect URLs `http://localhost:5173/**`; Email → *Confirm email* ON, *Secure password change* ON; password minimum 10 with lowercase, uppercase and digits; MFA → TOTP enabled; *leaked password protection* ON if available; Data API exposed schemas = `public` (+ `graphql_public`) only.
 3. **Run locally against `stdp-dev`:** create `.env.local` (`VITE_SUPABASE_URL=https://takvhbvanafujrpzjxep.supabase.co`, `VITE_SUPABASE_ANON_KEY=<sb_publishable_… key>`, `VITE_APP_URL=http://localhost:5173`, `VITE_APP_ENV=development`), `npm ci`, `npm run dev`; sign in with the synthetic accounts; run `E2E_SUPABASE=1 VITE_SUPABASE_URL=… VITE_SUPABASE_ANON_KEY=… npm run test:e2e -- --project=desktop`.
 4. Register your own account, verify the e-mail, then make yourself super administrator once in the SQL editor: `select private.bootstrap_super_admin('<your e-mail>');` — note: the synthetic `superadmin@stdp.test` already holds that role on `stdp-dev`, so the function will refuse until that account's role is revoked; alternatively grant yourself roles while signed in as the synthetic super administrator.
