@@ -39,7 +39,7 @@ select tests.throws(
   'owner cannot verify their own document (self-declared vs verified provenance)', '42501');
 
 select tests.ok(
-  tests.affected($$delete from storage.objects where bucket_id = 'participant-documents'$$) = 0,
+  tests.denied_or_no_rows($$delete from storage.objects where bucket_id = 'participant-documents'$$),
   'participant cannot delete stored documents (no delete policy — controlled deletion)');
 select tests.ok(
   (select count(*) from storage.objects where bucket_id = 'participant-documents') = 1,

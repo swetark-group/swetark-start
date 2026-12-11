@@ -2,6 +2,18 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.1.1] — 2026-12-11 — GitHub and Supabase connected
+
+### Added
+- Private GitHub repository `swetark-group/swetark-talent-development-programme` with `main`, `develop`, `feature/phase-01-foundation`.
+- Supabase `stdp-dev`: six migrations applied, history aligned to repository versions, synthetic seed loaded; 93/93 security assertions passed on the live database.
+- `docs/deployment/ENVIRONMENTS.md`; `tests.denied_or_no_rows` test helper.
+
+### Changed
+- `src/types/database.types.ts` regenerated from the live Supabase schema (adds PostgREST version metadata; schema unchanged).
+- Storage deletion test accepts Supabase's `storage.protect_delete` refusal as well as zero affected rows.
+- Hosting/Vercel deployment deferred by Project Authority instruction.
+
 ## [0.1.0] — 2026-12-11 — Phase 01 foundation (local; not deployed)
 
 ### Added

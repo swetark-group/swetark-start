@@ -153,4 +153,22 @@ begin
 end;
 $$;
 
+-- True when a write is refused (42501) or silently affects no rows. Supabase's
+-- own storage.protect_delete trigger rejects direct deletes, while plain
+-- PostgreSQL with the shim filters them to zero rows; both mean "denied".
+create or replace function tests.denied_or_no_rows(p_sql text)
+returns boolean
+language plpgsql
+as $$
+declare
+  v_count integer;
+begin
+  execute p_sql;
+  get diagnostics v_count = row_count;
+  return v_count = 0;
+exception when insufficient_privilege then
+  return true;
+end;
+$$;
+
 grant execute on all functions in schema tests to anon, authenticated;

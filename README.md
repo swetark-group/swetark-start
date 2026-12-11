@@ -2,13 +2,17 @@
 
 A unified, enterprise talent-development platform for **Swetark Group**: professional identity and Digital Skill Passport, verification, competency intelligence, learning, assessment, certification, employment opportunities, faculty and institutional partnerships, commercial operations and management intelligence — delivered as **one web application at one URL** (proposed `https://stdp.swetark.com`).
 
-> **Status:** Phase 01 (foundation) developed and tested locally. Not yet deployed. See [`HANDOFF.md`](HANDOFF.md).
+> **Status:** Phase 01 (foundation) developed and tested; Supabase development backend `stdp-dev` live. Not deployed (hosting deferred). See [`HANDOFF.md`](HANDOFF.md) and [`docs/deployment/ENVIRONMENTS.md`](docs/deployment/ENVIRONMENTS.md).
 
 ## Stack
 
 React 19 · TypeScript · Vite · Tailwind CSS 4 · shadcn/ui · React Router · TanStack Query · React Hook Form + Zod · Supabase (PostgreSQL + RLS, Auth, Storage, Edge Functions) · Vitest · Playwright · Vercel.
 
 ## Getting started
+
+**Quickest path (shared dev backend):** copy `.env.example` to `.env.local`, set `VITE_SUPABASE_URL=https://takvhbvanafujrpzjxep.supabase.co` and `VITE_SUPABASE_ANON_KEY` to the `stdp-dev` publishable key (Supabase → Project Settings → API Keys), then `npm ci && npm run dev`.
+
+**Fully local stack (Docker):**
 
 **Requirements:** Node.js ≥ 22.12, npm; Docker (for the local Supabase stack); optionally PostgreSQL 15+ client/server binaries for `npm run test:db` without Docker.
 

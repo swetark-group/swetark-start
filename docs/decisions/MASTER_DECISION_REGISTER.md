@@ -96,10 +96,10 @@ Source: Master Instruction Phase 01 (§1–§20) and §21, issued by the Project
 | MI-8 | Database architecture principles (UUIDs, business IDs, RI, lifecycle, audit, migrations in `supabase/migrations/`, generated TS types). | Implemented for Phase 01 scope |
 | MI-9 | Supabase Auth: registration, login, e-mail verification, recovery/reset, logout, sessions, protected routes, role/permission access, account status; privileged roles never self-assignable; MFA provision. | Implemented; e-mail delivery and MFA enrolment UI depend on a live Supabase project |
 | MI-10 | Private storage, policies, metadata, signed URLs, controlled deletion, quarantine/malware-scanning provisions. | Implemented except malware scanning (pre-production item) |
-| MI-11 | GitHub as permanent source of truth; private repo owned by Swetark Group; protected main; feature branches + PRs. | **Blocked — no GitHub access** (local Git repository prepared) |
+| MI-11 | GitHub as permanent source of truth; private repo owned by Swetark Group; protected main; feature branches + PRs. | Implemented — `swetark-group/swetark-talent-development-programme` (branch protection to be enabled by an org owner) |
 | MI-13 | Enterprise UI, design system, responsive layout, permission-aware navigation, no fake statistics, unimplemented modules clearly marked. | Implemented |
 | MI-14 | Security requirements (RLS, least privilege, isolation tests, private buckets, no secrets in frontend, etc.). | Implemented and tested for Phase 01 scope; environment separation & backups pending platform access |
-| MI-21 | Single unified application under one permanent URL; Vercel; dev/preview/prod; HTTPS + custom domain; auth redirect URLs; controlled deployment. | Application side implemented (single SPA, deep-link-safe routing, `vercel.json`); **deployment blocked — no Vercel/Supabase/GitHub access** |
+| MI-21 | Single unified application under one permanent URL; Vercel; dev/preview/prod; HTTPS + custom domain; auth redirect URLs; controlled deployment. | Application side implemented (single SPA, deep-link-safe routing, `vercel.json`). **Deployment deferred by Project Authority instruction (11 Dec 2026).** Supabase `stdp-dev` live. |
 
 ---
 
@@ -123,7 +123,9 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | TD-012 | Documents: no overwrite/delete via API; withdrawal is a status. Owner cannot verify own document. | Controlled deletion (MI-10); verification provenance (6.2/6.7). |
 | TD-013 | Browser receives only the anon/publishable key; the app refuses to start if a secret key is configured. | MI-14. |
 | TD-014 | Database tests run on plain PostgreSQL via a Supabase compatibility shim when Docker is unavailable, and on a real Supabase stack in CI. | Allows verifiable RLS testing in any environment. |
-| TD-015 | Hosting on Vercel with SPA rewrites and security headers (`vercel.json`). | MI-21 (hosting decided by §21). |
+| TD-015 | Hosting on Vercel with SPA rewrites and security headers (`vercel.json`). | MI-21 (hosting decided by §21). Deployment deferred (11 Dec 2026). |
+| TD-016 | Migrations applied to Supabase through the Supabase connector; migration history versions aligned with repository file versions. | Keeps `supabase db push` consistent with the repository. |
+| TD-017 | `stdp-dev` hosts synthetic data only; region ap-southeast-2 (set at project creation). ⚑ | Production region to be chosen deliberately for data residency (R-09). |
 
 ---
 
@@ -139,3 +141,4 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | R-06 | Approval status of Sections 6J and 9E. | Project Authority |
 | R-07 | Official brand assets (logo, colours, typography). | Swetark Group |
 | R-08 | Confirm production domain `stdp.swetark.com`. | Swetark Group |
+| R-09 | Choose the production Supabase region (data residency; `stdp-dev` is in ap-southeast-2). | Project Authority / compliance |

@@ -31,8 +31,8 @@ Keep in sync with `src/modules/registry.ts`.
 | --- | --- | --- | --- |
 | React/TS/Vite app, Tailwind v4, shadcn/ui components, routing | — | Tested (build, unit, e2e) | `npm run build`, Vitest, Playwright |
 | Environment templates and validation (refuses secret keys) | M16 | Tested | `src/lib/env.test.ts` |
-| Supabase client integration (PKCE) | — | Developed — **live integration untested** (no Supabase project access) | Mocked in tests |
-| Migration structure + 6 migrations | M01/M16 | Tested on PostgreSQL 16 + shim; **untested on Supabase** | `npm run test:db` (93 assertions) |
+| Supabase client integration (PKCE) | — | Developed; backend live (`stdp-dev`); browser integration to be verified locally | Mocked in tests |
+| Migration structure + 6 migrations | M01/M16 | Tested on PostgreSQL 16 + shim **and applied + tested on Supabase `stdp-dev`** | 93 assertions on each |
 | Organisation / profile / membership / role / permission model | M01 | Tested (database) | `03`, `04` DB tests |
 | RLS + column privileges + enforcement triggers | M16 | Tested (database) | `01`–`06` DB tests |
 | Append-only audit trail | M16 | Tested (database) | `06_audit_and_context.test.sql` |
@@ -51,8 +51,8 @@ Keep in sync with `src/modules/registry.ts`.
 | Private document upload/list/download/withdraw | M02 | Developed; storage/RLS rules tested on shim; **live Storage untested** | `05_storage_and_documents` |
 | Module register and per-module status pages | — | Tested | `registry.test.ts` |
 | Synthetic seed data | — | Tested (applied in every DB test run) | `supabase/seed.sql` |
-| GitHub Actions CI (quality, database, e2e, Supabase integration) | — | Written; **not yet executed on GitHub** | `.github/workflows/ci.yml` |
-| Vercel configuration (SPA rewrites, headers) | — | Developed; SPA deep-links verified with `vite preview`; **not deployed** | `vercel.json`, e2e smoke |
+| GitHub Actions CI (quality, database, e2e, Supabase integration) | — | Pushed; runs on the pull request | `.github/workflows/ci.yml` |
+| Vercel configuration (SPA rewrites, headers) | — | Developed; **Deferred** — no deployment by Project Authority decision | `vercel.json`, e2e smoke |
 | Notification management | M01 | Development Pending (Phase 02) | Shell only, labelled |
 | Adding existing people to organisations / invitations | M01 | Development Pending (Phase 02) | Labelled in UI |
 | Administrator MFA enrolment UI | M01 | Development Pending | DB gate exists (off) |

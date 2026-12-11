@@ -1,7 +1,7 @@
 # STDP Development Handover
 
-**Updated:** 11 December 2026 — end of Phase 01 development session
-**Branch:** `feature/phase-01-foundation` (local repository) · **Phase 01 commit:** `b42e28a`
+**Updated:** 11 December 2026 — Phase 01 + GitHub and Supabase connection
+**Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Branch:** `feature/phase-01-foundation` · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
 ---
@@ -12,12 +12,11 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 
 ## 2. Current state (honest summary)
 
-- **Phase 01 foundation is developed and tested locally.** Application builds; lint, typecheck, unit/integration (57), database security (93 assertions) and e2e smoke (24) suites pass.
-- **Nothing is deployed.** No live URL exists.
-- **Blocked by platform access** (not by code):
-  - **GitHub:** no GitHub account is linked to this workspace → no repository created, nothing pushed. Local Git repository with branches is ready.
-  - **Supabase:** `supabase.com` is unreachable from the development workspace and Docker has no daemon → no project created, no live auth/storage testing. Migrations were verified on PostgreSQL 16 with a Supabase compatibility shim.
-  - **Vercel:** `api.vercel.com` unreachable, no account access → no deployment.
+- **Phase 01 foundation is developed and tested.** Lint, typecheck, unit/integration (57), database security (93 assertions — locally **and on live Supabase**) and e2e smoke (24) suites pass.
+- **GitHub: connected.** Private repository `swetark-group/swetark-talent-development-programme`; branches `main`, `develop`, `feature/phase-01-foundation` pushed and verified on the remote. See §13 for the pull request.
+- **Supabase: connected.** Project `stdp-dev` (Swetark Group organisation, Free plan, region ap-southeast-2, PostgreSQL 17.12). All six migrations applied; migration history aligned with repository versions; synthetic seed loaded; the full 93-assertion security suite **passed on the live database**. Details: `docs/deployment/ENVIRONMENTS.md`.
+- **Vercel / hosting: deliberately not used** (Project Authority instruction, 11 Dec 2026). No public URL exists; the app runs on a developer computer against `stdp-dev`.
+- **Not yet verified live:** sign-in/registration e-mails, Storage API uploads and the admin screens against `stdp-dev` from a browser — this workspace cannot reach `*.supabase.co`. Run them locally (§14).
 - Approved decisions from the handovers are registered with IDs; none were changed.
 
 ## 3. Active files (where things live)
@@ -80,6 +79,11 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 
 | Item | Cause | Resolution |
 | --- | --- | --- |
+| *(resolved)* GitHub push | Account linked 11 Dec 2026 | Pushed and verified |
+| *(resolved)* Supabase project | Connector linked 11 Dec 2026 | Migrations applied via the Supabase connector |
+| Connector recorded migrations under new timestamps | `apply_migration` assigns its own versions | History rows updated to repository versions (equivalent of `supabase migration repair`) so `supabase db push` stays consistent |
+| Storage delete test failed on live Supabase | Supabase's `storage.protect_delete` trigger rejects direct SQL deletes (stricter than expected) | Test now accepts "refused" or "no rows" — both mean participants cannot delete (`tests.denied_or_no_rows`) |
+| Removing temporary test helpers (`drop schema tests`) | Supabase asked for confirmation of a destructive statement; no answer within the time limit | **Pending:** re-run with approval. Harmless meanwhile (schema not exposed via API) |
 | GitHub repository creation/push | No GitHub account linked to this workspace; `GH_TOKEN` in the environment is not valid for github.com | Owner links GitHub (claude.ai → Settings → Connectors) and grants access to the Swetark organisation repo, or pushes the delivered repository themselves |
 | Supabase project / live testing | `supabase.com` blocked by workspace network policy; Docker daemon not running | Provide project access (or allow the domain) / run locally with Docker |
 | Vercel deployment | `api.vercel.com` blocked; no account access | Provide Vercel access, or follow `docs/deployment/DEPLOYMENT.md` |
@@ -91,6 +95,9 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 
 ## 9. Known issues and limitations
 
+- Temporary `tests` schema still present on `stdp-dev` until the drop is approved (see §8).
+- Supabase advisor (11 Dec 2026): *leaked-password protection disabled* (dashboard setting — enable if available on the plan); two SECURITY DEFINER RPCs callable by signed-in users (`get_my_access_context`, `admin_set_account_status`) — **intended**, both scope to the caller and enforce permissions; 15 informational unindexed audit-column foreign keys (`created_by`/`updated_by`/…) — add covering indexes in Phase 02.
+- Synthetic accounts on `stdp-dev` use a password stored in the repository — keep `stdp-dev` synthetic-only (`docs/deployment/ENVIRONMENTS.md`).
 - Live Supabase behaviour (GoTrue e-mails, Storage API, PostgREST embedding used by admin screens, PostgreSQL 17) is **untested** until a Supabase stack is available. The `supabase-integration` CI job and `tests/e2e/supabase-journeys.spec.ts` cover this.
 - A failed metadata insert after a successful upload leaves an orphan file (owners cannot delete) — clean-up job planned.
 - Role catalogue and STDP ID format are provisional (R-01, R-02).
@@ -104,33 +111,35 @@ Node ≥ 22.12 · React 19.3 · React Router 8.5 · Vite 8.4 · TypeScript 7.0 �
 
 ## 11. Database changes
 
-Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; identity & access (organisations, profiles, roles, permissions, role_permissions, organisation_memberships, membership_roles, system_settings); access control & RLS; audit; reference data & registration; documents & storage. Seeded reference data: 30 permissions, 24 roles, organisations `SWETARK-GROUP` (root) and `STDP-PARTICIPANTS`, four system settings, three private buckets. Synthetic seed adds `DEMO-UNIVERSITY` and seven `@stdp.test` accounts (local only). Not applied to any Supabase project.
+Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; identity & access (organisations, profiles, roles, permissions, role_permissions, organisation_memberships, membership_roles, system_settings); access control & RLS; audit; reference data & registration; documents & storage. Seeded reference data: 30 permissions, 24 roles, organisations `SWETARK-GROUP` (root) and `STDP-PARTICIPANTS`, four system settings, three private buckets. Synthetic seed adds `DEMO-UNIVERSITY` and seven `@stdp.test` accounts (development only — local and `stdp-dev`). **Applied to Supabase `stdp-dev` on 11 Dec 2026** (history versions `20261211000100`–`0600`), seed loaded. Not applied to any production project (none exists).
 
-## 12. Testing results (executed this session)
+## 12. Testing results (executed)
 
 | Suite | Result |
 | --- | --- |
-| `npm run test:db` | 93/93 assertions passed (6 files; PostgreSQL 16.15 + shim; migrations applied from an empty database) |
-| `npm test` | 57/57 passed (7 files) |
-| `npm run test:e2e` | 24/24 passed (desktop + mobile, Chrome, production build) |
-| `npm run lint` / `typecheck` / `build` / `format:check` / `secrets:check` | Passed |
-| Authenticated e2e against Supabase, CI on GitHub | **Not executed** (access) |
+| `npm run test:db` (local) | 93/93 assertions passed (PostgreSQL 16.15 + shim; migrations from an empty database) |
+| Security suite on **live Supabase `stdp-dev`** (PostgreSQL 17.12, real auth/storage schemas) | **93/93 passed** — 01: 11, 02: 10, 03: 26, 04: 17, 05: 18, 06: 11 (each file rolled back; no test data left) |
+| `npm test` | 57/57 passed |
+| `npm run test:e2e` (smoke) | 24/24 passed (desktop + mobile) |
+| lint / typecheck / build / format / secret scan | Passed |
+| Authenticated e2e journeys & live e-mail/Storage API flows | **Not executed** — `*.supabase.co` unreachable from the build workspace; run locally |
+| GitHub Actions CI | Triggered by the pull request — check the PR's *Checks* tab |
 
-## 13. GitHub commit reference
+## 13. GitHub reference
 
-- Local repository only. Branches: `main` (initial empty commit), `develop`, `feature/phase-01-foundation` (all Phase 01 work).
-- Phase 01 commit: `b42e28a661a1167bf9c993aac94a0082b6165e54` — *feat(phase-01): application, database, auth and governance foundation*; followed by a docs commit recording this reference.
-- Base: `ca45e48` *chore: initialise STDP repository* (`main`, `develop`).
-- **Remote: none. Nothing has been pushed. No PR exists.**
+- Remote: `https://github.com/swetark-group/swetark-talent-development-programme` (private).
+- `main` and `develop`: `ca45e48` *chore: initialise STDP repository*.
+- `feature/phase-01-foundation`: Phase 01 `b42e28a`, handoff `b28d6f1`, Supabase connection commit (latest on the branch — see `git log`).
+- Pull request `feature/phase-01-foundation → develop`: see the PR list on GitHub.
 
 ## 14. Next steps (in order)
 
-1. **Grant access:** link GitHub (private repo under the Swetark Group organisation), Supabase organisation (projects `stdp-dev`, `stdp-prod`), Vercel team; confirm the domain `stdp.swetark.com`; approve plans.
-2. Push `main`, `develop`, `feature/phase-01-foundation`; open PR → `develop`; confirm CI (including `supabase-integration`) is green; protect branches.
-3. `supabase link` + `supabase db push` to `stdp-dev`; configure auth URLs, SMTP, password policy, MFA (DEPLOYMENT.md §2).
-4. Import into Vercel, set environment variables per environment, deploy preview → verify with the §4 checklist.
-5. Repeat for production, bootstrap the first super administrator, attach the domain, run the full verification checklist, then report the verified URL.
+1. **Approve removal of the temporary test helpers** on `stdp-dev` (`drop schema tests cascade`).
+2. **Supabase dashboard settings for `stdp-dev`** (Authentication): Site URL `http://localhost:5173`; Redirect URLs `http://localhost:5173/**`; Email → *Confirm email* ON, *Secure password change* ON; password minimum 10 with lowercase, uppercase and digits; MFA → TOTP enabled; *leaked password protection* ON if available; Data API exposed schemas = `public` (+ `graphql_public`) only.
+3. **Run locally against `stdp-dev`:** create `.env.local` (`VITE_SUPABASE_URL=https://takvhbvanafujrpzjxep.supabase.co`, `VITE_SUPABASE_ANON_KEY=<sb_publishable_… key>`, `VITE_APP_URL=http://localhost:5173`, `VITE_APP_ENV=development`), `npm ci`, `npm run dev`; sign in with the synthetic accounts; run `E2E_SUPABASE=1 VITE_SUPABASE_URL=… VITE_SUPABASE_ANON_KEY=… npm run test:e2e -- --project=desktop`.
+4. Register your own account, verify the e-mail, then make yourself super administrator once in the SQL editor: `select private.bootstrap_super_admin('<your e-mail>');` — note: the synthetic `superadmin@stdp.test` already holds that role on `stdp-dev`, so the function will refuse until that account's role is revoked; alternatively grant yourself roles while signed in as the synthetic super administrator.
+5. Review and merge the PR into `develop` once CI is green; protect `main`/`develop` (Settings → Branches) and enable secret scanning + push protection.
 6. Supply exact wording for the approved decision ranges and resolve R-01 … R-08.
-7. Start Phase 02.
+7. Start Phase 02 (Administration, Master Data and System Configuration — decisions 10.83–10.89). Hosting/Vercel remains deferred until the Project Authority decides to deploy.
 
-**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. If platform access is now available, execute HANDOFF §14 steps 2–5 and report the verified URL; otherwise begin Phase 02 (Administration, Master Data and System Configuration) against decisions 10.83–10.89."
+**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm `stdp-dev` dashboard settings and the local run (§14 steps 1–4), then begin Phase 02 against decisions 10.83–10.89. Do not deploy."
