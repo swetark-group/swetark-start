@@ -1,0 +1,246 @@
+import {
+  Award,
+  BadgeCheck,
+  BarChart3,
+  Briefcase,
+  Building2,
+  ClipboardCheck,
+  FileSearch,
+  FileText,
+  GraduationCap,
+  Handshake,
+  LayoutDashboard,
+  LifeBuoy,
+  Landmark,
+  Receipt,
+  ScrollText,
+  Shield,
+  TrendingUp,
+  UserRound,
+  Users,
+  type LucideIcon,
+} from 'lucide-react'
+import type { ModuleCode } from '@/modules/registry'
+
+export type WorkspaceKey =
+  | 'admin'
+  | 'participant'
+  | 'management'
+  | 'learning'
+  | 'faculty'
+  | 'assessment'
+  | 'certification'
+  | 'verification'
+  | 'employer'
+  | 'partner'
+  | 'commercial'
+  | 'finance'
+  | 'audit'
+  | 'support'
+
+export interface NavItem {
+  label: string
+  to: string
+  icon: LucideIcon
+  /** Permission required in the active organisation (optional). */
+  permission?: string
+  end?: boolean
+}
+
+export interface WorkspaceDefinition {
+  key: WorkspaceKey
+  label: string
+  description: string
+  permission: string
+  homePath: string
+  icon: LucideIcon
+  /** Phase-01 implemented pages. */
+  nav: NavItem[]
+  /** Modules shown as "planned" entries for this workspace. */
+  plannedModules: ModuleCode[]
+  /** Whether a working Phase 01 dashboard exists. */
+  implemented: boolean
+}
+
+const generic = (key: WorkspaceKey) => `/workspace/${key}`
+
+export const WORKSPACES: readonly WorkspaceDefinition[] = [
+  {
+    key: 'admin',
+    label: 'Administration',
+    description: 'Organisations, people, roles and audit.',
+    permission: 'admin.workspace.access',
+    homePath: '/admin',
+    icon: Shield,
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/admin', icon: LayoutDashboard, end: true },
+      { label: 'People & roles', to: '/admin/people', icon: Users, permission: 'admin.users.read' },
+      {
+        label: 'Organisations',
+        to: '/admin/organisations',
+        icon: Building2,
+        permission: 'admin.organisations.read',
+      },
+      { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
+    ],
+    plannedModules: ['M16', 'M04', 'M15', 'M14'],
+  },
+  {
+    key: 'participant',
+    label: 'Participant',
+    description: 'Your professional profile, documents and learning.',
+    permission: 'participant.workspace.access',
+    homePath: '/participant',
+    icon: UserRound,
+    implemented: true,
+    nav: [
+      { label: 'My dashboard', to: '/participant', icon: LayoutDashboard, end: true },
+      { label: 'My profile', to: '/account/profile', icon: UserRound },
+      {
+        label: 'My documents',
+        to: '/participant/documents',
+        icon: FileText,
+        permission: 'documents.self.manage',
+      },
+    ],
+    plannedModules: ['M03', 'M05', 'M10', 'M08', 'M09', 'M12'],
+    // Opportunities / employment preferences (Handover 01 §6.4–6.6) arrive with M12.
+  },
+  {
+    key: 'management',
+    label: 'Management',
+    description: 'Management intelligence and executive dashboards.',
+    permission: 'management.workspace.access',
+    homePath: generic('management'),
+    icon: BarChart3,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M15', 'M14'],
+  },
+  {
+    key: 'learning',
+    label: 'Learning administration',
+    description: 'Programmes, courses, progress and milestones.',
+    permission: 'learning.workspace.access',
+    homePath: generic('learning'),
+    icon: GraduationCap,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M05', 'M10', 'M11'],
+  },
+  {
+    key: 'faculty',
+    label: 'Faculty',
+    description: 'Faculty development, allocation and Train-the-Trainer.',
+    permission: 'faculty.workspace.access',
+    homePath: generic('faculty'),
+    icon: Landmark,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M06', 'M05'],
+  },
+  {
+    key: 'assessment',
+    label: 'Assessment',
+    description: 'Assessments, examinations and evaluation.',
+    permission: 'assessment.workspace.access',
+    homePath: generic('assessment'),
+    icon: ClipboardCheck,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M08'],
+  },
+  {
+    key: 'certification',
+    label: 'Certification',
+    description: 'Certification issuance, validity and renewal.',
+    permission: 'certification.workspace.access',
+    homePath: generic('certification'),
+    icon: Award,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M09'],
+  },
+  {
+    key: 'verification',
+    label: 'Verification',
+    description: 'Document and claim verification.',
+    permission: 'verification.workspace.access',
+    homePath: generic('verification'),
+    icon: BadgeCheck,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M02', 'M03'],
+  },
+  {
+    key: 'employer',
+    label: 'Employer',
+    description: 'Opportunities, talent search and placements.',
+    permission: 'employer.workspace.access',
+    homePath: generic('employer'),
+    icon: Briefcase,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M12'],
+  },
+  {
+    key: 'partner',
+    label: 'Institutional partner',
+    description: 'Partnerships, nominations and joint programmes.',
+    permission: 'partner.workspace.access',
+    homePath: generic('partner'),
+    icon: Handshake,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M07'],
+  },
+  {
+    key: 'commercial',
+    label: 'Commercial',
+    description: 'Products, pricing, orders and subscriptions.',
+    permission: 'commercial.workspace.access',
+    homePath: generic('commercial'),
+    icon: TrendingUp,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M13'],
+  },
+  {
+    key: 'finance',
+    label: 'Finance',
+    description: 'Billing, receivables, settlements and reconciliation.',
+    permission: 'finance.workspace.access',
+    homePath: generic('finance'),
+    icon: Receipt,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M13'],
+  },
+  {
+    key: 'audit',
+    label: 'Audit',
+    description: 'Read-only audit and compliance review.',
+    permission: 'audit.workspace.access',
+    homePath: generic('audit'),
+    icon: FileSearch,
+    implemented: false,
+    nav: [{ label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' }],
+    plannedModules: ['M16'],
+  },
+  {
+    key: 'support',
+    label: 'Support',
+    description: 'User support and account assistance.',
+    permission: 'support.workspace.access',
+    homePath: generic('support'),
+    icon: LifeBuoy,
+    implemented: false,
+    nav: [],
+    plannedModules: ['M01'],
+  },
+]
+
+export function getWorkspace(key: string | undefined): WorkspaceDefinition | undefined {
+  return WORKSPACES.find((w) => w.key === key)
+}

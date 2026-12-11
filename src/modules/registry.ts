@@ -1,0 +1,233 @@
+/**
+ * STDP software module register (Master Instruction §6). This numbering is a
+ * SOFTWARE organisation structure only — approved business decision
+ * identifiers (e.g. Handover 03 §9D 9.901–9.1260) are preserved separately in
+ * docs/decisions/MASTER_DECISION_REGISTER.md and are never renumbered.
+ *
+ * Status values follow the Master Instruction §12 implementation statuses.
+ * Keep in sync with docs/development/MODULE_DEVELOPMENT_REGISTER.md.
+ */
+export type ImplementationStatus =
+  | 'Requirement Identified'
+  | 'Awaiting Approval'
+  | 'Approved'
+  | 'Architecture Designed'
+  | 'Development Pending'
+  | 'Development in Progress'
+  | 'Developed'
+  | 'Testing Pending'
+  | 'Testing in Progress'
+  | 'Tested'
+  | 'User Acceptance Pending'
+  | 'Approved for Production'
+  | 'Deployed'
+  | 'Blocked'
+  | 'Deferred'
+
+export type ModuleCode =
+  | 'M01'
+  | 'M02'
+  | 'M03'
+  | 'M04'
+  | 'M05'
+  | 'M06'
+  | 'M07'
+  | 'M08'
+  | 'M09'
+  | 'M10'
+  | 'M11'
+  | 'M12'
+  | 'M13'
+  | 'M14'
+  | 'M15'
+  | 'M16'
+
+export interface StdpModule {
+  code: ModuleCode
+  name: string
+  summary: string
+  plannedPhase: number
+  status: ImplementationStatus
+  /** What actually exists today (never overstated). */
+  delivered: string[]
+  /** Approved-decision sources from the handovers, where evidenced. */
+  decisionSources: string[]
+}
+
+export const MODULES: readonly StdpModule[] = [
+  {
+    code: 'M01',
+    name: 'Application Administration',
+    plannedPhase: 2,
+    status: 'Development in Progress',
+    summary: 'Organisations, users, roles, permissions, approval workflows, audit trails and notifications.',
+    delivered: [
+      'Organisation, membership, role and permission data model with RLS',
+      'People & role assignment screen',
+      'Organisation list',
+      'Audit trail viewer',
+    ],
+    decisionSources: ['Master Instruction §6–§7'],
+  },
+  {
+    code: 'M02',
+    name: 'Talent Registration and Participant Management',
+    plannedPhase: 3,
+    status: 'Development in Progress',
+    summary:
+      'Registration, professional profiles, education, employment, career preferences, documents and verification.',
+    delivered: [
+      'Self-registration with default participant membership',
+      'Basic profile editing',
+      'Private document upload and verification status',
+    ],
+    decisionSources: ['Handover 01 §6.4–6.7'],
+  },
+  {
+    code: 'M03',
+    name: 'Digital Skill Passport',
+    plannedPhase: 3,
+    status: 'Development Pending',
+    summary:
+      'Permanent professional identity with provenance-separated skills, qualifications, certifications and history.',
+    delivered: ['Permanent STDP person identifier (STDP-########)'],
+    decisionSources: ['Handover 01 §6.1–6.3, §6.8'],
+  },
+  {
+    code: 'M04',
+    name: 'Skill and Competency Intelligence',
+    plannedPhase: 4,
+    status: 'Development Pending',
+    summary:
+      'Skill, industry and job-role masters, competency frameworks, gap identification and recommendations.',
+    delivered: [],
+    decisionSources: ['Handover 02 §10.85 (master data framework)'],
+  },
+  {
+    code: 'M05',
+    name: 'Professional Learning Management',
+    plannedPhase: 5,
+    status: 'Development Pending',
+    summary:
+      'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
+    delivered: [],
+    decisionSources: [],
+  },
+  {
+    code: 'M06',
+    name: 'Faculty Management',
+    plannedPhase: 6,
+    status: 'Development Pending',
+    summary:
+      'Faculty registration, development, Train-the-Trainer, Master Trainers and the Global Faculty Development Academy.',
+    delivered: [],
+    decisionSources: ['Handover 03 §6H (6.3301–6.3860)'],
+  },
+  {
+    code: 'M07',
+    name: 'Institutional and Knowledge Partnerships',
+    plannedPhase: 6,
+    status: 'Development Pending',
+    summary:
+      'University, professional and corporate partnerships, visiting faculty and the Global Knowledge Alliance.',
+    delivered: [],
+    decisionSources: ['Handover 03 §6I (6.3861–6.4470)'],
+  },
+  {
+    code: 'M08',
+    name: 'Assessment and Examination',
+    plannedPhase: 7,
+    status: 'Development Pending',
+    summary:
+      'Assessment configuration, question banks, examinations, evaluation workflows and competency validation.',
+    delivered: [],
+    decisionSources: [],
+  },
+  {
+    code: 'M09',
+    name: 'Certification Management',
+    plannedPhase: 7,
+    status: 'Development Pending',
+    summary:
+      'Certification master, eligibility, issuance, verification, validity, renewal, suspension and revocation.',
+    delivered: [],
+    decisionSources: ['Handover 01 §6.3'],
+  },
+  {
+    code: 'M10',
+    name: 'Learning Progress and Milestone Management',
+    plannedPhase: 8,
+    status: 'Development Pending',
+    summary:
+      'Progress policy, weighted multi-dimensional progress, milestones, baselines, exceptions and forecasting.',
+    delivered: [],
+    decisionSources: ['Handover 03 §9D (9.901–9.1260)'],
+  },
+  {
+    code: 'M11',
+    name: 'Adaptive Learning and Remedial Development',
+    plannedPhase: 8,
+    status: 'Awaiting Approval',
+    summary: 'Capability gaps, recommendations, remedial learning and personalised pathways.',
+    delivered: [],
+    decisionSources: ['Handover 03 §9E — named, approval not evidenced'],
+  },
+  {
+    code: 'M12',
+    name: 'Employer and Employment Management',
+    plannedPhase: 9,
+    status: 'Development Pending',
+    summary: 'Employers, opportunities, talent search, candidate matching, applications and placements.',
+    delivered: [],
+    decisionSources: ['Handover 01 §6.4–6.6'],
+  },
+  {
+    code: 'M13',
+    name: 'Commercial and Revenue Management',
+    plannedPhase: 10,
+    status: 'Development Pending',
+    summary:
+      'Products, pricing, subscriptions, quotations, orders, billing, receivables, refunds and revenue recognition.',
+    delivered: [],
+    decisionSources: ['Handover 03 §14J (14.3241–14.3600)'],
+  },
+  {
+    code: 'M14',
+    name: 'Artificial Intelligence and Automation',
+    plannedPhase: 11,
+    status: 'Development Pending',
+    summary:
+      'AI assistants and automation, always subject to validation and human approval for consequential decisions.',
+    delivered: [],
+    decisionSources: ['Handover 03 §9D, §14J (AI assistants)'],
+  },
+  {
+    code: 'M15',
+    name: 'Management Intelligence',
+    plannedPhase: 12,
+    status: 'Development Pending',
+    summary:
+      'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
+    delivered: [],
+    decisionSources: ['Handover 01 §6 (management dashboard)'],
+  },
+  {
+    code: 'M16',
+    name: 'Governance, Security and Compliance',
+    plannedPhase: 2,
+    status: 'Development in Progress',
+    summary:
+      'Central configuration, master data governance, permanent identifiers, audit, access control and backups.',
+    delivered: [
+      'RLS on every table',
+      'Append-only audit trail',
+      'Central system settings table',
+      'Private storage buckets with policies',
+    ],
+    decisionSources: ['Handover 02 §10.83–10.88'],
+  },
+]
+
+export function getModule(code: string): StdpModule | undefined {
+  return MODULES.find((m) => m.code === code.toUpperCase())
+}

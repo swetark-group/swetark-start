@@ -1,0 +1,144 @@
+# STDP Master Decision Register
+
+**Last updated:** 11 December 2026 (Phase 01)
+**Rules:** Original decision identifiers are preserved exactly and never renumbered. Approved decisions are not reopened, removed, simplified or modified without authorisation from the Project Authority. "Approved" (business status) is tracked independently of implementation status. Nothing is recorded as approved without evidence.
+
+**Evidence limitation.** The wording in Part A is the wording that appears in the consolidated handover of 11 Dec 2026 (`docs/handovers/2026-12-11_STDP_CONSOLIDATED_HANDOVER.md`), which itself summarises the original approval chats. Where the original proposal text was not supplied, only the approved topic or theme is recorded. **Exact original wording for every numbered decision is still required** (see Part D).
+
+Implementation statuses use the Master Instruction §12 vocabulary.
+
+---
+
+## Part A — Approved business decisions (from handovers)
+
+### A1. Handover 01 · Section 6 — Talent Intelligence, Data Ownership and Management Dashboard
+
+Approval evidence: explicit user approval visible in source (per consolidated handover §14).
+
+| ID | Decision (handover wording) | Approval | Module | Implementation status | Phase 01 notes |
+| --- | --- | --- | --- | --- | --- |
+| 6.1 | Digital Skill Passport: comprehensive education, experience, verified external qualifications, skills, certifications, achievements and learning history. | Approved | M03 | Development Pending | Foundation only: permanent STDP person identifier (`profiles.stdp_id`, `STDP-########`). |
+| 6.2 | Skill verification categories: self-declared, externally verified and Swetark-certified skills are separately classified. | Approved | M03 / M04 | Development Pending | Provenance principle applied to documents: owners cannot mark their own documents verified (DB-enforced). Skill classification not yet built. |
+| 6.3 | Current competency status: show highest currently valid certification, with latest assessment and complete historical records separately available. | Approved | M03 / M09 | Development Pending | — |
+| 6.4 | Employment availability: Immediate; after notice period; open to opportunities; unavailable; freelance/project; student/internship. | Approved | M02 / M12 | Development Pending | — |
+| 6.5 | Availability confirmation: update upon change plus configurable periodic reconfirmation; unconfirmed availability becomes stale. | Approved | M02 / M12 | Development Pending | Central settings table exists to hold the reconfirmation period when built. |
+| 6.6 | Employment preferences: industry, job role, locations, compensation, employment type, working mode, relocation willingness and joining availability. | Approved | M02 / M12 | Development Pending | — |
+| 6.7 | Profile verification: field-wise verification statuses including self-declared, document-verified, institution-verified, employer-verified and Swetark-verified. | Approved | M02 | Development Pending | Document-level verification (submitted / under review / verified / rejected, verifier and time recorded server-side) exists. Field-wise statuses not yet built. |
+| 6.8 | Participant history: date-wise education, employment, location, skill, certification and availability history. | Approved | M03 | Development Pending | Append-only audit trail captures every profile change; dedicated history model still required. |
+| 6.9 | Geographical intelligence — **topic only; full decision wording not available.** | Approved (topic) | M15 | Requirement Identified | Exact wording required before design. |
+
+### A2. Handover 02 · Section 10C — Configuration and Master Data Governance
+
+Approval evidence: explicit user approval visible in source.
+
+| ID | Decision (handover wording) | Approval | Module | Implementation status | Phase 01 notes |
+| --- | --- | --- | --- | --- | --- |
+| 10.83 | Central system configuration: common module for approved business rules, eligibility, operational parameters, classifications, workflows, notifications and administrative policies. | Approved | M16 | Development in Progress | `public.system_settings` (audited, platform-admin only) holds registration and security switches. Administration UI and rule versioning: Phase 02. |
+| 10.84 | Configuration over hardcoding: authorised business-rule changes without software redevelopment where suitable, while maintaining mandatory security/compliance controls. | Approved | M16 | Development in Progress | Default registration organisation/role and MFA requirement are configuration, not code. Safety controls (e.g. a privileged default role is refused) remain in code. |
+| 10.85 | Master data governance: common framework for skills, industries, roles, qualifications, institutions, employers, geography, document types, verification authorities and other approved masters. | Approved | M16 / M04 | Development Pending | Phase 02. |
+| 10.86 | Master data ownership: identified owners, administrators, reviewers and approvers with documented accountability. | Approved | M16 | Development Pending | Phase 02. |
+| 10.87 | Master data lifecycle: Proposed, Under Review, Approved, Active, Inactive, Deprecated, Merged and Archived, where applicable, with historical references and permanent identifiers. | Approved | M16 | Development Pending | **Reconciliation item R-03:** Phase 01 `organisations.status` uses `active / inactive / archived`. When organisations/institutions/employers become governed master data, the full 10.87 lifecycle must be applied. |
+| 10.88 | Duplicate management: duplicate detection, aliases, controlled merges, historical identifier mapping and protection of transactional references. | Approved | M16 | Development Pending | Permanent identifiers (`org_code`, `stdp_id`) and `ON DELETE RESTRICT` references protect history today. |
+| 10.89 | Master data amendment — **identifier only; approved text not available.** | Approved (topic) | M16 | Requirement Identified | Exact wording required. |
+
+### A3. Handover 03 · Section 6H — Global Faculty Development Academy
+
+Approval evidence: message explicitly approves **560 Option C decisions, 6.3301–6.3860**, and finalises Section 6H.
+
+| ID range | Count | Approved themes (named in source) | Module | Implementation status |
+| --- | --- | --- | --- | --- |
+| 6.3301–6.3860 | 560 | Swetark Global Faculty Development Academy; Faculty Multiplication Model; Train-the-Trainer framework; Master Trainer role; Individual Faculty Development Plans; emerging faculty development; independent CPD/CPE credit schemes; international professional development; leadership development; faculty succession planning; progressive implementation approach. | M06 | Development Pending (Phase 06). `master_trainer`, `trainer`, `faculty`, `mentor` roles and the Faculty workspace exist as access foundations only. |
+
+### A4. Handover 03 · Section 6I — Global Knowledge Alliance
+
+Approval evidence: message explicitly approves **610 Option C decisions, 6.3861–6.4470**, and finalises Section 6I.
+
+| ID range | Count | Approved themes | Module | Implementation status |
+| --- | --- | --- | --- | --- |
+| 6.3861–6.4470 | 610 | Swetark Global Knowledge Alliance; one organisation identity with multiple institutional relationships; external expert and visiting faculty management; institutional faculty nominations; university and professional institution partnerships; corporate knowledge partnerships; international faculty exchanges; joint programmes and certification architecture; knowledge licensing; institutional economic participation; partnership effectiveness scorecards; continuity management; progressive implementation approach. | M07 | Development Pending (Phase 06). Multi-organisation model (one identity, many memberships) is the Phase 01 foundation. "Multiple institutional relationships" for one organisation is not yet modelled. |
+
+### A5. Handover 03 · Section 9D — Learning Progress and Milestone Management
+
+Approval evidence: message explicitly approves **360 Option C decisions, 9.901–9.1260**, and finalises Section 9D.
+
+| ID range | Count | Approved themes | Module | Implementation status |
+| --- | --- | --- | --- | --- |
+| 9.901–9.1260 | 360 | Professional Learning Progress and Milestone Management Engine; Learning Progress Policy Master; Individual Learning Progress Register; independent progress dimensions and requirement-level measurement; weighted progress and multi-level consolidation; actual execution and practical-learning integration; prior and shared learning recognition with duplicate progress protection; professional capability tracking; Professional Milestone Master and permanent milestone identifiers; individual milestone allocation and achievement validation; planned-versus-actual with original and revised baselines; progress exception management; Mandatory Requirement Control Register; completion candidate tracking; elective and alternative requirement tracking; Dynamic Progress Recalculation Engine; historical progress snapshots; completion forecasting; participant progress workspace; AI Learning Progress Assistant; Learning Progress Administration Workbench; Professional Learning Progress Quality Scorecard; management intelligence and progressive implementation. | M10 (M14 for AI) | Development Pending (Phase 08). |
+
+### A6. Handover 03 · Section 14J — Commercial and Revenue Management
+
+Approval evidence: message explicitly approves **360 Option C decisions, 14.3241–14.3600**.
+
+| ID range | Count | Approved themes | Module | Implementation status |
+| --- | --- | --- | --- | --- |
+| 14.3241–14.3600 | 360 | Commercial and Revenue Management Command Centre; Professional Commercial Administration Policy Master; permanent identifiers subject to namespace reconciliation; commercial hierarchy and global inventory; product portfolio and pricing; packages, subscriptions, memberships; opportunities and CRM; quotations, orders, commitments; billing, invoices, receivables, collection, settlements; entitlements and fulfilment; financial assistance and sponsorship; corporate/institutional commercial administration; professional economic participation; cancellations, refunds, adjustments; revenue recognition; balance and reconciliation intelligence; profitability and unit economics; budgeting, forecasting, capacity; development value and sustainability; geographic/international/segment intelligence; Commercial KPI Master and governance scorecard; Commercial Management Action Centre; workforce planning; information protection and lifecycle governance; AI Commercial Management Assistant; Commercial Administration Workbench; Strategic Commercial Dashboard. | M13 (M14, M15) | Development Pending (Phase 10). `commercial_admin` and `finance_officer` roles exist and are **privileged**; their workspaces show no data. |
+
+### A7. Named sections without approval evidence
+
+| Section | Status | Notes |
+| --- | --- | --- |
+| Handover 03 · 6J — Faculty Administration and Management Intelligence | **Approval not evidenced** | Named as next section. Do not build until approval is supplied. |
+| Handover 03 · 9E — Adaptive Learning, Capability Gaps and Remedial Learning | **Approval not evidenced** | Module M11 marked "Awaiting Approval". |
+
+**Arithmetic (from handover):** the four numbered Handover 03 batches cover 1,890 decisions (560 + 610 + 360 + 360). This is not a programme-wide total.
+
+---
+
+## Part B — Project Authority instructions (binding directives)
+
+Source: Master Instruction Phase 01 (§1–§20) and §21, issued by the Project Authority (Swetang Pandya, Chairman and Group CEO), 11 Dec 2026.
+
+| Ref | Directive | Status |
+| --- | --- | --- |
+| MI-3 | Technology stack: React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Supabase (Postgres, Auth, Storage, Edge Functions, RLS), GitHub, React Hook Form, Zod, TanStack Query, React Router, Vitest, Playwright, Lucide. No additional paid platforms without approval. | Implemented |
+| MI-6 | Sixteen-module software register (M01–M16) — software structure only; decision IDs preserved separately. | Implemented (`src/modules/registry.ts`) |
+| MI-7 | Configurable roles (24 categories); one identity with multiple memberships/roles; no duplicate accounts. | Implemented (catalogue subject to reconciliation R-01) |
+| MI-8 | Database architecture principles (UUIDs, business IDs, RI, lifecycle, audit, migrations in `supabase/migrations/`, generated TS types). | Implemented for Phase 01 scope |
+| MI-9 | Supabase Auth: registration, login, e-mail verification, recovery/reset, logout, sessions, protected routes, role/permission access, account status; privileged roles never self-assignable; MFA provision. | Implemented; e-mail delivery and MFA enrolment UI depend on a live Supabase project |
+| MI-10 | Private storage, policies, metadata, signed URLs, controlled deletion, quarantine/malware-scanning provisions. | Implemented except malware scanning (pre-production item) |
+| MI-11 | GitHub as permanent source of truth; private repo owned by Swetark Group; protected main; feature branches + PRs. | Implemented — `swetark-group/swetark-talent-development-programme` (branch protection to be enabled by an org owner) |
+| MI-13 | Enterprise UI, design system, responsive layout, permission-aware navigation, no fake statistics, unimplemented modules clearly marked. | Implemented |
+| MI-14 | Security requirements (RLS, least privilege, isolation tests, private buckets, no secrets in frontend, etc.). | Implemented and tested for Phase 01 scope; environment separation & backups pending platform access |
+| MI-21 | Single unified application under one permanent URL; Vercel; dev/preview/prod; HTTPS + custom domain; auth redirect URLs; controlled deployment. | Application side implemented (single SPA, deep-link-safe routing, `vercel.json`). **Deployment deferred by Project Authority instruction (11 Dec 2026).** Supabase `stdp-dev` live. |
+
+---
+
+## Part C — Technical decisions taken in Phase 01
+
+Routine engineering decisions within the approved stack. Items marked ⚑ are flagged for Project Authority awareness/approval.
+
+| ID | Decision | Rationale |
+| --- | --- | --- |
+| TD-001 | TypeScript 7 with **oxlint** (the current Vite template default) instead of ESLint. ⚑ | typescript-eslint does not yet support TypeScript 7; the Vite team ships TS 7 + oxlint together. Linting is free and local. |
+| TD-002 | Supabase CLI v3 project config is `supabase/config.jsonc` (CLI-generated) rather than `config.toml`. ⚑ | Current CLI format; adapting the Master Instruction structure is technically justified (§11). |
+| TD-003 | Access model: `profiles` 1:1 `auth.users`; `organisation_memberships` → `membership_roles` → `roles` → `role_permissions` → `permissions`. Platform-scope roles only via the root organisation. | Single identity, many roles (MI-7); organisation segregation (MI-8). |
+| TD-004 | Role assignments and memberships are never deleted; revocations are recorded and immutable. | History preservation (Handover 01 §6.8 principle; MI-8). |
+| TD-005 | Separation of duties: nobody may change their own roles, memberships or account status (DB-enforced). | Handover §13 acceptance criterion on self-approval. |
+| TD-006 | Privileged roles (org admin, commercial, finance, platform) grantable only by platform-level authority. | Least privilege; privilege escalation prevention. |
+| TD-007 | Optional MFA (aal2) requirement for privileged permissions via `security.require_mfa_for_privileged_access` (default off until enrolment is live). | MI-9 MFA provision without locking out administrators before enrolment exists. |
+| TD-008 | Profiles use `ON DELETE RESTRICT` against `auth.users`: people are deactivated, not deleted. | History preservation. A governed privacy-erasure procedure is a pending requirement (R-05). |
+| TD-009 | Append-only `audit_events` written by trigger; immutable even for privileged sessions. | MI-14 audit trails. |
+| TD-010 | Role/permission catalogue is changed by migration only in Phase 01 (read-only via API). | Smallest attack surface until governed approval workflows (Phase 02). |
+| TD-011 | Permanent person ID `STDP-########` from a non-cycling sequence. | Handover 01 §6.1 permanent identity. Format subject to Authority confirmation (R-02). |
+| TD-012 | Documents: no overwrite/delete via API; withdrawal is a status. Owner cannot verify own document. | Controlled deletion (MI-10); verification provenance (6.2/6.7). |
+| TD-013 | Browser receives only the anon/publishable key; the app refuses to start if a secret key is configured. | MI-14. |
+| TD-014 | Database tests run on plain PostgreSQL via a Supabase compatibility shim when Docker is unavailable, and on a real Supabase stack in CI. | Allows verifiable RLS testing in any environment. |
+| TD-015 | Hosting on Vercel with SPA rewrites and security headers (`vercel.json`). | MI-21 (hosting decided by §21). Deployment deferred (11 Dec 2026). |
+| TD-016 | Migrations applied to Supabase through the Supabase connector; migration history versions aligned with repository file versions. | Keeps `supabase db push` consistent with the repository. |
+| TD-017 | `stdp-dev` hosts synthetic data only; region ap-southeast-2 (set at project creation). ⚑ | Production region to be chosen deliberately for data residency (R-09). |
+
+---
+
+## Part D — Open reconciliation items and missing information
+
+| ID | Item | Needed from |
+| --- | --- | --- |
+| R-01 | Reconcile the 24 provisional role names and their permission sets with the approved handovers. | Project Authority / handover owners |
+| R-02 | Confirm the STDP person identifier format and any organisation-code conventions (namespace reconciliation, cf. 14J). | Project Authority |
+| R-03 | Apply the 10.87 master-data lifecycle when organisations/institutions/employers become governed master data. | Phase 02 design |
+| R-04 | Supply exact original wording for all numbered decisions (6.3301–6.4470, 9.901–9.1260, 14.3241–14.3600) and the remaining Section 6 / 10C decisions, including 6.9 and 10.89. | Original Option C proposal documents / chat exports |
+| R-05 | Privacy and compliance requirements (e.g. India DPDP Act 2023, GDPR for international participants), retention periods and erasure procedure. | Legal / compliance |
+| R-06 | Approval status of Sections 6J and 9E. | Project Authority |
+| R-07 | Official brand assets (logo, colours, typography). | Swetark Group |
+| R-08 | Confirm production domain `stdp.swetark.com`. | Swetark Group |
+| R-09 | Choose the production Supabase region (data residency; `stdp-dev` is in ap-southeast-2). | Project Authority / compliance |
