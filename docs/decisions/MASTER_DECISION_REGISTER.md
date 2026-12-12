@@ -142,6 +142,10 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | TD-031 | "Swetark-certified" skill status is reserved for the certification module; Phase 03 derives only self-declared and externally verified. "Swetark-verified" is a separate verification level. | Avoids presenting a verification as a certification (decision 6.2). |
 | TD-032 | Stale availability is computed from the last confirmation and a configurable period; the stated status is never overwritten. | Decisions 6.4–6.5 and the acceptance criterion on stale availability. |
 | TD-033 | A passport is attached to the person's first active participant-role membership; institution verification therefore covers that organisation only. Multi-organisation passports are a later refinement. | Simplest safe tenancy rule for Phase 03; needs Project Authority review. |
+| PD-04.1 | PROPOSED, not an approved decision: a competency framework lists approved skills with a required level 1–5 and weight; participants self-declare a level; a claim counts as "met (verified)" only when a verifier has confirmed it. | Phase 04 built under the Project Authority's instruction of 12 Dec 2026; needs approval of wording. |
+| PD-05.1 | PROPOSED: programmes are a published catalogue of courses and the skills (with level) they develop. | Phase 05, same basis. |
+| PD-05.2 | PROPOSED: participants request enrolment; an administrator of their organisation (never themselves) approves or declines with a reason; capacity is enforced on approval; withdrawal keeps history. | Phase 05, same basis. |
+| PD-05.3 | PROPOSED: course progress is recorded by an administrator, not self-reported. | Phase 05, same basis. |
 
 ---
 

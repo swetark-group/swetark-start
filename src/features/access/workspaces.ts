@@ -118,9 +118,16 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
       { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
+      { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
+      {
+        label: 'Enrolments',
+        to: '/admin/enrolments',
+        icon: ClipboardCheck,
+        permission: 'learning.enrolments.manage',
+      },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
-    plannedModules: ['M16', 'M04', 'M15', 'M14'],
+    plannedModules: ['M16', 'M15', 'M14'],
   },
   {
     key: 'participant',
@@ -140,13 +147,25 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'passport.self.manage',
       },
       {
+        label: 'My competency gaps',
+        to: '/participant/competency',
+        icon: BarChart3,
+        permission: 'passport.self.manage',
+      },
+      {
+        label: 'My learning',
+        to: '/participant/learning',
+        icon: GraduationCap,
+        permission: 'learning.enrol',
+      },
+      {
         label: 'My documents',
         to: '/participant/documents',
         icon: FileText,
         permission: 'documents.self.manage',
       },
     ],
-    plannedModules: ['M03', 'M05', 'M10', 'M08', 'M09', 'M12'],
+    plannedModules: ['M03', 'M10', 'M08', 'M09', 'M12'],
     // Opportunities / employment preferences (Handover 01 §6.4–6.6) arrive with M12.
   },
   {

@@ -2,6 +2,20 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.4.0] — Unreleased — Phases 04–05: competency and learning (proposed designs, not deployed)
+
+Built under the Project Authority's instruction of 12 Dec 2026 to complete modules without waiting for wording. **PD-nn items are proposed designs, not approved numbered decisions.**
+
+### Added
+- Migration 0013 (PD-04): competency frameworks, required skill levels, skill relations, self-declared skill levels, `my_competency_gaps()` separating self-declared from verified.
+- Migration 0014 (PD-05): programmes, courses, programme skill outcomes, enrolments (request / decide with capacity / withdraw), administrator-recorded course progress, `programme_suggestions()`.
+- Screens: My competency gaps, My learning, Competency, Programmes, Enrolments.
+- 47 new database assertions (`12_competency`, `13_learning`; 364 in total).
+
+### Not done / limitations
+- Migrations 0013–0014 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
+
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
 
 ### Added

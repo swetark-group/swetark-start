@@ -105,21 +105,30 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M04',
     name: 'Skill and Competency Intelligence',
     plannedPhase: 4,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Skill, industry and job-role masters, competency frameworks, gap identification and recommendations.',
-    delivered: [],
-    decisionSources: ['Handover 02 §10.85 (master data framework)'],
+    delivered: [
+      'Competency frameworks with required skill levels, skill relations, self-declared skill levels',
+      'Gap analysis that separates self-declared from verified skills',
+      'Not yet: built under proposed design PD-04, which is not an approved numbered decision; needs Project Authority approval of the wording',
+    ],
+    decisionSources: ['Handover 02 §10.85 (master data framework)', 'Proposed design PD-04'],
   },
   {
     code: 'M05',
     name: 'Professional Learning Management',
     plannedPhase: 5,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
-    delivered: [],
-    decisionSources: [],
+    delivered: [
+      'Programme catalogue with courses and skill outcomes',
+      'Enrolment request, decision (with capacity) and withdrawal; course progress recorded by an administrator',
+      'Programme suggestions from competency gaps',
+      'Not yet: built under proposed design PD-05, not an approved numbered decision; schedules, pathways and faculty allocation come with later modules',
+    ],
+    decisionSources: ['Proposed design PD-05'],
   },
   {
     code: 'M06',

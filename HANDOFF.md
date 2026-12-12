@@ -156,3 +156,8 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 7. Phase 02 build is complete apart from the open items in §7. Next: confirm CI is green on PR #5, verify the new screens in a browser against `stdp-dev` (enable TOTP first), then decide on e-mail notifications. Hosting/Vercel remains deferred.
 
 **Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm CI is green for PR #5, then work through the open Phase 02 items in §7. Do not deploy."
+
+
+## Phases 04–05 (branch `feature/phases-04-12-modules`, unmerged)
+- Built under proposed designs PD-04 / PD-05 (not approved numbered decisions). Migrations `20261214000100` and `20261214000200` are NOT yet applied to `stdp-dev`; apply all new migrations together at the end, rename history versions to the repo versions, regenerate types from the cloud.
+- Next: Phase 06 (M06 faculty, M07 partnerships) through Phase 12 per the plan.
