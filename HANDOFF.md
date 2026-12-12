@@ -232,3 +232,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 ## Phase 20 — M05 session booking and attendance (same branch/PR #14)
 - Migration 0026 applied to `stdp-dev` (history `20261226000100`). Performance advisor: only "unused index" INFO (nothing has used them yet).
 - Not built (M05): waiting list, calendar export, session reminders. M02 and M04 have no unblocked work left; their gaps are approval of the proposed wording (PD-04) and decisions on employer verification and geographical intelligence.
+
+## Phases 21–25 — Modules 6–10 extras
+- Branch `feature/phase-21-modules-6-10`. Migrations 0027–0030 applied to `stdp-dev` (history versions set). All designs are PROPOSED (PD-09.5, PD-08.3, PD-06.2, PD-07.3, PD-10.4); the Project Authority chose "use my proposals" / the options in chat, but has not approved wording.
+- Public verify page: `/verify/:code`; the sequential certificate number never verifies publicly.
+- Not built: negative marking, attempt limits, short-answer questions (not chosen); forecasting, streaks, learner-validated progress; a separate Faculty Academy portal.
+- Not verified: nothing in phases 21–25 has been run in a browser against `stdp-dev`.

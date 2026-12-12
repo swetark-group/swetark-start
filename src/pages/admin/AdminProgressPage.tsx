@@ -11,6 +11,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
+import { ProgressPolicyPanel } from '@/features/progress/ProgressPolicyPanel'
 import { listAssessments, listCourses, listProgrammes } from '@/services/learning'
 import { listPeopleNames } from '@/services/learning-people'
 import {
@@ -267,6 +268,7 @@ export function AdminProgressPage() {
               )}
             </CardContent>
           </Card>
+          <ProgressPolicyPanel programmeId={prog} />
         </div>
       )}
     </>

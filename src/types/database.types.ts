@@ -3205,6 +3205,103 @@ export type Database = {
         }
         Relationships: []
       }
+      progress_policies: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          programme_id: string
+          updated_at: string
+          updated_by: string | null
+          w_assessments: number
+          w_courses: number
+          w_milestones: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          programme_id: string
+          updated_at?: string
+          updated_by?: string | null
+          w_assessments: number
+          w_courses: number
+          w_milestones: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          programme_id?: string
+          updated_at?: string
+          updated_by?: string | null
+          w_assessments?: number
+          w_courses?: number
+          w_milestones?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'progress_policies_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      progress_snapshots: {
+        Row: {
+          enrolment_id: string
+          id: string
+          organisation_id: string
+          participant_id: string
+          percent: number
+          programme_id: string
+          taken_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          enrolment_id: string
+          id?: string
+          organisation_id: string
+          participant_id: string
+          percent: number
+          programme_id: string
+          taken_on?: string
+        }
+        Update: {
+          enrolment_id?: string
+          id?: string
+          organisation_id?: string
+          participant_id?: string
+          percent?: number
+          programme_id?: string
+          taken_on?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'progress_snapshots_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'progress_snapshots_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'progress_snapshots_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'progress_snapshots_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       public_verification_log: {
         Row: {
           checked_at: string
@@ -3999,6 +4096,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      clear_progress_policy: {
+        Args: { p_programme_id: string }
+        Returns: undefined
+      }
       confirm_my_availability: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -4454,6 +4555,14 @@ export type Database = {
           programme_id: string
         }[]
       }
+      my_progress_history: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          percent: number
+          programme_id: string
+          taken_on: string
+        }[]
+      }
       nominate_participant: {
         Args: {
           p_email: string
@@ -4482,6 +4591,15 @@ export type Database = {
           recipients: number
         }[]
       }
+      programme_exceptions: {
+        Args: { p_programme_id: string }
+        Returns: {
+          days_quiet: number
+          enrolment_id: string
+          last_activity: string
+          participant_id: string
+        }[]
+      }
       programme_progress: {
         Args: { p_programme_id: string }
         Returns: {
@@ -4503,6 +4621,14 @@ export type Database = {
           programme_id: string
           programme_name: string
           skills_covered: number
+        }[]
+      }
+      programme_trend: {
+        Args: { p_programme_id: string }
+        Returns: {
+          average_percent: number
+          learners: number
+          taken_on: string
         }[]
       }
       public_verify_certificate: {
@@ -4942,6 +5068,15 @@ export type Database = {
         }
       }
       set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
+      set_progress_policy: {
+        Args: {
+          p_assessments: number
+          p_courses: number
+          p_milestones: number
+          p_programme_id: string
+        }
+        Returns: undefined
+      }
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
@@ -4997,6 +5132,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      take_progress_snapshot: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       talent_candidates: {
         Args: { p_opportunity_id: string }

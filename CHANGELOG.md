@@ -2,6 +2,15 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.11.0 — Phases 21–25: Modules 6–10 extras (proposed designs, chosen by the Project Authority in chat)
+
+- **M09 (PD-09.5):** public certificate verification at `/verify/<random code>`; QR now points there. Migration 0027.
+- **M08 (PD-08.3):** question and option order shuffled per attempt (client-side, stable on reload).
+- **M06 (PD-06.2):** faculty levels need a valid Faculty Academy certificate for Trainer/Master Trainer; history; no self-promotion. Migration 0028.
+- **M07 (PD-07.3):** partner workspace `/partner`, nominations, contribution on joint programmes. Migration 0029.
+- **M10 (PD-10.4):** progress weights, exceptions, stalled-learner reminder, snapshots and trend. Migration 0030.
+- 709 database assertions across 29 files; migrations 0027–0030 applied to `stdp-dev`.
+
 ## 0.10.0 — Phase 20: M05 session booking and attendance
 
 - Migration 0026: `session_bookings`, RPCs `book_session`, `cancel_booking`, `mark_attendance`, `session_seats`. Participants book and cancel on the Learning page; administrators and facilitators mark attendance on `/admin/schedule`. 656 database assertions.
