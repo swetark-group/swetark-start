@@ -290,3 +290,18 @@ export async function mockReview(mockId: string) {
   if (error) throw error
   return data ?? []
 }
+
+export async function setFinalExamSettings(i: {
+  programmeId: string
+  drawCount: number
+  durationMinutes: number | null
+  passPercent: number
+}) {
+  const { error } = await requireSupabase().rpc('set_final_exam_settings', {
+    p_programme_id: i.programmeId,
+    p_draw_count: i.drawCount,
+    p_duration_minutes: i.durationMinutes as number, // null means no time limit (the generated type does not allow null)
+    p_pass_percent: i.passPercent,
+  })
+  if (error) throw error
+}

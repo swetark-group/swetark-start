@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.12.1 — Phase 27: M08 automatic final exam and fresh papers on repeat (PD-08.5)
+
+- Migration 0032: the drawn final exam is created automatically on the first question upload for a programme (100 questions, pass mark 50); `set_final_exam_settings`; a repeat attempt avoids questions already seen in that exam as far as the bank allows. 757 database assertions across 31 files.
+
 ## 0.12.0 — Phase 26: M08 chapter question banks, drawn final exams, mock tests (PD-08.4)
 
 - Migration 0031: `exam_chapters`, bank questions per chapter, `draw_count` on assessments, per-attempt drawn papers, unlimited attempts until pass (best score is the current result), mock tests (`start_mock_test`, `mock_paper`, `save_mock_answer`, `submit_mock_test`, `mock_review`, `my_mock_tests`). Open book.

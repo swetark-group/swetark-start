@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00 Phase 27 (M08, PD-08.5)
+
+Migration 0032 `20270101000100`: automatic final exam from the bank; repeat attempts avoid seen questions. Pass mark 50% confirmed by the Project Authority. `teamscspl2@gmail.com` holds Super Administrator in `stdp-dev` (granted 12 Dec 2026 on the Project Authority's request).
+
 ## 2.0 Phase 26 (M08, PD-08.4) — latest
 
 Branch `feature/phase-26-exam-banks`, migration 0031 `20261231000100` (applied to `stdp-dev`), DB test 30 (747 assertions / 30 files). Chapter question banks, drawn final exams (`assessments.draw_count`), unlimited attempts until pass with best score current, mock tests, green/blue/plain navigator. **Unconfirmed assumptions:** pass mark 50 of 100, duration set by admin, even spread across chapters. Not browser-tested against `stdp-dev`. Still to build: M03 employer verification and geographical report.

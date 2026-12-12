@@ -178,6 +178,7 @@ export const MODULES: readonly StdpModule[] = [
       'Online multiple-choice exams (PD-08.2): CSV question import, timed attempt with saved answers, automatic scoring into the assessment result, answer review after submitting, assessor can void an attempt for a retake',
       'Question and option order is shuffled per attempt (stable on reload)',
       'Chapter question banks (PD-08.4, your rules): upload MCQs per chapter (duplicates skipped); a final exam draws N random questions spread evenly across the programme chapters, so each participant and each attempt gets a different paper; open book; unlimited attempts until passed, best score counts',
+      'Final exam is created automatically from the uploaded bank (100 questions, pass mark 50 by default, adjustable); a repeat attempt avoids questions already seen and reshuffles (PD-08.5)',
       'Mock tests: participants build practice papers from one or more chapters; never recorded as results',
       'Question navigator on exams and mock tests: green = answered, blue = marked for review, plain = skipped',
       'Not yet: built under proposed designs PD-08 / PD-08.2 / PD-08.3 / PD-08.4 (not approved numbered decisions); final exam pass mark and time limit are set per assessment and need your confirmation; negative marking, proctoring and non-MCQ question types are not built (not chosen)',

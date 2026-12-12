@@ -5325,6 +5325,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_final_exam_settings: {
+        Args: {
+          p_draw_count: number
+          p_duration_minutes: number
+          p_pass_percent: number
+          p_programme_id: string
+        }
+        Returns: undefined
+      }
       set_my_availability: {
         Args: {
           p_note: string

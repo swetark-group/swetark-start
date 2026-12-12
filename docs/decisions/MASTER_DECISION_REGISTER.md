@@ -182,6 +182,7 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-09.5 | Public certificate verification by random code; shows name, programme, dates, status only. **Proposed (chosen by the Project Authority in chat), not an approved numbered decision.** | Proposed | migration 0027 |
 | PD-08.3 | Shuffle question and option order per attempt. **Proposed.** | Proposed | client |
 | PD-08.4 | Open-book exams; MCQs uploaded per chapter; final exam of N (e.g. 100) random questions drawn evenly across chapters, different per participant and attempt; unlimited attempts, best score counts; mock tests by chapter; green/blue/plain question navigator. **Proposed** from the Project Authority's chat answer; pass mark and time limit unconfirmed. | Proposed | migration 0031 |
+| PD-08.5 | Final exam is generated automatically from the uploaded question bank (no manual exam creation); a repeat attempt shows new questions where the bank allows and reshuffles. **Proposed** from the Project Authority's chat instruction; pass mark 50% confirmed in chat. | Proposed | migration 0032 |
 | PD-06.2 | Faculty levels; Trainer/Master Trainer need a valid Faculty Academy certificate; recorded promotions. **Proposed.** | Proposed | migration 0028 |
 | PD-07.3 | Partner workspace, nominations, joint-programme contribution; nominees enrol normally. **Proposed.** | Proposed | migration 0029 |
 | PD-10.4 | Progress weights, 14-day exceptions, reminders, snapshots and trend; no forecasting. **Proposed.** | Proposed | migration 0030 |
