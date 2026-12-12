@@ -192,3 +192,11 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - **Not exercised in a browser against Supabase** (this workspace cannot reach `*.supabase.co`). Needs a walkthrough: import → publish → enrol → approve → take exam → result.
 - Content: the course and MCQs come from the Project Authority as a file; none are invented. CSV columns: `question, option_1…option_6, correct, marks, explanation`.
 - Sharing a link: see `docs/deployment/SHARING.md` (free Vercel plan cannot deploy a private org repo; paid or other host needed).
+
+## Course 01 loaded into stdp-dev (post PR #9 / #8 merge)
+- PRs #8 and #9 merged to `main`. Migration 0022 applied to `stdp-dev`.
+- Loaded into `stdp-dev` through `import_exam_questions`: programme `GPFP` (Global Professional Foundation Programme, published), Course 01, and assessment "Course 01: Final MCQ Exam (60 questions)" (published, 60 questions, 60 correct options). Source: the two PDFs supplied by the Project Authority; CSV kept in `docs/content/course01_mcq.csv`.
+- **Assumptions, not source facts:** max score 100, pass mark 50, time limit 60 minutes. The MCQ PDF states no official pass threshold. The Project Authority should confirm or change them in Admin → Assessments.
+- A participant sees the exam only when enrolled and approved on the programme.
+- Hosting: Project Authority chose a free host (not Vercel Pro). Host not yet connected; see `docs/deployment/SHARING.md`.
+- Still not exercised in a browser against `stdp-dev`; advisors not re-run after 0022.
