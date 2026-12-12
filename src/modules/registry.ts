@@ -241,11 +241,14 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M14',
     name: 'Artificial Intelligence and Automation',
     plannedPhase: 11,
-    status: 'Development Pending',
+    status: 'Blocked',
     summary:
       'AI assistants and automation, always subject to validation and human approval for consequential decisions.',
-    delivered: [],
-    decisionSources: ['Handover 03 §9D, §14J (AI assistants)'],
+    delivered: [
+      'Administrator-run in-app reminders (stale availability, overdue invoices, expiring certificates, waiting enrolment requests) with a 7-day cool-down and a run log',
+      'Not yet: AI assistants are BLOCKED until an AI provider (a paid service) is approved; no AI responses exist anywhere in the application. No e-mail, SMS or WhatsApp provider is approved, and nothing runs in the background',
+    ],
+    decisionSources: ['Handover 03 §9D, §14J (AI assistants)', 'Proposed design PD-11 (reminders)'],
   },
   {
     code: 'M15',

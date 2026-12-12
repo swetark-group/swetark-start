@@ -205,6 +205,16 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="automation.run" />,
+                    children: [
+                      {
+                        path: 'reminders',
+                        lazy: page(() => import('@/pages/admin/AdminRemindersPage'), 'AdminRemindersPage'),
+                        handle: crumb('Reminders'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {

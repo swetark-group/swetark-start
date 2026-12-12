@@ -2609,6 +2609,60 @@ export type Database = {
         }
         Relationships: []
       }
+      reminder_log: {
+        Row: {
+          id: number
+          kind: string
+          sent_at: string
+          subject_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          kind: string
+          sent_at?: string
+          subject_id: string
+          user_id: string
+        }
+        Update: {
+          id?: never
+          kind?: string
+          sent_at?: string
+          subject_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'reminder_log_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      reminder_runs: {
+        Row: {
+          counts: NonNullable<Json>
+          id: number
+          run_at: string
+          run_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          counts: NonNullable<Json>
+          id?: never
+          run_at?: string
+          run_by: string
+        }
+        Update: {
+          counts?: NonNullable<Json>
+          id?: never
+          run_at?: string
+          run_by?: string
+        }
+        Relationships: []
+      }
       role_permissions: {
         Row: {
           created_at: string
@@ -3621,6 +3675,13 @@ export type Database = {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
         Returns: string[]
       }
+      preview_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+          recipients: number
+        }[]
+      }
       programme_progress: {
         Args: { p_programme_id: string }
         Returns: {
@@ -3939,6 +4000,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      run_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+          sent: number
+        }[]
       }
       save_my_employment_preferences: {
         Args: { p_prefs: Json }
