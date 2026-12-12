@@ -1055,6 +1055,115 @@ export type Database = {
           },
         ]
       }
+      invoice_lines: {
+        Row: {
+          description: string
+          id: string
+          invoice_id: string
+          quantity: number
+          unit_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          id?: string
+          invoice_id: string
+          quantity: number
+          unit_amount: number
+        }
+        Update: {
+          description?: string
+          id?: string
+          invoice_id?: string
+          quantity?: number
+          unit_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'invoice_lines_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          due_on?: string | null
+          enrolment_id?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          issued_by?: string | null
+          organisation_id: string
+          participant_id?: string | null
+          status?: Database['public']['Enums']['invoice_status']
+          total_amount?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          due_on?: string | null
+          enrolment_id?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          issued_by?: string | null
+          organisation_id?: string
+          participant_id?: string | null
+          status?: Database['public']['Enums']['invoice_status']
+          total_amount?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'invoices_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       master_data_aliases: {
         Row: {
           alias: string
@@ -2203,6 +2312,71 @@ export type Database = {
           },
         ]
       }
+      payments: {
+        Row: {
+          amount: number
+          id: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at: string | null
+          reconciled_by: string | null
+          recorded_at: string
+          recorded_by: string
+          reference: string | null
+          reverse_reason: string | null
+          reversed_at: string | null
+          reversed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          id?: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          recorded_at?: string
+          recorded_by: string
+          reference?: string | null
+          reverse_reason?: string | null
+          reversed_at?: string | null
+          reversed_by?: string | null
+        }
+        Update: {
+          amount?: number
+          id?: string
+          invoice_id?: string
+          method?: Database['public']['Enums']['payment_method']
+          organisation_id?: string
+          received_on?: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          recorded_at?: string
+          recorded_by?: string
+          reference?: string | null
+          reverse_reason?: string | null
+          reversed_at?: string | null
+          reversed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'payments_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payments_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       permissions: {
         Row: {
           code: string
@@ -3096,6 +3270,40 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_invoice: {
+        Args: {
+          p_currency: string
+          p_due_on: string
+          p_enrolment_id: string
+          p_lines: Json
+          p_organisation_id: string
+          p_participant_id: string
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       decide_application: {
         Args: {
           p_application_id: string
@@ -3264,6 +3472,33 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      issue_invoice: {
+        Args: { p_invoice_id: string }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       list_employers: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -3409,6 +3644,19 @@ export type Database = {
           skills_covered: number
         }[]
       }
+      receivables_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          currency: string
+          invoiced: number
+          invoices_issued: number
+          outstanding: number
+          overdue: number
+          received: number
+          unreconciled_payments: number
+        }[]
+      }
+      reconcile_payment: { Args: { p_payment_id: string }; Returns: undefined }
       record_assessment_result: {
         Args: {
           p_assessment_id: string
@@ -3506,6 +3754,37 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      record_payment: {
+        Args: {
+          p_amount: number
+          p_invoice_id: string
+          p_method: Database['public']['Enums']['payment_method']
+          p_received_on: string
+          p_reference: string
+        }
+        Returns: {
+          amount: number
+          id: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at: string | null
+          reconciled_by: string | null
+          recorded_at: string
+          recorded_by: string
+          reference: string | null
+          reverse_reason: string | null
+          reversed_at: string | null
+          reversed_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'payments'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       request_enrolment: {
         Args: { p_programme_id: string }
         Returns: {
@@ -3584,6 +3863,10 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      reverse_payment: {
+        Args: { p_payment_id: string; p_reason: string }
+        Returns: undefined
       }
       revise_passport_entry: {
         Args: {
@@ -3737,6 +4020,10 @@ export type Database = {
           valid_until: string
         }[]
       }
+      void_invoice: {
+        Args: { p_invoice_id: string; p_reason: string }
+        Returns: undefined
+      }
       withdraw_application: {
         Args: { p_application_id: string }
         Returns: undefined
@@ -3779,6 +4066,7 @@ export type Database = {
       faculty_tier: 'faculty' | 'trainer' | 'master_trainer' | 'mentor'
       framework_status: 'draft' | 'active' | 'retired'
       invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
+      invoice_status: 'draft' | 'issued' | 'part_paid' | 'paid' | 'void'
       master_data_status:
         | 'proposed'
         | 'under_review'
@@ -3798,6 +4086,7 @@ export type Database = {
       passport_entry_kind:
         'education' | 'employment' | 'qualification' | 'certification' | 'achievement' | 'learning'
       passport_record_status: 'current' | 'superseded' | 'withdrawn'
+      payment_method: 'bank_transfer' | 'cash' | 'cheque' | 'other'
       programme_status: 'draft' | 'published' | 'retired'
       record_status: 'active' | 'inactive' | 'archived'
       role_scope: 'platform' | 'organisation'
@@ -3956,6 +4245,7 @@ export const Constants = {
       faculty_tier: ['faculty', 'trainer', 'master_trainer', 'mentor'],
       framework_status: ['draft', 'active', 'retired'],
       invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
+      invoice_status: ['draft', 'issued', 'part_paid', 'paid', 'void'],
       master_data_status: [
         'proposed',
         'under_review',
@@ -3982,6 +4272,7 @@ export const Constants = {
         'learning',
       ],
       passport_record_status: ['current', 'superseded', 'withdrawn'],
+      payment_method: ['bank_transfer', 'cash', 'cheque', 'other'],
       programme_status: ['draft', 'published', 'retired'],
       record_status: ['active', 'inactive', 'archived'],
       role_scope: ['platform', 'organisation'],

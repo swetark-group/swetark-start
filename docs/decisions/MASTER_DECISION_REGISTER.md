@@ -153,6 +153,7 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-09.2 | PROPOSED: certified skills show as "Swetark-certified" provenance and count as verified in competency gaps; current competency status = highest valid certification + latest assessment (closes Phase 03 gap for 6.3). | Phase 07, same basis. |
 | PD-10.1 | PROPOSED: progress is a count of recorded course completions, passed assessments and reached milestones; course/assessment milestones are derived, manual milestones are recorded by an administrator (never for themselves). | Phase 08, Project Authority instruction of 12 Dec 2026; needs approval of wording. |
 | PD-12.1 | PROPOSED: an employer sees a participant only after that participant consents to that employer (explicitly or by applying); consent is withdrawable and history is kept; the employer sees name, availability and levels on only the skills its own opportunity requires; unavailable participants are not shown. | Phase 09, Project Authority instruction of 12 Dec 2026; needs approval of wording and privacy review (R-05). |
+| PD-13.1 | PROPOSED: invoices are issued with a fixed number and total; payments are recorded manually (no gateway), cannot exceed the outstanding balance, are reversed (never deleted) with a reason, and must be reconciled by someone other than the recorder; amounts stay in their own currency. | Phase 10, Project Authority instruction of 12 Dec 2026; needs approval of wording and a finance review. |
 
 ---
 

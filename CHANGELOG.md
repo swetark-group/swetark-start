@@ -16,10 +16,12 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - Migration 0016 (PD-08 / PD-09): assessments and results (superseding corrections), certificates with eligibility checks, revocation, number verification, certified-skill snapshot; passport provenance `swetark_certified`; `my_competency_status()` (decision 6.3); 33 assertions (`15`; 429 in total).
 - Migration 0017 (PD-10): programme milestones (derived or manual), milestone achievements, `my_progress()` / `programme_progress()` counts; screen Progress; 20 assertions (`16`; 449 in total).
 - Migration 0018 (PD-12): employer opportunities and required skills, applications, per-employer consent (withdrawable, history kept), `talent_candidates()` / `candidate_match_detail()` limited to the employer's own required skills; Employer workspace; 36 assertions (`17`; 485 in total).
+- Migration 0019 (PD-13): invoices, lines, manual payments, reversal, reconciliation by a second person, receivables summary; Finance and Commercial workspaces and My invoices; 36 assertions (`18`; 521 in total). No payment gateway.
 
 ### Not done / limitations
 - Employer-level verification of passport claims (6.3) is NOT built: it needs a Project Authority rule on how an employer in another organisation may verify a person's claim.
-- Migrations 0013–0018 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Refunds, credit notes, tax, pricing, quotations and revenue recognition are not built; no payment gateway (needs approval of a paid service).
+- Migrations 0013–0019 are not yet applied to `stdp-dev`; screens not exercised in a browser.
 - Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
 
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)

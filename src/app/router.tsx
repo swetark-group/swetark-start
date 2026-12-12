@@ -240,6 +240,42 @@ export const routes: RouteObject[] = [
                 ],
               },
               {
+                path: 'finance',
+                element: <RequireWorkspace workspace="finance" />,
+                handle: crumb('Finance'),
+                children: [
+                  { index: true, element: <Navigate to="/finance/invoices" replace /> },
+                  {
+                    element: <RequirePermission permission="commercial.read" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/finance/InvoicesPage'), 'InvoicesPage'),
+                        handle: crumb('Invoices'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'commercial',
+                element: <RequireWorkspace workspace="commercial" />,
+                handle: crumb('Commercial'),
+                children: [
+                  { index: true, element: <Navigate to="/commercial/invoices" replace /> },
+                  {
+                    element: <RequirePermission permission="commercial.read" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/finance/InvoicesPage'), 'InvoicesPage'),
+                        handle: crumb('Invoices'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
                 path: 'employer',
                 element: <RequireWorkspace workspace="employer" />,
                 handle: crumb('Employer'),
@@ -292,6 +328,16 @@ export const routes: RouteObject[] = [
                           'CertificationPage',
                         ),
                         handle: crumb('Certification'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/participant/MyInvoicesPage'), 'MyInvoicesPage'),
+                        handle: crumb('My invoices'),
                       },
                     ],
                   },

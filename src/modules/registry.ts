@@ -226,11 +226,16 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M13',
     name: 'Commercial and Revenue Management',
     plannedPhase: 10,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Products, pricing, subscriptions, quotations, orders, billing, receivables, refunds and revenue recognition.',
-    delivered: [],
-    decisionSources: ['Handover 03 §14J (14.3241–14.3600)'],
+    delivered: [
+      'Invoices (draft, issue with fixed number and total, void with reason), invoice lines',
+      'Manually recorded payments (bank transfer, cash, cheque, other); overpayment refused; reversal with reason; reconciliation by a second person',
+      'Receivables summary per currency from recorded data; participants see their own invoices',
+      'Not yet: built under proposed design PD-13 (not an approved numbered decision); NO payment gateway, refunds, credit notes, tax, pricing/subscriptions, quotations or revenue recognition',
+    ],
+    decisionSources: ['Handover 03 §14J (14.3241–14.3600)', 'Proposed design PD-13'],
   },
   {
     code: 'M14',
