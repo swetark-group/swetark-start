@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.13.0 — Phase 28: M03 employer verification and geography (PD-03.8, PD-03.9)
+
+- Migration 0033: `employer_verification_requests` and RPCs (request, withdraw, inbox, decide) recorded as `employer_verified` passport verifications; permission `passport.verify.employer` (employer role); `profiles.country_code`/`region`, `set_my_location`, `geography_report` (groups under 3 hidden). 776 database assertions across 32 files.
+- UI: Employer confirmation and Where you are based cards on the passport; `/employer/verifications`; `/management/geography`.
+
 ## 0.12.1 — Phase 27: M08 automatic final exam and fresh papers on repeat (PD-08.5)
 
 - Migration 0032: the drawn final exam is created automatically on the first question upload for a programme (100 questions, pass mark 50); `set_final_exam_settings`; a repeat attempt avoids questions already seen in that exam as far as the bank allows. 757 database assertions across 31 files.

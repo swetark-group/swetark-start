@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000 Phase 28 (M03)
+
+Migration 0033 `20270102000100`: employer verification (PD-03.8) and geography report (PD-03.9). Employer users need the `employer` role in an employer organisation. Not browser-tested.
+
 ## 2.00 Phase 27 (M08, PD-08.5)
 
 Migration 0032 `20270101000100`: automatic final exam from the bank; repeat attempts avoid seen questions. Pass mark 50% confirmed by the Project Authority. `teamscspl2@gmail.com` holds Super Administrator in `stdp-dev` (granted 12 Dec 2026 on the Project Authority's request).
