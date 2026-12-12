@@ -217,3 +217,18 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `CertificateView` (+ `links.ts`: `verifyUrlFor`, `isCertificateValid`), `CertificatePage`, route `participant/certification/:certificateId`, print CSS in `globals.css`. `CertificationPage` links each certificate and auto-verifies `?verify=<number>`. Dependency added: `qrcode` + `@types/qrcode`.
 - Deliberately NOT built: public (signed-out) verification. `verify_certificate` requires sign-in by design; exposing it to anonymous users is a privacy decision for the Project Authority (what may be shown to an employer or the public).
 - No server-side PDF; the browser prints to PDF. Unit tests added; the printed layout was not visually checked in a browser.
+
+## Phase 17 — M05 sessions and pathways (branch `feature/phase-17-sessions-pathways`)
+- Migration 0024 applied to `stdp-dev` (history `20261224000100`). `/admin/schedule` (needs `learning.manage`), participant Learning page cards. Not yet: seat booking, attendance, calendar export. Advisory pathways are a design choice awaiting your approval (PD-05.3).
+- Project Authority instruction (12 Dec 2026): complete modules M01–M05; ask only for decisions. Remaining plan: M03 printable passport, M01 e-mail outbox (Resend, inert until key), then review of M02/M04 gaps.
+
+## Phase 18 — M03 printable passport (same branch/PR #14)
+- `PassportPrintPage`, `print-utils.ts` (grouping, tested), link from `/participant/passport`. Not built: employer verification (needs a decision on how employers verify claims), geographical intelligence (6.9, no wording), server-made PDF.
+
+## Phase 19 — M01 e-mail outbox (same branch/PR #14)
+- Migration 0025 applied to `stdp-dev` (history `20261225000100`); Edge Function `send-emails` deployed. Needs owner secrets `RESEND_API_KEY`, `RESEND_FROM`, `APP_URL` (see `docs/deployment/EMAIL.md`). SMS still undecided.
+- Because `private.notify` now queues e-mail rows, every future notification is queued; rows older than 48 hours are skipped at send time.
+
+## Phase 20 — M05 session booking and attendance (same branch/PR #14)
+- Migration 0026 applied to `stdp-dev` (history `20261226000100`). Performance advisor: only "unused index" INFO (nothing has used them yet).
+- Not built (M05): waiting list, calendar export, session reminders. M02 and M04 have no unblocked work left; their gaps are approval of the proposed wording (PD-04) and decisions on employer verification and geographical intelligence.

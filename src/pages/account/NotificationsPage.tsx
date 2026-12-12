@@ -8,10 +8,22 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDateTime } from '@/lib/utils'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { getMyEmailCopy, setMyEmailCopy } from '@/services/email'
 import { listNotifications, markAllNotificationsRead, markNotificationRead } from '@/services/workflows'
 
 export function NotificationsPage() {
   const qc = useQueryClient()
+  const { user } = useAuth()
+  const copy = useQuery({
+    queryKey: ['email', 'copy', user?.id],
+    queryFn: () => getMyEmailCopy(user!.id),
+    enabled: !!user,
+  })
+  const toggleCopy = useMutation({
+    mutationFn: (v: boolean) => setMyEmailCopy(v),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['email', 'copy'] }),
+  })
   const query = useQuery({ queryKey: ['notifications', 'all'], queryFn: () => listNotifications(100) })
   const refresh = () => qc.invalidateQueries({ queryKey: ['notifications'] })
   const readAll = useMutation({ mutationFn: markAllNotificationsRead, onSuccess: refresh })
@@ -21,13 +33,22 @@ export function NotificationsPage() {
     <>
       <PageHeader
         title="Notifications"
-        description="In-app notices about reviews, approvals and invitations. E-mail notification is not available yet."
+        description="Notices about reviews, approvals and invitations. When e-mail is switched on by your administrator, you can also receive a copy by e-mail."
         actions={
           <Button variant="outline" disabled={readAll.isPending} onClick={() => readAll.mutate()}>
             Mark all read
           </Button>
         }
       />
+      <label className="mb-4 flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={copy.data ?? true}
+          disabled={copy.isPending || toggleCopy.isPending}
+          onChange={(e) => toggleCopy.mutate(e.target.checked)}
+        />
+        E-mail me a copy of my notifications
+      </label>
       {query.isPending ? (
         <Skeleton className="h-40 w-full" />
       ) : query.isError ? (

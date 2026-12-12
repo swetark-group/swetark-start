@@ -726,6 +726,71 @@ export type Database = {
           },
         ]
       }
+      course_sessions: {
+        Row: {
+          cancel_reason: string | null
+          capacity: number | null
+          course_id: string
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          facilitator_id: string | null
+          id: string
+          location: string | null
+          mode: Database['public']['Enums']['session_mode']
+          starts_at: string
+          status: Database['public']['Enums']['session_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_reason?: string | null
+          capacity?: number | null
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          facilitator_id?: string | null
+          id?: string
+          location?: string | null
+          mode?: Database['public']['Enums']['session_mode']
+          starts_at: string
+          status?: Database['public']['Enums']['session_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          cancel_reason?: string | null
+          capacity?: number | null
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          facilitator_id?: string | null
+          id?: string
+          location?: string | null
+          mode?: Database['public']['Enums']['session_mode']
+          starts_at?: string
+          status?: Database['public']['Enums']['session_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'course_sessions_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'course_sessions_facilitator_id_fkey'
+            columns: ['facilitator_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
       courses: {
         Row: {
           created_at: string
@@ -864,6 +929,79 @@ export type Database = {
             foreignKeyName: 'documents_supersedes_document_id_fkey'
             columns: ['supersedes_document_id']
             referencedRelation: 'documents'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      email_outbox: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: string
+          last_error: string | null
+          notification_id: string
+          sent_at: string | null
+          status: Database['public']['Enums']['email_status']
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          notification_id: string
+          sent_at?: string | null
+          status?: Database['public']['Enums']['email_status']
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          notification_id?: string
+          sent_at?: string | null
+          status?: Database['public']['Enums']['email_status']
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'email_outbox_notification_id_fkey'
+            columns: ['notification_id']
+            referencedRelation: 'notifications'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'email_outbox_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      email_settings: {
+        Row: {
+          copy_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          copy_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          copy_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'email_settings_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
         ]
@@ -1410,6 +1548,43 @@ export type Database = {
             referencedColumns: ['id']
           },
         ]
+      }
+      learning_pathways: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          status: Database['public']['Enums']['programme_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
       }
       master_data_aliases: {
         Row: {
@@ -2559,6 +2734,56 @@ export type Database = {
           },
         ]
       }
+      pathway_steps: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          pathway_id: string
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          pathway_id: string
+          programme_id: string
+          sequence: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          pathway_id?: string
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'pathway_steps_pathway_id_fkey'
+            columns: ['pathway_id']
+            referencedRelation: 'learning_pathways'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'pathway_steps_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -2999,6 +3224,74 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: []
+      }
+      session_bookings: {
+        Row: {
+          attendance: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at: string | null
+          created_at: string
+          enrolment_id: string
+          id: string
+          marked_at: string | null
+          marked_by: string | null
+          organisation_id: string
+          participant_id: string
+          session_id: string
+          status: Database['public']['Enums']['booking_status']
+        }
+        ComputedFields: never
+        Insert: {
+          attendance?: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at?: string | null
+          created_at?: string
+          enrolment_id: string
+          id?: string
+          marked_at?: string | null
+          marked_by?: string | null
+          organisation_id: string
+          participant_id: string
+          session_id: string
+          status?: Database['public']['Enums']['booking_status']
+        }
+        Update: {
+          attendance?: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at?: string | null
+          created_at?: string
+          enrolment_id?: string
+          id?: string
+          marked_at?: string | null
+          marked_by?: string | null
+          organisation_id?: string
+          participant_id?: string
+          session_id?: string
+          status?: Database['public']['Enums']['booking_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'session_bookings_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'course_sessions'
+            referencedColumns: ['id']
+          },
+        ]
       }
       skill_relations: {
         Row: {
@@ -3501,6 +3794,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      book_session: { Args: { p_session_id: string }; Returns: string }
       cancel_approval: {
         Args: { p_request_id: string }
         Returns: {
@@ -3524,6 +3818,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      cancel_booking: { Args: { p_booking_id: string }; Returns: undefined }
       candidate_match_detail: {
         Args: { p_opportunity_id: string; p_participant_id: string }
         Returns: {
@@ -3710,6 +4005,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      email_can_send: { Args: Record<PropertyKey, never>; Returns: boolean }
+      email_queue_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          newest: string
+          status: string
+          total: number
+        }[]
+      }
       end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
       exam_answer_key: {
         Args: { p_assessment_id: string }
@@ -3869,6 +4173,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      mark_attendance: {
+        Args: { p_booking_id: string; p_present: boolean }
+        Returns: undefined
+      }
       master_data_merge: {
         Args: { p_reason: string; p_source_id: string; p_target_id: string }
         Returns: {
@@ -3969,6 +4277,18 @@ export type Database = {
           score: number
           title: string
           total_marks: number
+        }[]
+      }
+      my_pathways: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          is_next: boolean
+          pathway_id: string
+          pathway_name: string
+          programme_id: string
+          programme_name: string
+          step_no: number
+          step_state: string
         }[]
       }
       my_progress: {
@@ -4379,6 +4699,13 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      session_seats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          booked: number
+          session_id: string
+        }[]
+      }
       set_faculty_partnership: {
         Args: { p_partnership_id: string; p_user_id: string }
         Returns: undefined
@@ -4405,6 +4732,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
@@ -4518,6 +4846,7 @@ export type Database = {
       assessment_outcome: 'pass' | 'fail'
       assessment_status: 'draft' | 'published' | 'retired'
       assignment_status: 'active' | 'revoked'
+      attendance_status: 'present' | 'absent'
       availability_status:
         | 'immediate'
         | 'after_notice_period'
@@ -4525,11 +4854,13 @@ export type Database = {
         | 'unavailable'
         | 'freelance_project'
         | 'student_internship'
+      booking_status: 'booked' | 'cancelled'
       certificate_status: 'issued' | 'revoked'
       course_progress_status: 'not_started' | 'in_progress' | 'completed'
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      email_status: 'queued' | 'sent' | 'failed' | 'skipped'
       enrolment_status: 'requested' | 'active' | 'completed' | 'withdrawn' | 'rejected'
       exam_attempt_status: 'in_progress' | 'submitted' | 'voided'
       faculty_status: 'applied' | 'active' | 'suspended' | 'withdrawn' | 'rejected'
@@ -4560,6 +4891,8 @@ export type Database = {
       programme_status: 'draft' | 'published' | 'retired'
       record_status: 'active' | 'inactive' | 'archived'
       role_scope: 'platform' | 'organisation'
+      session_mode: 'online' | 'in_person' | 'hybrid'
+      session_status: 'scheduled' | 'cancelled'
       verification_level:
         'document_verified' | 'institution_verified' | 'employer_verified' | 'swetark_verified'
       verification_outcome: 'verified' | 'rejected'
@@ -4690,6 +5023,7 @@ export const Constants = {
       assessment_outcome: ['pass', 'fail'],
       assessment_status: ['draft', 'published', 'retired'],
       assignment_status: ['active', 'revoked'],
+      attendance_status: ['present', 'absent'],
       availability_status: [
         'immediate',
         'after_notice_period',
@@ -4698,6 +5032,7 @@ export const Constants = {
         'freelance_project',
         'student_internship',
       ],
+      booking_status: ['booked', 'cancelled'],
       certificate_status: ['issued', 'revoked'],
       course_progress_status: ['not_started', 'in_progress', 'completed'],
       document_category: [
@@ -4710,6 +5045,7 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      email_status: ['queued', 'sent', 'failed', 'skipped'],
       enrolment_status: ['requested', 'active', 'completed', 'withdrawn', 'rejected'],
       exam_attempt_status: ['in_progress', 'submitted', 'voided'],
       faculty_status: ['applied', 'active', 'suspended', 'withdrawn', 'rejected'],
@@ -4747,6 +5083,8 @@ export const Constants = {
       programme_status: ['draft', 'published', 'retired'],
       record_status: ['active', 'inactive', 'archived'],
       role_scope: ['platform', 'organisation'],
+      session_mode: ['online', 'in_person', 'hybrid'],
+      session_status: ['scheduled', 'cancelled'],
       verification_level: [
         'document_verified',
         'institution_verified',

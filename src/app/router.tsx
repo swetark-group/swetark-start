@@ -136,6 +136,11 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/admin/AdminLearningPage'), 'AdminLearningPage'),
                         handle: crumb('Programmes'),
                       },
+                      {
+                        path: 'schedule',
+                        lazy: page(() => import('@/pages/admin/AdminSchedulePage'), 'AdminSchedulePage'),
+                        handle: crumb('Schedule and pathways'),
+                      },
                     ],
                   },
                   {
@@ -211,6 +216,11 @@ export const routes: RouteObject[] = [
                         path: 'reminders',
                         lazy: page(() => import('@/pages/admin/AdminRemindersPage'), 'AdminRemindersPage'),
                         handle: crumb('Reminders'),
+                      },
+                      {
+                        path: 'email',
+                        lazy: page(() => import('@/pages/admin/AdminEmailPage'), 'AdminEmailPage'),
+                        handle: crumb('E-mail'),
                       },
                     ],
                   },
@@ -437,6 +447,14 @@ export const routes: RouteObject[] = [
                         path: 'passport',
                         lazy: page(() => import('@/pages/participant/PassportPage'), 'PassportPage'),
                         handle: crumb('My passport'),
+                      },
+                      {
+                        path: 'passport/print',
+                        lazy: page(
+                          () => import('@/pages/participant/PassportPrintPage'),
+                          'PassportPrintPage',
+                        ),
+                        handle: crumb('Printable passport'),
                       },
                     ],
                   },

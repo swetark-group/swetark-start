@@ -1,0 +1,106 @@
+import { useQuery } from '@tanstack/react-query'
+import { Link } from 'react-router'
+import { PageHeader } from '@/components/common/PageHeader'
+import { ErrorState } from '@/components/common/States'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useAccess } from '@/features/access/AccessProvider'
+import { ENTRY_KINDS, fieldBadge, formatDateRange, type VerificationLike } from '@/features/passport/labels'
+import { generatedOn, groupSkillsByProvenance } from '@/features/passport/print-utils'
+import {
+  getMyIdentity,
+  listApprovedRecords,
+  listCurrentVerifications,
+  listMyEntries,
+  listMySkills,
+} from '@/services/passport'
+
+/** A printable summary of the person's passport. Verified and self-declared claims are kept apart. */
+export function PassportPrintPage() {
+  const { context } = useAccess()
+  const userId = context!.profile!.id
+  const identity = useQuery({
+    queryKey: ['passport', 'identity', userId],
+    queryFn: () => getMyIdentity(userId),
+  })
+  const entries = useQuery({
+    queryKey: ['passport', 'entries', userId],
+    queryFn: () => listMyEntries(userId),
+  })
+  const skills = useQuery({ queryKey: ['passport', 'skills', userId], queryFn: () => listMySkills(userId) })
+  const catalogue = useQuery({ queryKey: ['approved', 'skill'], queryFn: () => listApprovedRecords('skill') })
+  const verifs = useQuery({
+    queryKey: ['passport', 'verifications', userId],
+    queryFn: () => listCurrentVerifications([userId]),
+  })
+  if (entries.isError) return <ErrorState error={entries.error} onRetry={() => entries.refetch()} />
+  if (identity.isPending || entries.isPending || skills.isPending || verifs.isPending)
+    return <Skeleton className="h-64" />
+  const skillName = new Map((catalogue.data ?? []).map((s) => [s.id, s.name]))
+  const groups = groupSkillsByProvenance(skills.data ?? [])
+  const current = (entries.data ?? []).filter((e) => e.status === 'current')
+  return (
+    <>
+      <div className="print:hidden">
+        <PageHeader
+          title="Printable passport"
+          description="Use Print, then choose Save as PDF. Anything not verified is labelled self-declared."
+          actions={
+            <>
+              <Button variant="outline" asChild>
+                <Link to="/participant/passport">Back</Link>
+              </Button>
+              <Button onClick={() => window.print()}>Print / save as PDF</Button>
+            </>
+          }
+        />
+      </div>
+      <article id="printable" className="mx-auto max-w-3xl bg-white p-8 text-sm text-slate-900">
+        <h2 className="text-2xl font-semibold">Digital Skill Passport</h2>
+        <p className="mt-1">
+          {identity.data?.full_name ?? 'Participant'} · {identity.data?.stdp_id}
+        </p>
+        <p className="text-xs text-slate-500">Generated {generatedOn()} from the STDP platform.</p>
+        {ENTRY_KINDS.map((k) => {
+          const list = current.filter((e) => e.kind === k.value)
+          if (list.length === 0) return null
+          return (
+            <section key={k.value} className="mt-5">
+              <h3 className="border-b font-semibold">{k.plural}</h3>
+              {list.map((e) => {
+                const claim = fieldBadge(
+                  (verifs.data ?? []).find((v) => v.entry_id === e.id && v.field_name === 'claim') as
+                    VerificationLike | undefined,
+                )
+                return (
+                  <p key={e.id} className="mt-2">
+                    <strong>{e.title}</strong> —{' '}
+                    {[e.issuer_name, e.detail, e.location].filter(Boolean).join(', ')}{' '}
+                    {formatDateRange(e.start_date, e.end_date)} <em>[{claim.text}]</em>
+                  </p>
+                )
+              })}
+            </section>
+          )
+        })}
+        {groups.map((g) => (
+          <section key={g.provenance} className="mt-5">
+            <h3 className="border-b font-semibold">Skills: {g.label}</h3>
+            <ul className="mt-2 list-disc pl-5">
+              {g.skills.map((s) => (
+                <li key={s.id ?? s.skill_id}>
+                  {(s.skill_id && skillName.get(s.skill_id)) || 'Skill'}
+                  {s.claimed_level ? ` (level ${s.claimed_level})` : ''}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="mt-6 text-xs text-slate-500">
+          Items marked self-declared have not been independently verified. This document is a summary, not a
+          certificate.
+        </p>
+      </article>
+    </>
+  )
+}

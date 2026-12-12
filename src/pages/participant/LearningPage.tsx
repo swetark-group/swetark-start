@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toUserMessage } from '@/lib/utils'
+import { ScheduleCards } from '@/features/learning/ScheduleCards'
 import { myProgress } from '@/services/progress'
 import {
   listCourseProgress,
@@ -95,6 +96,7 @@ export function LearningPage() {
               </CardContent>
             </Card>
           )}
+          <ScheduleCards courses={courses.data ?? []} />
           {programmes.data.filter((p) => p.status === 'published').length === 0 ? (
             <EmptyState title="No programmes are open" description="Published programmes appear here." />
           ) : (

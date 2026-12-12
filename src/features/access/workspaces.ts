@@ -1,4 +1,6 @@
 import {
+  Mail,
+  CalendarDays,
   Sparkles,
   Award,
   BadgeCheck,
@@ -121,6 +123,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
+        label: 'Schedule and pathways',
+        to: '/admin/schedule',
+        icon: CalendarDays,
+        permission: 'learning.manage',
+      },
+      {
         label: 'Enrolments',
         to: '/admin/enrolments',
         icon: ClipboardCheck,
@@ -136,6 +144,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Certification', to: '/admin/certification', icon: Award, permission: 'certification.read' },
       { label: 'Reminders', to: '/admin/reminders', icon: SlidersHorizontal, permission: 'automation.run' },
+      { label: 'E-mail', to: '/admin/email', icon: Mail, permission: 'automation.run' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
     plannedModules: [],
