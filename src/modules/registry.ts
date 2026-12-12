@@ -190,11 +190,15 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M10',
     name: 'Learning Progress and Milestone Management',
     plannedPhase: 8,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Progress policy, weighted multi-dimensional progress, milestones, baselines, exceptions and forecasting.',
-    delivered: [],
-    decisionSources: ['Handover 03 §9D (9.901–9.1260)'],
+    delivered: [
+      'Programme milestones (course reached, assessment passed, manual); course and assessment milestones are derived from recorded data',
+      'Progress counts for participants and cohort progress for administrators; nothing is estimated',
+      'Not yet: built under proposed design PD-10 (not an approved numbered decision); no learner-validated progress, streaks, reminders or trend charts',
+    ],
+    decisionSources: ['Handover 03 §9D (9.901–9.1260)', 'Proposed design PD-10'],
   },
   {
     code: 'M11',

@@ -195,6 +195,16 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="learning.enrolments.manage" />,
+                    children: [
+                      {
+                        path: 'progress',
+                        lazy: page(() => import('@/pages/admin/AdminProgressPage'), 'AdminProgressPage'),
+                        handle: crumb('Progress'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {

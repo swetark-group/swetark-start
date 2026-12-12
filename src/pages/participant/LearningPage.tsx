@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toUserMessage } from '@/lib/utils'
+import { myProgress } from '@/services/progress'
 import {
   listCourseProgress,
   listCourses,
@@ -31,6 +32,7 @@ export function LearningPage() {
     queryFn: async () => (await Promise.all((programmes.data ?? []).map((p) => listCourses(p.id)))).flat(),
     enabled: !!programmes.data?.length,
   })
+  const mineProgress = useQuery({ queryKey: ['progress', 'mine'], queryFn: myProgress })
   const refresh = () => qc.invalidateQueries({ queryKey: ['learning'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
   const enrol = useMutation({
@@ -76,7 +78,13 @@ export function LearningPage() {
                     <div key={e.id} className="flex items-center justify-between gap-2 text-sm">
                       <span>
                         {name(e.programme_id)} <Badge variant="outline">{e.status}</Badge>
-                        {e.status === 'active' && ` · ${done} course${done === 1 ? '' : 's'} completed`}
+                        {e.status === 'active' &&
+                          (() => {
+                            const pr = mineProgress.data?.find((x) => x.enrolment_id === e.id)
+                            return pr
+                              ? ` · ${pr.courses_done}/${pr.courses_total} courses · ${pr.assessments_passed}/${pr.assessments_total} assessments · ${pr.milestones_reached}/${pr.milestones_total} milestones (${pr.percent}%)`
+                              : ` · ${done} course${done === 1 ? '' : 's'} completed`
+                          })()}
                       </span>
                       <Button size="sm" variant="outline" onClick={() => withdraw.mutate(e.id)}>
                         Withdraw

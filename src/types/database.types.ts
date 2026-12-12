@@ -1380,6 +1380,47 @@ export type Database = {
           },
         ]
       }
+      milestone_achievements: {
+        Row: {
+          enrolment_id: string
+          id: string
+          milestone_id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          enrolment_id: string
+          id?: string
+          milestone_id: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by: string
+        }
+        Update: {
+          enrolment_id?: string
+          id?: string
+          milestone_id?: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'milestone_achievements_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'milestone_achievements_milestone_id_fkey'
+            columns: ['milestone_id']
+            referencedRelation: 'programme_milestones'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       notifications: {
         Row: {
           body: string | null
@@ -2067,6 +2108,71 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: []
+      }
+      programme_milestones: {
+        Row: {
+          assessment_id: string | null
+          course_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['milestone_kind']
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['milestone_kind']
+          programme_id: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          assessment_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['milestone_kind']
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'programme_milestones_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_milestones_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_milestones_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
       }
       programme_skills: {
         Row: {
@@ -2982,9 +3088,39 @@ export type Database = {
           valid_certificates: number
         }[]
       }
+      my_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessments_passed: number
+          assessments_total: number
+          courses_done: number
+          courses_total: number
+          enrolment_id: string
+          milestones_reached: number
+          milestones_total: number
+          participant_id: string
+          percent: number
+          programme_id: string
+        }[]
+      }
       prepare_orphan_cleanup: {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
         Returns: string[]
+      }
+      programme_progress: {
+        Args: { p_programme_id: string }
+        Returns: {
+          assessments_passed: number
+          assessments_total: number
+          courses_done: number
+          courses_total: number
+          enrolment_id: string
+          milestones_reached: number
+          milestones_total: number
+          participant_id: string
+          percent: number
+          programme_id: string
+        }[]
       }
       programme_suggestions: {
         Args: { p_framework_id: string }
@@ -3040,6 +3176,23 @@ export type Database = {
         SetofOptions: {
           from: '*'
           to: 'course_progress'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      record_milestone: {
+        Args: { p_enrolment_id: string; p_milestone_id: string; p_note: string }
+        Returns: {
+          enrolment_id: string
+          id: string
+          milestone_id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'milestone_achievements'
           isOneToOne: true
           isSetofReturn: false
         }
@@ -3336,6 +3489,7 @@ export type Database = {
         | 'archived'
       master_data_steward_role: 'owner' | 'administrator' | 'reviewer' | 'approver'
       membership_status: 'pending' | 'active' | 'suspended' | 'ended'
+      milestone_kind: 'course' | 'assessment' | 'manual'
       organisation_type: 'group' | 'company' | 'academy' | 'institution' | 'employer' | 'partner' | 'other'
       partnership_status: 'proposed' | 'active' | 'ended'
       partnership_type: 'university' | 'professional_body' | 'corporate' | 'knowledge_alliance'
@@ -3511,6 +3665,7 @@ export const Constants = {
       ],
       master_data_steward_role: ['owner', 'administrator', 'reviewer', 'approver'],
       membership_status: ['pending', 'active', 'suspended', 'ended'],
+      milestone_kind: ['course', 'assessment', 'manual'],
       organisation_type: ['group', 'company', 'academy', 'institution', 'employer', 'partner', 'other'],
       partnership_status: ['proposed', 'active', 'ended'],
       partnership_type: ['university', 'professional_body', 'corporate', 'knowledge_alliance'],
