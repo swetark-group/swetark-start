@@ -125,9 +125,11 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: ClipboardCheck,
         permission: 'learning.enrolments.manage',
       },
+      { label: 'Faculty', to: '/admin/faculty', icon: Landmark, permission: 'faculty.manage' },
+      { label: 'Partnerships', to: '/admin/partnerships', icon: Handshake, permission: 'partnerships.read' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
-    plannedModules: ['M16', 'M15', 'M14'],
+    plannedModules: ['M15', 'M14'],
   },
   {
     key: 'participant',

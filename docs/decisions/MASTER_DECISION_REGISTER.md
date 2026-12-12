@@ -146,6 +146,8 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-05.1 | PROPOSED: programmes are a published catalogue of courses and the skills (with level) they develop. | Phase 05, same basis. |
 | PD-05.2 | PROPOSED: participants request enrolment; an administrator of their organisation (never themselves) approves or declines with a reason; capacity is enforced on approval; withdrawal keeps history. | Phase 05, same basis. |
 | PD-05.3 | PROPOSED: course progress is recorded by an administrator, not self-reported. | Phase 05, same basis. |
+| PD-06.1 | PROPOSED: faculty apply (tier faculty / trainer / master trainer / mentor); an administrator approves, rejects, suspends or reactivates (never their own); only active faculty can be allocated; suspension ends allocations. | Phase 06, Project Authority instruction of 12 Dec 2026; needs approval of wording. |
+| PD-07.1 | PROPOSED: a partnership links a partner organisation to Swetark (type, term, status) and to programmes; visiting faculty carry an active partnership; one open partnership per organisation and type. | Phase 06, same basis. |
 
 ---
 

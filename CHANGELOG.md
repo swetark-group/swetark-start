@@ -12,8 +12,10 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - Screens: My competency gaps, My learning, Competency, Programmes, Enrolments.
 - 47 new database assertions (`12_competency`, `13_learning`; 364 in total).
 
+- Migration 0015 (PD-06 / PD-07): faculty applications and decisions, faculty skills, course allocations, visiting faculty, partnerships and programme links; screens Faculty, Faculty admin and Partnerships; 32 database assertions (`14`; 396 in total).
+
 ### Not done / limitations
-- Migrations 0013–0014 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Migrations 0013–0015 are not yet applied to `stdp-dev`; screens not exercised in a browser.
 - Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
 
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)

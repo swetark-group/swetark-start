@@ -607,6 +607,174 @@ export type Database = {
           },
         ]
       }
+      faculty_allocations: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string | null
+          faculty_id: string
+          id: string
+          role: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id: string
+          id?: string
+          role?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id?: string
+          id?: string
+          role?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_allocations_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_allocations_faculty_id_fkey'
+            columns: ['faculty_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
+      faculty_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          headline: string
+          organisation_id: string
+          partnership_id?: string | null
+          status?: Database['public']['Enums']['faculty_status']
+          tier?: Database['public']['Enums']['faculty_tier']
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          headline?: string
+          organisation_id?: string
+          partnership_id?: string | null
+          status?: Database['public']['Enums']['faculty_status']
+          tier?: Database['public']['Enums']['faculty_tier']
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_profiles_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_profiles_partnership_id_fkey'
+            columns: ['partnership_id']
+            referencedRelation: 'partnerships'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_profiles_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      faculty_skills: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_skills_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
       master_data_aliases: {
         Row: {
           alias: string
@@ -1252,6 +1420,103 @@ export type Database = {
             foreignKeyName: 'participant_availability_owner_id_fkey'
             columns: ['owner_id']
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      partnership_programmes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          partnership_id: string
+          programme_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partnership_id: string
+          programme_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partnership_id?: string
+          programme_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'partnership_programmes_partnership_id_fkey'
+            columns: ['partnership_id']
+            referencedRelation: 'partnerships'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'partnership_programmes_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      partnerships: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          partnership_type: Database['public']['Enums']['partnership_type']
+          starts_on: string | null
+          status: Database['public']['Enums']['partnership_status']
+          summary: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          organisation_id: string
+          partnership_type: Database['public']['Enums']['partnership_type']
+          starts_on?: string | null
+          status?: Database['public']['Enums']['partnership_status']
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          organisation_id?: string
+          partnership_type?: Database['public']['Enums']['partnership_type']
+          starts_on?: string | null
+          status?: Database['public']['Enums']['partnership_status']
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'partnerships_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
         ]
@@ -2139,6 +2404,55 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      allocate_faculty: {
+        Args: { p_course_id: string; p_faculty_id: string; p_role: string }
+        Returns: {
+          course_id: string
+          created_at: string
+          created_by: string | null
+          faculty_id: string
+          id: string
+          role: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_allocations'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      apply_as_faculty: {
+        Args: {
+          p_bio: string
+          p_headline: string
+          p_tier: Database['public']['Enums']['faculty_tier']
+        }
+        Returns: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_profiles'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       cancel_approval: {
         Args: { p_request_id: string }
         Returns: {
@@ -2252,6 +2566,32 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      decide_faculty: {
+        Args: { p_action: string; p_reason: string; p_user_id: string }
+        Returns: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_profiles'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
       find_master_data_duplicates: {
         Args: { p_name: string; p_type_code: string }
         Returns: {
@@ -2616,6 +2956,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_faculty_partnership: {
+        Args: { p_partnership_id: string; p_user_id: string }
+        Returns: undefined
+      }
       set_my_availability: {
         Args: {
           p_note: string
@@ -2668,6 +3012,8 @@ export type Database = {
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
       enrolment_status: 'requested' | 'active' | 'completed' | 'withdrawn' | 'rejected'
+      faculty_status: 'applied' | 'active' | 'suspended' | 'withdrawn' | 'rejected'
+      faculty_tier: 'faculty' | 'trainer' | 'master_trainer' | 'mentor'
       framework_status: 'draft' | 'active' | 'retired'
       invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
       master_data_status:
@@ -2682,6 +3028,8 @@ export type Database = {
       master_data_steward_role: 'owner' | 'administrator' | 'reviewer' | 'approver'
       membership_status: 'pending' | 'active' | 'suspended' | 'ended'
       organisation_type: 'group' | 'company' | 'academy' | 'institution' | 'employer' | 'partner' | 'other'
+      partnership_status: 'proposed' | 'active' | 'ended'
+      partnership_type: 'university' | 'professional_body' | 'corporate' | 'knowledge_alliance'
       passport_entry_kind:
         'education' | 'employment' | 'qualification' | 'certification' | 'achievement' | 'learning'
       passport_record_status: 'current' | 'superseded' | 'withdrawn'
@@ -2835,6 +3183,8 @@ export const Constants = {
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
       enrolment_status: ['requested', 'active', 'completed', 'withdrawn', 'rejected'],
+      faculty_status: ['applied', 'active', 'suspended', 'withdrawn', 'rejected'],
+      faculty_tier: ['faculty', 'trainer', 'master_trainer', 'mentor'],
       framework_status: ['draft', 'active', 'retired'],
       invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
       master_data_status: [
@@ -2850,6 +3200,8 @@ export const Constants = {
       master_data_steward_role: ['owner', 'administrator', 'reviewer', 'approver'],
       membership_status: ['pending', 'active', 'suspended', 'ended'],
       organisation_type: ['group', 'company', 'academy', 'institution', 'employer', 'partner', 'other'],
+      partnership_status: ['proposed', 'active', 'ended'],
+      partnership_type: ['university', 'professional_body', 'corporate', 'knowledge_alliance'],
       passport_entry_kind: [
         'education',
         'employment',

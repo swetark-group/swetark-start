@@ -134,21 +134,30 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M06',
     name: 'Faculty Management',
     plannedPhase: 6,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Faculty registration, development, Train-the-Trainer, Master Trainers and the Global Faculty Development Academy.',
-    delivered: [],
-    decisionSources: ['Handover 03 §6H (6.3301–6.3860)'],
+    delivered: [
+      'Faculty application, approval, suspension and reactivation (self-approval refused)',
+      'Skills taught, course allocation, directory of active faculty',
+      'Visiting faculty linked to an active partnership',
+      'Not yet: built under proposed design PD-06 (not an approved numbered decision); Train-the-Trainer curriculum, Master Trainer accreditation and the Faculty Academy are not built',
+    ],
+    decisionSources: ['Handover 03 §6H (6.3301–6.3860)', 'Proposed design PD-06'],
   },
   {
     code: 'M07',
     name: 'Institutional and Knowledge Partnerships',
     plannedPhase: 6,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'University, professional and corporate partnerships, visiting faculty and the Global Knowledge Alliance.',
-    delivered: [],
-    decisionSources: ['Handover 03 §6I (6.3861–6.4470)'],
+    delivered: [
+      'Partnerships (university, professional body, corporate, knowledge alliance) with term and status',
+      'Partnerships linked to programmes; partner organisation administrators see their own partnership',
+      'Not yet: built under proposed design PD-07 (not an approved numbered decision); nominations, joint programmes and the partner workspace are not built',
+    ],
+    decisionSources: ['Handover 03 §6I (6.3861–6.4470)', 'Proposed design PD-07'],
   },
   {
     code: 'M08',

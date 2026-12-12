@@ -149,6 +149,29 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="faculty.manage" />,
+                    children: [
+                      {
+                        path: 'faculty',
+                        lazy: page(() => import('@/pages/admin/AdminFacultyPage'), 'AdminFacultyPage'),
+                        handle: crumb('Faculty'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="partnerships.read" />,
+                    children: [
+                      {
+                        path: 'partnerships',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminPartnershipsPage'),
+                          'AdminPartnershipsPage',
+                        ),
+                        handle: crumb('Partnerships'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {
@@ -194,6 +217,16 @@ export const routes: RouteObject[] = [
                       () => import('@/pages/participant/ParticipantDashboardPage'),
                       'ParticipantDashboardPage',
                     ),
+                  },
+                  {
+                    element: <RequirePermission permission="faculty.apply" />,
+                    children: [
+                      {
+                        path: 'faculty',
+                        lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
+                        handle: crumb('Faculty'),
+                      },
+                    ],
                   },
                   {
                     element: <RequirePermission permission="learning.enrol" />,
