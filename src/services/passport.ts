@@ -218,3 +218,13 @@ export async function listReviewSkills() {
   if (error) throw error
   return data
 }
+
+export async function getMyIdentity(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('profiles')
+    .select('full_name, stdp_id')
+    .eq('id', userId)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}

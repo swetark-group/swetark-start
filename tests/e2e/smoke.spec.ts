@@ -11,6 +11,7 @@ test.describe('single-URL application shell', () => {
     '/admin/storage-cleanup',
     '/notifications',
     '/participant/passport',
+    '/participant/passport/print',
     '/participant/competency',
     '/participant/learning',
     '/participant/exams',

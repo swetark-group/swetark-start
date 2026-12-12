@@ -443,6 +443,14 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/participant/PassportPage'), 'PassportPage'),
                         handle: crumb('My passport'),
                       },
+                      {
+                        path: 'passport/print',
+                        lazy: page(
+                          () => import('@/pages/participant/PassportPrintPage'),
+                          'PassportPrintPage',
+                        ),
+                        handle: crumb('Printable passport'),
+                      },
                     ],
                   },
                   {

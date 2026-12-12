@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Loader2, Plus } from 'lucide-react'
+import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -92,6 +93,11 @@ export function PassportPage() {
       <PageHeader
         title="My Skill Passport"
         description="Your education, experience, qualifications, skills and availability. Everything is labelled as self-declared until someone with authority verifies it, field by field. Edits create revisions; earlier versions stay on record."
+        actions={
+          <Button variant="outline" asChild>
+            <Link to="/participant/passport/print">Printable version</Link>
+          </Button>
+        }
       />
       <div className="grid gap-6">
         <AvailabilityCard userId={userId} />

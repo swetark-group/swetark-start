@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.8.1 — Phase 18: M03 printable passport
+
+- `/participant/passport/print`: printable passport summary (name, STDP ID, entries with verification status, skills grouped Swetark-certified / externally verified / self-declared). Browser Print, Save as PDF. No database change.
+
 ## 0.8.0 — Phase 17: M05 sessions and pathways
 
 - Migration 0024: `course_sessions`, `learning_pathways`, `pathway_steps`, RPC `my_pathways`. Admin screen `/admin/schedule`; participant Learning page shows upcoming sessions and pathway progress. 624 database assertions.

@@ -121,10 +121,13 @@
     visibility: hidden;
   }
   #certificate,
-  #certificate * {
+  #certificate *,
+  #printable,
+  #printable * {
     visibility: visible;
   }
-  #certificate {
+  #certificate,
+  #printable {
     position: absolute;
     inset: 0;
     margin: 0;
