@@ -117,6 +117,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'admin.settings.manage',
       },
       { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
+      { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
     plannedModules: ['M16', 'M04', 'M15', 'M14'],

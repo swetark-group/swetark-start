@@ -129,6 +129,16 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="competency.manage" />,
+                    children: [
+                      {
+                        path: 'competency',
+                        lazy: page(() => import('@/pages/admin/AdminCompetencyPage'), 'AdminCompetencyPage'),
+                        handle: crumb('Competency'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="admin.settings.manage" />,
                     children: [
                       {
@@ -164,6 +174,16 @@ export const routes: RouteObject[] = [
                       () => import('@/pages/participant/ParticipantDashboardPage'),
                       'ParticipantDashboardPage',
                     ),
+                  },
+                  {
+                    element: <RequirePermission permission="passport.self.manage" />,
+                    children: [
+                      {
+                        path: 'competency',
+                        lazy: page(() => import('@/pages/participant/CompetencyPage'), 'CompetencyPage'),
+                        handle: crumb('My competency gaps'),
+                      },
+                    ],
                   },
                   {
                     element: <RequirePermission permission="passport.self.manage" />,

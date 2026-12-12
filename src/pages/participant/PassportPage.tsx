@@ -17,6 +17,8 @@ import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
+import { SKILL_LEVELS } from '@/features/competency/levels'
+import { setSkillLevel } from '@/services/competency'
 import { toUserMessage } from '@/lib/utils'
 import {
   claimSkill,
@@ -66,6 +68,11 @@ export function PassportPage() {
       setSkillNote('')
       void refresh()
     },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const level = useMutation({
+    mutationFn: (v: { id: string; level: number }) => setSkillLevel(v.id, v.level),
+    onSuccess: () => void refresh(),
     onError: (e) => toast.error(toUserMessage(e)),
   })
   const dropSkill = useMutation({
@@ -190,6 +197,21 @@ export function PassportPage() {
                       />
                     </div>
                     <div className="flex items-center gap-2">
+                      <NativeSelect
+                        aria-label="Skill level"
+                        className="w-44"
+                        value={s.claimed_level ?? ''}
+                        onChange={(e) => level.mutate({ id: s.id!, level: Number(e.target.value) })}
+                      >
+                        <option value="" disabled>
+                          Set level…
+                        </option>
+                        {SKILL_LEVELS.map((l) => (
+                          <option key={l.value} value={l.value}>
+                            {l.label}
+                          </option>
+                        ))}
+                      </NativeSelect>
                       <Badge variant={s.provenance === 'externally_verified' ? 'success' : 'muted'}>
                         {s.provenance === 'externally_verified' ? 'Externally verified' : 'Self-declared'}
                       </Badge>

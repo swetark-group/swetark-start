@@ -71,7 +71,7 @@ export async function withdrawEntry(id: string): Promise<void> {
 export async function listMySkills(userId: string) {
   const { data, error } = await requireSupabase()
     .from('passport_skills_classified')
-    .select('id, skill_id, note, status, claimed_at, provenance')
+    .select('id, skill_id, note, status, claimed_at, provenance, claimed_level')
     .eq('owner_id', userId)
     .eq('status', 'current')
     .order('claimed_at', { ascending: false })

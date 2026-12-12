@@ -2,11 +2,6 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '17.1'
-  }
   public: {
     Tables: {
       approval_requests: {
@@ -57,21 +52,18 @@ export type Database = {
           {
             foreignKeyName: 'approval_requests_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'approval_requests_requested_by_fkey'
             columns: ['requested_by']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'approval_requests_type_code_fkey'
             columns: ['type_code']
-            isOneToOne: false
             referencedRelation: 'approval_types'
             referencedColumns: ['code']
           },
@@ -101,7 +93,6 @@ export type Database = {
           {
             foreignKeyName: 'approval_types_approver_permission_fkey'
             columns: ['approver_permission']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['code']
           },
@@ -186,8 +177,107 @@ export type Database = {
           {
             foreignKeyName: 'availability_history_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      competency_frameworks: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          job_role_id: string | null
+          name: string
+          status: Database['public']['Enums']['framework_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          job_role_id?: string | null
+          name: string
+          status?: Database['public']['Enums']['framework_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          job_role_id?: string | null
+          name?: string
+          status?: Database['public']['Enums']['framework_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'competency_frameworks_job_role_id_fkey'
+            columns: ['job_role_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      competency_requirements: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          framework_id: string
+          id: string
+          required_level: number
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+          weight: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          framework_id: string
+          id?: string
+          required_level: number
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          framework_id?: string
+          id?: string
+          required_level?: number
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'competency_requirements_framework_id_fkey'
+            columns: ['framework_id']
+            referencedRelation: 'competency_frameworks'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'competency_requirements_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
         ]
@@ -267,21 +357,18 @@ export type Database = {
           {
             foreignKeyName: 'documents_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'documents_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'documents_supersedes_document_id_fkey'
             columns: ['supersedes_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
@@ -344,14 +431,12 @@ export type Database = {
           {
             foreignKeyName: 'employment_preferences_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'employment_preferences_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -399,14 +484,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_aliases_record_id_fkey'
             columns: ['record_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_aliases_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -430,7 +513,6 @@ export type Database = {
           {
             foreignKeyName: 'master_data_counters_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: true
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -496,21 +578,18 @@ export type Database = {
           {
             foreignKeyName: 'master_data_records_merged_into_id_fkey'
             columns: ['merged_into_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_records_parent_id_fkey'
             columns: ['parent_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_records_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -552,14 +631,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_status_history_merged_into_id_fkey'
             columns: ['merged_into_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_status_history_record_id_fkey'
             columns: ['record_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -604,14 +681,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_stewards_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_stewards_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -650,7 +725,6 @@ export type Database = {
           {
             foreignKeyName: 'master_data_transition_rules_required_permission_fkey'
             columns: ['required_permission']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['code']
           },
@@ -738,14 +812,12 @@ export type Database = {
           {
             foreignKeyName: 'membership_roles_membership_id_fkey'
             columns: ['membership_id']
-            isOneToOne: false
             referencedRelation: 'organisation_memberships'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'membership_roles_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
             referencedColumns: ['id']
           },
@@ -787,7 +859,6 @@ export type Database = {
           {
             foreignKeyName: 'notifications_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -850,21 +921,18 @@ export type Database = {
           {
             foreignKeyName: 'organisation_invitations_accepted_user_id_fkey'
             columns: ['accepted_user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_invitations_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_invitations_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
             referencedColumns: ['id']
           },
@@ -912,14 +980,12 @@ export type Database = {
           {
             foreignKeyName: 'organisation_memberships_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_memberships_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -976,7 +1042,6 @@ export type Database = {
           {
             foreignKeyName: 'organisations_parent_organisation_id_fkey'
             columns: ['parent_organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
@@ -1015,14 +1080,12 @@ export type Database = {
           {
             foreignKeyName: 'participant_availability_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'participant_availability_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -1100,28 +1163,24 @@ export type Database = {
           {
             foreignKeyName: 'passport_entries_document_id_fkey'
             columns: ['document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_supersedes_id_fkey'
             columns: ['supersedes_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
@@ -1130,6 +1189,7 @@ export type Database = {
       passport_skills: {
         Row: {
           claimed_at: string
+          claimed_level: number | null
           created_at: string
           created_by: string | null
           id: string
@@ -1145,6 +1205,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           claimed_at?: string
+          claimed_level?: number | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1159,6 +1220,7 @@ export type Database = {
         }
         Update: {
           claimed_at?: string
+          claimed_level?: number | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1175,21 +1237,18 @@ export type Database = {
           {
             foreignKeyName: 'passport_skills_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_skill_id_fkey'
             columns: ['skill_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -1243,42 +1302,36 @@ export type Database = {
           {
             foreignKeyName: 'passport_verifications_entry_id_fkey'
             columns: ['entry_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_evidence_document_id_fkey'
             columns: ['evidence_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills_classified'
             referencedColumns: ['id']
           },
@@ -1385,14 +1438,12 @@ export type Database = {
           {
             foreignKeyName: 'role_permissions_permission_id_fkey'
             columns: ['permission_id']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'role_permissions_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
             referencedColumns: ['id']
           },
@@ -1452,6 +1503,56 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: []
+      }
+      skill_relations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          related_skill_id: string
+          relation: string
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          related_skill_id: string
+          relation: string
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          related_skill_id?: string
+          relation?: string
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'skill_relations_related_skill_id_fkey'
+            columns: ['related_skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'skill_relations_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
       }
       storage_cleanup_log: {
         Row: {
@@ -1556,14 +1657,12 @@ export type Database = {
           {
             foreignKeyName: 'participant_availability_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'participant_availability_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -1589,42 +1688,36 @@ export type Database = {
           {
             foreignKeyName: 'passport_verifications_entry_id_fkey'
             columns: ['entry_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_evidence_document_id_fkey'
             columns: ['evidence_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills_classified'
             referencedColumns: ['id']
           },
@@ -1633,6 +1726,7 @@ export type Database = {
       passport_skills_classified: {
         Row: {
           claimed_at: string | null
+          claimed_level: number | null
           created_at: string | null
           created_by: string | null
           id: string | null
@@ -1649,6 +1743,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           claimed_at?: string | null
+          claimed_level?: number | null
           created_at?: string | null
           created_by?: string | null
           id?: string | null
@@ -1664,6 +1759,7 @@ export type Database = {
         }
         Update: {
           claimed_at?: string | null
+          claimed_level?: number | null
           created_at?: string | null
           created_by?: string | null
           id?: string | null
@@ -1681,21 +1777,18 @@ export type Database = {
           {
             foreignKeyName: 'passport_skills_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_skill_id_fkey'
             columns: ['skill_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -1818,6 +1911,7 @@ export type Database = {
         Args: { p_note: string; p_skill_id: string }
         Returns: {
           claimed_at: string
+          claimed_level: number | null
           created_at: string
           created_by: string | null
           id: string
@@ -1990,6 +2084,19 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      my_competency_gaps: {
+        Args: { p_framework_id: string }
+        Returns: {
+          claimed_level: number
+          gap_status: string
+          provenance: string
+          required_level: number
+          requirement_id: string
+          skill_id: string
+          skill_name: string
+          weight: number
+        }[]
       }
       prepare_orphan_cleanup: {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
@@ -2195,6 +2302,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_skill_level: {
+        Args: { p_level: number; p_skill_row_id: string }
+        Returns: undefined
+      }
       withdraw_passport_entry: {
         Args: { p_entry_id: string }
         Returns: undefined
@@ -2215,6 +2326,7 @@ export type Database = {
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      framework_status: 'draft' | 'active' | 'retired'
       invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
       master_data_status:
         | 'proposed'
@@ -2378,6 +2490,7 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      framework_status: ['draft', 'active', 'retired'],
       invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
       master_data_status: [
         'proposed',
