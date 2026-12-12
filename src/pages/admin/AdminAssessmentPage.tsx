@@ -12,6 +12,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
+import { ExamAttempts } from '@/features/exam/ExamAttempts'
 import { QuestionBank } from '@/features/exam/QuestionBank'
 import { toUserMessage } from '@/lib/utils'
 import {
@@ -217,6 +218,8 @@ export function AdminAssessmentPage() {
       </div>
 
       <QuestionBank assessments={assessments.data ?? []} canManage={manage} />
+
+      <ExamAttempts titles={aTitle} who={who} canVoid={can('assessment.record')} />
 
       <Card className="mt-6">
         <CardHeader>

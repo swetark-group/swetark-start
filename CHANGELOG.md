@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.5.1 — Phase 14: exam attempts admin
+
+- Admin → Assessments now lists online exam attempts (participant, exam, status, marks, submitted time) and lets an assessor void a submitted attempt with a written reason so the participant can retake it. No database change.
+
 ## [0.5.0] — Unreleased — Phase 13: online MCQ exam (proposed design, not deployed)
 
 ### Added
