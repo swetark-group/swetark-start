@@ -213,10 +213,14 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M12',
     name: 'Employer and Employment Management',
     plannedPhase: 9,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary: 'Employers, opportunities, talent search, candidate matching, applications and placements.',
-    delivered: [],
-    decisionSources: ['Handover 01 §6.4–6.6'],
+    delivered: [
+      'Employer opportunities with required skills; applications (applied, shortlisted, offered, placed, rejected, withdrawn)',
+      "Per-employer consent to share a passport summary (withdrawable, history kept); consented, available candidates matched on the employer's own required skills only",
+      'Not yet: built under proposed design PD-12 (not an approved numbered decision); employer verification of passport claims, saved searches, interview scheduling and job-board syndication are not built',
+    ],
+    decisionSources: ['Handover 01 §6.4–6.6', 'Proposed design PD-12'],
   },
   {
     code: 'M13',

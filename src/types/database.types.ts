@@ -4,6 +4,62 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      applications: {
+        Row: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status?: Database['public']['Enums']['application_status']
+        }
+        Update: {
+          applied_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          opportunity_id?: string
+          organisation_id?: string
+          participant_id?: string
+          status?: Database['public']['Enums']['application_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'applications_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'applications_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'applications_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       approval_requests: {
         Row: {
           created_at: string
@@ -1462,6 +1518,121 @@ export type Database = {
           },
         ]
       }
+      opportunities: {
+        Row: {
+          closes_on: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          employment_type: string
+          id: string
+          job_role_id: string | null
+          location: string | null
+          organisation_id: string
+          status: Database['public']['Enums']['opportunity_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+          working_mode: string
+        }
+        ComputedFields: never
+        Insert: {
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          employment_type?: string
+          id?: string
+          job_role_id?: string | null
+          location?: string | null
+          organisation_id: string
+          status?: Database['public']['Enums']['opportunity_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          working_mode?: string
+        }
+        Update: {
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          employment_type?: string
+          id?: string
+          job_role_id?: string | null
+          location?: string | null
+          organisation_id?: string
+          status?: Database['public']['Enums']['opportunity_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          working_mode?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunities_job_role_id_fkey'
+            columns: ['job_role_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      opportunity_skills: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          opportunity_id: string
+          required_level: number
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id: string
+          required_level: number
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id?: string
+          required_level?: number
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunity_skills_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunity_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       organisation_invitations: {
         Row: {
           accepted_at: string | null
@@ -2469,6 +2640,50 @@ export type Database = {
         }
         Relationships: []
       }
+      talent_consents: {
+        Row: {
+          employer_org_id: string
+          granted_at: string
+          id: string
+          participant_id: string
+          source: string
+          status: string
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          employer_org_id: string
+          granted_at?: string
+          id?: string
+          participant_id: string
+          source?: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          employer_org_id?: string
+          granted_at?: string
+          id?: string
+          participant_id?: string
+          source?: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'talent_consents_employer_org_id_fkey'
+            columns: ['employer_org_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'talent_consents_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       participant_availability_status: {
@@ -2783,6 +2998,26 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      apply_to_opportunity: {
+        Args: { p_opportunity_id: string }
+        Returns: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'applications'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       cancel_approval: {
         Args: { p_request_id: string }
         Returns: {
@@ -2805,6 +3040,15 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      candidate_match_detail: {
+        Args: { p_opportunity_id: string; p_participant_id: string }
+        Returns: {
+          candidate_level: number
+          provenance: string
+          required_level: number
+          skill_name: string
+        }[]
       }
       certificate_blockers: {
         Args: { p_enrolment_id: string }
@@ -2848,6 +3092,30 @@ export type Database = {
         SetofOptions: {
           from: '*'
           to: 'participant_availability'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      decide_application: {
+        Args: {
+          p_application_id: string
+          p_note: string
+          p_status: Database['public']['Enums']['application_status']
+        }
+        Returns: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'applications'
           isOneToOne: true
           isSetofReturn: false
         }
@@ -2937,6 +3205,10 @@ export type Database = {
         }[]
       }
       get_my_access_context: { Args: Record<PropertyKey, never>; Returns: Json }
+      grant_talent_consent: {
+        Args: { p_employer_org: string }
+        Returns: undefined
+      }
       invite_person: {
         Args: {
           p_email: string
@@ -2991,6 +3263,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      list_employers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          name: string
+        }[]
       }
       list_orphan_uploads: {
         Args: { p_min_age_hours?: number }
@@ -3434,6 +3713,19 @@ export type Database = {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
       }
+      talent_candidates: {
+        Args: { p_opportunity_id: string }
+        Returns: {
+          availability: string
+          availability_stale: boolean
+          full_name: string
+          match_percent: number
+          participant_id: string
+          skills_met: number
+          skills_required: number
+          skills_verified: number
+        }[]
+      }
       verify_certificate: {
         Args: { p_number: string }
         Returns: {
@@ -3445,6 +3737,10 @@ export type Database = {
           valid_until: string
         }[]
       }
+      withdraw_application: {
+        Args: { p_application_id: string }
+        Returns: undefined
+      }
       withdraw_enrolment: {
         Args: { p_enrolment_id: string }
         Returns: undefined
@@ -3454,9 +3750,14 @@ export type Database = {
         Returns: undefined
       }
       withdraw_skill: { Args: { p_skill_row_id: string }; Returns: undefined }
+      withdraw_talent_consent: {
+        Args: { p_employer_org: string }
+        Returns: undefined
+      }
     }
     Enums: {
       account_status: 'pending' | 'active' | 'suspended' | 'deactivated'
+      application_status: 'applied' | 'shortlisted' | 'offered' | 'placed' | 'rejected' | 'withdrawn'
       approval_status: 'pending' | 'approved' | 'rejected' | 'cancelled'
       assessment_outcome: 'pass' | 'fail'
       assessment_status: 'draft' | 'published' | 'retired'
@@ -3490,6 +3791,7 @@ export type Database = {
       master_data_steward_role: 'owner' | 'administrator' | 'reviewer' | 'approver'
       membership_status: 'pending' | 'active' | 'suspended' | 'ended'
       milestone_kind: 'course' | 'assessment' | 'manual'
+      opportunity_status: 'draft' | 'open' | 'closed'
       organisation_type: 'group' | 'company' | 'academy' | 'institution' | 'employer' | 'partner' | 'other'
       partnership_status: 'proposed' | 'active' | 'ended'
       partnership_type: 'university' | 'professional_body' | 'corporate' | 'knowledge_alliance'
@@ -3624,6 +3926,7 @@ export const Constants = {
   public: {
     Enums: {
       account_status: ['pending', 'active', 'suspended', 'deactivated'],
+      application_status: ['applied', 'shortlisted', 'offered', 'placed', 'rejected', 'withdrawn'],
       approval_status: ['pending', 'approved', 'rejected', 'cancelled'],
       assessment_outcome: ['pass', 'fail'],
       assessment_status: ['draft', 'published', 'retired'],
@@ -3666,6 +3969,7 @@ export const Constants = {
       master_data_steward_role: ['owner', 'administrator', 'reviewer', 'approver'],
       membership_status: ['pending', 'active', 'suspended', 'ended'],
       milestone_kind: ['course', 'assessment', 'manual'],
+      opportunity_status: ['draft', 'open', 'closed'],
       organisation_type: ['group', 'company', 'academy', 'institution', 'employer', 'partner', 'other'],
       partnership_status: ['proposed', 'active', 'ended'],
       partnership_type: ['university', 'professional_body', 'corporate', 'knowledge_alliance'],

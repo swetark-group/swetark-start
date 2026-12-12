@@ -174,7 +174,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'documents.self.manage',
       },
     ],
-    plannedModules: ['M03', 'M12'],
+    plannedModules: ['M03'],
     // Opportunities / employment preferences (Handover 01 §6.4–6.6) arrive with M12.
   },
   {
@@ -250,10 +250,17 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Employer',
     description: 'Opportunities, talent search and placements.',
     permission: 'employer.workspace.access',
-    homePath: generic('employer'),
+    homePath: '/employer',
     icon: Briefcase,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      {
+        label: 'Opportunities',
+        to: '/employer/opportunities',
+        icon: Briefcase,
+        permission: 'opportunities.manage',
+      },
+    ],
     plannedModules: ['M12'],
   },
   {

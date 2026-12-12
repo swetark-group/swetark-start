@@ -240,6 +240,27 @@ export const routes: RouteObject[] = [
                 ],
               },
               {
+                path: 'employer',
+                element: <RequireWorkspace workspace="employer" />,
+                handle: crumb('Employer'),
+                children: [
+                  { index: true, element: <Navigate to="/employer/opportunities" replace /> },
+                  {
+                    element: <RequirePermission permission="opportunities.manage" />,
+                    children: [
+                      {
+                        path: 'opportunities',
+                        lazy: page(
+                          () => import('@/pages/employer/EmployerOpportunitiesPage'),
+                          'EmployerOpportunitiesPage',
+                        ),
+                        handle: crumb('Opportunities'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
                 path: 'participant',
                 element: <RequireWorkspace workspace="participant" />,
                 handle: crumb('Participant'),
@@ -271,6 +292,19 @@ export const routes: RouteObject[] = [
                           'CertificationPage',
                         ),
                         handle: crumb('Certification'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="employment.apply" />,
+                    children: [
+                      {
+                        path: 'opportunities',
+                        lazy: page(
+                          () => import('@/pages/participant/OpportunitiesPage'),
+                          'OpportunitiesPage',
+                        ),
+                        handle: crumb('Opportunities'),
                       },
                     ],
                   },

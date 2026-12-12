@@ -15,9 +15,11 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - Migration 0015 (PD-06 / PD-07): faculty applications and decisions, faculty skills, course allocations, visiting faculty, partnerships and programme links; screens Faculty, Faculty admin and Partnerships; 32 database assertions (`14`; 396 in total).
 - Migration 0016 (PD-08 / PD-09): assessments and results (superseding corrections), certificates with eligibility checks, revocation, number verification, certified-skill snapshot; passport provenance `swetark_certified`; `my_competency_status()` (decision 6.3); 33 assertions (`15`; 429 in total).
 - Migration 0017 (PD-10): programme milestones (derived or manual), milestone achievements, `my_progress()` / `programme_progress()` counts; screen Progress; 20 assertions (`16`; 449 in total).
+- Migration 0018 (PD-12): employer opportunities and required skills, applications, per-employer consent (withdrawable, history kept), `talent_candidates()` / `candidate_match_detail()` limited to the employer's own required skills; Employer workspace; 36 assertions (`17`; 485 in total).
 
 ### Not done / limitations
-- Migrations 0013–0017 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Employer-level verification of passport claims (6.3) is NOT built: it needs a Project Authority rule on how an employer in another organisation may verify a person's claim.
+- Migrations 0013–0018 are not yet applied to `stdp-dev`; screens not exercised in a browser.
 - Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
 
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
