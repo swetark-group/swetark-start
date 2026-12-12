@@ -18,11 +18,18 @@ import {
   listChapters,
   retireBankQuestion,
   retireChapter,
-  setDrawCount,
+  setFinalExamSettings,
 } from '@/services/exam'
 
 type P = { id: string; name: string }
-type A = { id: string; title: string; programme_id: string; draw_count: number | null }
+type A = {
+  id: string
+  title: string
+  programme_id: string
+  draw_count: number | null
+  pass_mark: number
+  duration_minutes: number | null
+}
 
 /** Chapter question banks and drawn final exams (proposed design PD-08.4). */
 export function ChapterBank({
@@ -40,7 +47,7 @@ export function ChapterBank({
   const [chapter, setChapter] = useState('')
   const [text, setText] = useState('')
   const [showKey, setShowKey] = useState(false)
-  const [draw, setDraw] = useState<Record<string, string>>({})
+  const [fin, setFin] = useState<{ n: string; mins: string; pass: string } | null>(null)
   const chapters = useQuery({ queryKey: ['exam', 'chapters'], queryFn: listChapters })
   const counts = useQuery({ queryKey: ['exam', 'bank-counts'], queryFn: countBankQuestions })
   const key = useQuery({
@@ -71,14 +78,23 @@ export function ChapterBank({
     },
     onError: fail,
   })
-  const saveDraw = useMutation({
-    mutationFn: (v: { id: string; n: number | null }) => setDrawCount(v.id, v.n),
+  const saveFinal = useMutation({
+    mutationFn: (v: { n: number; mins: number | null; pass: number }) =>
+      setFinalExamSettings({
+        programmeId: programme,
+        drawCount: v.n,
+        durationMinutes: v.mins,
+        passPercent: v.pass,
+      }),
     onSuccess: () => {
-      toast.success('Saved')
+      toast.success('Final exam settings saved')
+      setFin(null)
       void qc.invalidateQueries({ queryKey: ['assessment'] })
+      void qc.invalidateQueries({ queryKey: ['learning'] })
     },
     onError: fail,
   })
+  const finalExam = assessments.find((a) => a.programme_id === programme && a.draw_count !== null)
 
   const grouped = new Map<string, NonNullable<typeof key.data>>()
   for (const r of key.data ?? []) grouped.set(r.question_id, [...(grouped.get(r.question_id) ?? []), r])
@@ -241,40 +257,98 @@ export function ChapterBank({
           </>
         )}
         {canManage && programme && (
-          <div className="grid gap-2 border-t pt-4">
-            <h3 className="text-sm font-medium">Draw size for this programme's exams</h3>
-            {assessments
-              .filter((a) => a.programme_id === programme)
-              .map((a) => (
-                <div key={a.id} className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="min-w-48">{a.title}</span>
-                  <Input
-                    aria-label={`Draw size for ${a.title}`}
-                    className="w-24"
-                    type="number"
-                    min={1}
-                    max={500}
-                    placeholder="fixed"
-                    value={draw[a.id] ?? (a.draw_count ? String(a.draw_count) : '')}
-                    onChange={(e) => setDraw({ ...draw, [a.id]: e.target.value })}
-                  />
+          <div className="grid gap-3 border-t pt-4">
+            <h3 className="text-sm font-medium">Final exam (created automatically)</h3>
+            {!finalExam ? (
+              <p className="text-sm text-muted-foreground">
+                The final exam appears by itself as soon as you upload the first questions to a chapter of
+                this programme.
+              </p>
+            ) : (
+              <>
+                <p className="text-sm">
+                  {finalExam.title}: {finalExam.draw_count} random questions per attempt, pass mark{' '}
+                  {finalExam.pass_mark}%,{' '}
+                  {finalExam.duration_minutes ? `${finalExam.duration_minutes} minutes` : 'no time limit'}.{' '}
+                  {totalInBank >= (finalExam.draw_count ?? 0) ? (
+                    <span className="text-green-700">
+                      The bank is large enough, so participants can take it.
+                    </span>
+                  ) : (
+                    <span className="text-destructive">
+                      Participants cannot see it yet: the bank has {totalInBank} of the {finalExam.draw_count}{' '}
+                      questions needed.
+                    </span>
+                  )}
+                </p>
+                <div className="flex flex-wrap items-end gap-3">
+                  <FormField label="Questions per exam">
+                    <Input
+                      className="w-28"
+                      type="number"
+                      min={1}
+                      max={500}
+                      value={fin?.n ?? String(finalExam.draw_count ?? 100)}
+                      onChange={(e) =>
+                        setFin({
+                          n: e.target.value,
+                          mins: fin?.mins ?? String(finalExam.duration_minutes ?? ''),
+                          pass: fin?.pass ?? String(finalExam.pass_mark),
+                        })
+                      }
+                    />
+                  </FormField>
+                  <FormField label="Time limit (minutes, empty = none)">
+                    <Input
+                      className="w-28"
+                      type="number"
+                      min={1}
+                      max={600}
+                      value={fin?.mins ?? String(finalExam.duration_minutes ?? '')}
+                      onChange={(e) =>
+                        setFin({
+                          n: fin?.n ?? String(finalExam.draw_count ?? 100),
+                          mins: e.target.value,
+                          pass: fin?.pass ?? String(finalExam.pass_mark),
+                        })
+                      }
+                    />
+                  </FormField>
+                  <FormField label="Pass mark (%)">
+                    <Input
+                      className="w-28"
+                      type="number"
+                      min={0}
+                      max={100}
+                      value={fin?.pass ?? String(finalExam.pass_mark)}
+                      onChange={(e) =>
+                        setFin({
+                          n: fin?.n ?? String(finalExam.draw_count ?? 100),
+                          mins: fin?.mins ?? String(finalExam.duration_minutes ?? ''),
+                          pass: e.target.value,
+                        })
+                      }
+                    />
+                  </FormField>
                   <Button
-                    size="sm"
-                    variant="outline"
+                    disabled={!fin || saveFinal.isPending}
                     onClick={() =>
-                      saveDraw.mutate({ id: a.id, n: (draw[a.id] ?? '') === '' ? null : Number(draw[a.id]) })
+                      fin &&
+                      saveFinal.mutate({
+                        n: Number(fin.n),
+                        mins: fin.mins === '' ? null : Number(fin.mins),
+                        pass: Number(fin.pass),
+                      })
                     }
                   >
                     Save
                   </Button>
-                  <span className="text-xs text-muted-foreground">
-                    {a.draw_count ? `Drawn: ${a.draw_count} questions each` : 'Fixed paper'}
-                  </span>
                 </div>
-              ))}
+              </>
+            )}
             <p className="text-xs text-muted-foreground">
-              Leave empty for a fixed paper. A draw size needs at least that many questions across the
-              chapters.
+              A repeat attempt gets a new paper: questions the participant has already seen are left out as
+              far as the bank allows, and the order is reshuffled.
             </p>
           </div>
         )}

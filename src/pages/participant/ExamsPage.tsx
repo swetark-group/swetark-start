@@ -40,7 +40,7 @@ export function ExamsPage() {
     <>
       <PageHeader
         title="My exams"
-        description="Online multiple-choice exams for programmes you are enrolled in (open book). Your answers are saved as you go and the result is calculated automatically when you submit. Proposed designs PD-08.2 and PD-08.4."
+        description="Online multiple-choice exams for programmes you are enrolled in (open book). The final exam is built for you from the question bank, and a new attempt gives a new set of questions. Your answers are saved as you go and the result is calculated automatically when you submit. Proposed designs PD-08.2 and PD-08.4."
       />
       {exams.isPending ? (
         <Skeleton className="h-32" />

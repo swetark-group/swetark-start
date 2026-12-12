@@ -214,7 +214,10 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     homePath: '/management',
     icon: BarChart3,
     implemented: true,
-    nav: [{ label: 'Overview', to: '/management/overview', icon: BarChart3, permission: 'management.read' }],
+    nav: [
+      { label: 'Overview', to: '/management/overview', icon: BarChart3, permission: 'management.read' },
+      { label: 'Geography', to: '/management/geography', icon: BarChart3, permission: 'management.read' },
+    ],
     plannedModules: [],
   },
   {
@@ -288,6 +291,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         to: '/employer/opportunities',
         icon: Briefcase,
         permission: 'opportunities.manage',
+      },
+      {
+        label: 'Confirm claims',
+        to: '/employer/verifications',
+        icon: Briefcase,
+        permission: 'passport.verify.employer',
       },
     ],
     plannedModules: ['M12'],

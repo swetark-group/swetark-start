@@ -228,3 +228,58 @@ export async function getMyIdentity(userId: string) {
   if (error) throw error
   return data
 }
+
+/** Employer confirmation of passport entries (proposed design PD-03.8). */
+export async function requestEmployerVerification(entryId: string, employerOrgId: string) {
+  const { error } = await requireSupabase().rpc('request_employer_verification', {
+    p_entry_id: entryId,
+    p_employer_org: employerOrgId,
+  })
+  if (error) throw error
+}
+export async function withdrawEmployerVerification(requestId: string) {
+  const { error } = await requireSupabase().rpc('withdraw_employer_verification', {
+    p_request_id: requestId,
+  })
+  if (error) throw error
+}
+export async function listMyEmployerRequests() {
+  const { data, error } = await requireSupabase()
+    .from('employer_verification_requests')
+    .select('id, entry_id, employer_org_id, status, requested_at, decided_at, decision_note')
+    .order('requested_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+export async function employerInbox() {
+  const { data, error } = await requireSupabase().rpc('employer_verification_inbox')
+  if (error) throw error
+  return data ?? []
+}
+export async function decideEmployerVerification(requestId: string, confirm: boolean, note: string | null) {
+  const { error } = await requireSupabase().rpc('decide_employer_verification', {
+    p_request_id: requestId,
+    p_confirm: confirm,
+    p_note: note as string,
+  })
+  if (error) throw error
+}
+
+/** Country and region on the person's own profile, and the geography report (PD-03.9). */
+export async function myLocation() {
+  const { data, error } = await requireSupabase().rpc('my_location')
+  if (error) throw error
+  return data?.[0] ?? { country_code: null, region: null }
+}
+export async function setMyLocation(country: string | null, region: string | null) {
+  const { error } = await requireSupabase().rpc('set_my_location', {
+    p_country: country as string,
+    p_region: region as string,
+  })
+  if (error) throw error
+}
+export async function geographyReport() {
+  const { data, error } = await requireSupabase().rpc('geography_report')
+  if (error) throw error
+  return data ?? []
+}

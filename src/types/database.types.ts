@@ -1021,6 +1021,62 @@ export type Database = {
           },
         ]
       }
+      employer_verification_requests: {
+        Row: {
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          employer_org_id: string
+          entry_id: string
+          id: string
+          owner_id: string
+          requested_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          employer_org_id: string
+          entry_id: string
+          id?: string
+          owner_id: string
+          requested_at?: string
+          status?: string
+        }
+        Update: {
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          employer_org_id?: string
+          entry_id?: string
+          id?: string
+          owner_id?: string
+          requested_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'employer_verification_requests_employer_org_id_fkey'
+            columns: ['employer_org_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'employer_verification_requests_entry_id_fkey'
+            columns: ['entry_id']
+            referencedRelation: 'passport_entries'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'employer_verification_requests_owner_id_fkey'
+            columns: ['owner_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       employment_preferences: {
         Row: {
           compensation_currency: string | null
@@ -3184,11 +3240,13 @@ export type Database = {
         Row: {
           account_status: Database['public']['Enums']['account_status']
           avatar_path: string | null
+          country_code: string | null
           created_at: string
           email: string | null
           full_name: string
           id: string
           phone: string | null
+          region: string | null
           status_reason: string | null
           stdp_id: string
           updated_at: string
@@ -3198,11 +3256,13 @@ export type Database = {
         Insert: {
           account_status?: Database['public']['Enums']['account_status']
           avatar_path?: string | null
+          country_code?: string | null
           created_at?: string
           email?: string | null
           full_name: string
           id: string
           phone?: string | null
+          region?: string | null
           status_reason?: string | null
           stdp_id?: string
           updated_at?: string
@@ -3211,11 +3271,13 @@ export type Database = {
         Update: {
           account_status?: Database['public']['Enums']['account_status']
           avatar_path?: string | null
+          country_code?: string | null
           created_at?: string
           email?: string | null
           full_name?: string
           id?: string
           phone?: string | null
+          region?: string | null
           status_reason?: string | null
           stdp_id?: string
           updated_at?: string
@@ -4096,11 +4158,13 @@ export type Database = {
         Returns: {
           account_status: Database['public']['Enums']['account_status']
           avatar_path: string | null
+          country_code: string | null
           created_at: string
           email: string | null
           full_name: string
           id: string
           phone: string | null
+          region: string | null
           status_reason: string | null
           stdp_id: string
           updated_at: string
@@ -4392,6 +4456,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      decide_employer_verification: {
+        Args: { p_confirm: boolean; p_note: string; p_request_id: string }
+        Returns: undefined
+      }
       decide_enrolment: {
         Args: { p_approve: boolean; p_enrolment_id: string; p_reason: string }
         Returns: {
@@ -4455,6 +4523,24 @@ export type Database = {
           total: number
         }[]
       }
+      employer_verification_inbox: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          decided_at: string
+          decision_note: string
+          employer_name: string
+          employer_org_id: string
+          end_date: string
+          issuer_name: string
+          kind: string
+          person_name: string
+          request_id: string
+          requested_at: string
+          start_date: string
+          status: string
+          title: string
+        }[]
+      }
       end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
       exam_answer_key: {
         Args: { p_assessment_id: string }
@@ -4504,6 +4590,17 @@ export type Database = {
           name: string
           record_id: string
           status: Database['public']['Enums']['master_data_status']
+        }[]
+      }
+      geography_report: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          certificates: number
+          country_code: string
+          hidden: boolean
+          participants: number
+          region: string
+          skills: number
         }[]
       }
       get_my_access_context: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -4782,6 +4879,13 @@ export type Database = {
           total_marks: number
         }[]
       }
+      my_location: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          country_code: string
+          region: string
+        }[]
+      }
       my_mock_tests: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5050,6 +5154,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      request_employer_verification: {
+        Args: { p_employer_org: string; p_entry_id: string }
+        Returns: string
       }
       request_enrolment: {
         Args: { p_programme_id: string }
@@ -5325,6 +5433,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_final_exam_settings: {
+        Args: {
+          p_draw_count: number
+          p_duration_minutes: number
+          p_pass_percent: number
+          p_programme_id: string
+        }
+        Returns: undefined
+      }
       set_my_availability: {
         Args: {
           p_note: string
@@ -5348,6 +5465,10 @@ export type Database = {
         }
       }
       set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
+      set_my_location: {
+        Args: { p_country: string; p_region: string }
+        Returns: undefined
+      }
       set_progress_policy: {
         Args: {
           p_assessments: number
@@ -5462,6 +5583,10 @@ export type Database = {
       }
       withdraw_application: {
         Args: { p_application_id: string }
+        Returns: undefined
+      }
+      withdraw_employer_verification: {
+        Args: { p_request_id: string }
         Returns: undefined
       }
       withdraw_enrolment: {

@@ -16,6 +16,8 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
 import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
+import { EmployerConfirmation } from '@/features/passport/EmployerConfirmation'
+import { LocationCard } from '@/features/passport/LocationCard'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
 import { SKILL_LEVELS } from '@/features/competency/levels'
@@ -267,6 +269,10 @@ export function PassportPage() {
             )}
           </CardContent>
         </Card>
+
+        <EmployerConfirmation entries={current} />
+
+        <LocationCard />
 
         <PreferencesCard userId={userId} />
 

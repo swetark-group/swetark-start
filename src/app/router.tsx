@@ -279,6 +279,11 @@ export const routes: RouteObject[] = [
                         ),
                         handle: crumb('Overview'),
                       },
+                      {
+                        path: 'geography',
+                        lazy: page(() => import('@/pages/management/GeographyPage'), 'GeographyPage'),
+                        handle: crumb('Geography'),
+                      },
                     ],
                   },
                 ],
@@ -346,6 +351,19 @@ export const routes: RouteObject[] = [
                           'EmployerOpportunitiesPage',
                         ),
                         handle: crumb('Opportunities'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="passport.verify.employer" />,
+                    children: [
+                      {
+                        path: 'verifications',
+                        lazy: page(
+                          () => import('@/pages/employer/EmployerVerificationsPage'),
+                          'EmployerVerificationsPage',
+                        ),
+                        handle: crumb('Confirm claims'),
                       },
                     ],
                   },
