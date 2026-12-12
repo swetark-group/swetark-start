@@ -171,4 +171,46 @@ exception when insufficient_privilege then
 end;
 $$;
 
+
+-- Master-data lookups that bypass RLS (tests must target rows the caller cannot see).
+create or replace function tests.md_id(p_name text)
+returns uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select id from public.master_data_records where name = p_name order by created_at desc limit 1;
+$$;
+
+create or replace function tests.md_status(p_name text)
+returns public.master_data_status
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select status from public.master_data_records where name = p_name order by created_at desc limit 1;
+$$;
+
+create or replace function tests.md_identifier(p_name text)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select identifier from public.master_data_records where name = p_name order by created_at desc limit 1;
+$$;
+
+create or replace function tests.md_type_id(p_code text)
+returns uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select id from public.master_data_types where code = p_code;
+$$;
+
 grant execute on all functions in schema tests to anon, authenticated;

@@ -81,6 +81,26 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="masterdata.read" />,
+                    children: [
+                      {
+                        path: 'master-data',
+                        lazy: page(() => import('@/pages/admin/AdminMasterDataPage'), 'AdminMasterDataPage'),
+                        handle: crumb('Master data'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.settings.manage" />,
+                    children: [
+                      {
+                        path: 'settings',
+                        lazy: page(() => import('@/pages/admin/AdminSettingsPage'), 'AdminSettingsPage'),
+                        handle: crumb('Configuration'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="admin.organisations.read" />,
                     children: [
                       {

@@ -220,9 +220,11 @@ export const MODULES: readonly StdpModule[] = [
       'Central configuration, master data governance, permanent identifiers, audit, access control and backups.',
     delivered: [
       'RLS on every table',
-      'Append-only audit trail',
-      'Central system settings table',
+      'Append-only audit trail (with change reasons)',
       'Private storage buckets with policies',
+      'Configuration screen: typed, validated settings changed with a recorded reason and history (10.83–10.84)',
+      'Master-data framework for the nine types named in 10.85: lifecycle, stewards, aliases, duplicate detection, controlled merge, identifier mapping (10.85–10.88)',
+      'Not yet: approval workflow engine, notifications, master-data bulk import, decision 10.89 (wording not available)',
     ],
     decisionSources: ['Handover 02 §10.83–10.88'],
   },

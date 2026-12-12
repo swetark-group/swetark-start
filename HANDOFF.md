@@ -1,7 +1,7 @@
 # STDP Development Handover
 
-**Updated:** 11 December 2026 — Phase 01 + GitHub and Supabase connection
-**Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Branch:** `feature/phase-01-foundation` · **Supabase:** `stdp-dev`
+**Updated:** 12 December 2026 — Phase 02 milestone 1 (master data + configuration)
+**Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
 ---
@@ -11,6 +11,15 @@
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
 ## 2. Current state (honest summary)
+
+**Phase 02, milestone 1 (12 Dec 2026) — developed, tested locally, NOT yet pushed unless the git log shows otherwise:**
+- *Master data (decisions 10.85–10.88):* nine types named in 10.85, records with permanent identifiers (`SKL-000001` …), the 10.87 lifecycle, stewards (10.86), aliases, duplicate detection, controlled merge, identifier resolution, append-only status history. Screen: Administration → Master data.
+- *Configuration (10.83–10.84):* typed, validated settings changed only through `admin_set_setting()` with a mandatory reason; history from the audit trail. Screen: Administration → Configuration.
+- *Database:* migrations 0007–0009 applied to `stdp-dev` (history versions `20261212000100/0200/0300`); all foreign keys now indexed; Supabase advisors re-checked (no unindexed-FK warnings; remaining: intended SECURITY DEFINER RPCs, leaked-password protection).
+- *Tests:* 181 database assertions pass on PostgreSQL 16 + shim (new files `07`, `08`); 71 unit tests; 28 smoke e2e tests; lint, typecheck, build, secret scan pass. **The new database tests were NOT run on the live `stdp-dev`** (no test helper schema was installed there); the GitHub `supabase-integration` job runs them against a real Supabase stack. The two new browser journeys have only been written, not executed.
+- *Not built yet in Phase 02:* approval-workflow engine, notifications, invitations / adding existing people to organisations, administrator MFA enrolment, orphan-upload clean-up job, master-data bulk import, R-03 (organisations as governed masters). Decision 10.89 has no approved wording and is not implemented.
+
+**Phase 01 summary (unchanged):**
 
 - **Phase 01 foundation is developed and tested.** Lint, typecheck, unit/integration (57), database security (93 assertions — locally **and on live Supabase**) and e2e smoke (24) suites pass.
 - **GitHub: connected.** Private repository `swetark-group/swetark-talent-development-programme`; branches `main`, `develop`, `feature/phase-01-foundation` pushed and verified on the remote. See §13 for the pull request.
@@ -74,7 +83,7 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 ## 7. Pending development
 
 - Connect platforms and deploy (see §12 Next steps).
-- Phase 02 — Administration, master data (10.85–10.89), configuration UI (10.83–10.84), approval workflows, notifications, adding people to organisations/invitations, administrator MFA enrolment, orphan-upload clean-up job.
+- Phase 02 remaining — approval-workflow engine, notifications, adding people to organisations/invitations, administrator MFA enrolment, orphan-upload clean-up job, master-data bulk import, R-03, wording for decision 10.89. (Master data 10.85–10.88 and configuration 10.83–10.84: milestone 1 done — see §2.)
 
 ## 8. What failed and why
 
@@ -112,7 +121,7 @@ Node ≥ 22.12 · React 19.3 · React Router 8.5 · Vite 8.4 · TypeScript 7.0 �
 
 ## 11. Database changes
 
-Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; identity & access (organisations, profiles, roles, permissions, role_permissions, organisation_memberships, membership_roles, system_settings); access control & RLS; audit; reference data & registration; documents & storage. Seeded reference data: 30 permissions, 24 roles, organisations `SWETARK-GROUP` (root) and `STDP-PARTICIPANTS`, four system settings, three private buckets. Synthetic seed adds `DEMO-UNIVERSITY` and seven `@stdp.test` accounts (development only — local and `stdp-dev`). **Applied to Supabase `stdp-dev` on 11 Dec 2026** (history versions `20261211000100`–`0600`), seed loaded. Not applied to any production project (none exists).
+Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md` [0.2.0]; `20261212000100` master data + configuration, `…0200` foreign-key indexes, `…0300` policy tuning). The first six (`supabase/migrations/20261211000100` … `0600`): foundation; identity & access (organisations, profiles, roles, permissions, role_permissions, organisation_memberships, membership_roles, system_settings); access control & RLS; audit; reference data & registration; documents & storage. Seeded reference data: 30 permissions, 24 roles, organisations `SWETARK-GROUP` (root) and `STDP-PARTICIPANTS`, four system settings, three private buckets. Synthetic seed adds `DEMO-UNIVERSITY` and seven `@stdp.test` accounts (development only — local and `stdp-dev`). **Applied to Supabase `stdp-dev` on 11 Dec 2026** (history versions `20261211000100`–`0600`), seed loaded. Not applied to any production project (none exists).
 
 ## 12. Testing results (executed)
 
@@ -120,8 +129,9 @@ Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; id
 | --- | --- |
 | `npm run test:db` (local) | 93/93 assertions passed (PostgreSQL 16.15 + shim; migrations from an empty database) |
 | Security suite on **live Supabase `stdp-dev`** (PostgreSQL 17.12, real auth/storage schemas) | **93/93 passed** — 01: 11, 02: 10, 03: 26, 04: 17, 05: 18, 06: 11 (each file rolled back; no test data left) |
-| `npm test` | 57/57 passed |
-| `npm run test:e2e` (smoke) | 24/24 passed (desktop + mobile) |
+| `npm run test:db` after Phase 02 milestone 1 | **181/181** assertions passed (PostgreSQL 16.15 + shim) — new: `07_master_data` 76, `08_configuration` 12 |
+| `npm test` | 71/71 passed (was 57) |
+| `npm run test:e2e` (smoke) | 28/28 passed (desktop + mobile, installed Chrome) |
 | lint / typecheck / build / format / secret scan | Passed |
 | GitHub Actions CI on PR #1 (commit `02673b1`) | **4/4 jobs passed**, incl. real Supabase stack: 93/93 DB assertions, types match, 4/4 authenticated journeys |
 | E-mail delivery, browser Storage uploads, browser use of cloud `stdp-dev` | **Not executed** — run locally (§14) |
@@ -141,6 +151,6 @@ Six migrations (`supabase/migrations/20261211000100` … `0600`): foundation; id
 4. Register your own account, verify the e-mail, then make yourself super administrator once in the SQL editor: `select private.bootstrap_super_admin('<your e-mail>');` — note: the synthetic `superadmin@stdp.test` already holds that role on `stdp-dev`, so the function will refuse until that account's role is revoked; alternatively grant yourself roles while signed in as the synthetic super administrator.
 5. Review and merge the PR into `develop` once CI is green; protect `main`/`develop` (Settings → Branches) and enable secret scanning + push protection.
 6. Supply exact wording for the approved decision ranges and resolve R-01 … R-08.
-7. Start Phase 02 (Administration, Master Data and System Configuration — decisions 10.83–10.89). Hosting/Vercel remains deferred until the Project Authority decides to deploy.
+7. Phase 02 milestone 1 is done (see §2). Next: push the branch and check CI (incl. the real-Supabase job and the two new journeys), then continue Phase 02 with the approval-workflow engine, notifications and invitations. Hosting/Vercel remains deferred until the Project Authority decides to deploy.
 
-**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm `stdp-dev` dashboard settings and the local run (§14 steps 1–4), then begin Phase 02 against decisions 10.83–10.89. Do not deploy."
+**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm CI is green for the Phase 02 branch, then continue Phase 02 (approval workflows, notifications, invitations) against decisions 10.83–10.89. Do not deploy."

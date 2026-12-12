@@ -14,6 +14,7 @@ export type Database = {
           action: string
           actor_id: string | null
           actor_role: string
+          change_reason: string | null
           changed_fields: string[] | null
           id: number
           new_data: Json | null
@@ -28,6 +29,7 @@ export type Database = {
           action: string
           actor_id?: string | null
           actor_role?: string
+          change_reason?: string | null
           changed_fields?: string[] | null
           id?: never
           new_data?: Json | null
@@ -41,6 +43,7 @@ export type Database = {
           action?: string
           actor_id?: string | null
           actor_role?: string
+          change_reason?: string | null
           changed_fields?: string[] | null
           id?: never
           new_data?: Json | null
@@ -146,6 +149,342 @@ export type Database = {
             referencedColumns: ['id']
           },
         ]
+      }
+      master_data_aliases: {
+        Row: {
+          alias: string
+          alias_key: string
+          created_at: string
+          created_by: string | null
+          id: string
+          record_id: string
+          status: Database['public']['Enums']['record_status']
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alias: string
+          alias_key: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          record_id: string
+          status?: Database['public']['Enums']['record_status']
+          type_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          alias?: string
+          alias_key?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          record_id?: string
+          status?: Database['public']['Enums']['record_status']
+          type_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_aliases_record_id_fkey'
+            columns: ['record_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'master_data_aliases_type_id_fkey'
+            columns: ['type_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_types'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      master_data_counters: {
+        Row: {
+          last_value: number
+          type_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          last_value?: number
+          type_id: string
+        }
+        Update: {
+          last_value?: number
+          type_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_counters_type_id_fkey'
+            columns: ['type_id']
+            isOneToOne: true
+            referencedRelation: 'master_data_types'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      master_data_records: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          identifier: string
+          merged_into_id: string | null
+          name: string
+          name_key: string
+          parent_id: string | null
+          status: Database['public']['Enums']['master_data_status']
+          status_reason: string | null
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          identifier: string
+          merged_into_id?: string | null
+          name: string
+          name_key: string
+          parent_id?: string | null
+          status?: Database['public']['Enums']['master_data_status']
+          status_reason?: string | null
+          type_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          identifier?: string
+          merged_into_id?: string | null
+          name?: string
+          name_key?: string
+          parent_id?: string | null
+          status?: Database['public']['Enums']['master_data_status']
+          status_reason?: string | null
+          type_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_records_merged_into_id_fkey'
+            columns: ['merged_into_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'master_data_records_parent_id_fkey'
+            columns: ['parent_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'master_data_records_type_id_fkey'
+            columns: ['type_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_types'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      master_data_status_history: {
+        Row: {
+          actor_id: string | null
+          from_status: Database['public']['Enums']['master_data_status'] | null
+          id: number
+          merged_into_id: string | null
+          occurred_at: string
+          reason: string | null
+          record_id: string
+          to_status: Database['public']['Enums']['master_data_status']
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          from_status?: Database['public']['Enums']['master_data_status'] | null
+          id?: never
+          merged_into_id?: string | null
+          occurred_at?: string
+          reason?: string | null
+          record_id: string
+          to_status: Database['public']['Enums']['master_data_status']
+        }
+        Update: {
+          actor_id?: string | null
+          from_status?: Database['public']['Enums']['master_data_status'] | null
+          id?: never
+          merged_into_id?: string | null
+          occurred_at?: string
+          reason?: string | null
+          record_id?: string
+          to_status?: Database['public']['Enums']['master_data_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_status_history_merged_into_id_fkey'
+            columns: ['merged_into_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'master_data_status_history_record_id_fkey'
+            columns: ['record_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      master_data_stewards: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          status: Database['public']['Enums']['record_status']
+          steward_role: Database['public']['Enums']['master_data_steward_role']
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          status?: Database['public']['Enums']['record_status']
+          steward_role: Database['public']['Enums']['master_data_steward_role']
+          type_id: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          status?: Database['public']['Enums']['record_status']
+          steward_role?: Database['public']['Enums']['master_data_steward_role']
+          type_id?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_stewards_type_id_fkey'
+            columns: ['type_id']
+            isOneToOne: false
+            referencedRelation: 'master_data_types'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'master_data_stewards_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      master_data_transition_rules: {
+        Row: {
+          description: string
+          from_status: Database['public']['Enums']['master_data_status']
+          platform_only: boolean
+          required_permission: string
+          requires_different_actor: boolean
+          requires_reason: boolean
+          to_status: Database['public']['Enums']['master_data_status']
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          from_status: Database['public']['Enums']['master_data_status']
+          platform_only?: boolean
+          required_permission: string
+          requires_different_actor?: boolean
+          requires_reason?: boolean
+          to_status: Database['public']['Enums']['master_data_status']
+        }
+        Update: {
+          description?: string
+          from_status?: Database['public']['Enums']['master_data_status']
+          platform_only?: boolean
+          required_permission?: string
+          requires_different_actor?: boolean
+          requires_reason?: boolean
+          to_status?: Database['public']['Enums']['master_data_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'master_data_transition_rules_required_permission_fkey'
+            columns: ['required_permission']
+            isOneToOne: false
+            referencedRelation: 'permissions'
+            referencedColumns: ['code']
+          },
+        ]
+      }
+      master_data_types: {
+        Row: {
+          code: string
+          created_at: string
+          description: string
+          id: string
+          identifier_prefix: string
+          is_hierarchical: boolean
+          module_code: string
+          name: string
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          description: string
+          id?: string
+          identifier_prefix: string
+          is_hierarchical?: boolean
+          module_code: string
+          name: string
+          sort_order?: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string
+          id?: string
+          identifier_prefix?: string
+          is_hierarchical?: boolean
+          module_code?: string
+          name?: string
+          sort_order?: number
+        }
+        Relationships: []
       }
       membership_roles: {
         Row: {
@@ -488,29 +827,38 @@ export type Database = {
       }
       system_settings: {
         Row: {
+          allowed_values: Json | null
+          category: string
           description: string
           is_sensitive: boolean
           key: string
           updated_at: string
           updated_by: string | null
           value: NonNullable<Json>
+          value_type: string
         }
         ComputedFields: never
         Insert: {
+          allowed_values?: Json | null
+          category?: string
           description: string
           is_sensitive?: boolean
           key: string
           updated_at?: string
           updated_by?: string | null
           value: NonNullable<Json>
+          value_type?: string
         }
         Update: {
+          allowed_values?: Json | null
+          category?: string
           description?: string
           is_sensitive?: boolean
           key?: string
           updated_at?: string
           updated_by?: string | null
           value?: NonNullable<Json>
+          value_type?: string
         }
         Relationships: []
       }
@@ -545,7 +893,122 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_set_setting: {
+        Args: { p_key: string; p_reason: string; p_value: Json }
+        Returns: {
+          allowed_values: Json | null
+          category: string
+          description: string
+          is_sensitive: boolean
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+          value_type: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'system_settings'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      find_master_data_duplicates: {
+        Args: { p_name: string; p_type_code: string }
+        Returns: {
+          identifier: string
+          match_kind: string
+          name: string
+          record_id: string
+          status: Database['public']['Enums']['master_data_status']
+        }[]
+      }
       get_my_access_context: { Args: Record<PropertyKey, never>; Returns: Json }
+      master_data_merge: {
+        Args: { p_reason: string; p_source_id: string; p_target_id: string }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          identifier: string
+          merged_into_id: string | null
+          name: string
+          name_key: string
+          parent_id: string | null
+          status: Database['public']['Enums']['master_data_status']
+          status_reason: string | null
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'master_data_records'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      master_data_transition: {
+        Args: {
+          p_reason: string
+          p_record_id: string
+          p_to: Database['public']['Enums']['master_data_status']
+        }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          identifier: string
+          merged_into_id: string | null
+          name: string
+          name_key: string
+          parent_id: string | null
+          status: Database['public']['Enums']['master_data_status']
+          status_reason: string | null
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'master_data_records'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      resolve_master_data_record: {
+        Args: { p_identifier: string }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          identifier: string
+          merged_into_id: string | null
+          name: string
+          name_key: string
+          parent_id: string | null
+          status: Database['public']['Enums']['master_data_status']
+          status_reason: string | null
+          type_id: string
+          updated_at: string
+          updated_by: string | null
+        }[]
+        SetofOptions: {
+          from: '*'
+          to: 'master_data_records'
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
     }
     Enums: {
       account_status: 'pending' | 'active' | 'suspended' | 'deactivated'
@@ -553,6 +1016,16 @@ export type Database = {
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      master_data_status:
+        | 'proposed'
+        | 'under_review'
+        | 'approved'
+        | 'active'
+        | 'inactive'
+        | 'deprecated'
+        | 'merged'
+        | 'archived'
+      master_data_steward_role: 'owner' | 'administrator' | 'reviewer' | 'approver'
       membership_status: 'pending' | 'active' | 'suspended' | 'ended'
       organisation_type: 'group' | 'company' | 'academy' | 'institution' | 'employer' | 'partner' | 'other'
       record_status: 'active' | 'inactive' | 'archived'
@@ -690,6 +1163,17 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      master_data_status: [
+        'proposed',
+        'under_review',
+        'approved',
+        'active',
+        'inactive',
+        'deprecated',
+        'merged',
+        'archived',
+      ],
+      master_data_steward_role: ['owner', 'administrator', 'reviewer', 'approver'],
       membership_status: ['pending', 'active', 'suspended', 'ended'],
       organisation_type: ['group', 'company', 'academy', 'institution', 'employer', 'partner', 'other'],
       record_status: ['active', 'inactive', 'archived'],

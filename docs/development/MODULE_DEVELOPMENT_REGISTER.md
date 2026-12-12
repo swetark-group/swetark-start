@@ -36,7 +36,10 @@ Keep in sync with `src/modules/registry.ts`.
 | Organisation / profile / membership / role / permission model | M01 | Tested (database) | `03`, `04` DB tests |
 | RLS + column privileges + enforcement triggers | M16 | Tested (database) | `01`–`06` DB tests |
 | Append-only audit trail | M16 | Tested (database) | `06_audit_and_context.test.sql` |
-| Central system settings (registration, MFA switch) | M16 | Tested (database); no admin UI yet | `02`, `03` DB tests |
+| Central system settings (registration, MFA switch, separate approver) | M16 | Tested (database); configuration screen developed, **not yet exercised in a browser against `stdp-dev`** | `02`, `03`, `08` DB tests |
+| Master-data framework: lifecycle, stewards, aliases, duplicates, merge (10.85–10.88) | M16 | Tested (database, 76 assertions); screen developed, browser journey written but **only run by CI** | `07` DB tests, `tests/e2e/supabase-journeys.spec.ts` |
+| Master-data bulk import, approval-workflow engine, notifications | M16/M01 | Development Pending (Phase 02) | — |
+| Foreign-key covering indexes | M16 | Tested (database) | `08` DB test |
 | Self-registration → profile + participant role | M02 | Tested (database trigger; UI with mocked client) | `02_registration`, `routing.test.tsx` |
 | Login, registration, forgot/reset password, e-mail verification notice, logout | M01 | Tested with mocked Supabase; **live e-mail flows untested** | `routing.test.tsx`, e2e smoke |
 | Protected routes, account-status gate | M01 | Tested | `routing.test.tsx`, e2e smoke |

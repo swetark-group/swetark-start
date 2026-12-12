@@ -4,6 +4,8 @@ test.describe('single-URL application shell', () => {
   for (const path of [
     '/admin',
     '/admin/people',
+    '/admin/master-data',
+    '/admin/settings',
     '/participant/documents',
     '/audit',
     '/modules/M03',

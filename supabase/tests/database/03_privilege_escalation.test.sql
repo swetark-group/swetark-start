@@ -34,8 +34,8 @@ select tests.throws(
   'participant cannot create roles', '42501');
 
 select tests.ok(
-  tests.affected($$update public.system_settings set value = '"super_admin"' where key = 'registration.default_role_code'$$) = 0,
-  'participant cannot change system settings (RLS filters the update to zero rows)');
+  tests.denied_or_no_rows($$update public.system_settings set value = '"super_admin"' where key = 'registration.default_role_code'$$),
+  'participant cannot change system settings (direct update is revoked)');
 
 select tests.throws(
   $$select public.admin_set_account_status(tests.user_id('orgadmin@stdp.test'), 'suspended', 'malicious attempt')$$,

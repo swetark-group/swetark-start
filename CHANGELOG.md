@@ -2,6 +2,19 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.2.0] — 2026-12-12 — Phase 02 milestone 1: master data and configuration (not deployed)
+
+### Added
+- Migration 0007: governed master data (decisions 10.85–10.88) — nine type catalogue, records with permanent identifiers, lifecycle rules, stewards, aliases, duplicate detection, controlled merge, identifier resolution, append-only status history; five `masterdata.*` permissions.
+- Typed, validated configuration (10.83–10.84): `admin_set_setting()` with mandatory reason; `audit_events.change_reason`.
+- Migration 0008: covering indexes for every foreign key (clears the Supabase advisor warning). Migration 0009: advisor follow-ups (RLS init-plan, explicit deny policy).
+- Screens: Administration → Master data (`/admin/master-data`) and Configuration (`/admin/settings`).
+- 88 new database assertions (`07_master_data`, `08_configuration`), 14 new unit tests, two browser journeys.
+
+### Changed
+- Direct `UPDATE` of `system_settings.value` by API roles is revoked; use the RPC.
+- Module register: M16 delivered list updated honestly (approval engine, notifications, bulk import not yet built).
+
 ## [0.1.1] — 2026-12-11 — GitHub and Supabase connected
 
 ### Added
