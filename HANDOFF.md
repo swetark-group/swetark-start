@@ -224,3 +224,7 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 
 ## Phase 18 — M03 printable passport (same branch/PR #14)
 - `PassportPrintPage`, `print-utils.ts` (grouping, tested), link from `/participant/passport`. Not built: employer verification (needs a decision on how employers verify claims), geographical intelligence (6.9, no wording), server-made PDF.
+
+## Phase 19 — M01 e-mail outbox (same branch/PR #14)
+- Migration 0025 applied to `stdp-dev` (history `20261225000100`); Edge Function `send-emails` deployed. Needs owner secrets `RESEND_API_KEY`, `RESEND_FROM`, `APP_URL` (see `docs/deployment/EMAIL.md`). SMS still undecided.
+- Because `private.notify` now queues e-mail rows, every future notification is queued; rows older than 48 hours are skipped at send time.

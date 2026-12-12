@@ -67,6 +67,7 @@ export const MODULES: readonly StdpModule[] = [
       'Organisation list',
       'Audit trail viewer',
       'Invitations, privileged-role approval requests and a notification centre (in-app)',
+      'E-mail copies of notifications through Resend: queue, opt-out per person, administrator-run sending; OFF until the Resend secrets are added and not yet tested against Resend',
     ],
     decisionSources: ['Master Instruction §6–§7'],
   },

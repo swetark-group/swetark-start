@@ -933,6 +933,79 @@ export type Database = {
           },
         ]
       }
+      email_outbox: {
+        Row: {
+          attempts: number
+          created_at: string
+          id: string
+          last_error: string | null
+          notification_id: string
+          sent_at: string | null
+          status: Database['public']['Enums']['email_status']
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          notification_id: string
+          sent_at?: string | null
+          status?: Database['public']['Enums']['email_status']
+          user_id: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          id?: string
+          last_error?: string | null
+          notification_id?: string
+          sent_at?: string | null
+          status?: Database['public']['Enums']['email_status']
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'email_outbox_notification_id_fkey'
+            columns: ['notification_id']
+            referencedRelation: 'notifications'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'email_outbox_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      email_settings: {
+        Row: {
+          copy_enabled: boolean
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          copy_enabled?: boolean
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          copy_enabled?: boolean
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'email_settings_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       employment_preferences: {
         Row: {
           compensation_currency: string | null
@@ -3862,6 +3935,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      email_can_send: { Args: Record<PropertyKey, never>; Returns: boolean }
+      email_queue_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          newest: string
+          status: string
+          total: number
+        }[]
+      }
       end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
       exam_answer_key: {
         Args: { p_assessment_id: string }
@@ -4569,6 +4651,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
@@ -4694,6 +4777,7 @@ export type Database = {
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      email_status: 'queued' | 'sent' | 'failed' | 'skipped'
       enrolment_status: 'requested' | 'active' | 'completed' | 'withdrawn' | 'rejected'
       exam_attempt_status: 'in_progress' | 'submitted' | 'voided'
       faculty_status: 'applied' | 'active' | 'suspended' | 'withdrawn' | 'rejected'
@@ -4876,6 +4960,7 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      email_status: ['queued', 'sent', 'failed', 'skipped'],
       enrolment_status: ['requested', 'active', 'completed', 'withdrawn', 'rejected'],
       exam_attempt_status: ['in_progress', 'submitted', 'voided'],
       faculty_status: ['applied', 'active', 'suspended', 'withdrawn', 'rejected'],

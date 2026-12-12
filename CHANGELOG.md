@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.9.0 — Phase 19: M01 e-mail outbox
+
+- Migration 0025: `email_settings`, `email_outbox`, `private.notify` also queues an e-mail copy, RPCs `set_my_email_copy`, `email_can_send`, `email_queue_summary`. Edge Function `send-emails` (Resend). `/admin/email` queue screen with Send queued e-mails; opt-out switch on Notifications. 638 database assertions.
+
 ## 0.8.1 — Phase 18: M03 printable passport
 
 - `/participant/passport/print`: printable passport summary (name, STDP ID, entries with verification status, skills grouped Swetark-certified / externally verified / self-declared). Browser Print, Save as PDF. No database change.
