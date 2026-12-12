@@ -185,3 +185,10 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 ## Phases 04–05 (branch `feature/phases-04-12-modules`, unmerged)
 - Built under proposed designs PD-04 / PD-05 (not approved numbered decisions). Migrations `20261214000100` and `20261214000200` are NOT yet applied to `stdp-dev`; apply all new migrations together at the end, rename history versions to the repo versions, regenerate types from the cloud.
 - Next: Phase 06 (M06 faculty, M07 partnerships) through Phase 12 per the plan.
+
+## Phase 13 — Online MCQ exam (12 Dec 2026, branch `feature/phase-13-online-exam`)
+- Migration 0022 (PD-08.2, proposed): MCQ questions per assessment, timed single attempt, saved answers, database scoring into the normal assessment result, review after submit, assessor void for retake. 592 database assertions pass locally; CI to confirm.
+- Screens: `/participant/exams` (list), `/participant/exams/:attemptId` (exam, result, review); question import (CSV) inside `/admin/assessments`.
+- **Not exercised in a browser against Supabase** (this workspace cannot reach `*.supabase.co`). Needs a walkthrough: import → publish → enrol → approve → take exam → result.
+- Content: the course and MCQs come from the Project Authority as a file; none are invented. CSV columns: `question, option_1…option_6, correct, marks, explanation`.
+- Sharing a link: see `docs/deployment/SHARING.md` (free Vercel plan cannot deploy a private org repo; paid or other host needed).

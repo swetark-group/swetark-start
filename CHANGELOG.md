@@ -2,6 +2,17 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.5.0] — Unreleased — Phase 13: online MCQ exam (proposed design, not deployed)
+
+### Added
+- Migration 0022 (PD-08.2): multiple-choice questions per assessment, timed single attempt with saved answers, server-side scoring written as the normal assessment result, answer review after submitting, assessor can void an attempt for a retake. The answer key and explanations are not readable through the table API.
+- Screens: My exams, exam player (question navigator, countdown, auto-submit at time limit, result and review), question import from CSV with template and answer-key view for managers.
+- `public/_redirects` single-page-app fallback so any static host works; `docs/deployment/SHARING.md`.
+- 46 new database assertions (`21_online_exam`; 592 in total), 6 unit tests for CSV parsing.
+
+### Not built
+- Random pools, shuffling, negative marking, proctoring, non-MCQ question types, exam analytics.
+
 ## [0.4.0] — Unreleased — Phases 04–05: competency and learning (proposed designs, not deployed)
 
 Built under the Project Authority's instruction of 12 Dec 2026 to complete modules without waiting for wording. **PD-nn items are proposed designs, not approved numbered decisions.**

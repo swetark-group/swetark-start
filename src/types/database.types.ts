@@ -154,6 +154,88 @@ export type Database = {
           },
         ]
       }
+      assessment_options: {
+        Row: {
+          id: string
+          is_correct: boolean
+          option_text: string
+          question_id: string
+          sequence: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          is_correct?: boolean
+          option_text: string
+          question_id: string
+          sequence: number
+        }
+        Update: {
+          id?: string
+          is_correct?: boolean
+          option_text?: string
+          question_id?: string
+          sequence?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessment_options_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'assessment_questions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      assessment_questions: {
+        Row: {
+          assessment_id: string
+          created_at: string
+          created_by: string | null
+          explanation: string | null
+          id: string
+          marks: number
+          prompt: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          created_at?: string
+          created_by?: string | null
+          explanation?: string | null
+          id?: string
+          marks?: number
+          prompt: string
+          sequence: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          assessment_id?: string
+          created_at?: string
+          created_by?: string | null
+          explanation?: string | null
+          id?: string
+          marks?: number
+          prompt?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessment_questions_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       assessment_results: {
         Row: {
           assessment_id: string
@@ -226,6 +308,7 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string | null
+          duration_minutes: number | null
           id: string
           max_score: number
           pass_mark: number
@@ -239,6 +322,7 @@ export type Database = {
         Insert: {
           created_at?: string
           created_by?: string | null
+          duration_minutes?: number | null
           id?: string
           max_score?: number
           pass_mark?: number
@@ -251,6 +335,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
+          duration_minutes?: number | null
           id?: string
           max_score?: number
           pass_mark?: number
@@ -883,6 +968,133 @@ export type Database = {
             foreignKeyName: 'enrolments_programme_id_fkey'
             columns: ['programme_id']
             referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      exam_answers: {
+        Row: {
+          answered_at: string
+          attempt_id: string
+          option_id: string
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_at?: string
+          attempt_id: string
+          option_id: string
+          question_id: string
+        }
+        Update: {
+          answered_at?: string
+          attempt_id?: string
+          option_id?: string
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'exam_answers_attempt_id_fkey'
+            columns: ['attempt_id']
+            referencedRelation: 'exam_attempts'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_answers_option_id_fkey'
+            columns: ['option_id']
+            referencedRelation: 'assessment_options'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_answers_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'assessment_questions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      exam_attempts: {
+        Row: {
+          assessment_id: string
+          enrolment_id: string
+          expires_at: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          raw_score: number | null
+          result_id: string | null
+          started_at: string
+          status: Database['public']['Enums']['exam_attempt_status']
+          submitted_at: string | null
+          total_marks: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          enrolment_id: string
+          expires_at?: string | null
+          id?: string
+          organisation_id: string
+          participant_id: string
+          raw_score?: number | null
+          result_id?: string | null
+          started_at?: string
+          status?: Database['public']['Enums']['exam_attempt_status']
+          submitted_at?: string | null
+          total_marks?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          assessment_id?: string
+          enrolment_id?: string
+          expires_at?: string | null
+          id?: string
+          organisation_id?: string
+          participant_id?: string
+          raw_score?: number | null
+          result_id?: string | null
+          started_at?: string
+          status?: Database['public']['Enums']['exam_attempt_status']
+          submitted_at?: string | null
+          total_marks?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'exam_attempts_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_attempts_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_attempts_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_attempts_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_attempts_result_id_fkey'
+            columns: ['result_id']
+            referencedRelation: 'assessment_results'
             referencedColumns: ['id']
           },
         ]
@@ -3456,6 +3668,34 @@ export type Database = {
         }
       }
       end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
+      exam_answer_key: {
+        Args: { p_assessment_id: string }
+        Returns: {
+          explanation: string
+          is_correct: boolean
+          marks: number
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_sequence: number
+        }[]
+      }
+      exam_review: {
+        Args: { p_attempt_id: string }
+        Returns: {
+          chosen: boolean
+          explanation: string
+          is_correct: boolean
+          marks: number
+          option_id: string
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_sequence: number
+        }[]
+      }
       find_master_data_duplicates: {
         Args: { p_name: string; p_type_code: string }
         Returns: {
@@ -3470,6 +3710,10 @@ export type Database = {
       grant_talent_consent: {
         Args: { p_employer_org: string }
         Returns: undefined
+      }
+      import_exam_questions: {
+        Args: { p_assessment_id: string; p_questions: Json }
+        Returns: number
       }
       invite_person: {
         Args: {
@@ -3663,6 +3907,25 @@ export type Database = {
           latest_assessment: string
           latest_outcome: string
           valid_certificates: number
+        }[]
+      }
+      my_exams: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessment_id: string
+          attempt_id: string
+          attempt_status: string
+          duration_minutes: number
+          expires_at: string
+          max_score: number
+          outcome: string
+          pass_mark: number
+          programme_name: string
+          question_count: number
+          raw_score: number
+          score: number
+          title: string
+          total_marks: number
         }[]
       }
       my_progress: {
@@ -4017,6 +4280,36 @@ export type Database = {
           sent: number
         }[]
       }
+      save_exam_answer: {
+        Args: {
+          p_attempt_id: string
+          p_option_id: string
+          p_question_id: string
+        }
+        Returns: {
+          assessment_id: string
+          enrolment_id: string
+          expires_at: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          raw_score: number | null
+          result_id: string | null
+          started_at: string
+          status: Database['public']['Enums']['exam_attempt_status']
+          submitted_at: string | null
+          total_marks: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'exam_attempts'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       save_my_employment_preferences: {
         Args: { p_prefs: Json }
         Returns: {
@@ -4073,6 +4366,58 @@ export type Database = {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
       }
+      start_exam: {
+        Args: { p_assessment_id: string }
+        Returns: {
+          assessment_id: string
+          enrolment_id: string
+          expires_at: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          raw_score: number | null
+          result_id: string | null
+          started_at: string
+          status: Database['public']['Enums']['exam_attempt_status']
+          submitted_at: string | null
+          total_marks: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'exam_attempts'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      submit_exam: {
+        Args: { p_attempt_id: string }
+        Returns: {
+          assessment_id: string
+          enrolment_id: string
+          expires_at: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          raw_score: number | null
+          result_id: string | null
+          started_at: string
+          status: Database['public']['Enums']['exam_attempt_status']
+          submitted_at: string | null
+          total_marks: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'exam_attempts'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       talent_candidates: {
         Args: { p_opportunity_id: string }
         Returns: {
@@ -4096,6 +4441,10 @@ export type Database = {
           status: string
           valid_until: string
         }[]
+      }
+      void_exam_attempt: {
+        Args: { p_attempt_id: string; p_reason: string }
+        Returns: undefined
       }
       void_invoice: {
         Args: { p_invoice_id: string; p_reason: string }
@@ -4139,6 +4488,7 @@ export type Database = {
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
       enrolment_status: 'requested' | 'active' | 'completed' | 'withdrawn' | 'rejected'
+      exam_attempt_status: 'in_progress' | 'submitted' | 'voided'
       faculty_status: 'applied' | 'active' | 'suspended' | 'withdrawn' | 'rejected'
       faculty_tier: 'faculty' | 'trainer' | 'master_trainer' | 'mentor'
       framework_status: 'draft' | 'active' | 'retired'
@@ -4318,6 +4668,7 @@ export const Constants = {
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
       enrolment_status: ['requested', 'active', 'completed', 'withdrawn', 'rejected'],
+      exam_attempt_status: ['in_progress', 'submitted', 'voided'],
       faculty_status: ['applied', 'active', 'suspended', 'withdrawn', 'rejected'],
       faculty_tier: ['faculty', 'trainer', 'master_trainer', 'mentor'],
       framework_status: ['draft', 'active', 'retired'],
