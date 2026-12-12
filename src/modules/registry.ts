@@ -163,21 +163,28 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M08',
     name: 'Assessment and Examination',
     plannedPhase: 7,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Assessment configuration, question banks, examinations, evaluation workflows and competency validation.',
-    delivered: [],
-    decisionSources: [],
+    delivered: [
+      'Assessments per programme with pass mark; results recorded by assessors (never for themselves), corrections supersede and keep history',
+      'Not yet: built under proposed design PD-08 (not an approved numbered decision); question banks, online examinations and evaluation workflows are not built',
+    ],
+    decisionSources: ['Proposed design PD-08'],
   },
   {
     code: 'M09',
     name: 'Certification Management',
     plannedPhase: 7,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Certification master, eligibility, issuance, verification, validity, renewal, suspension and revocation.',
-    delivered: [],
-    decisionSources: ['Handover 01 §6.3'],
+    delivered: [
+      'Certificates issued only when courses are complete and published assessments passed; revocation with reason; number verification',
+      'Certified skills snapshotted; passport provenance "Swetark-certified"; certified skills count as verified in competency gaps; current competency status (6.3)',
+      'Not yet: built under proposed design PD-09 (not an approved numbered decision); no generated certificate PDF, QR code or public verification page',
+    ],
+    decisionSources: ['Handover 01 §6.3', 'Proposed design PD-09'],
   },
   {
     code: 'M10',

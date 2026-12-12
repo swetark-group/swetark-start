@@ -98,6 +98,121 @@ export type Database = {
           },
         ]
       }
+      assessment_results: {
+        Row: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id: string
+          is_current: boolean
+          notes: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at: string
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at?: string
+          score: number
+        }
+        Update: {
+          assessment_id?: string
+          assessor_id?: string
+          enrolment_id?: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          organisation_id?: string
+          outcome?: Database['public']['Enums']['assessment_outcome']
+          participant_id?: string
+          recorded_at?: string
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessment_results_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      assessments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          max_score: number
+          pass_mark: number
+          programme_id: string
+          status: Database['public']['Enums']['assessment_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          max_score?: number
+          pass_mark?: number
+          programme_id: string
+          status?: Database['public']['Enums']['assessment_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          max_score?: number
+          pass_mark?: number
+          programme_id?: string
+          status?: Database['public']['Enums']['assessment_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessments_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       audit_events: {
         Row: {
           action: string
@@ -178,6 +293,115 @@ export type Database = {
             foreignKeyName: 'availability_history_owner_id_fkey'
             columns: ['owner_id']
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      certificate_skills: {
+        Row: {
+          certificate_id: string
+          id: string
+          level: number
+          skill_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_id: string
+          id?: string
+          level: number
+          skill_id: string
+        }
+        Update: {
+          certificate_id?: string
+          id?: string
+          level?: number
+          skill_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'certificate_skills_certificate_id_fkey'
+            columns: ['certificate_id']
+            referencedRelation: 'certificates'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificate_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      certificates: {
+        Row: {
+          certificate_number: string
+          enrolment_id: string
+          id: string
+          issued_at: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          status: Database['public']['Enums']['certificate_status']
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_number: string
+          enrolment_id: string
+          id?: string
+          issued_at?: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          status?: Database['public']['Enums']['certificate_status']
+          valid_until?: string | null
+        }
+        Update: {
+          certificate_number?: string
+          enrolment_id?: string
+          id?: string
+          issued_at?: string
+          issued_by?: string
+          organisation_id?: string
+          participant_id?: string
+          programme_id?: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          status?: Database['public']['Enums']['certificate_status']
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'certificates_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -2476,6 +2700,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      certificate_blockers: {
+        Args: { p_enrolment_id: string }
+        Returns: string[]
+      }
       claim_skill: {
         Args: { p_note: string; p_skill_id: string }
         Returns: {
@@ -2634,6 +2862,30 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      issue_certificate: {
+        Args: { p_enrolment_id: string; p_valid_until: string }
+        Returns: {
+          certificate_number: string
+          enrolment_id: string
+          id: string
+          issued_at: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          status: Database['public']['Enums']['certificate_status']
+          valid_until: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'certificates'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       list_orphan_uploads: {
         Args: { p_min_age_hours?: number }
         Returns: {
@@ -2718,6 +2970,18 @@ export type Database = {
           weight: number
         }[]
       }
+      my_competency_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          highest_certificate_number: string
+          highest_level: number
+          highest_programme: string
+          latest_assessed_at: string
+          latest_assessment: string
+          latest_outcome: string
+          valid_certificates: number
+        }[]
+      }
       prepare_orphan_cleanup: {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
         Returns: string[]
@@ -2729,6 +2993,33 @@ export type Database = {
           programme_name: string
           skills_covered: number
         }[]
+      }
+      record_assessment_result: {
+        Args: {
+          p_assessment_id: string
+          p_enrolment_id: string
+          p_notes: string
+          p_score: number
+        }
+        Returns: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id: string
+          is_current: boolean
+          notes: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at: string
+          score: number
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'assessment_results'
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       record_course_progress: {
         Args: {
@@ -2904,6 +3195,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      revoke_certificate: {
+        Args: { p_certificate_id: string; p_reason: string }
+        Returns: undefined
+      }
       revoke_invitation: {
         Args: { p_invitation_id: string; p_reason: string }
         Returns: {
@@ -2986,6 +3281,17 @@ export type Database = {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
       }
+      verify_certificate: {
+        Args: { p_number: string }
+        Returns: {
+          certificate_number: string
+          is_valid: boolean
+          issued_at: string
+          programme_name: string
+          status: string
+          valid_until: string
+        }[]
+      }
       withdraw_enrolment: {
         Args: { p_enrolment_id: string }
         Returns: undefined
@@ -2999,6 +3305,8 @@ export type Database = {
     Enums: {
       account_status: 'pending' | 'active' | 'suspended' | 'deactivated'
       approval_status: 'pending' | 'approved' | 'rejected' | 'cancelled'
+      assessment_outcome: 'pass' | 'fail'
+      assessment_status: 'draft' | 'published' | 'retired'
       assignment_status: 'active' | 'revoked'
       availability_status:
         | 'immediate'
@@ -3007,6 +3315,7 @@ export type Database = {
         | 'unavailable'
         | 'freelance_project'
         | 'student_internship'
+      certificate_status: 'issued' | 'revoked'
       course_progress_status: 'not_started' | 'in_progress' | 'completed'
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
@@ -3162,6 +3471,8 @@ export const Constants = {
     Enums: {
       account_status: ['pending', 'active', 'suspended', 'deactivated'],
       approval_status: ['pending', 'approved', 'rejected', 'cancelled'],
+      assessment_outcome: ['pass', 'fail'],
+      assessment_status: ['draft', 'published', 'retired'],
       assignment_status: ['active', 'revoked'],
       availability_status: [
         'immediate',
@@ -3171,6 +3482,7 @@ export const Constants = {
         'freelance_project',
         'student_internship',
       ],
+      certificate_status: ['issued', 'revoked'],
       course_progress_status: ['not_started', 'in_progress', 'completed'],
       document_category: [
         'identity',

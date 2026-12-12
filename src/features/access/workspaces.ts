@@ -127,6 +127,13 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Faculty', to: '/admin/faculty', icon: Landmark, permission: 'faculty.manage' },
       { label: 'Partnerships', to: '/admin/partnerships', icon: Handshake, permission: 'partnerships.read' },
+      {
+        label: 'Assessments',
+        to: '/admin/assessments',
+        icon: ClipboardCheck,
+        permission: 'assessment.record',
+      },
+      { label: 'Certification', to: '/admin/certification', icon: Award, permission: 'certification.read' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
     plannedModules: ['M15', 'M14'],
@@ -167,7 +174,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'documents.self.manage',
       },
     ],
-    plannedModules: ['M03', 'M10', 'M08', 'M09', 'M12'],
+    plannedModules: ['M03', 'M10', 'M12'],
     // Opportunities / employment preferences (Handover 01 §6.4–6.6) arrive with M12.
   },
   {

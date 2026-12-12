@@ -153,3 +153,89 @@ export async function getSuggestions(frameworkId: string) {
   if (error) throw error
   return data
 }
+
+// ---- assessment and certification (Phase 07)
+export async function listAssessments() {
+  const { data, error } = await requireSupabase()
+    .from('assessments')
+    .select('id, programme_id, title, max_score, pass_mark, status')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+export async function createAssessment(i: {
+  programme_id: string
+  title: string
+  max_score: number
+  pass_mark: number
+}) {
+  const { error } = await requireSupabase().from('assessments').insert(i)
+  if (error) throw error
+}
+export async function setAssessmentStatus(id: string, status: 'draft' | 'published' | 'retired') {
+  const { error } = await requireSupabase().from('assessments').update({ status }).eq('id', id)
+  if (error) throw error
+}
+export async function listAssessmentResults() {
+  const { data, error } = await requireSupabase()
+    .from('assessment_results')
+    .select('id, assessment_id, enrolment_id, participant_id, score, outcome, notes, is_current, recorded_at')
+    .eq('is_current', true)
+    .order('recorded_at', { ascending: false })
+    .limit(500)
+  if (error) throw error
+  return data
+}
+export async function recordAssessmentResult(
+  assessmentId: string,
+  enrolmentId: string,
+  score: number,
+  notes: string,
+) {
+  const { error } = await requireSupabase().rpc('record_assessment_result', {
+    p_assessment_id: assessmentId,
+    p_enrolment_id: enrolmentId,
+    p_score: score,
+    p_notes: notes,
+  })
+  if (error) throw error
+}
+export async function listCertificates() {
+  const { data, error } = await requireSupabase()
+    .from('certificates')
+    .select(
+      'id, certificate_number, participant_id, enrolment_id, programme_id, status, issued_at, valid_until, revoke_reason',
+    )
+    .order('issued_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+export async function getCertificateBlockers(enrolmentId: string): Promise<string[]> {
+  const { data, error } = await requireSupabase().rpc('certificate_blockers', { p_enrolment_id: enrolmentId })
+  if (error) throw error
+  return data ?? []
+}
+export async function issueCertificate(enrolmentId: string, validUntil: string) {
+  const { error } = await requireSupabase().rpc('issue_certificate', {
+    p_enrolment_id: enrolmentId,
+    p_valid_until: (validUntil || null) as string,
+  })
+  if (error) throw error
+}
+export async function revokeCertificate(id: string, reason: string) {
+  const { error } = await requireSupabase().rpc('revoke_certificate', {
+    p_certificate_id: id,
+    p_reason: reason,
+  })
+  if (error) throw error
+}
+export async function verifyCertificate(number: string) {
+  const { data, error } = await requireSupabase().rpc('verify_certificate', { p_number: number })
+  if (error) throw error
+  return data
+}
+export async function getMyCompetencyStatus() {
+  const { data, error } = await requireSupabase().rpc('my_competency_status')
+  if (error) throw error
+  return data?.[0] ?? null
+}

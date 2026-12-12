@@ -172,6 +172,29 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="assessment.record" />,
+                    children: [
+                      {
+                        path: 'assessments',
+                        lazy: page(() => import('@/pages/admin/AdminAssessmentPage'), 'AdminAssessmentPage'),
+                        handle: crumb('Assessments'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="certification.read" />,
+                    children: [
+                      {
+                        path: 'certification',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminCertificationPage'),
+                          'AdminCertificationPage',
+                        ),
+                        handle: crumb('Certification'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {
@@ -225,6 +248,19 @@ export const routes: RouteObject[] = [
                         path: 'faculty',
                         lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
                         handle: crumb('Faculty'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
+                        path: 'certification',
+                        lazy: page(
+                          () => import('@/pages/participant/CertificationPage'),
+                          'CertificationPage',
+                        ),
+                        handle: crumb('Certification'),
                       },
                     ],
                   },

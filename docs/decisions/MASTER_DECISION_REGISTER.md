@@ -148,6 +148,9 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-05.3 | PROPOSED: course progress is recorded by an administrator, not self-reported. | Phase 05, same basis. |
 | PD-06.1 | PROPOSED: faculty apply (tier faculty / trainer / master trainer / mentor); an administrator approves, rejects, suspends or reactivates (never their own); only active faculty can be allocated; suspension ends allocations. | Phase 06, Project Authority instruction of 12 Dec 2026; needs approval of wording. |
 | PD-07.1 | PROPOSED: a partnership links a partner organisation to Swetark (type, term, status) and to programmes; visiting faculty carry an active partnership; one open partnership per organisation and type. | Phase 06, same basis. |
+| PD-08.1 | PROPOSED: assessments belong to a programme with a pass mark; an assessor of the participant's organisation (never the participant) records results for an active enrolment; a correction supersedes and keeps the earlier result. | Phase 07, Project Authority instruction of 12 Dec 2026; needs approval of wording. |
+| PD-09.1 | PROPOSED: a certificate needs every course completed and every published assessment passed; the issuer is never the holder; skills and levels are snapshotted; revocation needs a reason; revoked/expired certificates certify nothing. | Phase 07, same basis. |
+| PD-09.2 | PROPOSED: certified skills show as "Swetark-certified" provenance and count as verified in competency gaps; current competency status = highest valid certification + latest assessment (closes Phase 03 gap for 6.3). | Phase 07, same basis. |
 
 ---
 

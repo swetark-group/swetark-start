@@ -212,8 +212,18 @@ export function PassportPage() {
                           </option>
                         ))}
                       </NativeSelect>
-                      <Badge variant={s.provenance === 'externally_verified' ? 'success' : 'muted'}>
-                        {s.provenance === 'externally_verified' ? 'Externally verified' : 'Self-declared'}
+                      <Badge
+                        variant={
+                          s.provenance === 'externally_verified' || s.provenance === 'swetark_certified'
+                            ? 'success'
+                            : 'muted'
+                        }
+                      >
+                        {s.provenance === 'swetark_certified'
+                          ? 'Swetark-certified'
+                          : s.provenance === 'externally_verified'
+                            ? 'Externally verified'
+                            : 'Self-declared'}
                       </Badge>
                       <Button size="sm" variant="ghost" onClick={() => dropSkill.mutate(s.id!)}>
                         Remove

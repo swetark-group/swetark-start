@@ -13,9 +13,10 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - 47 new database assertions (`12_competency`, `13_learning`; 364 in total).
 
 - Migration 0015 (PD-06 / PD-07): faculty applications and decisions, faculty skills, course allocations, visiting faculty, partnerships and programme links; screens Faculty, Faculty admin and Partnerships; 32 database assertions (`14`; 396 in total).
+- Migration 0016 (PD-08 / PD-09): assessments and results (superseding corrections), certificates with eligibility checks, revocation, number verification, certified-skill snapshot; passport provenance `swetark_certified`; `my_competency_status()` (decision 6.3); 33 assertions (`15`; 429 in total).
 
 ### Not done / limitations
-- Migrations 0013–0015 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Migrations 0013–0016 are not yet applied to `stdp-dev`; screens not exercised in a browser.
 - Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
 
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
