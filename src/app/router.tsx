@@ -12,6 +12,7 @@ import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
+import { VerifyMfaPage } from '@/pages/auth/VerifyMfaPage'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 import { NotFoundPage } from '@/pages/system/NotFoundPage'
 import { AppHome } from './AppHome'
@@ -51,6 +52,7 @@ export const routes: RouteObject[] = [
           },
           // Reached from the e-mailed recovery link (a recovery session exists).
           { path: 'reset-password', element: <ResetPasswordPage /> },
+          { path: 'verify-mfa', element: <VerifyMfaPage /> },
         ],
       },
       {
@@ -77,6 +79,62 @@ export const routes: RouteObject[] = [
                         path: 'people',
                         lazy: page(() => import('@/pages/admin/AdminPeoplePage'), 'AdminPeoplePage'),
                         handle: crumb('People & roles'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="masterdata.read" />,
+                    children: [
+                      {
+                        path: 'master-data',
+                        lazy: page(() => import('@/pages/admin/AdminMasterDataPage'), 'AdminMasterDataPage'),
+                        handle: crumb('Master data'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.memberships.manage" />,
+                    children: [
+                      {
+                        path: 'invitations',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminInvitationsPage'),
+                          'AdminInvitationsPage',
+                        ),
+                        handle: crumb('Invitations'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.roles.assign" />,
+                    children: [
+                      {
+                        path: 'approvals',
+                        lazy: page(() => import('@/pages/admin/AdminApprovalsPage'), 'AdminApprovalsPage'),
+                        handle: crumb('Approvals'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.storage.cleanup" />,
+                    children: [
+                      {
+                        path: 'storage-cleanup',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminStorageCleanupPage'),
+                          'AdminStorageCleanupPage',
+                        ),
+                        handle: crumb('Orphan uploads'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.settings.manage" />,
+                    children: [
+                      {
+                        path: 'settings',
+                        lazy: page(() => import('@/pages/admin/AdminSettingsPage'), 'AdminSettingsPage'),
+                        handle: crumb('Configuration'),
                       },
                     ],
                   },
@@ -137,6 +195,16 @@ export const routes: RouteObject[] = [
                     lazy: page(() => import('@/pages/workspace/WorkspaceHomePage'), 'WorkspaceHomePage'),
                   },
                 ],
+              },
+              {
+                path: 'notifications',
+                lazy: page(() => import('@/pages/account/NotificationsPage'), 'NotificationsPage'),
+                handle: crumb('Notifications'),
+              },
+              {
+                path: 'account/security',
+                lazy: page(() => import('@/pages/account/SecurityPage'), 'SecurityPage'),
+                handle: crumb('Security'),
               },
               {
                 path: 'account/profile',

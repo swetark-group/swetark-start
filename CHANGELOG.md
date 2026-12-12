@@ -2,6 +2,32 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.2.1] — 2026-12-12 — Phase 02 milestone 2: workflows, notifications, MFA, clean-up, import (not deployed)
+
+### Added
+- Migration 0010: in-app notifications; organisation invitations (existing people added directly, new e-mail addresses attached once the address is confirmed); approval-request engine with a `role_assignment` type (requester, approver and target must differ); master-data lifecycle notifications.
+- Migration 0011: `admin.storage.cleanup` permission, append-only `storage_cleanup_log`, `list_orphan_uploads()`, `prepare_orphan_cleanup()`, storage policies limited to logged orphans.
+- Screens: Invitations, Approvals, Orphan uploads, Notifications (bell + page), Security (authenticator-app enrolment) and a second-step `/verify-mfa`; master-data CSV import (max 500 rows, tested parser).
+- 69 new database assertions (`09_workflows`, `10_orphan_cleanup`; 250 in total), 5 unit tests, deep-link smoke tests.
+
+### Not done / limitations
+- E-mail notifications: Supabase's built-in mailer sends authentication e-mails only; a provider (a new paid service) needs approval.
+- TOTP must be enabled in the Supabase dashboard; MFA screens, clean-up removal through the Storage API and CSV import have not been exercised in a browser against `stdp-dev`.
+- Decision 10.89 has no approved wording; R-03 stays open by the Project Authority's choice.
+
+## [0.2.0] — 2026-12-12 — Phase 02 milestone 1: master data and configuration (not deployed)
+
+### Added
+- Migration 0007: governed master data (decisions 10.85–10.88) — nine type catalogue, records with permanent identifiers, lifecycle rules, stewards, aliases, duplicate detection, controlled merge, identifier resolution, append-only status history; five `masterdata.*` permissions.
+- Typed, validated configuration (10.83–10.84): `admin_set_setting()` with mandatory reason; `audit_events.change_reason`.
+- Migration 0008: covering indexes for every foreign key (clears the Supabase advisor warning). Migration 0009: advisor follow-ups (RLS init-plan, explicit deny policy).
+- Screens: Administration → Master data (`/admin/master-data`) and Configuration (`/admin/settings`).
+- 88 new database assertions (`07_master_data`, `08_configuration`), 14 new unit tests, two browser journeys.
+
+### Changed
+- Direct `UPDATE` of `system_settings.value` by API roles is revoked; use the RPC.
+- Module register: M16 delivered list updated honestly (approval engine, notifications, bulk import not yet built).
+
 ## [0.1.1] — 2026-12-11 — GitHub and Supabase connected
 
 ### Added

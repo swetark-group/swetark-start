@@ -3,6 +3,18 @@
 **Status:** Phase 01 · catalogue **provisional — subject to reconciliation (R-01)** with the approved handovers.
 Tables below are generated from the migrated database (`supabase/migrations/…0005_reference_data_and_registration.sql`).
 
+## Phase 02 additions (12 Dec 2026)
+
+| Permission | Privileged | Granted to |
+| --- | --- | --- |
+| `masterdata.read` | No | super_admin, group_admin, organisation_admin, programme_admin, learning_admin, verification_officer, auditor |
+| `masterdata.propose` | No | super_admin, group_admin, organisation_admin, programme_admin, learning_admin |
+| `masterdata.manage` | Yes | super_admin, group_admin (platform scope only) |
+| `masterdata.approve` | Yes | super_admin, group_admin (platform scope only) |
+| `masterdata.merge` | Yes | super_admin, group_admin (platform scope only) |
+
+Master data is platform-wide, so `read`/`propose` are checked "anywhere" (any organisation) while `manage`/`approve`/`merge` require a platform-scope role. See TD-020.
+
 ## Principles
 
 1. **One identity per person.** Credentials live in Supabase Auth (`auth.users`). Each person has one `profiles` row and one permanent STDP ID. Additional functions (faculty, employer, partner, …) are **additional roles on the same identity**, never extra accounts.
@@ -20,6 +32,8 @@ Tables below are generated from the migrated database (`supabase/migrations/…0
 | Action | Required authority | Additional rules |
 | --- | --- | --- |
 | Grant/revoke a non-privileged organisation role | `admin.roles.assign` in that organisation (or platform) | Not on yourself; membership must be active |
+| Remove orphan uploads | `admin.storage.cleanup` (platform; super/group admin) | Logged, orphans only |
+| Request a privileged role | `admin.roles.assign` in the organisation | Not for yourself; a platform approver decides (never the requester) |
 | Grant/revoke a privileged organisation role | `admin.privileged_roles.assign` (platform) | Not on yourself |
 | Grant/revoke a platform role | `platform.roles.assign` (platform) | Only on root-organisation memberships; not on yourself |
 | Add a person to an organisation / change membership status | `admin.memberships.manage` in that organisation | Not your own membership |

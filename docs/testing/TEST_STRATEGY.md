@@ -1,5 +1,9 @@
 # Test Strategy and Results
 
+## Phase 02 update (12 Dec 2026)
+
+Database suite now has 8 files / 181 assertions: `07_master_data` (lifecycle, separate approver, hierarchy, aliases, duplicates, merge, identifier mapping, steward rules, privacy of rejected proposals, database-level guards) and `08_configuration` (typed validation, mandatory reason, audit reason, revoked direct update, foreign-key index coverage). Unit tests: 71. Two authenticated browser journeys were added to `tests/e2e/supabase-journeys.spec.ts` and are executed by the `supabase-integration` CI job only.
+
 ## Layers
 
 | Layer | Tool | Location | Command | Needs |

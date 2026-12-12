@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { LoadingScreen } from '@/components/common/LoadingScreen'
 import { ErrorState } from '@/components/common/States'
@@ -8,6 +9,7 @@ import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AccessDeniedPage } from '@/pages/system/AccessDeniedPage'
 import { AccountStatusPage } from '@/pages/system/AccountStatusPage'
 import { ConfigurationRequiredPage } from '@/pages/system/ConfigurationRequiredPage'
+import { getAssurance, needsStepUp } from '@/services/mfa'
 import { useAuth } from './AuthProvider'
 
 /** Rejects unauthenticated visitors; remembers where they were going. */
@@ -19,6 +21,14 @@ export function RequireAuth() {
   if (status === 'unauthenticated') {
     return <Navigate to="/login" replace state={{ from: `${location.pathname}${location.search}` }} />
   }
+  return <StepUpGate />
+}
+
+/** Sends people who enabled an authenticator app, but have not used it in this session, to the second step. */
+function StepUpGate() {
+  const assurance = useQuery({ queryKey: ['mfa', 'assurance'], queryFn: getAssurance, staleTime: 60_000 })
+  if (assurance.isPending) return <LoadingScreen label="Checking your session…" />
+  if (assurance.data && needsStepUp(assurance.data)) return <Navigate to="/verify-mfa" replace />
   return <Outlet />
 }
 

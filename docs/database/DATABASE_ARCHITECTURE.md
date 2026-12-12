@@ -22,6 +22,13 @@
 | `20261211000400_audit.sql` | append-only `audit_events` + audit triggers |
 | `20261211000500_reference_data_and_registration.sql` | permission & role catalogue, root organisations, settings, registration trigger, bootstrap |
 | `20261211000600_documents_and_storage.sql` | `documents`, private buckets, storage policies |
+| `20261212000100_master_data_and_configuration.sql` | **Phase 02** — `audit_events.change_reason`; typed/validated `system_settings` and `admin_set_setting()`; master data: `master_data_types`, `master_data_records`, `master_data_aliases`, `master_data_stewards`, `master_data_transition_rules`, `master_data_status_history`, `master_data_counters`; `master_data_transition()`, `master_data_merge()`, `find_master_data_duplicates()`, `resolve_master_data_record()`; five `masterdata.*` permissions |
+| `20261212000200_foreign_key_indexes.sql` | Covering index for every single-column foreign key in `public` |
+| `20261212000300_master_data_policy_tuning.sql` | RLS init-plan fix; explicit deny-all policy on `master_data_counters` |
+
+### Master-data model (Phase 02)
+
+Records carry a permanent identifier (`<PREFIX>-000001`, never reused or changed), a normalised name key for duplicate control, an optional parent (hierarchical types only), a lifecycle `status` and, once merged, `merged_into_id`. `status`, `identifier` and `merged_into_id` are not client-writable: status changes go through `master_data_transition()` / `master_data_merge()`, and a trigger additionally rejects any status change not listed in `master_data_transition_rules` (so SQL console edits are held to the same lifecycle). Aliases, stewards and history are retired or appended, never deleted.
 
 ## Entity model
 
