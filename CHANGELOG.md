@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.7.0 — Phase 16: study assistant
+
+- Migration 0023: `ai_requests` (own-read only) and RPCs `ai_begin_request` / `ai_finish_request` (participant only, no assistant during a live exam, 30 a day). Edge Function `supabase/functions/ai-assistant` (Claude or ChatGPT, keys only as Supabase secrets; returns "not switched on" when a key is missing). Screen `/participant/assistant`. M14 registry status changed from Blocked to Development in Progress. 604 database assertions.
+
 ## 0.5.1 — Phase 14: exam attempts admin
 
 - Admin → Assessments now lists online exam attempts (participant, exam, status, marks, submitted time) and lets an assessor void a submitted attempt with a written reason so the participant can retake it. No database change.

@@ -206,3 +206,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `stdp-dev` advisors re-run after 0022: 69 SECURITY DEFINER RPC warnings (all intended, authority checked inside each function; 8 are the exam RPCs), leaked-password protection off (dashboard setting), `reminder_log` INFO (deliberate). Nothing new or unexpected.
 - Deployment: Netlify project `swetark-stdp` exists (free team); a pre-built zip was delivered for drag-and-drop because the workspace cannot reach Netlify and build variables could not be set (403). Future code changes need a fresh build and redeploy. Demo reviewer account `amitraval27101997@gmail.com` is enrolled in GPFP.
 - Still not exercised in a browser against `stdp-dev` by Claude.
+
+## Phase 16 — Study assistant (branch `feature/phase-16-ai-assistant`)
+- Project Authority decisions (12 Dec 2026): hold payments; e-mail through **Resend**; SMS provider **undecided**; AI assistance through **Claude and ChatGPT**; no personal data sent to providers.
+- Built: migration 0023 (applied to `stdp-dev`, history `20261223000100`), Edge Function `ai-assistant` (deployed to `stdp-dev`, verify_jwt on), `/participant/assistant`. See `docs/deployment/AI_ASSISTANT.md`.
+- **Off until the project owner adds `ANTHROPIC_API_KEY` (and `OPENAI_API_KEY` + `OPENAI_MODEL`) as Supabase secrets.** Never tested against a live provider.
+- Next: e-mail notifications through Resend (needs a Resend account, a verified sending domain and an API key from the owner).

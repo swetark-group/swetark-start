@@ -4,6 +4,41 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      ai_requests: {
+        Row: {
+          created_at: string
+          id: string
+          outcome: string
+          provider: string
+          question_chars: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          outcome?: string
+          provider: string
+          question_chars: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          outcome?: string
+          provider?: string
+          question_chars?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ai_requests_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       applications: {
         Row: {
           applied_at: string
@@ -3388,6 +3423,14 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      ai_begin_request: {
+        Args: { p_chars: number; p_provider: string }
+        Returns: string
+      }
+      ai_finish_request: {
+        Args: { p_id: string; p_outcome: string }
+        Returns: undefined
       }
       allocate_faculty: {
         Args: { p_course_id: string; p_faculty_id: string; p_role: string }

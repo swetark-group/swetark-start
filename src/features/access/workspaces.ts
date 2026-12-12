@@ -1,4 +1,5 @@
 import {
+  Sparkles,
   Award,
   BadgeCheck,
   BarChart3,
@@ -172,6 +173,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         label: 'My exams',
         to: '/participant/exams',
         icon: ClipboardCheck,
+        permission: 'learning.enrol',
+      },
+      {
+        label: 'Study assistant',
+        to: '/participant/assistant',
+        icon: Sparkles,
         permission: 'learning.enrol',
       },
       {
