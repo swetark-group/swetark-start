@@ -46,7 +46,10 @@ select tests.throws($$select public.record_course_progress((select id from publi
 select tests.ok(exists (select 1 from public.notifications where kind = 'enrolment.decided'), 'the participant is told the decision');
 reset role;
 
--- capacity (1): a second person is refused on approval
+-- capacity (1): a second person is refused on approval.
+-- unistudent also belongs to the university; end that membership so the participant organisation is deterministic
+update public.organisation_memberships set status = 'ended'
+ where user_id = tests.user_id('unistudent@stdp.test') and organisation_id <> tests.org_id('STDP-PARTICIPANTS');
 select tests.authenticate_as('unistudent@stdp.test');
 select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'a second participant requests');
 reset role;
