@@ -206,3 +206,8 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `stdp-dev` advisors re-run after 0022: 69 SECURITY DEFINER RPC warnings (all intended, authority checked inside each function; 8 are the exam RPCs), leaked-password protection off (dashboard setting), `reminder_log` INFO (deliberate). Nothing new or unexpected.
 - Deployment: Netlify project `swetark-stdp` exists (free team); a pre-built zip was delivered for drag-and-drop because the workspace cannot reach Netlify and build variables could not be set (403). Future code changes need a fresh build and redeploy. Demo reviewer account `amitraval27101997@gmail.com` is enrolled in GPFP.
 - Still not exercised in a browser against `stdp-dev` by Claude.
+
+## Phase 15 — Printable certificate (branch `feature/phase-15-certificate-print`)
+- `CertificateView` (+ `links.ts`: `verifyUrlFor`, `isCertificateValid`), `CertificatePage`, route `participant/certification/:certificateId`, print CSS in `globals.css`. `CertificationPage` links each certificate and auto-verifies `?verify=<number>`. Dependency added: `qrcode` + `@types/qrcode`.
+- Deliberately NOT built: public (signed-out) verification. `verify_certificate` requires sign-in by design; exposing it to anonymous users is a privacy decision for the Project Authority (what may be shown to an employer or the public).
+- No server-side PDF; the browser prints to PDF. Unit tests added; the printed layout was not visually checked in a browser.

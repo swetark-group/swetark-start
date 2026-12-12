@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -19,8 +20,13 @@ import {
 } from '@/services/learning'
 
 export function CertificationPage() {
-  const [number, setNumber] = useState('')
+  const [params] = useSearchParams()
+  const [number, setNumber] = useState(params.get('verify') ?? '')
   const [checked, setChecked] = useState<Awaited<ReturnType<typeof verifyCertificate>> | null>(null)
+  useEffect(() => {
+    const n = params.get('verify')
+    if (n) void verifyCertificate(n).then(setChecked)
+  }, [params])
   const status = useQuery({ queryKey: ['cert', 'status'], queryFn: getMyCompetencyStatus })
   const certs = useQuery({ queryKey: ['cert', 'list'], queryFn: listCertificates })
   const results = useQuery({ queryKey: ['assessment', 'results'], queryFn: listAssessmentResults })
@@ -72,7 +78,10 @@ export function CertificationPage() {
                 <p key={c.id}>
                   {c.certificate_number} · {pName.get(c.programme_id)} ·{' '}
                   <Badge variant={c.status === 'issued' ? 'success' : 'muted'}>{c.status}</Badge>
-                  {c.valid_until ? ` · valid until ${c.valid_until}` : ''}
+                  {c.valid_until ? ` · valid until ${c.valid_until}` : ''} ·{' '}
+                  <Link className="underline" to={`/participant/certification/${c.id}`}>
+                    View / print
+                  </Link>
                 </p>
               ))}
             </CardContent>

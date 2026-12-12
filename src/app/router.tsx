@@ -360,6 +360,11 @@ export const routes: RouteObject[] = [
                         ),
                         handle: crumb('Certification'),
                       },
+                      {
+                        path: 'certification/:certificateId',
+                        lazy: page(() => import('@/pages/participant/CertificatePage'), 'CertificatePage'),
+                        handle: crumb('Certificate'),
+                      },
                     ],
                   },
                   {
