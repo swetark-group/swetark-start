@@ -14,6 +14,7 @@ test.describe('single-URL application shell', () => {
     '/participant/competency',
     '/participant/learning',
     '/participant/exams',
+    '/participant/assistant',
     '/admin/competency',
     '/admin/programmes',
     '/admin/enrolments',

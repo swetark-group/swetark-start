@@ -173,3 +173,5 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | R-07 | Official brand assets (logo, colours, typography). | Swetark Group |
 | R-08 | Confirm production domain `stdp.swetark.com`. | Swetark Group |
 | R-09 | Choose the production Supabase region (data residency; `stdp-dev` is in ap-southeast-2). | Project Authority / compliance |
+
+| PD-14.1 | Study assistant uses Claude and ChatGPT (Project Authority choice, 12 Dec 2026) through a server-side function; question only, no personal data; off during exams; 30 a day; nothing stored but usage. **Proposed design, not an approved numbered decision.** | Proposed | docs/deployment/AI_ASSISTANT.md |

@@ -376,6 +376,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('My exams'),
                       },
                       {
+                        path: 'assistant',
+                        lazy: page(() => import('@/pages/participant/AssistantPage'), 'AssistantPage'),
+                        handle: crumb('Study assistant'),
+                      },
+                      {
                         path: 'exams/:attemptId',
                         lazy: page(() => import('@/pages/participant/ExamTakePage'), 'ExamTakePage'),
                         handle: crumb('Exam'),
