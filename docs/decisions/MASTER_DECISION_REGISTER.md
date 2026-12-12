@@ -137,6 +137,11 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | TD-026 | Privileged organisation roles are granted through an approval request. Requester, approver and target person must differ; approver needs a platform `admin.privileged_roles.assign` role; decisions carry a reason. | Maker–checker for powerful roles. |
 | TD-027 | Notifications are in-app only. E-mail needs an external provider (new paid service) and is not approved. | Supabase's built-in mailer sends authentication e-mails only. |
 | TD-028 | Orphan uploads are removed only by an administrator with `admin.storage.cleanup`, with a reason, after a logged request; no scheduled job. | Project Authority choice (admin-run report plus manual clean-up). |
+| TD-029 | Passport entries are revised, not edited: a revision supersedes the earlier version, which stays on record; withdrawing hides but never deletes. A revision starts unverified. | Decision 6.8 and acceptance criterion "profile revisions preserve historical details". |
+| TD-030 | Verification is per field and append-only; the latest decision per field is current; no decision means self-declared. A person can never verify their own passport. Document-level verification needs a verified linked document. | Decision 6.7. |
+| TD-031 | "Swetark-certified" skill status is reserved for the certification module; Phase 03 derives only self-declared and externally verified. "Swetark-verified" is a separate verification level. | Avoids presenting a verification as a certification (decision 6.2). |
+| TD-032 | Stale availability is computed from the last confirmation and a configurable period; the stated status is never overwritten. | Decisions 6.4–6.5 and the acceptance criterion on stale availability. |
+| TD-033 | A passport is attached to the person's first active participant-role membership; institution verification therefore covers that organisation only. Multi-organisation passports are a later refinement. | Simplest safe tenancy rule for Phase 03; needs Project Authority review. |
 
 ---
 

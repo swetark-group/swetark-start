@@ -1,0 +1,269 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Loader2, Plus } from 'lucide-react'
+import { toast } from 'sonner'
+import { FormField } from '@/components/common/FormField'
+import { PageHeader } from '@/components/common/PageHeader'
+import { EmptyState, ErrorState } from '@/components/common/States'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useAccess } from '@/features/access/AccessProvider'
+import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
+import { EntryDialog } from '@/features/passport/EntryDialog'
+import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
+import { PreferencesCard } from '@/features/passport/PreferencesCard'
+import { VerificationBadges } from '@/features/passport/VerificationBadges'
+import { toUserMessage } from '@/lib/utils'
+import {
+  claimSkill,
+  listApprovedRecords,
+  listCurrentVerifications,
+  listMyEntries,
+  listMySkills,
+  withdrawEntry,
+  withdrawSkill,
+  type PassportEntry,
+} from '@/services/passport'
+
+export function PassportPage() {
+  const { context } = useAccess()
+  const userId = context!.profile!.id
+  const qc = useQueryClient()
+  const [dialog, setDialog] = useState<{ kind: EntryKind; entry?: PassportEntry } | null>(null)
+  const [showHistory, setShowHistory] = useState(false)
+  const [skillId, setSkillId] = useState('')
+  const [skillNote, setSkillNote] = useState('')
+
+  const entries = useQuery({
+    queryKey: ['passport', 'entries', userId],
+    queryFn: () => listMyEntries(userId),
+  })
+  const skills = useQuery({ queryKey: ['passport', 'skills', userId], queryFn: () => listMySkills(userId) })
+  const catalogue = useQuery({ queryKey: ['approved', 'skill'], queryFn: () => listApprovedRecords('skill') })
+  const verifications = useQuery({
+    queryKey: ['passport', 'verifications', userId],
+    queryFn: () => listCurrentVerifications([userId]),
+  })
+  const refresh = () => qc.invalidateQueries({ queryKey: ['passport'] })
+
+  const withdraw = useMutation({
+    mutationFn: withdrawEntry,
+    onSuccess: () => {
+      toast.success('Entry withdrawn (kept in your history)')
+      void refresh()
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const claim = useMutation({
+    mutationFn: () => claimSkill(skillId, skillNote),
+    onSuccess: () => {
+      toast.success('Skill added as self-declared')
+      setSkillId('')
+      setSkillNote('')
+      void refresh()
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const dropSkill = useMutation({
+    mutationFn: withdrawSkill,
+    onSuccess: () => void refresh(),
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+
+  const current = (entries.data ?? []).filter((e) => e.status === 'current')
+  const past = (entries.data ?? []).filter((e) => e.status !== 'current')
+  const skillName = new Map((catalogue.data ?? []).map((s) => [s.id, `${s.name}`]))
+  const claimed = new Set((skills.data ?? []).map((s) => s.skill_id))
+  const verifs = verifications.data ?? []
+
+  return (
+    <>
+      <PageHeader
+        title="My Skill Passport"
+        description="Your education, experience, qualifications, skills and availability. Everything is labelled as self-declared until someone with authority verifies it, field by field. Edits create revisions; earlier versions stay on record."
+      />
+      <div className="grid gap-6">
+        <AvailabilityCard userId={userId} />
+
+        {entries.isError ? (
+          <ErrorState error={entries.error} onRetry={() => entries.refetch()} />
+        ) : entries.isPending ? (
+          <Skeleton className="h-40 w-full" />
+        ) : (
+          ENTRY_KINDS.map((k) => {
+            const list = current.filter((e) => e.kind === k.value)
+            return (
+              <Card key={k.value}>
+                <CardHeader className="flex flex-row items-center justify-between gap-2">
+                  <CardTitle>{k.plural}</CardTitle>
+                  <Button size="sm" variant="outline" onClick={() => setDialog({ kind: k.value })}>
+                    <Plus aria-hidden /> Add
+                  </Button>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                  {list.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">Nothing added yet.</p>
+                  ) : (
+                    list.map((e) => {
+                      const val = validity(e.valid_until)
+                      return (
+                        <article key={e.id} className="grid gap-2 rounded-md border p-3">
+                          <div className="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                              <h3 className="font-medium">{e.title}</h3>
+                              <p className="text-sm text-muted-foreground">
+                                {[e.issuer_name, e.detail, e.location].filter(Boolean).join(' · ')}
+                              </p>
+                              <p className="text-xs text-muted-foreground">
+                                {formatDateRange(e.start_date, e.end_date)}
+                                {e.revision > 1 && ` · revision ${e.revision}`}
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              {val !== 'none' && (
+                                <Badge variant={val === 'valid' ? 'success' : 'warning'}>
+                                  {val === 'valid'
+                                    ? `Valid until ${e.valid_until}`
+                                    : `Expired ${e.valid_until}`}
+                                </Badge>
+                              )}
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setDialog({ kind: e.kind, entry: e })}
+                              >
+                                Revise
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                disabled={withdraw.isPending}
+                                onClick={() => withdraw.mutate(e.id)}
+                              >
+                                Withdraw
+                              </Button>
+                            </div>
+                          </div>
+                          {e.description && <p className="text-sm">{e.description}</p>}
+                          <VerificationBadges verifications={verifs.filter((v) => v.entry_id === e.id)} />
+                        </article>
+                      )
+                    })
+                  )}
+                </CardContent>
+              </Card>
+            )
+          })
+        )}
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Skills</CardTitle>
+            <CardDescription>
+              Choose from the approved skill catalogue. A skill is self-declared until it is verified, and is
+              then shown as externally verified. “Swetark-certified” appears only once the certification
+              module exists.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-4">
+            {skills.isPending ? (
+              <Skeleton className="h-12 w-full" />
+            ) : (skills.data ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">No skills claimed yet.</p>
+            ) : (
+              <ul className="grid gap-2">
+                {skills.data!.map((s) => (
+                  <li
+                    key={s.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
+                  >
+                    <div className="grid gap-1">
+                      <span className="font-medium">{skillName.get(s.skill_id ?? '') ?? 'Skill'}</span>
+                      {s.note && <span className="text-sm text-muted-foreground">{s.note}</span>}
+                      <VerificationBadges
+                        fields={['claim']}
+                        verifications={verifs.filter((v) => v.skill_row_id === s.id)}
+                      />
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={s.provenance === 'externally_verified' ? 'success' : 'muted'}>
+                        {s.provenance === 'externally_verified' ? 'Externally verified' : 'Self-declared'}
+                      </Badge>
+                      <Button size="sm" variant="ghost" onClick={() => dropSkill.mutate(s.id!)}>
+                        Remove
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <div className="grid max-w-xl gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+              <FormField label="Add a skill">
+                <NativeSelect value={skillId} onChange={(e) => setSkillId(e.target.value)}>
+                  <option value="">Select…</option>
+                  {(catalogue.data ?? [])
+                    .filter((s) => !claimed.has(s.id))
+                    .map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                </NativeSelect>
+              </FormField>
+              <FormField label="Note (optional)">
+                <Input value={skillNote} maxLength={1000} onChange={(e) => setSkillNote(e.target.value)} />
+              </FormField>
+              <Button disabled={!skillId || claim.isPending} onClick={() => claim.mutate()}>
+                {claim.isPending && <Loader2 className="animate-spin" aria-hidden />} Add
+              </Button>
+            </div>
+            {(catalogue.data ?? []).length === 0 && !catalogue.isPending && (
+              <EmptyState
+                title="The skill catalogue is empty"
+                description="Approved skills appear once administrators approve them in Master data."
+              />
+            )}
+          </CardContent>
+        </Card>
+
+        <PreferencesCard userId={userId} />
+
+        {past.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Earlier versions and withdrawn entries</CardTitle>
+              <CardDescription>Kept for your history; they are never deleted.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button variant="outline" size="sm" onClick={() => setShowHistory((s) => !s)}>
+                {showHistory ? 'Hide' : `Show ${past.length}`}
+              </Button>
+              {showHistory && (
+                <ul className="mt-3 grid gap-1 text-sm">
+                  {past.map((e) => (
+                    <li key={e.id} className="text-muted-foreground">
+                      {e.title} — revision {e.revision}, {e.status}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+        )}
+      </div>
+      {dialog && (
+        <EntryDialog
+          key={dialog.entry?.id ?? dialog.kind}
+          userId={userId}
+          kind={dialog.kind}
+          entry={dialog.entry}
+          onClose={() => setDialog(null)}
+        />
+      )}
+    </>
+  )
+}

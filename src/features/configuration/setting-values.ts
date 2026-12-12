@@ -49,5 +49,6 @@ export const CATEGORY_LABEL: Record<string, string> = {
   registration: 'Registration',
   security: 'Security',
   master_data: 'Master data',
+  participant: 'Participant passport',
   general: 'General',
 }

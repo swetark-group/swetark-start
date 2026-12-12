@@ -32,6 +32,9 @@ Master data is platform-wide, so `read`/`propose` are checked "anywhere" (any or
 | Action | Required authority | Additional rules |
 | --- | --- | --- |
 | Grant/revoke a non-privileged organisation role | `admin.roles.assign` in that organisation (or platform) | Not on yourself; membership must be active |
+| Maintain own passport | `passport.self.manage` (participant, student, professional) | Own data only |
+| Read passports of an organisation | `passport.read` (organisation admin, verification officer, platform admins) | Organisation scope |
+| Record document / institution / Swetark verification | `passport.verify.document` / `.institution` / `.swetark` | Never on your own passport; employer level unavailable |
 | Remove orphan uploads | `admin.storage.cleanup` (platform; super/group admin) | Logged, orphans only |
 | Request a privileged role | `admin.roles.assign` in the organisation | Not for yourself; a platform approver decides (never the requester) |
 | Grant/revoke a privileged organisation role | `admin.privileged_roles.assign` (platform) | Not on yourself |

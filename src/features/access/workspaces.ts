@@ -116,6 +116,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: SlidersHorizontal,
         permission: 'admin.settings.manage',
       },
+      { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
     ],
     plannedModules: ['M16', 'M04', 'M15', 'M14'],
@@ -131,6 +132,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     nav: [
       { label: 'My dashboard', to: '/participant', icon: LayoutDashboard, end: true },
       { label: 'My profile', to: '/account/profile', icon: UserRound },
+      {
+        label: 'My passport',
+        to: '/participant/passport',
+        icon: BadgeCheck,
+        permission: 'passport.self.manage',
+      },
       {
         label: 'My documents',
         to: '/participant/documents',
@@ -204,7 +211,9 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     homePath: generic('verification'),
     icon: BadgeCheck,
     implemented: false,
-    nav: [],
+    nav: [
+      { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
+    ],
     plannedModules: ['M02', 'M03'],
   },
   {
