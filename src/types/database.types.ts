@@ -2,13 +2,64 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: '17.1'
-  }
   public: {
     Tables: {
+      applications: {
+        Row: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        ComputedFields: never
+        Insert: {
+          applied_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status?: Database['public']['Enums']['application_status']
+        }
+        Update: {
+          applied_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          opportunity_id?: string
+          organisation_id?: string
+          participant_id?: string
+          status?: Database['public']['Enums']['application_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'applications_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'applications_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'applications_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       approval_requests: {
         Row: {
           created_at: string
@@ -57,21 +108,18 @@ export type Database = {
           {
             foreignKeyName: 'approval_requests_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'approval_requests_requested_by_fkey'
             columns: ['requested_by']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'approval_requests_type_code_fkey'
             columns: ['type_code']
-            isOneToOne: false
             referencedRelation: 'approval_types'
             referencedColumns: ['code']
           },
@@ -101,9 +149,123 @@ export type Database = {
           {
             foreignKeyName: 'approval_types_approver_permission_fkey'
             columns: ['approver_permission']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['code']
+          },
+        ]
+      }
+      assessment_results: {
+        Row: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id: string
+          is_current: boolean
+          notes: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at: string
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at?: string
+          score: number
+        }
+        Update: {
+          assessment_id?: string
+          assessor_id?: string
+          enrolment_id?: string
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          organisation_id?: string
+          outcome?: Database['public']['Enums']['assessment_outcome']
+          participant_id?: string
+          recorded_at?: string
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessment_results_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_results_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      assessments: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          max_score: number
+          pass_mark: number
+          programme_id: string
+          status: Database['public']['Enums']['assessment_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          max_score?: number
+          pass_mark?: number
+          programme_id: string
+          status?: Database['public']['Enums']['assessment_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          max_score?: number
+          pass_mark?: number
+          programme_id?: string
+          status?: Database['public']['Enums']['assessment_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'assessments_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -186,8 +348,310 @@ export type Database = {
           {
             foreignKeyName: 'availability_history_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      certificate_skills: {
+        Row: {
+          certificate_id: string
+          id: string
+          level: number
+          skill_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_id: string
+          id?: string
+          level: number
+          skill_id: string
+        }
+        Update: {
+          certificate_id?: string
+          id?: string
+          level?: number
+          skill_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'certificate_skills_certificate_id_fkey'
+            columns: ['certificate_id']
+            referencedRelation: 'certificates'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificate_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      certificates: {
+        Row: {
+          certificate_number: string
+          enrolment_id: string
+          id: string
+          issued_at: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          status: Database['public']['Enums']['certificate_status']
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          certificate_number: string
+          enrolment_id: string
+          id?: string
+          issued_at?: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          status?: Database['public']['Enums']['certificate_status']
+          valid_until?: string | null
+        }
+        Update: {
+          certificate_number?: string
+          enrolment_id?: string
+          id?: string
+          issued_at?: string
+          issued_by?: string
+          organisation_id?: string
+          participant_id?: string
+          programme_id?: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          status?: Database['public']['Enums']['certificate_status']
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'certificates_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'certificates_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      competency_frameworks: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          job_role_id: string | null
+          name: string
+          status: Database['public']['Enums']['framework_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          job_role_id?: string | null
+          name: string
+          status?: Database['public']['Enums']['framework_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          job_role_id?: string | null
+          name?: string
+          status?: Database['public']['Enums']['framework_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'competency_frameworks_job_role_id_fkey'
+            columns: ['job_role_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      competency_requirements: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          framework_id: string
+          id: string
+          required_level: number
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+          weight: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          framework_id: string
+          id?: string
+          required_level: number
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          framework_id?: string
+          id?: string
+          required_level?: number
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          weight?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'competency_requirements_framework_id_fkey'
+            columns: ['framework_id']
+            referencedRelation: 'competency_frameworks'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'competency_requirements_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      course_progress: {
+        Row: {
+          course_id: string
+          enrolment_id: string
+          id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string | null
+          status: Database['public']['Enums']['course_progress_status']
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          enrolment_id: string
+          id?: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by?: string | null
+          status?: Database['public']['Enums']['course_progress_status']
+        }
+        Update: {
+          course_id?: string
+          enrolment_id?: string
+          id?: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by?: string | null
+          status?: Database['public']['Enums']['course_progress_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'course_progress_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'course_progress_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          hours: number | null
+          id: string
+          is_practical: boolean
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          hours?: number | null
+          id?: string
+          is_practical?: boolean
+          programme_id: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          hours?: number | null
+          id?: string
+          is_practical?: boolean
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'courses_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -267,21 +731,18 @@ export type Database = {
           {
             foreignKeyName: 'documents_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'documents_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'documents_supersedes_document_id_fkey'
             columns: ['supersedes_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
@@ -344,14 +805,360 @@ export type Database = {
           {
             foreignKeyName: 'employment_preferences_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'employment_preferences_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      enrolments: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          requested_at: string
+          status: Database['public']['Enums']['enrolment_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          id?: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          requested_at?: string
+          status?: Database['public']['Enums']['enrolment_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          id?: string
+          organisation_id?: string
+          participant_id?: string
+          programme_id?: string
+          requested_at?: string
+          status?: Database['public']['Enums']['enrolment_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'enrolments_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'enrolments_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'enrolments_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      faculty_allocations: {
+        Row: {
+          course_id: string
+          created_at: string
+          created_by: string | null
+          faculty_id: string
+          id: string
+          role: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id: string
+          id?: string
+          role?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          faculty_id?: string
+          id?: string
+          role?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_allocations_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_allocations_faculty_id_fkey'
+            columns: ['faculty_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
+      faculty_profiles: {
+        Row: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          headline: string
+          organisation_id: string
+          partnership_id?: string | null
+          status?: Database['public']['Enums']['faculty_status']
+          tier?: Database['public']['Enums']['faculty_tier']
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          bio?: string | null
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          headline?: string
+          organisation_id?: string
+          partnership_id?: string | null
+          status?: Database['public']['Enums']['faculty_status']
+          tier?: Database['public']['Enums']['faculty_tier']
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_profiles_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_profiles_partnership_id_fkey'
+            columns: ['partnership_id']
+            referencedRelation: 'partnerships'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_profiles_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      faculty_skills: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'faculty_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'faculty_skills_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
+      invoice_lines: {
+        Row: {
+          description: string
+          id: string
+          invoice_id: string
+          quantity: number
+          unit_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          id?: string
+          invoice_id: string
+          quantity: number
+          unit_amount: number
+        }
+        Update: {
+          description?: string
+          id?: string
+          invoice_id?: string
+          quantity?: number
+          unit_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'invoice_lines_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          due_on?: string | null
+          enrolment_id?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          issued_by?: string | null
+          organisation_id: string
+          participant_id?: string | null
+          status?: Database['public']['Enums']['invoice_status']
+          total_amount?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          due_on?: string | null
+          enrolment_id?: string | null
+          id?: string
+          invoice_number?: string | null
+          issued_at?: string | null
+          issued_by?: string | null
+          organisation_id?: string
+          participant_id?: string | null
+          status?: Database['public']['Enums']['invoice_status']
+          total_amount?: number | null
+          void_reason?: string | null
+          voided_at?: string | null
+          voided_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'invoices_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_participant_id_fkey'
+            columns: ['participant_id']
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -399,14 +1206,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_aliases_record_id_fkey'
             columns: ['record_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_aliases_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -430,7 +1235,6 @@ export type Database = {
           {
             foreignKeyName: 'master_data_counters_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: true
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -496,21 +1300,18 @@ export type Database = {
           {
             foreignKeyName: 'master_data_records_merged_into_id_fkey'
             columns: ['merged_into_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_records_parent_id_fkey'
             columns: ['parent_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_records_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
@@ -552,14 +1353,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_status_history_merged_into_id_fkey'
             columns: ['merged_into_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_status_history_record_id_fkey'
             columns: ['record_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -604,14 +1403,12 @@ export type Database = {
           {
             foreignKeyName: 'master_data_stewards_type_id_fkey'
             columns: ['type_id']
-            isOneToOne: false
             referencedRelation: 'master_data_types'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'master_data_stewards_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -650,7 +1447,6 @@ export type Database = {
           {
             foreignKeyName: 'master_data_transition_rules_required_permission_fkey'
             columns: ['required_permission']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['code']
           },
@@ -738,15 +1534,54 @@ export type Database = {
           {
             foreignKeyName: 'membership_roles_membership_id_fkey'
             columns: ['membership_id']
-            isOneToOne: false
             referencedRelation: 'organisation_memberships'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'membership_roles_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      milestone_achievements: {
+        Row: {
+          enrolment_id: string
+          id: string
+          milestone_id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          enrolment_id: string
+          id?: string
+          milestone_id: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by: string
+        }
+        Update: {
+          enrolment_id?: string
+          id?: string
+          milestone_id?: string
+          note?: string | null
+          recorded_at?: string
+          recorded_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'milestone_achievements_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'milestone_achievements_milestone_id_fkey'
+            columns: ['milestone_id']
+            referencedRelation: 'programme_milestones'
             referencedColumns: ['id']
           },
         ]
@@ -787,8 +1622,122 @@ export type Database = {
           {
             foreignKeyName: 'notifications_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      opportunities: {
+        Row: {
+          closes_on: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          employment_type: string
+          id: string
+          job_role_id: string | null
+          location: string | null
+          organisation_id: string
+          status: Database['public']['Enums']['opportunity_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+          working_mode: string
+        }
+        ComputedFields: never
+        Insert: {
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          employment_type?: string
+          id?: string
+          job_role_id?: string | null
+          location?: string | null
+          organisation_id: string
+          status?: Database['public']['Enums']['opportunity_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+          working_mode?: string
+        }
+        Update: {
+          closes_on?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          employment_type?: string
+          id?: string
+          job_role_id?: string | null
+          location?: string | null
+          organisation_id?: string
+          status?: Database['public']['Enums']['opportunity_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+          working_mode?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunities_job_role_id_fkey'
+            columns: ['job_role_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunities_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      opportunity_skills: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          opportunity_id: string
+          required_level: number
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id: string
+          required_level: number
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          opportunity_id?: string
+          required_level?: number
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'opportunity_skills_opportunity_id_fkey'
+            columns: ['opportunity_id']
+            referencedRelation: 'opportunities'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'opportunity_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
         ]
@@ -850,21 +1799,18 @@ export type Database = {
           {
             foreignKeyName: 'organisation_invitations_accepted_user_id_fkey'
             columns: ['accepted_user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_invitations_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_invitations_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
             referencedColumns: ['id']
           },
@@ -912,14 +1858,12 @@ export type Database = {
           {
             foreignKeyName: 'organisation_memberships_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'organisation_memberships_user_id_fkey'
             columns: ['user_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -976,7 +1920,6 @@ export type Database = {
           {
             foreignKeyName: 'organisations_parent_organisation_id_fkey'
             columns: ['parent_organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
@@ -1015,15 +1958,110 @@ export type Database = {
           {
             foreignKeyName: 'participant_availability_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'participant_availability_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      partnership_programmes: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          partnership_id: string
+          programme_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partnership_id: string
+          programme_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          partnership_id?: string
+          programme_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'partnership_programmes_partnership_id_fkey'
+            columns: ['partnership_id']
+            referencedRelation: 'partnerships'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'partnership_programmes_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      partnerships: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          partnership_type: Database['public']['Enums']['partnership_type']
+          starts_on: string | null
+          status: Database['public']['Enums']['partnership_status']
+          summary: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          organisation_id: string
+          partnership_type: Database['public']['Enums']['partnership_type']
+          starts_on?: string | null
+          status?: Database['public']['Enums']['partnership_status']
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          ends_on?: string | null
+          id?: string
+          organisation_id?: string
+          partnership_type?: Database['public']['Enums']['partnership_type']
+          starts_on?: string | null
+          status?: Database['public']['Enums']['partnership_status']
+          summary?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'partnerships_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
         ]
@@ -1100,28 +2138,24 @@ export type Database = {
           {
             foreignKeyName: 'passport_entries_document_id_fkey'
             columns: ['document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_entries_supersedes_id_fkey'
             columns: ['supersedes_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
@@ -1130,6 +2164,7 @@ export type Database = {
       passport_skills: {
         Row: {
           claimed_at: string
+          claimed_level: number | null
           created_at: string
           created_by: string | null
           id: string
@@ -1145,6 +2180,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           claimed_at?: string
+          claimed_level?: number | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1159,6 +2195,7 @@ export type Database = {
         }
         Update: {
           claimed_at?: string
+          claimed_level?: number | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1175,21 +2212,18 @@ export type Database = {
           {
             foreignKeyName: 'passport_skills_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_skill_id_fkey'
             columns: ['skill_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -1243,43 +2277,102 @@ export type Database = {
           {
             foreignKeyName: 'passport_verifications_entry_id_fkey'
             columns: ['entry_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_evidence_document_id_fkey'
             columns: ['evidence_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills_classified'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          id: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at: string | null
+          reconciled_by: string | null
+          recorded_at: string
+          recorded_by: string
+          reference: string | null
+          reverse_reason: string | null
+          reversed_at: string | null
+          reversed_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          id?: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          recorded_at?: string
+          recorded_by: string
+          reference?: string | null
+          reverse_reason?: string | null
+          reversed_at?: string | null
+          reversed_by?: string | null
+        }
+        Update: {
+          amount?: number
+          id?: string
+          invoice_id?: string
+          method?: Database['public']['Enums']['payment_method']
+          organisation_id?: string
+          received_on?: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          recorded_at?: string
+          recorded_by?: string
+          reference?: string | null
+          reverse_reason?: string | null
+          reversed_at?: string | null
+          reversed_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'payments_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'payments_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
         ]
@@ -1361,6 +2454,215 @@ export type Database = {
         }
         Relationships: []
       }
+      programme_milestones: {
+        Row: {
+          assessment_id: string | null
+          course_id: string | null
+          created_at: string
+          created_by: string | null
+          id: string
+          kind: Database['public']['Enums']['milestone_kind']
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          title: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind: Database['public']['Enums']['milestone_kind']
+          programme_id: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          assessment_id?: string | null
+          course_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          kind?: Database['public']['Enums']['milestone_kind']
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'programme_milestones_assessment_id_fkey'
+            columns: ['assessment_id']
+            referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_milestones_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_milestones_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      programme_skills: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          level: number
+          programme_id: string
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level: number
+          programme_id: string
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          level?: number
+          programme_id?: string
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'programme_skills_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_skills_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      programmes: {
+        Row: {
+          capacity: number | null
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          status: Database['public']['Enums']['programme_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          capacity?: number | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      reminder_log: {
+        Row: {
+          id: number
+          kind: string
+          sent_at: string
+          subject_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: never
+          kind: string
+          sent_at?: string
+          subject_id: string
+          user_id: string
+        }
+        Update: {
+          id?: never
+          kind?: string
+          sent_at?: string
+          subject_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'reminder_log_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      reminder_runs: {
+        Row: {
+          counts: NonNullable<Json>
+          id: number
+          run_at: string
+          run_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          counts: NonNullable<Json>
+          id?: never
+          run_at?: string
+          run_by: string
+        }
+        Update: {
+          counts?: NonNullable<Json>
+          id?: never
+          run_at?: string
+          run_by?: string
+        }
+        Relationships: []
+      }
       role_permissions: {
         Row: {
           created_at: string
@@ -1385,14 +2687,12 @@ export type Database = {
           {
             foreignKeyName: 'role_permissions_permission_id_fkey'
             columns: ['permission_id']
-            isOneToOne: false
             referencedRelation: 'permissions'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'role_permissions_role_id_fkey'
             columns: ['role_id']
-            isOneToOne: false
             referencedRelation: 'roles'
             referencedColumns: ['id']
           },
@@ -1452,6 +2752,56 @@ export type Database = {
           updated_by?: string | null
         }
         Relationships: []
+      }
+      skill_relations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          related_skill_id: string
+          relation: string
+          skill_id: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          related_skill_id: string
+          relation: string
+          skill_id: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          related_skill_id?: string
+          relation?: string
+          skill_id?: string
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'skill_relations_related_skill_id_fkey'
+            columns: ['related_skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'skill_relations_skill_id_fkey'
+            columns: ['skill_id']
+            referencedRelation: 'master_data_records'
+            referencedColumns: ['id']
+          },
+        ]
       }
       storage_cleanup_log: {
         Row: {
@@ -1518,6 +2868,50 @@ export type Database = {
         }
         Relationships: []
       }
+      talent_consents: {
+        Row: {
+          employer_org_id: string
+          granted_at: string
+          id: string
+          participant_id: string
+          source: string
+          status: string
+          withdrawn_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          employer_org_id: string
+          granted_at?: string
+          id?: string
+          participant_id: string
+          source?: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Update: {
+          employer_org_id?: string
+          granted_at?: string
+          id?: string
+          participant_id?: string
+          source?: string
+          status?: string
+          withdrawn_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'talent_consents_employer_org_id_fkey'
+            columns: ['employer_org_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'talent_consents_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       participant_availability_status: {
@@ -1556,14 +2950,12 @@ export type Database = {
           {
             foreignKeyName: 'participant_availability_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'participant_availability_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: true
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
@@ -1589,42 +2981,36 @@ export type Database = {
           {
             foreignKeyName: 'passport_verifications_entry_id_fkey'
             columns: ['entry_id']
-            isOneToOne: false
             referencedRelation: 'passport_entries'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_evidence_document_id_fkey'
             columns: ['evidence_document_id']
-            isOneToOne: false
             referencedRelation: 'documents'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
-            isOneToOne: false
             referencedRelation: 'passport_skills_classified'
             referencedColumns: ['id']
           },
@@ -1633,6 +3019,7 @@ export type Database = {
       passport_skills_classified: {
         Row: {
           claimed_at: string | null
+          claimed_level: number | null
           created_at: string | null
           created_by: string | null
           id: string | null
@@ -1649,6 +3036,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           claimed_at?: string | null
+          claimed_level?: number | null
           created_at?: string | null
           created_by?: string | null
           id?: string | null
@@ -1664,6 +3052,7 @@ export type Database = {
         }
         Update: {
           claimed_at?: string | null
+          claimed_level?: number | null
           created_at?: string | null
           created_by?: string | null
           id?: string | null
@@ -1681,21 +3070,18 @@ export type Database = {
           {
             foreignKeyName: 'passport_skills_organisation_id_fkey'
             columns: ['organisation_id']
-            isOneToOne: false
             referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_owner_id_fkey'
             columns: ['owner_id']
-            isOneToOne: false
             referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
           {
             foreignKeyName: 'passport_skills_skill_id_fkey'
             columns: ['skill_id']
-            isOneToOne: false
             referencedRelation: 'master_data_records'
             referencedColumns: ['id']
           },
@@ -1791,6 +3177,75 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      allocate_faculty: {
+        Args: { p_course_id: string; p_faculty_id: string; p_role: string }
+        Returns: {
+          course_id: string
+          created_at: string
+          created_by: string | null
+          faculty_id: string
+          id: string
+          role: string
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_allocations'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      apply_as_faculty: {
+        Args: {
+          p_bio: string
+          p_headline: string
+          p_tier: Database['public']['Enums']['faculty_tier']
+        }
+        Returns: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_profiles'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      apply_to_opportunity: {
+        Args: { p_opportunity_id: string }
+        Returns: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'applications'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       cancel_approval: {
         Args: { p_request_id: string }
         Returns: {
@@ -1814,10 +3269,24 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      candidate_match_detail: {
+        Args: { p_opportunity_id: string; p_participant_id: string }
+        Returns: {
+          candidate_level: number
+          provenance: string
+          required_level: number
+          skill_name: string
+        }[]
+      }
+      certificate_blockers: {
+        Args: { p_enrolment_id: string }
+        Returns: string[]
+      }
       claim_skill: {
         Args: { p_note: string; p_skill_id: string }
         Returns: {
           claimed_at: string
+          claimed_level: number | null
           created_at: string
           created_by: string | null
           id: string
@@ -1855,6 +3324,64 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_invoice: {
+        Args: {
+          p_currency: string
+          p_due_on: string
+          p_enrolment_id: string
+          p_lines: Json
+          p_organisation_id: string
+          p_participant_id: string
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      decide_application: {
+        Args: {
+          p_application_id: string
+          p_note: string
+          p_status: Database['public']['Enums']['application_status']
+        }
+        Returns: {
+          applied_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          opportunity_id: string
+          organisation_id: string
+          participant_id: string
+          status: Database['public']['Enums']['application_status']
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'applications'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       decide_approval: {
         Args: { p_approve: boolean; p_reason: string; p_request_id: string }
         Returns: {
@@ -1878,6 +3405,57 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      decide_enrolment: {
+        Args: { p_approve: boolean; p_enrolment_id: string; p_reason: string }
+        Returns: {
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          requested_at: string
+          status: Database['public']['Enums']['enrolment_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'enrolments'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      decide_faculty: {
+        Args: { p_action: string; p_reason: string; p_user_id: string }
+        Returns: {
+          bio: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          headline: string
+          organisation_id: string
+          partnership_id: string | null
+          status: Database['public']['Enums']['faculty_status']
+          tier: Database['public']['Enums']['faculty_tier']
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'faculty_profiles'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
       find_master_data_duplicates: {
         Args: { p_name: string; p_type_code: string }
         Returns: {
@@ -1889,6 +3467,10 @@ export type Database = {
         }[]
       }
       get_my_access_context: { Args: Record<PropertyKey, never>; Returns: Json }
+      grant_talent_consent: {
+        Args: { p_employer_org: string }
+        Returns: undefined
+      }
       invite_person: {
         Args: {
           p_email: string
@@ -1920,6 +3502,64 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      issue_certificate: {
+        Args: { p_enrolment_id: string; p_valid_until: string }
+        Returns: {
+          certificate_number: string
+          enrolment_id: string
+          id: string
+          issued_at: string
+          issued_by: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          status: Database['public']['Enums']['certificate_status']
+          valid_until: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'certificates'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      issue_invoice: {
+        Args: { p_invoice_id: string }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      list_employers: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       list_orphan_uploads: {
         Args: { p_min_age_hours?: number }
         Returns: {
@@ -1927,6 +3567,15 @@ export type Database = {
           created_at: string
           object_path: string
           size_bytes: number
+        }[]
+      }
+      management_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          metric: string
+          section: string
+          unit: string
+          value: number
         }[]
       }
       mark_all_notifications_read: {
@@ -1991,9 +3640,159 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      my_competency_gaps: {
+        Args: { p_framework_id: string }
+        Returns: {
+          claimed_level: number
+          gap_status: string
+          provenance: string
+          required_level: number
+          requirement_id: string
+          skill_id: string
+          skill_name: string
+          weight: number
+        }[]
+      }
+      my_competency_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          highest_certificate_number: string
+          highest_level: number
+          highest_programme: string
+          latest_assessed_at: string
+          latest_assessment: string
+          latest_outcome: string
+          valid_certificates: number
+        }[]
+      }
+      my_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessments_passed: number
+          assessments_total: number
+          courses_done: number
+          courses_total: number
+          enrolment_id: string
+          milestones_reached: number
+          milestones_total: number
+          participant_id: string
+          percent: number
+          programme_id: string
+        }[]
+      }
       prepare_orphan_cleanup: {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
         Returns: string[]
+      }
+      preview_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+          recipients: number
+        }[]
+      }
+      programme_progress: {
+        Args: { p_programme_id: string }
+        Returns: {
+          assessments_passed: number
+          assessments_total: number
+          courses_done: number
+          courses_total: number
+          enrolment_id: string
+          milestones_reached: number
+          milestones_total: number
+          participant_id: string
+          percent: number
+          programme_id: string
+        }[]
+      }
+      programme_suggestions: {
+        Args: { p_framework_id: string }
+        Returns: {
+          programme_id: string
+          programme_name: string
+          skills_covered: number
+        }[]
+      }
+      receivables_summary: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          currency: string
+          invoiced: number
+          invoices_issued: number
+          outstanding: number
+          overdue: number
+          received: number
+          unreconciled_payments: number
+        }[]
+      }
+      reconcile_payment: { Args: { p_payment_id: string }; Returns: undefined }
+      record_assessment_result: {
+        Args: {
+          p_assessment_id: string
+          p_enrolment_id: string
+          p_notes: string
+          p_score: number
+        }
+        Returns: {
+          assessment_id: string
+          assessor_id: string
+          enrolment_id: string
+          id: string
+          is_current: boolean
+          notes: string | null
+          organisation_id: string
+          outcome: Database['public']['Enums']['assessment_outcome']
+          participant_id: string
+          recorded_at: string
+          score: number
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'assessment_results'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      record_course_progress: {
+        Args: {
+          p_course_id: string
+          p_enrolment_id: string
+          p_note: string
+          p_status: Database['public']['Enums']['course_progress_status']
+        }
+        Returns: {
+          course_id: string
+          enrolment_id: string
+          id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string | null
+          status: Database['public']['Enums']['course_progress_status']
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'course_progress'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      record_milestone: {
+        Args: { p_enrolment_id: string; p_milestone_id: string; p_note: string }
+        Returns: {
+          enrolment_id: string
+          id: string
+          milestone_id: string
+          note: string | null
+          recorded_at: string
+          recorded_by: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'milestone_achievements'
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       record_passport_verification: {
         Args: {
@@ -2021,6 +3820,62 @@ export type Database = {
         SetofOptions: {
           from: '*'
           to: 'passport_verifications'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      record_payment: {
+        Args: {
+          p_amount: number
+          p_invoice_id: string
+          p_method: Database['public']['Enums']['payment_method']
+          p_received_on: string
+          p_reference: string
+        }
+        Returns: {
+          amount: number
+          id: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          received_on: string
+          reconciled_at: string | null
+          reconciled_by: string | null
+          recorded_at: string
+          recorded_by: string
+          reference: string | null
+          reverse_reason: string | null
+          reversed_at: string | null
+          reversed_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'payments'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      request_enrolment: {
+        Args: { p_programme_id: string }
+        Returns: {
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          organisation_id: string
+          participant_id: string
+          programme_id: string
+          requested_at: string
+          status: Database['public']['Enums']['enrolment_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'enrolments'
           isOneToOne: true
           isSetofReturn: false
         }
@@ -2079,6 +3934,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      reverse_payment: {
+        Args: { p_payment_id: string; p_reason: string }
+        Returns: undefined
+      }
       revise_passport_entry: {
         Args: {
           p_description: string
@@ -2121,6 +3980,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      revoke_certificate: {
+        Args: { p_certificate_id: string; p_reason: string }
+        Returns: undefined
+      }
       revoke_invitation: {
         Args: { p_invitation_id: string; p_reason: string }
         Returns: {
@@ -2146,6 +4009,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      run_reminders: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          kind: string
+          sent: number
+        }[]
       }
       save_my_employment_preferences: {
         Args: { p_prefs: Json }
@@ -2173,6 +4043,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_faculty_partnership: {
+        Args: { p_partnership_id: string; p_user_id: string }
+        Returns: undefined
+      }
       set_my_availability: {
         Args: {
           p_note: string
@@ -2195,15 +4069,62 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      set_skill_level: {
+        Args: { p_level: number; p_skill_row_id: string }
+        Returns: undefined
+      }
+      talent_candidates: {
+        Args: { p_opportunity_id: string }
+        Returns: {
+          availability: string
+          availability_stale: boolean
+          full_name: string
+          match_percent: number
+          participant_id: string
+          skills_met: number
+          skills_required: number
+          skills_verified: number
+        }[]
+      }
+      verify_certificate: {
+        Args: { p_number: string }
+        Returns: {
+          certificate_number: string
+          is_valid: boolean
+          issued_at: string
+          programme_name: string
+          status: string
+          valid_until: string
+        }[]
+      }
+      void_invoice: {
+        Args: { p_invoice_id: string; p_reason: string }
+        Returns: undefined
+      }
+      withdraw_application: {
+        Args: { p_application_id: string }
+        Returns: undefined
+      }
+      withdraw_enrolment: {
+        Args: { p_enrolment_id: string }
+        Returns: undefined
+      }
       withdraw_passport_entry: {
         Args: { p_entry_id: string }
         Returns: undefined
       }
       withdraw_skill: { Args: { p_skill_row_id: string }; Returns: undefined }
+      withdraw_talent_consent: {
+        Args: { p_employer_org: string }
+        Returns: undefined
+      }
     }
     Enums: {
       account_status: 'pending' | 'active' | 'suspended' | 'deactivated'
+      application_status: 'applied' | 'shortlisted' | 'offered' | 'placed' | 'rejected' | 'withdrawn'
       approval_status: 'pending' | 'approved' | 'rejected' | 'cancelled'
+      assessment_outcome: 'pass' | 'fail'
+      assessment_status: 'draft' | 'published' | 'retired'
       assignment_status: 'active' | 'revoked'
       availability_status:
         | 'immediate'
@@ -2212,10 +4133,17 @@ export type Database = {
         | 'unavailable'
         | 'freelance_project'
         | 'student_internship'
+      certificate_status: 'issued' | 'revoked'
+      course_progress_status: 'not_started' | 'in_progress' | 'completed'
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      enrolment_status: 'requested' | 'active' | 'completed' | 'withdrawn' | 'rejected'
+      faculty_status: 'applied' | 'active' | 'suspended' | 'withdrawn' | 'rejected'
+      faculty_tier: 'faculty' | 'trainer' | 'master_trainer' | 'mentor'
+      framework_status: 'draft' | 'active' | 'retired'
       invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
+      invoice_status: 'draft' | 'issued' | 'part_paid' | 'paid' | 'void'
       master_data_status:
         | 'proposed'
         | 'under_review'
@@ -2227,10 +4155,16 @@ export type Database = {
         | 'archived'
       master_data_steward_role: 'owner' | 'administrator' | 'reviewer' | 'approver'
       membership_status: 'pending' | 'active' | 'suspended' | 'ended'
+      milestone_kind: 'course' | 'assessment' | 'manual'
+      opportunity_status: 'draft' | 'open' | 'closed'
       organisation_type: 'group' | 'company' | 'academy' | 'institution' | 'employer' | 'partner' | 'other'
+      partnership_status: 'proposed' | 'active' | 'ended'
+      partnership_type: 'university' | 'professional_body' | 'corporate' | 'knowledge_alliance'
       passport_entry_kind:
         'education' | 'employment' | 'qualification' | 'certification' | 'achievement' | 'learning'
       passport_record_status: 'current' | 'superseded' | 'withdrawn'
+      payment_method: 'bank_transfer' | 'cash' | 'cheque' | 'other'
+      programme_status: 'draft' | 'published' | 'retired'
       record_status: 'active' | 'inactive' | 'archived'
       role_scope: 'platform' | 'organisation'
       verification_level:
@@ -2358,7 +4292,10 @@ export const Constants = {
   public: {
     Enums: {
       account_status: ['pending', 'active', 'suspended', 'deactivated'],
+      application_status: ['applied', 'shortlisted', 'offered', 'placed', 'rejected', 'withdrawn'],
       approval_status: ['pending', 'approved', 'rejected', 'cancelled'],
+      assessment_outcome: ['pass', 'fail'],
+      assessment_status: ['draft', 'published', 'retired'],
       assignment_status: ['active', 'revoked'],
       availability_status: [
         'immediate',
@@ -2368,6 +4305,8 @@ export const Constants = {
         'freelance_project',
         'student_internship',
       ],
+      certificate_status: ['issued', 'revoked'],
+      course_progress_status: ['not_started', 'in_progress', 'completed'],
       document_category: [
         'identity',
         'education',
@@ -2378,7 +4317,12 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      enrolment_status: ['requested', 'active', 'completed', 'withdrawn', 'rejected'],
+      faculty_status: ['applied', 'active', 'suspended', 'withdrawn', 'rejected'],
+      faculty_tier: ['faculty', 'trainer', 'master_trainer', 'mentor'],
+      framework_status: ['draft', 'active', 'retired'],
       invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
+      invoice_status: ['draft', 'issued', 'part_paid', 'paid', 'void'],
       master_data_status: [
         'proposed',
         'under_review',
@@ -2391,7 +4335,11 @@ export const Constants = {
       ],
       master_data_steward_role: ['owner', 'administrator', 'reviewer', 'approver'],
       membership_status: ['pending', 'active', 'suspended', 'ended'],
+      milestone_kind: ['course', 'assessment', 'manual'],
+      opportunity_status: ['draft', 'open', 'closed'],
       organisation_type: ['group', 'company', 'academy', 'institution', 'employer', 'partner', 'other'],
+      partnership_status: ['proposed', 'active', 'ended'],
+      partnership_type: ['university', 'professional_body', 'corporate', 'knowledge_alliance'],
       passport_entry_kind: [
         'education',
         'employment',
@@ -2401,6 +4349,8 @@ export const Constants = {
         'learning',
       ],
       passport_record_status: ['current', 'superseded', 'withdrawn'],
+      payment_method: ['bank_transfer', 'cash', 'cheque', 'other'],
+      programme_status: ['draft', 'published', 'retired'],
       record_status: ['active', 'inactive', 'archived'],
       role_scope: ['platform', 'organisation'],
       verification_level: [

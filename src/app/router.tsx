@@ -129,6 +129,102 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="learning.manage" />,
+                    children: [
+                      {
+                        path: 'programmes',
+                        lazy: page(() => import('@/pages/admin/AdminLearningPage'), 'AdminLearningPage'),
+                        handle: crumb('Programmes'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrolments.manage" />,
+                    children: [
+                      {
+                        path: 'enrolments',
+                        lazy: page(() => import('@/pages/admin/AdminEnrolmentsPage'), 'AdminEnrolmentsPage'),
+                        handle: crumb('Enrolments'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="faculty.manage" />,
+                    children: [
+                      {
+                        path: 'faculty',
+                        lazy: page(() => import('@/pages/admin/AdminFacultyPage'), 'AdminFacultyPage'),
+                        handle: crumb('Faculty'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="partnerships.read" />,
+                    children: [
+                      {
+                        path: 'partnerships',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminPartnershipsPage'),
+                          'AdminPartnershipsPage',
+                        ),
+                        handle: crumb('Partnerships'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="assessment.record" />,
+                    children: [
+                      {
+                        path: 'assessments',
+                        lazy: page(() => import('@/pages/admin/AdminAssessmentPage'), 'AdminAssessmentPage'),
+                        handle: crumb('Assessments'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="certification.read" />,
+                    children: [
+                      {
+                        path: 'certification',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminCertificationPage'),
+                          'AdminCertificationPage',
+                        ),
+                        handle: crumb('Certification'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrolments.manage" />,
+                    children: [
+                      {
+                        path: 'progress',
+                        lazy: page(() => import('@/pages/admin/AdminProgressPage'), 'AdminProgressPage'),
+                        handle: crumb('Progress'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="automation.run" />,
+                    children: [
+                      {
+                        path: 'reminders',
+                        lazy: page(() => import('@/pages/admin/AdminRemindersPage'), 'AdminRemindersPage'),
+                        handle: crumb('Reminders'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="competency.manage" />,
+                    children: [
+                      {
+                        path: 'competency',
+                        lazy: page(() => import('@/pages/admin/AdminCompetencyPage'), 'AdminCompetencyPage'),
+                        handle: crumb('Competency'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="admin.settings.manage" />,
                     children: [
                       {
@@ -154,6 +250,84 @@ export const routes: RouteObject[] = [
                 ],
               },
               {
+                path: 'management',
+                element: <RequireWorkspace workspace="management" />,
+                handle: crumb('Management'),
+                children: [
+                  { index: true, element: <Navigate to="/management/overview" replace /> },
+                  {
+                    element: <RequirePermission permission="management.read" />,
+                    children: [
+                      {
+                        path: 'overview',
+                        lazy: page(
+                          () => import('@/pages/management/ManagementOverviewPage'),
+                          'ManagementOverviewPage',
+                        ),
+                        handle: crumb('Overview'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'finance',
+                element: <RequireWorkspace workspace="finance" />,
+                handle: crumb('Finance'),
+                children: [
+                  { index: true, element: <Navigate to="/finance/invoices" replace /> },
+                  {
+                    element: <RequirePermission permission="commercial.read" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/finance/InvoicesPage'), 'InvoicesPage'),
+                        handle: crumb('Invoices'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'commercial',
+                element: <RequireWorkspace workspace="commercial" />,
+                handle: crumb('Commercial'),
+                children: [
+                  { index: true, element: <Navigate to="/commercial/invoices" replace /> },
+                  {
+                    element: <RequirePermission permission="commercial.read" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/finance/InvoicesPage'), 'InvoicesPage'),
+                        handle: crumb('Invoices'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
+                path: 'employer',
+                element: <RequireWorkspace workspace="employer" />,
+                handle: crumb('Employer'),
+                children: [
+                  { index: true, element: <Navigate to="/employer/opportunities" replace /> },
+                  {
+                    element: <RequirePermission permission="opportunities.manage" />,
+                    children: [
+                      {
+                        path: 'opportunities',
+                        lazy: page(
+                          () => import('@/pages/employer/EmployerOpportunitiesPage'),
+                          'EmployerOpportunitiesPage',
+                        ),
+                        handle: crumb('Opportunities'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
                 path: 'participant',
                 element: <RequireWorkspace workspace="participant" />,
                 handle: crumb('Participant'),
@@ -164,6 +338,72 @@ export const routes: RouteObject[] = [
                       () => import('@/pages/participant/ParticipantDashboardPage'),
                       'ParticipantDashboardPage',
                     ),
+                  },
+                  {
+                    element: <RequirePermission permission="faculty.apply" />,
+                    children: [
+                      {
+                        path: 'faculty',
+                        lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
+                        handle: crumb('Faculty'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
+                        path: 'certification',
+                        lazy: page(
+                          () => import('@/pages/participant/CertificationPage'),
+                          'CertificationPage',
+                        ),
+                        handle: crumb('Certification'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
+                        path: 'invoices',
+                        lazy: page(() => import('@/pages/participant/MyInvoicesPage'), 'MyInvoicesPage'),
+                        handle: crumb('My invoices'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="employment.apply" />,
+                    children: [
+                      {
+                        path: 'opportunities',
+                        lazy: page(
+                          () => import('@/pages/participant/OpportunitiesPage'),
+                          'OpportunitiesPage',
+                        ),
+                        handle: crumb('Opportunities'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
+                        path: 'learning',
+                        lazy: page(() => import('@/pages/participant/LearningPage'), 'LearningPage'),
+                        handle: crumb('My learning'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="passport.self.manage" />,
+                    children: [
+                      {
+                        path: 'competency',
+                        lazy: page(() => import('@/pages/participant/CompetencyPage'), 'CompetencyPage'),
+                        handle: crumb('My competency gaps'),
+                      },
+                    ],
                   },
                   {
                     element: <RequirePermission permission="passport.self.manage" />,

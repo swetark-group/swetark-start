@@ -2,6 +2,31 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.4.0] — Unreleased — Phases 04–05: competency and learning (proposed designs, not deployed)
+
+Built under the Project Authority's instruction of 12 Dec 2026 to complete modules without waiting for wording. **PD-nn items are proposed designs, not approved numbered decisions.**
+
+### Added
+- Migration 0013 (PD-04): competency frameworks, required skill levels, skill relations, self-declared skill levels, `my_competency_gaps()` separating self-declared from verified.
+- Migration 0014 (PD-05): programmes, courses, programme skill outcomes, enrolments (request / decide with capacity / withdraw), administrator-recorded course progress, `programme_suggestions()`.
+- Screens: My competency gaps, My learning, Competency, Programmes, Enrolments.
+- 47 new database assertions (`12_competency`, `13_learning`; 364 in total).
+
+- Migration 0015 (PD-06 / PD-07): faculty applications and decisions, faculty skills, course allocations, visiting faculty, partnerships and programme links; screens Faculty, Faculty admin and Partnerships; 32 database assertions (`14`; 396 in total).
+- Migration 0016 (PD-08 / PD-09): assessments and results (superseding corrections), certificates with eligibility checks, revocation, number verification, certified-skill snapshot; passport provenance `swetark_certified`; `my_competency_status()` (decision 6.3); 33 assertions (`15`; 429 in total).
+- Migration 0017 (PD-10): programme milestones (derived or manual), milestone achievements, `my_progress()` / `programme_progress()` counts; screen Progress; 20 assertions (`16`; 449 in total).
+- Migration 0018 (PD-12): employer opportunities and required skills, applications, per-employer consent (withdrawable, history kept), `talent_candidates()` / `candidate_match_detail()` limited to the employer's own required skills; Employer workspace; 36 assertions (`17`; 485 in total).
+- Migration 0019 (PD-13): invoices, lines, manual payments, reversal, reconciliation by a second person, receivables summary; Finance and Commercial workspaces and My invoices; 36 assertions (`18`; 521 in total). No payment gateway.
+- Migration 0020 (PD-11): administrator-run in-app reminders (preview + run, 7-day cool-down, append-only run log); screen Reminders; 13 assertions (`19`; 535 in total).
+- Migration 0021 (PD-15): `management_overview()` counts of recorded data, scoped by permission; Management workspace overview; 11 assertions (`20`; 546 in total).
+
+### Not done / limitations
+- AI assistants (M14) stay BLOCKED (no approved AI provider); adaptive learning (M11) stays awaiting approval (Section 9E); no e-mail/SMS provider.
+- Employer-level verification of passport claims (6.3) is NOT built: it needs a Project Authority rule on how an employer in another organisation may verify a person's claim.
+- Refunds, credit notes, tax, pricing, quotations and revenue recognition are not built; no payment gateway (needs approval of a paid service).
+- Migrations 0013–0019 are not yet applied to `stdp-dev`; screens not exercised in a browser.
+- Learner-validated progress, schedules, pathways and faculty allocation belong to later phases.
+
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
 
 ### Added

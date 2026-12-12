@@ -1,0 +1,128 @@
+import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
+import { FormField } from '@/components/common/FormField'
+import { PageHeader } from '@/components/common/PageHeader'
+import { ErrorState } from '@/components/common/States'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
+import { levelLabel } from '@/features/competency/levels'
+import {
+  getMyCompetencyStatus,
+  listAssessmentResults,
+  listAssessments,
+  listCertificates,
+  listProgrammes,
+  verifyCertificate,
+} from '@/services/learning'
+
+export function CertificationPage() {
+  const [number, setNumber] = useState('')
+  const [checked, setChecked] = useState<Awaited<ReturnType<typeof verifyCertificate>> | null>(null)
+  const status = useQuery({ queryKey: ['cert', 'status'], queryFn: getMyCompetencyStatus })
+  const certs = useQuery({ queryKey: ['cert', 'list'], queryFn: listCertificates })
+  const results = useQuery({ queryKey: ['assessment', 'results'], queryFn: listAssessmentResults })
+  const assessments = useQuery({ queryKey: ['assessment', 'list'], queryFn: listAssessments })
+  const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
+  const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
+  const aTitle = new Map((assessments.data ?? []).map((a) => [a.id, a.title]))
+
+  if (certs.isError) return <ErrorState error={certs.error} onRetry={() => certs.refetch()} />
+  return (
+    <>
+      <PageHeader
+        title="Certification"
+        description="Your current competency status, certificates and assessment results. Proposed design PD-09."
+      />
+      {certs.isPending || status.isPending ? (
+        <Skeleton className="h-32" />
+      ) : (
+        <div className="grid gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Current competency status</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-1 text-sm">
+              {status.data?.highest_certificate_number ? (
+                <p>
+                  Highest valid certification: <strong>{status.data.highest_programme}</strong> (
+                  {status.data.highest_certificate_number}), up to {levelLabel(status.data.highest_level)}
+                </p>
+              ) : (
+                <p>No valid certification yet.</p>
+              )}
+              {status.data?.latest_assessment ? (
+                <p>
+                  Latest assessment: {status.data.latest_assessment} — {status.data.latest_outcome}
+                </p>
+              ) : (
+                <p>No assessment results yet.</p>
+              )}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>My certificates</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-2 text-sm">
+              {(certs.data ?? []).length === 0 && <p className="text-muted-foreground">None yet.</p>}
+              {(certs.data ?? []).map((c) => (
+                <p key={c.id}>
+                  {c.certificate_number} · {pName.get(c.programme_id)} ·{' '}
+                  <Badge variant={c.status === 'issued' ? 'success' : 'muted'}>{c.status}</Badge>
+                  {c.valid_until ? ` · valid until ${c.valid_until}` : ''}
+                </p>
+              ))}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>My assessment results</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-1 text-sm">
+              {(results.data ?? []).length === 0 && <p className="text-muted-foreground">None yet.</p>}
+              {(results.data ?? []).map((r) => (
+                <p key={r.id}>
+                  {aTitle.get(r.assessment_id) ?? 'Assessment'} · {r.score} · {r.outcome}
+                </p>
+              ))}
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Verify a certificate number</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form
+                className="flex items-end gap-2"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  void verifyCertificate(number).then(setChecked)
+                }}
+              >
+                <FormField label="Certificate number">
+                  <Input
+                    value={number}
+                    onChange={(e) => setNumber(e.target.value)}
+                    placeholder="STDP-2026-000001"
+                    required
+                  />
+                </FormField>
+                <Button type="submit">Verify</Button>
+              </form>
+              {checked && (
+                <p role="status" className="mt-3 text-sm">
+                  {checked.length === 0
+                    ? 'No certificate with that number.'
+                    : `${checked[0]!.programme_name}: ${checked[0]!.is_valid ? 'valid' : checked[0]!.status}`}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+      )}
+    </>
+  )
+}
