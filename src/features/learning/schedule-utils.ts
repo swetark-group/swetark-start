@@ -30,3 +30,7 @@ export function groupPathways(rows: PathwayRow[]) {
   }
   return [...map.values()].map((g) => ({ ...g, steps: g.steps.sort((a, b) => a.step_no - b.step_no) }))
 }
+
+export function hasStarted(startsAt: string, now = new Date()) {
+  return new Date(startsAt).getTime() <= now.getTime()
+}

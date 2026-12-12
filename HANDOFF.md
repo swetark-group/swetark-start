@@ -228,3 +228,7 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 ## Phase 19 — M01 e-mail outbox (same branch/PR #14)
 - Migration 0025 applied to `stdp-dev` (history `20261225000100`); Edge Function `send-emails` deployed. Needs owner secrets `RESEND_API_KEY`, `RESEND_FROM`, `APP_URL` (see `docs/deployment/EMAIL.md`). SMS still undecided.
 - Because `private.notify` now queues e-mail rows, every future notification is queued; rows older than 48 hours are skipped at send time.
+
+## Phase 20 — M05 session booking and attendance (same branch/PR #14)
+- Migration 0026 applied to `stdp-dev` (history `20261226000100`). Performance advisor: only "unused index" INFO (nothing has used them yet).
+- Not built (M05): waiting list, calendar export, session reminders. M02 and M04 have no unblocked work left; their gaps are approval of the proposed wording (PD-04) and decisions on employer verification and geographical intelligence.

@@ -1,8 +1,21 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { toUserMessage } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { groupPathways, upcomingSessions } from '@/features/learning/schedule-utils'
-import { listSessions, MODE_LABEL, myPathways, STEP_LABEL } from '@/services/schedule'
+import {
+  bookSession,
+  cancelBooking,
+  listBookings,
+  listSessions,
+  MODE_LABEL,
+  myPathways,
+  sessionSeats,
+  STEP_LABEL,
+} from '@/services/schedule'
 
 type Course = { id: string; title: string }
 
@@ -10,6 +23,25 @@ type Course = { id: string; title: string }
 export function ScheduleCards({ courses }: { courses: Course[] }) {
   const sessions = useQuery({ queryKey: ['schedule', 'sessions'], queryFn: listSessions })
   const paths = useQuery({ queryKey: ['schedule', 'mine'], queryFn: myPathways })
+  const qc = useQueryClient()
+  const { user } = useAuth()
+  const bookings = useQuery({ queryKey: ['schedule', 'bookings'], queryFn: listBookings })
+  const seats = useQuery({ queryKey: ['schedule', 'seats'], queryFn: sessionSeats })
+  const mine = (bookings.data ?? []).filter((b) => b.participant_id === user?.id && b.status === 'booked')
+  const refresh = () => qc.invalidateQueries({ queryKey: ['schedule'] })
+  const book = useMutation({
+    mutationFn: bookSession,
+    onSuccess: () => {
+      toast.success('Session booked')
+      void refresh()
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const unbook = useMutation({
+    mutationFn: cancelBooking,
+    onSuccess: () => void refresh(),
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
   const title = new Map(courses.map((c) => [c.id, c.title]))
   const upcoming = upcomingSessions(sessions.data ?? [])
   const grouped = groupPathways(paths.data ?? [])
@@ -43,13 +75,30 @@ export function ScheduleCards({ courses }: { courses: Course[] }) {
             <CardTitle>Upcoming sessions</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-1 text-sm">
-            {upcoming.map((x) => (
-              <p key={x.id}>
-                {title.get(x.course_id) ?? 'Course'} · {new Date(x.starts_at).toLocaleString()} ·{' '}
-                {MODE_LABEL[x.mode]}
-                {x.location ? ` · ${x.location}` : ''}
-              </p>
-            ))}
+            {upcoming.map((x) => {
+              const booking = mine.find((b) => b.session_id === x.id)
+              const taken = seats.data?.get(x.id) ?? 0
+              const full = x.capacity !== null && taken >= x.capacity
+              return (
+                <div key={x.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <p>
+                    {title.get(x.course_id) ?? 'Course'} · {new Date(x.starts_at).toLocaleString()} ·{' '}
+                    {MODE_LABEL[x.mode]}
+                    {x.location ? ` · ${x.location}` : ''}
+                    {x.capacity !== null ? ` · ${taken}/${x.capacity} seats` : ''}
+                  </p>
+                  {booking ? (
+                    <Button size="sm" variant="outline" onClick={() => unbook.mutate(booking.id)}>
+                      Cancel my booking
+                    </Button>
+                  ) : (
+                    <Button size="sm" disabled={full || book.isPending} onClick={() => book.mutate(x.id)}>
+                      {full ? 'Full' : 'Book'}
+                    </Button>
+                  )}
+                </div>
+              )
+            })}
           </CardContent>
         </Card>
       )}

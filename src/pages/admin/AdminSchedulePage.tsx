@@ -13,10 +13,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { toUserMessage } from '@/lib/utils'
 import { listFaculty } from '@/services/faculty'
 import { listCourses, listProgrammes } from '@/services/learning'
+import { hasStarted } from '@/features/learning/schedule-utils'
 import { listPeopleNames } from '@/services/learning-people'
 import {
   addPathwayStep,
   cancelSession,
+  listBookings,
+  markAttendance,
   createPathway,
   createSession,
   listPathways,
@@ -44,10 +47,21 @@ export function AdminSchedulePage() {
     queryFn: () => listPeopleNames(activeFaculty.map((f) => f.user_id)),
     enabled: activeFaculty.length > 0,
   })
+  const bookings = useQuery({ queryKey: ['schedule', 'bookings'], queryFn: listBookings })
+  const bookedNames = useQuery({
+    queryKey: ['schedule', 'booked-names', (bookings.data ?? []).length],
+    queryFn: () => listPeopleNames((bookings.data ?? []).map((b) => b.participant_id)),
+    enabled: (bookings.data ?? []).length > 0,
+  })
   const pathways = useQuery({ queryKey: ['schedule', 'pathways'], queryFn: listPathways })
   const steps = useQuery({ queryKey: ['schedule', 'steps'], queryFn: listPathwaySteps })
   const refresh = () => qc.invalidateQueries({ queryKey: ['schedule'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
+  const mark = useMutation({
+    mutationFn: (v: { id: string; present: boolean }) => markAttendance(v.id, v.present),
+    onSuccess: () => void refresh(),
+    onError: fail,
+  })
   const cTitle = new Map((courses.data ?? []).map((c) => [c.id, c.title]))
   const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
   const who = (id: string | null) => (id ? (names.data?.get(id) ?? 'Faculty') : '—')
@@ -275,6 +289,50 @@ export function AdminSchedulePage() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+        )}
+
+        {(bookings.data ?? []).some((b) => b.status === 'booked') && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Bookings and attendance</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-2 text-sm">
+              {(bookings.data ?? [])
+                .filter((b) => b.status === 'booked')
+                .map((b) => {
+                  const sess = (sessions.data ?? []).find((x) => x.id === b.session_id)
+                  const started = sess ? hasStarted(sess.starts_at) : false
+                  return (
+                    <div key={b.id} className="flex flex-wrap items-center justify-between gap-2">
+                      <span>
+                        {bookedNames.data?.get(b.participant_id) ?? 'Participant'} ·{' '}
+                        {sess ? (cTitle.get(sess.course_id) ?? 'Course') : 'Session'}
+                        {sess ? ` · ${new Date(sess.starts_at).toLocaleString()}` : ''}
+                        {b.attendance ? ` · ${b.attendance}` : ''}
+                      </span>
+                      {started && (
+                        <span className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => mark.mutate({ id: b.id, present: true })}
+                          >
+                            Present
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => mark.mutate({ id: b.id, present: false })}
+                          >
+                            Absent
+                          </Button>
+                        </span>
+                      )}
+                    </div>
+                  )
+                })}
             </CardContent>
           </Card>
         )}

@@ -3225,6 +3225,74 @@ export type Database = {
         }
         Relationships: []
       }
+      session_bookings: {
+        Row: {
+          attendance: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at: string | null
+          created_at: string
+          enrolment_id: string
+          id: string
+          marked_at: string | null
+          marked_by: string | null
+          organisation_id: string
+          participant_id: string
+          session_id: string
+          status: Database['public']['Enums']['booking_status']
+        }
+        ComputedFields: never
+        Insert: {
+          attendance?: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at?: string | null
+          created_at?: string
+          enrolment_id: string
+          id?: string
+          marked_at?: string | null
+          marked_by?: string | null
+          organisation_id: string
+          participant_id: string
+          session_id: string
+          status?: Database['public']['Enums']['booking_status']
+        }
+        Update: {
+          attendance?: Database['public']['Enums']['attendance_status'] | null
+          cancelled_at?: string | null
+          created_at?: string
+          enrolment_id?: string
+          id?: string
+          marked_at?: string | null
+          marked_by?: string | null
+          organisation_id?: string
+          participant_id?: string
+          session_id?: string
+          status?: Database['public']['Enums']['booking_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'session_bookings_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_bookings_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'course_sessions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       skill_relations: {
         Row: {
           created_at: string
@@ -3726,6 +3794,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      book_session: { Args: { p_session_id: string }; Returns: string }
       cancel_approval: {
         Args: { p_request_id: string }
         Returns: {
@@ -3749,6 +3818,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      cancel_booking: { Args: { p_booking_id: string }; Returns: undefined }
       candidate_match_detail: {
         Args: { p_opportunity_id: string; p_participant_id: string }
         Returns: {
@@ -4102,6 +4172,10 @@ export type Database = {
       mark_all_notifications_read: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      mark_attendance: {
+        Args: { p_booking_id: string; p_present: boolean }
+        Returns: undefined
       }
       master_data_merge: {
         Args: { p_reason: string; p_source_id: string; p_target_id: string }
@@ -4625,6 +4699,13 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      session_seats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          booked: number
+          session_id: string
+        }[]
+      }
       set_faculty_partnership: {
         Args: { p_partnership_id: string; p_user_id: string }
         Returns: undefined
@@ -4765,6 +4846,7 @@ export type Database = {
       assessment_outcome: 'pass' | 'fail'
       assessment_status: 'draft' | 'published' | 'retired'
       assignment_status: 'active' | 'revoked'
+      attendance_status: 'present' | 'absent'
       availability_status:
         | 'immediate'
         | 'after_notice_period'
@@ -4772,6 +4854,7 @@ export type Database = {
         | 'unavailable'
         | 'freelance_project'
         | 'student_internship'
+      booking_status: 'booked' | 'cancelled'
       certificate_status: 'issued' | 'revoked'
       course_progress_status: 'not_started' | 'in_progress' | 'completed'
       document_category:
@@ -4940,6 +5023,7 @@ export const Constants = {
       assessment_outcome: ['pass', 'fail'],
       assessment_status: ['draft', 'published', 'retired'],
       assignment_status: ['active', 'revoked'],
+      attendance_status: ['present', 'absent'],
       availability_status: [
         'immediate',
         'after_notice_period',
@@ -4948,6 +5032,7 @@ export const Constants = {
         'freelance_project',
         'student_internship',
       ],
+      booking_status: ['booked', 'cancelled'],
       certificate_status: ['issued', 'revoked'],
       course_progress_status: ['not_started', 'in_progress', 'completed'],
       document_category: [

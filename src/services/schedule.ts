@@ -109,3 +109,36 @@ export const STEP_LABEL: Record<string, string> = {
   requested: 'Requested',
   not_started: 'Not started',
 }
+
+export async function listBookings() {
+  const { data, error } = await requireSupabase()
+    .from('session_bookings')
+    .select('id, session_id, participant_id, status, attendance')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+
+export async function sessionSeats() {
+  const { data, error } = await requireSupabase().rpc('session_seats')
+  if (error) throw error
+  return new Map((data ?? []).map((r) => [r.session_id, Number(r.booked)]))
+}
+
+export async function bookSession(sessionId: string) {
+  const { error } = await requireSupabase().rpc('book_session', { p_session_id: sessionId })
+  if (error) throw error
+}
+
+export async function cancelBooking(bookingId: string) {
+  const { error } = await requireSupabase().rpc('cancel_booking', { p_booking_id: bookingId })
+  if (error) throw error
+}
+
+export async function markAttendance(bookingId: string, present: boolean) {
+  const { error } = await requireSupabase().rpc('mark_attendance', {
+    p_booking_id: bookingId,
+    p_present: present,
+  })
+  if (error) throw error
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { groupPathways, upcomingSessions } from './schedule-utils'
+import { groupPathways, hasStarted, upcomingSessions } from './schedule-utils'
 
 describe('upcomingSessions', () => {
   const now = new Date('2026-12-12T10:00:00Z')
@@ -28,5 +28,13 @@ describe('groupPathways', () => {
     const g = groupPathways([row('a', 2), row('b', 1), row('a', 1)])
     expect(g).toHaveLength(2)
     expect(g[0]!.steps.map((s) => s.step_no)).toEqual([1, 2])
+  })
+})
+
+describe('hasStarted', () => {
+  it('is true only once the start time has passed', () => {
+    const now = new Date('2026-12-12T10:00:00Z')
+    expect(hasStarted('2026-12-12T09:59:00Z', now)).toBe(true)
+    expect(hasStarted('2026-12-12T10:01:00Z', now)).toBe(false)
   })
 })
