@@ -6,6 +6,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 - Migration 0023: `ai_requests` (own-read only) and RPCs `ai_begin_request` / `ai_finish_request` (participant only, no assistant during a live exam, 30 a day). Edge Function `supabase/functions/ai-assistant` (Claude or ChatGPT, keys only as Supabase secrets; returns "not switched on" when a key is missing). Screen `/participant/assistant`. M14 registry status changed from Blocked to Development in Progress. 604 database assertions.
 
+## 0.6.0 — Phase 15: printable certificate
+
+- `/participant/certification/:certificateId`: A4-landscape certificate with the holder name, programme, number, dates, status and a QR code (browser Print, Save as PDF). The QR opens the signed-in verification check; no personal data is returned. New dependency `qrcode` (MIT, runs in the browser, no external service). No database change.
+
 ## 0.5.1 — Phase 14: exam attempts admin
 
 - Admin → Assessments now lists online exam attempts (participant, exam, status, marks, submitted time) and lets an assessor void a submitted attempt with a written reason so the participant can retake it. No database change.

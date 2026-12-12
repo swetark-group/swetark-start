@@ -212,3 +212,8 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - Built: migration 0023 (applied to `stdp-dev`, history `20261223000100`), Edge Function `ai-assistant` (deployed to `stdp-dev`, verify_jwt on), `/participant/assistant`. See `docs/deployment/AI_ASSISTANT.md`.
 - **Off until the project owner adds `ANTHROPIC_API_KEY` (and `OPENAI_API_KEY` + `OPENAI_MODEL`) as Supabase secrets.** Never tested against a live provider.
 - Next: e-mail notifications through Resend (needs a Resend account, a verified sending domain and an API key from the owner).
+
+## Phase 15 — Printable certificate (branch `feature/phase-15-certificate-print`)
+- `CertificateView` (+ `links.ts`: `verifyUrlFor`, `isCertificateValid`), `CertificatePage`, route `participant/certification/:certificateId`, print CSS in `globals.css`. `CertificationPage` links each certificate and auto-verifies `?verify=<number>`. Dependency added: `qrcode` + `@types/qrcode`.
+- Deliberately NOT built: public (signed-out) verification. `verify_certificate` requires sign-in by design; exposing it to anonymous users is a privacy decision for the Project Authority (what may be shown to an employer or the public).
+- No server-side PDF; the browser prints to PDF. Unit tests added; the printed layout was not visually checked in a browser.

@@ -183,7 +183,8 @@ export const MODULES: readonly StdpModule[] = [
     delivered: [
       'Certificates issued only when courses are complete and published assessments passed; revocation with reason; number verification',
       'Certified skills snapshotted; passport provenance "Swetark-certified"; certified skills count as verified in competency gaps; current competency status (6.3)',
-      'Not yet: built under proposed design PD-09 (not an approved numbered decision); no generated certificate PDF, QR code or public verification page',
+      'Printable certificate with a QR code (browser Print, Save as PDF) and a signed-in verification check',
+      'Not yet: built under proposed design PD-09 (not an approved numbered decision); no server-generated PDF and no public (signed-out) verification page, which needs an approved decision on what may be shown publicly',
     ],
     decisionSources: ['Handover 01 §6.3', 'Proposed design PD-09'],
   },
