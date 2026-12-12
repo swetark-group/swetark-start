@@ -1,5 +1,4 @@
 # Swetark Talent Development Programme (STDP)
-
 ## Consolidated Product, Decisions, Features and Development Handover
 
 **Prepared:** 11 December 2026  
@@ -197,25 +196,25 @@ The scope indicates at least these logical personas (exact RBAC roles and permis
 
 The following module decomposition is a **recommended engineering organisation of confirmed scope**, not a claim that these exact modules or routes already exist.
 
-| Domain                       | Main capabilities                                                 | Primary business objects                           |
-| ---------------------------- | ----------------------------------------------------------------- | -------------------------------------------------- |
-| Identity and access          | User identity, organisational membership, permissioned workspaces | User, Organisation, Membership, Role, Permission   |
-| Participant profile          | Professional dossier and skill passport                           | Participant, Education, Experience, Achievement    |
-| Talent intelligence          | Skills, verified evidence, competency and availability            | SkillClaim, Verification, Competency, Availability |
-| Learning catalogue           | Programmes, curricula, requirement structures                     | Programme, Course, Module, Requirement             |
-| Learning execution           | Enrolments, delivery, activity and practical work                 | Enrolment, Activity, PracticalEvidence             |
-| Progress and milestones      | Weighted dimensions, validation, baselines, history               | ProgressRegister, Milestone, Snapshot, Exception   |
-| Competency and certification | Evaluations, certification, currency and history                  | Assessment, Certificate, CertificationStatus       |
-| Adaptive development         | Gaps, remediation and individual learning plans                   | Gap, DevelopmentPlan, Intervention                 |
-| Faculty management           | Qualifications, development, faculty succession                   | Faculty, FacultyPlan, TrainerStatus                |
-| Knowledge alliances          | Partner organisations, nominations and licensing                  | Partnership, Nomination, Agreement, Licence        |
-| Employer engagement          | Employment preferences and opportunity matching                   | Employer, Opportunity, CandidatePreference         |
-| Commercial operations        | Catalogue, pricing, orders and subscriptions                      | Product, Price, Quote, Order, Subscription         |
-| Finance-facing commercial    | Invoices, receivables, settlements, refunds                       | Invoice, Payment, Settlement, Refund               |
-| Governance                   | Master data, configuration, approvals and historical references   | MasterRecord, Policy, Approval, AuditEvent         |
-| AI and analytics             | Assistants, scorecards, command centres and dashboards            | AIInteraction, KPI, Scorecard, ActionItem          |
+| Domain | Main capabilities | Primary business objects |
+| --- | --- | --- |
+| Identity and access | User identity, organisational membership, permissioned workspaces | User, Organisation, Membership, Role, Permission |
+| Participant profile | Professional dossier and skill passport | Participant, Education, Experience, Achievement |
+| Talent intelligence | Skills, verified evidence, competency and availability | SkillClaim, Verification, Competency, Availability |
+| Learning catalogue | Programmes, curricula, requirement structures | Programme, Course, Module, Requirement |
+| Learning execution | Enrolments, delivery, activity and practical work | Enrolment, Activity, PracticalEvidence |
+| Progress and milestones | Weighted dimensions, validation, baselines, history | ProgressRegister, Milestone, Snapshot, Exception |
+| Competency and certification | Evaluations, certification, currency and history | Assessment, Certificate, CertificationStatus |
+| Adaptive development | Gaps, remediation and individual learning plans | Gap, DevelopmentPlan, Intervention |
+| Faculty management | Qualifications, development, faculty succession | Faculty, FacultyPlan, TrainerStatus |
+| Knowledge alliances | Partner organisations, nominations and licensing | Partnership, Nomination, Agreement, Licence |
+| Employer engagement | Employment preferences and opportunity matching | Employer, Opportunity, CandidatePreference |
+| Commercial operations | Catalogue, pricing, orders and subscriptions | Product, Price, Quote, Order, Subscription |
+| Finance-facing commercial | Invoices, receivables, settlements, refunds | Invoice, Payment, Settlement, Refund |
+| Governance | Master data, configuration, approvals and historical references | MasterRecord, Policy, Approval, AuditEvent |
+| AI and analytics | Assistants, scorecards, command centres and dashboards | AIInteraction, KPI, Scorecard, ActionItem |
 
-_Objects are suggested domain names for planning, not verified database table names._
+*Objects are suggested domain names for planning, not verified database table names.*
 
 ## 6. Cross-cutting design decisions and control principles
 
@@ -259,18 +258,18 @@ These journeys must be validated against the original detailed decision register
 
 ## 8. Current development state — evidence-based assessment
 
-| Area                   | What is supported by accessible records                                                | What is not established                                                   |
-| ---------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Product concept        | Strongly established from several handovers                                            | Complete original master vision document                                  |
-| Requirements approvals | Explicit approval messages for the named decision ranges                               | Full per-decision wording for all numbered decisions                      |
-| Scope breadth          | Major functional areas listed above                                                    | Full scope across all other handover sections                             |
-| Technical architecture | Need for configuration, identifiers, history and dashboards is evident                 | Selected stack, deployed infrastructure and architecture decision records |
-| Source code            | No source repository inspected in this handover                                        | Modules actually coded or merged                                          |
-| Database               | Governance and domain requirements are visible                                         | Actual schema, migrations, row-level security and data status             |
-| UI/UX                  | Workspaces, scorecards and command centres are within approved scope                   | Existing screens, design files or completed frontend flows                |
-| Integrations           | Commercial, learning, verification and alliance integrations are in scope conceptually | Connected providers, production endpoints or credentials                  |
-| Test/QA                | Approval and control requirements imply tests                                          | Executed tests, QA reports, security reviews or production readiness      |
-| Deployment             | No deployment confirmation reviewed                                                    | Hosting, app-store status, uptime, real usage or rollout dates            |
+| Area | What is supported by accessible records | What is not established |
+| --- | --- | --- |
+| Product concept | Strongly established from several handovers | Complete original master vision document |
+| Requirements approvals | Explicit approval messages for the named decision ranges | Full per-decision wording for all numbered decisions |
+| Scope breadth | Major functional areas listed above | Full scope across all other handover sections |
+| Technical architecture | Need for configuration, identifiers, history and dashboards is evident | Selected stack, deployed infrastructure and architecture decision records |
+| Source code | No source repository inspected in this handover | Modules actually coded or merged |
+| Database | Governance and domain requirements are visible | Actual schema, migrations, row-level security and data status |
+| UI/UX | Workspaces, scorecards and command centres are within approved scope | Existing screens, design files or completed frontend flows |
+| Integrations | Commercial, learning, verification and alliance integrations are in scope conceptually | Connected providers, production endpoints or credentials |
+| Test/QA | Approval and control requirements imply tests | Executed tests, QA reports, security reviews or production readiness |
+| Deployment | No deployment confirmation reviewed | Hosting, app-store status, uptime, real usage or rollout dates |
 
 **Status statement:** Requirements design and multiple approval sequences are evidenced. Application build completion, release readiness and production operation remain **unverified**, not necessarily absent.
 
@@ -306,7 +305,7 @@ No verified software defect log, failed deployment, test run or incident report 
 - **Incomplete historical coverage:** Only selected historical chat excerpts and approval messages are visible, so an exhaustive decision-by-decision record cannot be certified.
 - **Approval-to-code traceability unavailable:** No decision register cross-referenced with commits, tickets, screens and tests was inspected.
 - **Technical status cannot be verified:** No repository, CI evidence, environment inventory, deployment record or database audit was inspected.
-- **Potential identifier overlap/reconciliation:** Section 14J explicitly mentions permanent identifiers _subject to namespace reconciliation_, signalling a required specification control, not proof of an observed technical failure.
+- **Potential identifier overlap/reconciliation:** Section 14J explicitly mentions permanent identifiers *subject to namespace reconciliation*, signalling a required specification control, not proof of an observed technical failure.
 - **Unclear section completion:** Planned follow-on sections such as 6J and 9E appear in the accessible record, but their later approvals are not established here.
 
 ## 12. Immediate next steps (recommended)
@@ -360,18 +359,18 @@ No verified software defect log, failed deployment, test run or incident report 
 
 ## 14. Decisions register — evidence and count cautions
 
-| Handover / Section | Identifier coverage                  | Visible approval status                         | Evidence limitation                         |
-| ------------------ | ------------------------------------ | ----------------------------------------------- | ------------------------------------------- |
-| 01 / Section 6     | 6.1–6.8 full text; 6.9 partial topic | Explicit user approval visible                  | Remaining Section 6 decisions unavailable   |
-| 02 / Section 10C   | 10.83–10.88 full text; 10.89 partial | Explicit user approval visible                  | Remaining Section 10C decisions unavailable |
-| 03 / Section 6H    | 6.3301–6.3860 (560 decisions)        | Explicit all-Option-C approval and finalisation | Individual 560 texts unavailable            |
-| 03 / Section 6I    | 6.3861–6.4470 (610 decisions)        | Explicit all-Option-C approval and finalisation | Individual 610 texts unavailable            |
-| 03 / Section 9D    | 9.901–9.1260 (360 decisions)         | Explicit all-Option-C approval and finalisation | Individual 360 texts unavailable            |
-| 03 / Section 14J   | 14.3241–14.3600 (360 decisions)      | Explicit all-Option-C approval                  | Individual 360 texts unavailable            |
-| 03 / Section 6J    | Not established                      | Named as next section                           | Approval not evidenced                      |
-| 03 / Section 9E    | Not established                      | Named as next section                           | Approval not evidenced                      |
+| Handover / Section | Identifier coverage | Visible approval status | Evidence limitation |
+| --- | --- | --- | --- |
+| 01 / Section 6 | 6.1–6.8 full text; 6.9 partial topic | Explicit user approval visible | Remaining Section 6 decisions unavailable |
+| 02 / Section 10C | 10.83–10.88 full text; 10.89 partial | Explicit user approval visible | Remaining Section 10C decisions unavailable |
+| 03 / Section 6H | 6.3301–6.3860 (560 decisions) | Explicit all-Option-C approval and finalisation | Individual 560 texts unavailable |
+| 03 / Section 6I | 6.3861–6.4470 (610 decisions) | Explicit all-Option-C approval and finalisation | Individual 610 texts unavailable |
+| 03 / Section 9D | 9.901–9.1260 (360 decisions) | Explicit all-Option-C approval and finalisation | Individual 360 texts unavailable |
+| 03 / Section 14J | 14.3241–14.3600 (360 decisions) | Explicit all-Option-C approval | Individual 360 texts unavailable |
+| 03 / Section 6J | Not established | Named as next section | Approval not evidenced |
+| 03 / Section 9E | Not established | Named as next section | Approval not evidenced |
 
-**Arithmetic note:** The four explicitly numbered Handover 03 batches above collectively cover **1,890 numbered decisions** (560 + 610 + 360 + 360). This is _not_ a programme-wide unique-decision total; it excludes other sections and does not verify the completeness of the underlying numbered texts.
+**Arithmetic note:** The four explicitly numbered Handover 03 batches above collectively cover **1,890 numbered decisions** (560 + 610 + 360 + 360). This is *not* a programme-wide unique-decision total; it excludes other sections and does not verify the completeness of the underlying numbered texts.
 
 ## 15. Handover statement for next team / AI agent
 

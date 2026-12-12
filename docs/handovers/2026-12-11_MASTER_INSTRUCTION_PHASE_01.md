@@ -1,5 +1,4 @@
 # SWETARK TALENT DEVELOPMENT PROGRAMME (STDP)
-
 ## Master Application Development Instruction — Phase 01
 
 ### 1. Your role and responsibility

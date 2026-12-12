@@ -2,7 +2,7 @@
 
 ## Mandatory Single URL Application Architecture and Deployment
 
-_Imported verbatim from the project authority's instruction of 11 December 2026._
+*Imported verbatim from the project authority's instruction of 11 December 2026.*
 
 The complete Swetark Talent Development Programme must be developed as one unified, integrated web application accessible through one permanent public URL.
 
