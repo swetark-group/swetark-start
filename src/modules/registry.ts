@@ -254,11 +254,14 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M15',
     name: 'Management Intelligence',
     plannedPhase: 12,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
-    delivered: [],
-    decisionSources: ['Handover 01 §6 (management dashboard)'],
+    delivered: [
+      'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
+      'Not yet: built under proposed design PD-15 (not an approved numbered decision); no KPI master, scorecards, targets, trend charts, exports or action centres',
+    ],
+    decisionSources: ['Handover 01 §6 (management dashboard)', 'Proposed design PD-15'],
   },
   {
     code: 'M16',

@@ -18,6 +18,7 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - Migration 0018 (PD-12): employer opportunities and required skills, applications, per-employer consent (withdrawable, history kept), `talent_candidates()` / `candidate_match_detail()` limited to the employer's own required skills; Employer workspace; 36 assertions (`17`; 485 in total).
 - Migration 0019 (PD-13): invoices, lines, manual payments, reversal, reconciliation by a second person, receivables summary; Finance and Commercial workspaces and My invoices; 36 assertions (`18`; 521 in total). No payment gateway.
 - Migration 0020 (PD-11): administrator-run in-app reminders (preview + run, 7-day cool-down, append-only run log); screen Reminders; 13 assertions (`19`; 535 in total).
+- Migration 0021 (PD-15): `management_overview()` counts of recorded data, scoped by permission; Management workspace overview; 11 assertions (`20`; 546 in total).
 
 ### Not done / limitations
 - AI assistants (M14) stay BLOCKED (no approved AI provider); adaptive learning (M11) stays awaiting approval (Section 9E); no e-mail/SMS provider.

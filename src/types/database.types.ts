@@ -3569,6 +3569,15 @@ export type Database = {
           size_bytes: number
         }[]
       }
+      management_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          metric: string
+          section: string
+          unit: string
+          value: number
+        }[]
+      }
       mark_all_notifications_read: {
         Args: Record<PropertyKey, never>
         Returns: number

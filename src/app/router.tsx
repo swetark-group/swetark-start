@@ -250,6 +250,27 @@ export const routes: RouteObject[] = [
                 ],
               },
               {
+                path: 'management',
+                element: <RequireWorkspace workspace="management" />,
+                handle: crumb('Management'),
+                children: [
+                  { index: true, element: <Navigate to="/management/overview" replace /> },
+                  {
+                    element: <RequirePermission permission="management.read" />,
+                    children: [
+                      {
+                        path: 'overview',
+                        lazy: page(
+                          () => import('@/pages/management/ManagementOverviewPage'),
+                          'ManagementOverviewPage',
+                        ),
+                        handle: crumb('Overview'),
+                      },
+                    ],
+                  },
+                ],
+              },
+              {
                 path: 'finance',
                 element: <RequireWorkspace workspace="finance" />,
                 handle: crumb('Finance'),

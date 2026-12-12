@@ -1,6 +1,6 @@
 # STDP Development Handover
 
-**Updated:** 12 December 2026 — Phase 02 milestone 1 (master data + configuration)
+**Updated:** 13 December 2026 — Phases 04–12 built on `feature/phases-04-12-modules` (proposed designs)
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
@@ -9,6 +9,30 @@
 ## 1. Project goal
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
+
+## 2a. Phases 04–12 (13 Dec 2026) — read this first
+
+Built on branch `feature/phases-04-12-modules` (from `main` at `51ad4a3`) at the Project Authority's instruction of 12 Dec 2026 to complete the modules without waiting for wording. **Every design is recorded as PD-nn in the decision register as PROPOSED — none is an approved numbered decision.** They need the Project Authority's review and, where the original handovers hold approved wording (§6H/§6I/§9/§14J etc.), reconciliation with it.
+
+| Phase | Module(s) | Migration | DB test | What exists |
+| --- | --- | --- | --- | --- |
+| 04 | M04 | 0013 `20261214000100` | 12 | frameworks, required levels, self-declared levels, gap analysis |
+| 05 | M05 | 0014 `20261214000200` | 13 | programmes, courses, skill outcomes, enrolment + capacity, progress, suggestions |
+| 06 | M06, M07 | 0015 `20261215000100` | 14 | faculty applications/allocation, partnerships |
+| 07 | M08, M09 | 0016 `20261216000100` | 15 | assessments, certificates, `swetark_certified` provenance, current competency status (6.3) |
+| 08 | M10 | 0017 `20261217000100` | 16 | milestones, progress counts |
+| 09 | M12 | 0018 `20261218000100` | 17 | opportunities, consent, applications, consented talent matching |
+| 10 | M13 | 0019 `20261219000100` | 18 | invoices, manual payments, reconciliation, receivables |
+| 11 | M14 (partial) | 0020 `20261220000100` | 19 | administrator-run in-app reminders |
+| 12 | M15 | 0021 `20261221000100` | 20 | management overview (counts of recorded data) |
+
+**Tests (local PostgreSQL 16 + shim):** 546 database assertions in 20 files pass; unit tests, lint, typecheck, build and secret scan pass (`npm run verify`).
+
+**Deliberately NOT built / blocked:** AI assistants (M14 — no approved AI provider, a paid service); adaptive learning (M11 — Section 9E approval not evidenced); e-mail/SMS/WhatsApp (no provider); payment gateway, refunds, credit notes, tax, revenue recognition; employer-level verification of passport claims; KPI master/scorecards/trends; certificate PDF/QR; geographical intelligence (6.9, no wording); Train-the-Trainer academy.
+
+**Not yet done for these phases:** migrations 0013–0021 must be applied to `stdp-dev` together (apply each in order with `apply_migration`, then rename the history version to the repository version), types regenerated from the cloud, advisors re-run, then PR + CI. See `docs/deployment/PRODUCTION_READINESS.md` for everything that stands between this and real use.
+
+---
 
 ## 2. Current state (honest summary)
 

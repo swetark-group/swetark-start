@@ -17,6 +17,7 @@ test.describe('single-URL application shell', () => {
     '/admin/programmes',
     '/admin/enrolments',
     '/admin/faculty',
+    '/management/overview',
     '/admin/reminders',
     '/participant/invoices',
     '/finance/invoices',

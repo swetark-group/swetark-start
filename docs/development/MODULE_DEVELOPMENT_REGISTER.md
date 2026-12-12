@@ -1,6 +1,6 @@
 # Module Development Register
 
-**Updated:** 11 December 2026 — end of Phase 01 session.
+**Updated:** 13 December 2026 — Phases 04–12 built under proposed designs (not approved numbered decisions). Branch `feature/phases-04-12-modules`; migrations 0013–0021 are NOT yet applied to `stdp-dev`.
 **Rule:** a module or feature is never marked complete because a screen or navigation item exists. "Tested" below means automated tests were actually executed in this session; "Deployed" is used only after a verified live URL.
 Keep in sync with `src/modules/registry.ts`.
 
@@ -11,18 +11,18 @@ Keep in sync with `src/modules/registry.ts`.
 | M01 | Application Administration | 01–02 | Development in Progress |
 | M02 | Talent Registration and Participant Management | 01, 03 | Development in Progress |
 | M03 | Digital Skill Passport | 03 | Development in Progress |
-| M04 | Skill and Competency Intelligence | 04 | Development Pending |
-| M05 | Professional Learning Management | 05 | Development Pending |
-| M06 | Faculty Management | 06 | Development Pending |
-| M07 | Institutional and Knowledge Partnerships | 06 | Development Pending |
-| M08 | Assessment and Examination | 07 | Development Pending |
-| M09 | Certification Management | 07 | Development Pending |
-| M10 | Learning Progress and Milestone Management | 08 | Development Pending |
+| M04 | Skill and Competency Intelligence | 04 | Development in Progress (proposed design) |
+| M05 | Professional Learning Management | 05 | Development in Progress (proposed design) |
+| M06 | Faculty Management | 06 | Development in Progress (proposed design) |
+| M07 | Institutional and Knowledge Partnerships | 06 | Development in Progress (proposed design) |
+| M08 | Assessment and Examination | 07 | Development in Progress (proposed design) |
+| M09 | Certification Management | 07 | Development in Progress (proposed design) |
+| M10 | Learning Progress and Milestone Management | 08 | Development in Progress (proposed design) |
 | M11 | Adaptive Learning and Remedial Development | 08 | Awaiting Approval (9E not evidenced) |
-| M12 | Employer and Employment Management | 09 | Development Pending |
-| M13 | Commercial and Revenue Management | 10 | Development Pending |
-| M14 | Artificial Intelligence and Automation | 11 | Development Pending |
-| M15 | Management Intelligence | 12 | Development Pending |
+| M12 | Employer and Employment Management | 09 | Development in Progress (proposed design) |
+| M13 | Commercial and Revenue Management | 10 | Development in Progress (proposed design) |
+| M14 | Artificial Intelligence and Automation | 11 | Blocked — AI provider not approved; only administrator-run in-app reminders exist |
+| M15 | Management Intelligence | 12 | Development in Progress (proposed design) |
 | M16 | Governance, Security and Compliance | 01–02 | Development in Progress |
 
 ## Phase 01 feature status
