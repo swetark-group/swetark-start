@@ -200,3 +200,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - A participant sees the exam only when enrolled and approved on the programme.
 - Hosting: Project Authority chose a free host (not Vercel Pro). Host not yet connected; see `docs/deployment/SHARING.md`.
 - Still not exercised in a browser against `stdp-dev`; advisors not re-run after 0022.
+
+## Phase 14 — Exam attempts admin (branch `feature/phase-14-exam-attempts-admin`)
+- New `src/features/exam/ExamAttempts.tsx` in `/admin/assessments`: attempts list and "Void for retake" (needs `assessment.record`; the database refuses voiding your own attempt). Uses existing `listAttempts` / `void_exam_attempt`; no migration.
+- `stdp-dev` advisors re-run after 0022: 69 SECURITY DEFINER RPC warnings (all intended, authority checked inside each function; 8 are the exam RPCs), leaked-password protection off (dashboard setting), `reminder_log` INFO (deliberate). Nothing new or unexpected.
+- Deployment: Netlify project `swetark-stdp` exists (free team); a pre-built zip was delivered for drag-and-drop because the workspace cannot reach Netlify and build variables could not be set (403). Future code changes need a fresh build and redeploy. Demo reviewer account `amitraval27101997@gmail.com` is enrolled in GPFP.
+- Still not exercised in a browser against `stdp-dev` by Claude.
