@@ -1,6 +1,6 @@
-/** URL a QR code points to: the signed-in verification check, which returns no personal data. */
-export function verifyUrlFor(appUrl: string, number: string) {
-  return `${appUrl.replace(/\/$/, '')}/participant/certification?verify=${encodeURIComponent(number)}`
+/** URL a QR code points to: the public check page, which uses a random code, not the sequential number. */
+export function verifyUrlFor(appUrl: string, code: string) {
+  return `${appUrl.replace(/\/$/, '')}/verify/${encodeURIComponent(code)}`
 }
 
 /** A certificate is valid only while issued (not revoked) and not past its end date. */

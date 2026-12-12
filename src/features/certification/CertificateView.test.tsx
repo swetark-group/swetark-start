@@ -5,9 +5,7 @@ import { isCertificateValid, verifyUrlFor } from './links'
 
 describe('verifyUrlFor', () => {
   it('builds a verification link without a double slash', () => {
-    expect(verifyUrlFor('https://x.example/', 'STDP-2026-000001')).toBe(
-      'https://x.example/participant/certification?verify=STDP-2026-000001',
-    )
+    expect(verifyUrlFor('https://x.example/', 'abc123')).toBe('https://x.example/verify/abc123')
   })
 })
 

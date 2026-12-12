@@ -291,10 +291,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Institutional partner',
     description: 'Partnerships, nominations and joint programmes.',
     permission: 'partner.workspace.access',
-    homePath: generic('partner'),
+    homePath: '/partner',
     icon: Handshake,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Partner workspace', to: '/partner', icon: Handshake, permission: 'partner.workspace.access' },
+    ],
     plannedModules: ['M07'],
   },
   {

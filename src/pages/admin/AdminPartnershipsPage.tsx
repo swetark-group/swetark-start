@@ -24,7 +24,9 @@ import {
   unlinkPartnershipProgramme,
   type PartnershipType,
 } from '@/services/faculty'
+import { NominationsReview } from '@/features/partner/NominationsReview'
 import { listProgrammes } from '@/services/learning'
+import { CONTRIBUTION_LABEL, setContribution, type Contribution } from '@/services/partner'
 
 export function AdminPartnershipsPage() {
   const { can } = useAccess()
@@ -212,6 +214,21 @@ export function AdminPartnershipsPage() {
               <div key={l.id} className="flex items-center justify-between">
                 <span>{progName.get(l.programme_id) ?? 'Programme'}</span>
                 {manage && (
+                  <NativeSelect
+                    aria-label={`Contribution for ${progName.get(l.programme_id) ?? 'programme'}`}
+                    value={l.contribution}
+                    onChange={(e) =>
+                      setContribution(l.id, e.target.value as Contribution).then(refresh, fail)
+                    }
+                  >
+                    {(Object.keys(CONTRIBUTION_LABEL) as Contribution[]).map((c) => (
+                      <option key={c} value={c}>
+                        {CONTRIBUTION_LABEL[c]}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                )}
+                {manage && (
                   <Button
                     size="sm"
                     variant="ghost"
@@ -246,6 +263,7 @@ export function AdminPartnershipsPage() {
           </CardContent>
         </Card>
       )}
+      <NominationsReview />
     </>
   )
 }

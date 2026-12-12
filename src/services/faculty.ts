@@ -135,7 +135,7 @@ export async function setPartnershipStatus(id: string, status: 'proposed' | 'act
 export async function listPartnershipProgrammes(partnershipId: string) {
   const { data, error } = await requireSupabase()
     .from('partnership_programmes')
-    .select('id, programme_id')
+    .select('id, programme_id, contribution')
     .eq('partnership_id', partnershipId)
     .eq('status', 'active')
   if (error) throw error
@@ -153,4 +153,38 @@ export async function unlinkPartnershipProgramme(id: string) {
     .update({ status: 'inactive' })
     .eq('id', id)
   if (error) throw error
+}
+
+/** Faculty levels and the Faculty Academy (proposed design PD-06.2). */
+export async function setFacultyTier(userId: string, tier: FacultyTier, reason: string) {
+  const { error } = await requireSupabase().rpc('set_faculty_tier', {
+    p_user_id: userId,
+    p_tier: tier,
+    p_reason: reason,
+  })
+  if (error) throw error
+}
+export async function setFacultyAcademy(programmeId: string, flag: boolean) {
+  const { error } = await requireSupabase().rpc('set_faculty_academy', {
+    p_programme_id: programmeId,
+    p_flag: flag,
+  })
+  if (error) throw error
+}
+export async function listAcademyProgrammes() {
+  const { data, error } = await requireSupabase()
+    .from('programmes')
+    .select('id, code, name, status, is_faculty_academy')
+    .order('code')
+  if (error) throw error
+  return data
+}
+export async function listTierHistory() {
+  const { data, error } = await requireSupabase()
+    .from('faculty_tier_history')
+    .select('id, user_id, from_tier, to_tier, reason, changed_at')
+    .order('changed_at', { ascending: false })
+    .limit(50)
+  if (error) throw error
+  return data
 }

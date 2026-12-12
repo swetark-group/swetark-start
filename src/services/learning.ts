@@ -205,7 +205,7 @@ export async function listCertificates() {
   const { data, error } = await requireSupabase()
     .from('certificates')
     .select(
-      'id, certificate_number, participant_id, enrolment_id, programme_id, status, issued_at, valid_until, revoke_reason',
+      'id, certificate_number, verify_code, participant_id, enrolment_id, programme_id, status, issued_at, valid_until, revoke_reason',
     )
     .order('issued_at', { ascending: false })
   if (error) throw error
@@ -234,6 +234,12 @@ export async function verifyCertificate(number: string) {
   const { data, error } = await requireSupabase().rpc('verify_certificate', { p_number: number })
   if (error) throw error
   return data
+}
+/** Public check by random code (no sign-in): shows only name, programme, dates and status (PD-09.5). */
+export async function publicVerifyCertificate(code: string) {
+  const { data, error } = await requireSupabase().rpc('public_verify_certificate', { p_code: code })
+  if (error) throw error
+  return data?.[0] ?? null
 }
 export async function getMyCompetencyStatus() {
   const { data, error } = await requireSupabase().rpc('my_competency_status')

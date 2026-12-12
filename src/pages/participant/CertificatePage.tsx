@@ -49,10 +49,7 @@ export function CertificatePage() {
         issuedAt={c.issued_at}
         validUntil={c.valid_until}
         status={c.status}
-        verifyUrl={verifyUrlFor(
-          envResult.ok ? envResult.env.appUrl : window.location.origin,
-          c.certificate_number,
-        )}
+        verifyUrl={verifyUrlFor(envResult.ok ? envResult.env.appUrl : window.location.origin, c.verify_code)}
       />
     </>
   )

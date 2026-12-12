@@ -14,6 +14,7 @@ import { RegisterPage } from '@/pages/auth/RegisterPage'
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
 import { VerifyMfaPage } from '@/pages/auth/VerifyMfaPage'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
+import { PublicVerifyPage } from '@/pages/system/PublicVerifyPage'
 import { NotFoundPage } from '@/pages/system/NotFoundPage'
 import { AppHome } from './AppHome'
 import { AuthenticatedShell } from './AuthenticatedShell'
@@ -53,6 +54,8 @@ export const routes: RouteObject[] = [
           // Reached from the e-mailed recovery link (a recovery session exists).
           { path: 'reset-password', element: <ResetPasswordPage /> },
           { path: 'verify-mfa', element: <VerifyMfaPage /> },
+          // Public: certificate check by random code, no sign-in (PD-09.5).
+          { path: 'verify/:code', element: <PublicVerifyPage /> },
         ],
       },
       {
@@ -295,6 +298,17 @@ export const routes: RouteObject[] = [
                         handle: crumb('Invoices'),
                       },
                     ],
+                  },
+                ],
+              },
+              {
+                path: 'partner',
+                element: <RequireWorkspace workspace="partner" />,
+                handle: crumb('Partner'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(() => import('@/pages/partner/PartnerPage'), 'PartnerPage'),
                   },
                 ],
               },
