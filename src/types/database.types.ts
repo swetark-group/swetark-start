@@ -223,7 +223,8 @@ export type Database = {
       }
       assessment_questions: {
         Row: {
-          assessment_id: string
+          assessment_id: string | null
+          chapter_id: string | null
           created_at: string
           created_by: string | null
           explanation: string | null
@@ -237,7 +238,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
-          assessment_id: string
+          assessment_id?: string | null
+          chapter_id?: string | null
           created_at?: string
           created_by?: string | null
           explanation?: string | null
@@ -250,7 +252,8 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
-          assessment_id?: string
+          assessment_id?: string | null
+          chapter_id?: string | null
           created_at?: string
           created_by?: string | null
           explanation?: string | null
@@ -267,6 +270,12 @@ export type Database = {
             foreignKeyName: 'assessment_questions_assessment_id_fkey'
             columns: ['assessment_id']
             referencedRelation: 'assessments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'assessment_questions_chapter_id_fkey'
+            columns: ['chapter_id']
+            referencedRelation: 'exam_chapters'
             referencedColumns: ['id']
           },
         ]
@@ -343,6 +352,7 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string | null
+          draw_count: number | null
           duration_minutes: number | null
           id: string
           max_score: number
@@ -357,6 +367,7 @@ export type Database = {
         Insert: {
           created_at?: string
           created_by?: string | null
+          draw_count?: number | null
           duration_minutes?: number | null
           id?: string
           max_score?: number
@@ -370,6 +381,7 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
+          draw_count?: number | null
           duration_minutes?: number | null
           id?: string
           max_score?: number
@@ -1189,6 +1201,38 @@ export type Database = {
           },
         ]
       }
+      exam_attempt_questions: {
+        Row: {
+          attempt_id: string
+          position: number
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempt_id: string
+          position: number
+          question_id: string
+        }
+        Update: {
+          attempt_id?: string
+          position?: number
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'exam_attempt_questions_attempt_id_fkey'
+            columns: ['attempt_id']
+            referencedRelation: 'exam_attempts'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'exam_attempt_questions_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'assessment_questions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       exam_attempts: {
         Row: {
           assessment_id: string
@@ -1271,6 +1315,44 @@ export type Database = {
             foreignKeyName: 'exam_attempts_result_id_fkey'
             columns: ['result_id']
             referencedRelation: 'assessment_results'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      exam_chapters: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          programme_id: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'exam_chapters_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -2045,6 +2127,100 @@ export type Database = {
             foreignKeyName: 'milestone_achievements_milestone_id_fkey'
             columns: ['milestone_id']
             referencedRelation: 'programme_milestones'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      mock_test_questions: {
+        Row: {
+          mock_id: string
+          option_id: string | null
+          position: number
+          question_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          mock_id: string
+          option_id?: string | null
+          position: number
+          question_id: string
+        }
+        Update: {
+          mock_id?: string
+          option_id?: string | null
+          position?: number
+          question_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'mock_test_questions_mock_id_fkey'
+            columns: ['mock_id']
+            referencedRelation: 'mock_tests'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'mock_test_questions_option_id_fkey'
+            columns: ['option_id']
+            referencedRelation: 'assessment_options'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'mock_test_questions_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'assessment_questions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      mock_tests: {
+        Row: {
+          chapter_ids: string[]
+          id: string
+          participant_id: string
+          programme_id: string
+          question_count: number
+          raw_score: number | null
+          started_at: string
+          status: Database['public']['Enums']['exam_attempt_status']
+          submitted_at: string | null
+          total_marks: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_ids: string[]
+          id?: string
+          participant_id: string
+          programme_id: string
+          question_count: number
+          raw_score?: number | null
+          started_at?: string
+          status?: Database['public']['Enums']['exam_attempt_status']
+          submitted_at?: string | null
+          total_marks?: number | null
+        }
+        Update: {
+          chapter_ids?: string[]
+          id?: string
+          participant_id?: string
+          programme_id?: string
+          question_count?: number
+          raw_score?: number | null
+          started_at?: string
+          status?: Database['public']['Enums']['exam_attempt_status']
+          submitted_at?: string | null
+          total_marks?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'mock_tests_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'mock_tests_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -4034,6 +4210,19 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      bank_answer_key: {
+        Args: { p_chapter_id: string }
+        Returns: {
+          explanation: string
+          is_correct: boolean
+          marks: number
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_sequence: number
+        }[]
+      }
       book_session: { Args: { p_session_id: string }; Returns: string }
       cancel_approval: {
         Args: { p_request_id: string }
@@ -4117,6 +4306,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      create_exam_chapter: {
+        Args: { p_programme_id: string; p_title: string }
+        Returns: string
       }
       create_invoice: {
         Args: {
@@ -4276,6 +4469,18 @@ export type Database = {
           question_sequence: number
         }[]
       }
+      exam_paper: {
+        Args: { p_attempt_id: string }
+        Returns: {
+          marks: number
+          option_id: string
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_position: number
+        }[]
+      }
       exam_review: {
         Args: { p_attempt_id: string }
         Returns: {
@@ -4305,6 +4510,13 @@ export type Database = {
       grant_talent_consent: {
         Args: { p_employer_org: string }
         Returns: undefined
+      }
+      import_chapter_questions: {
+        Args: { p_chapter_id: string; p_questions: Json }
+        Returns: {
+          added: number
+          skipped: number
+        }[]
       }
       import_exam_questions: {
         Args: { p_assessment_id: string; p_questions: Json }
@@ -4484,6 +4696,44 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      mock_chapters: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chapter_id: string
+          chapter_title: string
+          programme_id: string
+          programme_name: string
+          question_count: number
+        }[]
+      }
+      mock_paper: {
+        Args: { p_mock_id: string }
+        Returns: {
+          chosen_option_id: string
+          marks: number
+          option_id: string
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_position: number
+        }[]
+      }
+      mock_review: {
+        Args: { p_mock_id: string }
+        Returns: {
+          chosen: boolean
+          explanation: string
+          is_correct: boolean
+          marks: number
+          option_id: string
+          option_sequence: number
+          option_text: string
+          prompt: string
+          question_id: string
+          question_position: number
+        }[]
+      }
       my_competency_gaps: {
         Args: { p_framework_id: string }
         Returns: {
@@ -4515,8 +4765,12 @@ export type Database = {
           assessment_id: string
           attempt_id: string
           attempt_status: string
+          attempts: number
+          best_outcome: string
+          best_score: number
           duration_minutes: number
           expires_at: string
+          is_drawn: boolean
           max_score: number
           outcome: string
           pass_mark: number
@@ -4525,6 +4779,20 @@ export type Database = {
           raw_score: number
           score: number
           title: string
+          total_marks: number
+        }[]
+      }
+      my_mock_tests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chapter_titles: string[]
+          id: string
+          programme_name: string
+          question_count: number
+          raw_score: number
+          started_at: string
+          status: string
+          submitted_at: string
           total_marks: number
         }[]
       }
@@ -4862,6 +5130,14 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      retire_bank_question: {
+        Args: { p_question_id: string }
+        Returns: undefined
+      }
+      retire_exam_chapter: {
+        Args: { p_chapter_id: string }
+        Returns: undefined
+      }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
         Returns: undefined
@@ -4974,6 +5250,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      save_mock_answer: {
+        Args: { p_mock_id: string; p_option_id: string; p_question_id: string }
+        Returns: undefined
       }
       save_my_employment_preferences: {
         Args: { p_prefs: Json }
@@ -5107,6 +5387,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      start_mock_test: {
+        Args: { p_chapter_ids: string[]; p_count: number }
+        Returns: string
+      }
       submit_exam: {
         Args: { p_attempt_id: string }
         Returns: {
@@ -5132,6 +5416,13 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      submit_mock_test: {
+        Args: { p_mock_id: string }
+        Returns: {
+          raw_score: number
+          total_marks: number
+        }[]
       }
       take_progress_snapshot: {
         Args: Record<PropertyKey, never>

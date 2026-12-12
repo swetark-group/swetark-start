@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.12.0 — Phase 26: M08 chapter question banks, drawn final exams, mock tests (PD-08.4)
+
+- Migration 0031: `exam_chapters`, bank questions per chapter, `draw_count` on assessments, per-attempt drawn papers, unlimited attempts until pass (best score is the current result), mock tests (`start_mock_test`, `mock_paper`, `save_mock_answer`, `submit_mock_test`, `mock_review`, `my_mock_tests`). Open book.
+- UI: chapter bank admin (CSV per chapter, answer key, draw size), retake flow on My exams, `/participant/mock-tests`, green / blue / plain question navigator with Mark for review.
+- 747 database assertions across 30 files. Pass mark and time limit are unconfirmed assumptions.
+
 ## 0.11.0 — Phases 21–25: Modules 6–10 extras (proposed designs, chosen by the Project Authority in chat)
 
 - **M09 (PD-09.5):** public certificate verification at `/verify/<random code>`; QR now points there. Migration 0027.
@@ -42,12 +48,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 ## [0.5.0] — Unreleased — Phase 13: online MCQ exam (proposed design, not deployed)
 
 ### Added
+
 - Migration 0022 (PD-08.2): multiple-choice questions per assessment, timed single attempt with saved answers, server-side scoring written as the normal assessment result, answer review after submitting, assessor can void an attempt for a retake. The answer key and explanations are not readable through the table API.
 - Screens: My exams, exam player (question navigator, countdown, auto-submit at time limit, result and review), question import from CSV with template and answer-key view for managers.
 - `public/_redirects` single-page-app fallback so any static host works; `docs/deployment/SHARING.md`.
 - 46 new database assertions (`21_online_exam`; 592 in total), 6 unit tests for CSV parsing.
 
 ### Not built
+
 - Random pools, shuffling, negative marking, proctoring, non-MCQ question types, exam analytics.
 
 ## [0.4.0] — Unreleased — Phases 04–05: competency and learning (proposed designs, not deployed)
@@ -55,6 +63,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 Built under the Project Authority's instruction of 12 Dec 2026 to complete modules without waiting for wording. **PD-nn items are proposed designs, not approved numbered decisions.**
 
 ### Added
+
 - Migration 0013 (PD-04): competency frameworks, required skill levels, skill relations, self-declared skill levels, `my_competency_gaps()` separating self-declared from verified.
 - Migration 0014 (PD-05): programmes, courses, programme skill outcomes, enrolments (request / decide with capacity / withdraw), administrator-recorded course progress, `programme_suggestions()`.
 - Screens: My competency gaps, My learning, Competency, Programmes, Enrolments.
@@ -69,6 +78,7 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - Migration 0021 (PD-15): `management_overview()` counts of recorded data, scoped by permission; Management workspace overview; 11 assertions (`20`; 546 in total).
 
 ### Not done / limitations
+
 - AI assistants (M14) stay BLOCKED (no approved AI provider); adaptive learning (M11) stays awaiting approval (Section 9E); no e-mail/SMS provider.
 - Employer-level verification of passport claims (6.3) is NOT built: it needs a Project Authority rule on how an employer in another organisation may verify a person's claim.
 - Refunds, credit notes, tax, pricing, quotations and revenue recognition are not built; no payment gateway (needs approval of a paid service).
@@ -78,11 +88,13 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 ## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
 
 ### Added
+
 - Migration 0012 (decisions 6.1–6.8): passport entries with revisions; skills from approved master data; append-only field-wise verification (document / institution / Swetark; employer reserved); availability with history and a computed stale marker (`passport.availability_reconfirm_days`, default 90); employment preferences; five `passport.*` permissions.
 - Screens: My passport (`/participant/passport`) and Passport review (`/passport-review`).
 - 61 new database assertions (`11_passport`; 311 in total), 5 unit tests, 2 deep-link smoke tests.
 
 ### Not done / limitations
+
 - Employer-verified, Swetark-certified skills and current competency status (6.3) wait for the Employer and Certification modules; 6.9 has no approved wording; no generated passport document.
 - A person's passport belongs to their first active participant membership (one organisation); institution verification works for that organisation only.
 - New screens not yet exercised in a browser against `stdp-dev`.
@@ -90,12 +102,14 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 ## [0.2.1] — 2026-12-12 — Phase 02 milestone 2: workflows, notifications, MFA, clean-up, import (not deployed)
 
 ### Added
+
 - Migration 0010: in-app notifications; organisation invitations (existing people added directly, new e-mail addresses attached once the address is confirmed); approval-request engine with a `role_assignment` type (requester, approver and target must differ); master-data lifecycle notifications.
 - Migration 0011: `admin.storage.cleanup` permission, append-only `storage_cleanup_log`, `list_orphan_uploads()`, `prepare_orphan_cleanup()`, storage policies limited to logged orphans.
 - Screens: Invitations, Approvals, Orphan uploads, Notifications (bell + page), Security (authenticator-app enrolment) and a second-step `/verify-mfa`; master-data CSV import (max 500 rows, tested parser).
 - 69 new database assertions (`09_workflows`, `10_orphan_cleanup`; 250 in total), 5 unit tests, deep-link smoke tests.
 
 ### Not done / limitations
+
 - E-mail notifications: Supabase's built-in mailer sends authentication e-mails only; a provider (a new paid service) needs approval.
 - TOTP must be enabled in the Supabase dashboard; MFA screens, clean-up removal through the Storage API and CSV import have not been exercised in a browser against `stdp-dev`.
 - Decision 10.89 has no approved wording; R-03 stays open by the Project Authority's choice.
@@ -103,6 +117,7 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 ## [0.2.0] — 2026-12-12 — Phase 02 milestone 1: master data and configuration (not deployed)
 
 ### Added
+
 - Migration 0007: governed master data (decisions 10.85–10.88) — nine type catalogue, records with permanent identifiers, lifecycle rules, stewards, aliases, duplicate detection, controlled merge, identifier resolution, append-only status history; five `masterdata.*` permissions.
 - Typed, validated configuration (10.83–10.84): `admin_set_setting()` with mandatory reason; `audit_events.change_reason`.
 - Migration 0008: covering indexes for every foreign key (clears the Supabase advisor warning). Migration 0009: advisor follow-ups (RLS init-plan, explicit deny policy).
@@ -110,17 +125,20 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 - 88 new database assertions (`07_master_data`, `08_configuration`), 14 new unit tests, two browser journeys.
 
 ### Changed
+
 - Direct `UPDATE` of `system_settings.value` by API roles is revoked; use the RPC.
 - Module register: M16 delivered list updated honestly (approval engine, notifications, bulk import not yet built).
 
 ## [0.1.1] — 2026-12-11 — GitHub and Supabase connected
 
 ### Added
+
 - Private GitHub repository `swetark-group/swetark-talent-development-programme` with `main`, `develop`, `feature/phase-01-foundation`.
 - Supabase `stdp-dev`: six migrations applied, history aligned to repository versions, synthetic seed loaded; 93/93 security assertions passed on the live database.
 - `docs/deployment/ENVIRONMENTS.md`; `tests.denied_or_no_rows` test helper.
 
 ### Changed
+
 - `src/types/database.types.ts` regenerated from the live Supabase schema (adds PostgREST version metadata; schema unchanged).
 - Storage deletion test accepts Supabase's `storage.protect_delete` refusal as well as zero affected rows.
 - Hosting/Vercel deployment deferred by Project Authority instruction.
@@ -128,6 +146,7 @@ Built under the Project Authority's instruction of 12 Dec 2026 to complete modul
 ## [0.1.0] — 2026-12-11 — Phase 01 foundation (local; not deployed)
 
 ### Added
+
 - Vite + React 19 + TypeScript application with Tailwind CSS 4, shadcn/ui-style component library and design tokens (temporary text branding).
 - Single-URL routing with deep-link-safe SPA configuration (`vercel.json`), route error boundary, 404, lazy-loaded pages and vendor chunking.
 - Supabase integration (PKCE auth, typed client, environment validation that rejects secret keys).

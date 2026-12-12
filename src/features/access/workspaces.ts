@@ -185,6 +185,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'learning.enrol',
       },
       {
+        label: 'Mock tests',
+        to: '/participant/mock-tests',
+        icon: ClipboardCheck,
+        permission: 'learning.enrol',
+      },
+      {
         label: 'Study assistant',
         to: '/participant/assistant',
         icon: Sparkles,

@@ -181,6 +181,7 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-05.4 | Session booking: active enrolment required, seat limit, cancel before start; attendance marked after start by the facilitator or an enrolment manager (never by the participant). **Proposed, not an approved numbered decision.** | Proposed | migration 0026 |
 | PD-09.5 | Public certificate verification by random code; shows name, programme, dates, status only. **Proposed (chosen by the Project Authority in chat), not an approved numbered decision.** | Proposed | migration 0027 |
 | PD-08.3 | Shuffle question and option order per attempt. **Proposed.** | Proposed | client |
+| PD-08.4 | Open-book exams; MCQs uploaded per chapter; final exam of N (e.g. 100) random questions drawn evenly across chapters, different per participant and attempt; unlimited attempts, best score counts; mock tests by chapter; green/blue/plain question navigator. **Proposed** from the Project Authority's chat answer; pass mark and time limit unconfirmed. | Proposed | migration 0031 |
 | PD-06.2 | Faculty levels; Trainer/Master Trainer need a valid Faculty Academy certificate; recorded promotions. **Proposed.** | Proposed | migration 0028 |
 | PD-07.3 | Partner workspace, nominations, joint-programme contribution; nominees enrol normally. **Proposed.** | Proposed | migration 0029 |
 | PD-10.4 | Progress weights, 14-day exceptions, reminders, snapshots and trend; no forecasting. **Proposed.** | Proposed | migration 0030 |

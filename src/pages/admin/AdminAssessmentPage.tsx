@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
 import { ExamAttempts } from '@/features/exam/ExamAttempts'
+import { ChapterBank } from '@/features/exam/ChapterBank'
 import { QuestionBank } from '@/features/exam/QuestionBank'
 import { toUserMessage } from '@/lib/utils'
 import {
@@ -218,6 +219,12 @@ export function AdminAssessmentPage() {
       </div>
 
       <QuestionBank assessments={assessments.data ?? []} canManage={manage} />
+
+      <ChapterBank
+        programmes={programmes.data ?? []}
+        assessments={assessments.data ?? []}
+        canManage={manage}
+      />
 
       <ExamAttempts titles={aTitle} who={who} canVoid={can('assessment.record')} />
 

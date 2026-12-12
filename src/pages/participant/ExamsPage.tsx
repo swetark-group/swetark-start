@@ -40,7 +40,7 @@ export function ExamsPage() {
     <>
       <PageHeader
         title="My exams"
-        description="Online multiple-choice exams for programmes you are enrolled in. Your answers are saved as you go and the result is calculated automatically when you submit. Proposed design PD-08.2."
+        description="Online multiple-choice exams for programmes you are enrolled in (open book). Your answers are saved as you go and the result is calculated automatically when you submit. Proposed designs PD-08.2 and PD-08.4."
       />
       {exams.isPending ? (
         <Skeleton className="h-32" />
@@ -58,8 +58,12 @@ export function ExamsPage() {
                 <CardTitle className="flex items-start justify-between gap-2">
                   <span>{x.title}</span>
                   {x.attempt_status === 'submitted' && (
-                    <Badge variant={x.outcome === 'pass' ? 'success' : 'destructive'}>
-                      {x.outcome === 'pass' ? 'Passed' : 'Not passed'}
+                    <Badge
+                      variant={
+                        (x.is_drawn ? x.best_outcome : x.outcome) === 'pass' ? 'success' : 'destructive'
+                      }
+                    >
+                      {(x.is_drawn ? x.best_outcome : x.outcome) === 'pass' ? 'Passed' : 'Not passed'}
                     </Badge>
                   )}
                   {x.attempt_status === 'in_progress' && <Badge variant="warning">In progress</Badge>}
@@ -81,11 +85,23 @@ export function ExamsPage() {
                 </ul>
                 {x.attempt_status === 'submitted' && x.score !== null && (
                   <p className="font-medium">
-                    Your score: {x.score} of {x.max_score}
+                    {x.is_drawn ? 'Last attempt' : 'Your score'}: {x.score} of {x.max_score}
+                    {x.is_drawn && x.best_score !== null && ` · Best: ${x.best_score}`}
+                  </p>
+                )}
+                {x.is_drawn && (
+                  <p className="text-xs text-muted-foreground">
+                    Each attempt draws a different set of questions from the question bank. Open book. No
+                    limit on attempts until you pass; your best score counts. Attempts so far: {x.attempts}.
                   </p>
                 )}
                 <div>
                   {!x.attempt_id && <Button onClick={() => setConfirm(x)}>Start exam</Button>}
+                  {x.is_drawn && x.attempt_status === 'submitted' && x.best_outcome !== 'pass' && (
+                    <Button className="mr-2" onClick={() => setConfirm(x)}>
+                      Start a new attempt
+                    </Button>
+                  )}
                   {x.attempt_status === 'in_progress' && (
                     <Button onClick={() => void nav(`/participant/exams/${x.attempt_id}`)}>
                       Resume exam
@@ -93,7 +109,7 @@ export function ExamsPage() {
                   )}
                   {x.attempt_status === 'submitted' && (
                     <Button variant="outline" onClick={() => void nav(`/participant/exams/${x.attempt_id}`)}>
-                      View result and review
+                      View {x.is_drawn ? 'last result' : 'result'} and review
                     </Button>
                   )}
                 </div>
@@ -108,7 +124,9 @@ export function ExamsPage() {
           <DialogHeader>
             <DialogTitle>Start “{confirm?.title}”?</DialogTitle>
             <DialogDescription>
-              You have one attempt.{' '}
+              {confirm?.is_drawn
+                ? 'This is an open-book exam with questions drawn at random for you. You can try again if you do not pass.'
+                : 'You have one attempt.'}{' '}
               {confirm?.duration_minutes
                 ? `The ${confirm.duration_minutes}-minute timer starts now and cannot be paused; when it ends your saved answers are submitted automatically.`
                 : 'There is no time limit.'}{' '}
