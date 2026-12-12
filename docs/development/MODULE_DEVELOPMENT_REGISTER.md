@@ -10,7 +10,7 @@ Keep in sync with `src/modules/registry.ts`.
 | --- | --- | --- | --- |
 | M01 | Application Administration | 01–02 | Development in Progress |
 | M02 | Talent Registration and Participant Management | 01, 03 | Development in Progress |
-| M03 | Digital Skill Passport | 03 | Development Pending |
+| M03 | Digital Skill Passport | 03 | Development in Progress |
 | M04 | Skill and Competency Intelligence | 04 | Development Pending |
 | M05 | Professional Learning Management | 05 | Development Pending |
 | M06 | Faculty Management | 06 | Development Pending |
@@ -43,6 +43,9 @@ Keep in sync with `src/modules/registry.ts`.
 | Master-data CSV import | M16 | Parser unit-tested; dialog **not exercised in a browser** | `csv.test.ts` |
 | Authenticator-app (TOTP) enrolment and step-up screens | M01/M16 | Developed; **untested** (needs TOTP enabled in the Supabase dashboard) | — |
 | E-mail notifications | M01 | **Blocked** — needs an approved provider | — |
+| Participant passport: entries, revisions, skills, field-wise verification (6.1, 6.2, 6.7, 6.8) | M03 | Tested (database, 61 assertions with availability and preferences); screens developed, **not exercised in a browser against `stdp-dev`** | `11` DB tests, `labels.test.ts` |
+| Availability with stale marker; employment preferences (6.4–6.6) | M02 | Tested (database); screens **not exercised in a browser** | `11` DB tests |
+| Employer verification; Swetark-certified skills; competency status (6.3); geographical intelligence (6.9) | M03 | **Blocked** — depends on Employer / Certification modules or missing wording | — |
 | Foreign-key covering indexes | M16 | Tested (database) | `08` DB test |
 | Self-registration → profile + participant role | M02 | Tested (database trigger; UI with mocked client) | `02_registration`, `routing.test.tsx` |
 | Login, registration, forgot/reset password, e-mail verification notice, logout | M01 | Tested with mocked Supabase; **live e-mail flows untested** | `routing.test.tsx`, e2e smoke |

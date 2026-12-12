@@ -2,6 +2,18 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## [0.3.0] — 2026-12-13 — Phase 03: participant passport (not deployed)
+
+### Added
+- Migration 0012 (decisions 6.1–6.8): passport entries with revisions; skills from approved master data; append-only field-wise verification (document / institution / Swetark; employer reserved); availability with history and a computed stale marker (`passport.availability_reconfirm_days`, default 90); employment preferences; five `passport.*` permissions.
+- Screens: My passport (`/participant/passport`) and Passport review (`/passport-review`).
+- 61 new database assertions (`11_passport`; 311 in total), 5 unit tests, 2 deep-link smoke tests.
+
+### Not done / limitations
+- Employer-verified, Swetark-certified skills and current competency status (6.3) wait for the Employer and Certification modules; 6.9 has no approved wording; no generated passport document.
+- A person's passport belongs to their first active participant membership (one organisation); institution verification works for that organisation only.
+- New screens not yet exercised in a browser against `stdp-dev`.
+
 ## [0.2.1] — 2026-12-12 — Phase 02 milestone 2: workflows, notifications, MFA, clean-up, import (not deployed)
 
 ### Added

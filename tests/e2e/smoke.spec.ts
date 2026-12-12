@@ -10,6 +10,8 @@ test.describe('single-URL application shell', () => {
     '/admin/approvals',
     '/admin/storage-cleanup',
     '/notifications',
+    '/participant/passport',
+    '/passport-review',
     '/account/security',
     '/participant/documents',
     '/audit',

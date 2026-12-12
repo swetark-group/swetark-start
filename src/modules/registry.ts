@@ -81,6 +81,7 @@ export const MODULES: readonly StdpModule[] = [
       'Self-registration with default participant membership',
       'Basic profile editing',
       'Private document upload and verification status',
+      'Availability (with reconfirmation and a stale marker) and employment preferences, with history (decisions 6.4–6.6, 6.8)',
     ],
     decisionSources: ['Handover 01 §6.4–6.7'],
   },
@@ -88,10 +89,16 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M03',
     name: 'Digital Skill Passport',
     plannedPhase: 3,
-    status: 'Development Pending',
+    status: 'Development in Progress',
     summary:
       'Permanent professional identity with provenance-separated skills, qualifications, certifications and history.',
-    delivered: ['Permanent STDP person identifier (STDP-########)'],
+    delivered: [
+      'Permanent STDP person identifier (STDP-########)',
+      'Passport entries (education, employment, qualifications, external certifications, achievements, learning) with revisions that keep earlier versions (6.1, 6.8)',
+      'Skills from the approved catalogue, classified self-declared / externally verified (6.2)',
+      'Field-wise verification at document, institution and Swetark level, with a reviewer screen (6.7)',
+      'Not yet: employer verification (needs the Employer module), Swetark-certified skills and current competency status (need certification, Phase 07), geographical intelligence (6.9, wording unavailable), generated passport PDF',
+    ],
     decisionSources: ['Handover 01 §6.1–6.3, §6.8'],
   },
   {

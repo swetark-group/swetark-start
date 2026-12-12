@@ -166,6 +166,16 @@ export const routes: RouteObject[] = [
                     ),
                   },
                   {
+                    element: <RequirePermission permission="passport.self.manage" />,
+                    children: [
+                      {
+                        path: 'passport',
+                        lazy: page(() => import('@/pages/participant/PassportPage'), 'PassportPage'),
+                        handle: crumb('My passport'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="documents.self.manage" />,
                     children: [
                       {
@@ -193,6 +203,17 @@ export const routes: RouteObject[] = [
                   {
                     index: true,
                     lazy: page(() => import('@/pages/workspace/WorkspaceHomePage'), 'WorkspaceHomePage'),
+                  },
+                ],
+              },
+              {
+                path: 'passport-review',
+                element: <RequirePermission permission="passport.read" />,
+                handle: crumb('Passport review'),
+                children: [
+                  {
+                    index: true,
+                    lazy: page(() => import('@/pages/passport/PassportReviewPage'), 'PassportReviewPage'),
                   },
                 ],
               },

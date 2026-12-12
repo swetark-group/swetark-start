@@ -1,0 +1,220 @@
+import { requireSupabase } from '@/lib/supabase'
+import type { Database } from '@/types/database.types'
+import type { EntryKind, AvailabilityStatus, VerificationLevel } from '@/features/passport/labels'
+
+type Tables = Database['public']['Tables']
+export type PassportEntry = Tables['passport_entries']['Row']
+export type EmploymentPreferences = Tables['employment_preferences']['Row']
+
+export interface EntryInput {
+  title: string
+  issuer_name?: string
+  detail?: string
+  location?: string
+  start_date?: string
+  end_date?: string
+  valid_until?: string
+  description?: string
+  document_id?: string
+}
+
+const nz = (v?: string) => (v && v.trim() ? v.trim() : null)
+
+export async function listMyEntries(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('passport_entries')
+    .select('*')
+    .eq('owner_id', userId)
+    .order('start_date', { ascending: false, nullsFirst: false })
+    .order('revision', { ascending: false })
+  if (error) throw error
+  return data
+}
+
+export async function addEntry(kind: EntryKind, i: EntryInput): Promise<void> {
+  const { error } = await requireSupabase().rpc('add_passport_entry', {
+    p_kind: kind,
+    p_title: i.title,
+    p_issuer_name: nz(i.issuer_name) as string,
+    p_detail: nz(i.detail) as string,
+    p_location: nz(i.location) as string,
+    p_start_date: nz(i.start_date) as string,
+    p_end_date: nz(i.end_date) as string,
+    p_valid_until: nz(i.valid_until) as string,
+    p_description: nz(i.description) as string,
+    p_document_id: nz(i.document_id) as string,
+  })
+  if (error) throw error
+}
+
+export async function reviseEntry(id: string, i: EntryInput): Promise<void> {
+  const { error } = await requireSupabase().rpc('revise_passport_entry', {
+    p_entry_id: id,
+    p_title: i.title,
+    p_issuer_name: nz(i.issuer_name) as string,
+    p_detail: nz(i.detail) as string,
+    p_location: nz(i.location) as string,
+    p_start_date: nz(i.start_date) as string,
+    p_end_date: nz(i.end_date) as string,
+    p_valid_until: nz(i.valid_until) as string,
+    p_description: nz(i.description) as string,
+    p_document_id: nz(i.document_id) as string,
+  })
+  if (error) throw error
+}
+
+export async function withdrawEntry(id: string): Promise<void> {
+  const { error } = await requireSupabase().rpc('withdraw_passport_entry', { p_entry_id: id })
+  if (error) throw error
+}
+
+export async function listMySkills(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('passport_skills_classified')
+    .select('id, skill_id, note, status, claimed_at, provenance')
+    .eq('owner_id', userId)
+    .eq('status', 'current')
+    .order('claimed_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+
+/** Approved master-data records of one type (skills, industries, job roles). */
+export async function listApprovedRecords(typeCode: 'skill' | 'industry' | 'job_role') {
+  const supabase = requireSupabase()
+  const { data: type, error: typeError } = await supabase
+    .from('master_data_types')
+    .select('id')
+    .eq('code', typeCode)
+    .single()
+  if (typeError) throw typeError
+  const { data, error } = await supabase
+    .from('master_data_records')
+    .select('id, identifier, name')
+    .eq('type_id', type.id)
+    .in('status', ['approved', 'active'])
+    .order('name')
+    .limit(1000)
+  if (error) throw error
+  return data
+}
+
+export async function claimSkill(skillId: string, note?: string): Promise<void> {
+  const { error } = await requireSupabase().rpc('claim_skill', {
+    p_skill_id: skillId,
+    p_note: nz(note) as string,
+  })
+  if (error) throw error
+}
+
+export async function withdrawSkill(id: string): Promise<void> {
+  const { error } = await requireSupabase().rpc('withdraw_skill', { p_skill_row_id: id })
+  if (error) throw error
+}
+
+export async function getAvailability(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('participant_availability_status')
+    .select('*')
+    .eq('owner_id', userId)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export async function setAvailability(status: AvailabilityStatus, noticeDays: number | null, note?: string) {
+  const { error } = await requireSupabase().rpc('set_my_availability', {
+    p_status: status,
+    p_notice_days: noticeDays as number,
+    p_note: nz(note) as string,
+  })
+  if (error) throw error
+}
+
+export async function confirmAvailability(): Promise<void> {
+  const { error } = await requireSupabase().rpc('confirm_my_availability')
+  if (error) throw error
+}
+
+export async function listAvailabilityHistory(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('availability_history')
+    .select('id, event, status, notice_days, note, recorded_at')
+    .eq('owner_id', userId)
+    .order('recorded_at', { ascending: false })
+    .limit(30)
+  if (error) throw error
+  return data
+}
+
+export async function getPreferences(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('employment_preferences')
+    .select('*')
+    .eq('owner_id', userId)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+
+export async function savePreferences(prefs: Record<string, unknown>): Promise<void> {
+  const { error } = await requireSupabase().rpc('save_my_employment_preferences', {
+    p_prefs: prefs as never,
+  })
+  if (error) throw error
+}
+
+/* ------------------------------------------------------------ verification */
+
+export async function listCurrentVerifications(ownerIds: string[]) {
+  if (ownerIds.length === 0) return []
+  const { data, error } = await requireSupabase()
+    .from('passport_current_verifications')
+    .select('id, owner_id, entry_id, skill_row_id, field_name, level, outcome, note, verified_at')
+    .in('owner_id', ownerIds)
+  if (error) throw error
+  return data
+}
+export type CurrentVerification = Awaited<ReturnType<typeof listCurrentVerifications>>[number]
+
+export async function recordVerification(input: {
+  entryId?: string
+  skillRowId?: string
+  field: string
+  level: VerificationLevel
+  outcome: 'verified' | 'rejected'
+  note?: string
+}): Promise<void> {
+  const { error } = await requireSupabase().rpc('record_passport_verification', {
+    p_entry_id: (input.entryId ?? null) as string,
+    p_skill_row_id: (input.skillRowId ?? null) as string,
+    p_field: input.field,
+    p_level: input.level,
+    p_outcome: input.outcome,
+    p_note: nz(input.note) as string,
+  })
+  if (error) throw error
+}
+
+/** Passports visible to a reviewer (their organisation), newest first. */
+export async function listReviewEntries() {
+  const { data, error } = await requireSupabase()
+    .from('passport_entries')
+    .select('*')
+    .eq('status', 'current')
+    .order('created_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
+
+export async function listReviewSkills() {
+  const { data, error } = await requireSupabase()
+    .from('passport_skills_classified')
+    .select('id, owner_id, skill_id, note, claimed_at, provenance, organisation_id')
+    .eq('status', 'current')
+    .order('claimed_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
