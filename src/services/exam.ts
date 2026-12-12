@@ -27,7 +27,7 @@ export async function countQuestions(): Promise<Map<string, number>> {
     .eq('status', 'active')
   if (error) throw error
   const m = new Map<string, number>()
-  for (const r of data) m.set(r.assessment_id, (m.get(r.assessment_id) ?? 0) + 1)
+  for (const r of data) if (r.assessment_id) m.set(r.assessment_id, (m.get(r.assessment_id) ?? 0) + 1)
   return m
 }
 
@@ -56,36 +56,45 @@ export async function getAttempt(attemptId: string) {
   return data
 }
 
-export async function getExamPaper(assessmentId: string) {
+export async function getExamPaper(attemptId: string, assessmentId: string) {
   const sb = requireSupabase()
-  const [{ data: a, error: ae }, { data: q, error: qe }] = await Promise.all([
+  const [{ data: a, error: ae }, { data: rows, error: re }] = await Promise.all([
     sb
       .from('assessments')
       .select('id, title, max_score, pass_mark, duration_minutes')
       .eq('id', assessmentId)
       .maybeSingle(),
-    sb
-      .from('assessment_questions')
-      .select('id, sequence, prompt, marks')
-      .eq('assessment_id', assessmentId)
-      .eq('status', 'active')
-      .order('sequence'),
+    sb.rpc('exam_paper', { p_attempt_id: attemptId }),
   ])
   if (ae) throw ae
-  if (qe) throw qe
-  const ids = (q ?? []).map((x) => x.id)
-  const { data: o, error: oe } = ids.length
-    ? await sb
-        .from('assessment_options')
-        .select('id, question_id, sequence, option_text')
-        .in('question_id', ids)
-        .order('sequence')
-    : { data: [], error: null }
-  if (oe) throw oe
-  return {
-    assessment: a,
-    questions: (q ?? []).map((x) => ({ ...x, options: (o ?? []).filter((y) => y.question_id === x.id) })),
+  if (re) throw re
+  const byQuestion = new Map<
+    string,
+    {
+      id: string
+      sequence: number
+      prompt: string
+      marks: number
+      options: { id: string; question_id: string; sequence: number; option_text: string }[]
+    }
+  >()
+  for (const r of rows ?? []) {
+    const q = byQuestion.get(r.question_id) ?? {
+      id: r.question_id,
+      sequence: r.question_position,
+      prompt: r.prompt,
+      marks: r.marks,
+      options: [],
+    }
+    q.options.push({
+      id: r.option_id,
+      question_id: r.question_id,
+      sequence: r.option_sequence,
+      option_text: r.option_text,
+    })
+    byQuestion.set(r.question_id, q)
   }
+  return { assessment: a, questions: [...byQuestion.values()].sort((x, y) => x.sequence - y.sequence) }
 }
 export type ExamPaper = Awaited<ReturnType<typeof getExamPaper>>
 
@@ -156,4 +165,128 @@ export async function getResult(resultId: string) {
     .maybeSingle()
   if (error) throw error
   return data
+}
+
+/** Chapter question banks, drawn exams and mock tests (proposed design PD-08.4). */
+export async function listChapters() {
+  const { data, error } = await requireSupabase()
+    .from('exam_chapters')
+    .select('id, programme_id, title, sequence, status')
+    .eq('status', 'active')
+    .order('programme_id')
+    .order('sequence')
+  if (error) throw error
+  return data
+}
+export async function createChapter(programmeId: string, title: string) {
+  const { data, error } = await requireSupabase().rpc('create_exam_chapter', {
+    p_programme_id: programmeId,
+    p_title: title,
+  })
+  if (error) throw error
+  return data
+}
+export async function retireChapter(id: string) {
+  const { error } = await requireSupabase().rpc('retire_exam_chapter', { p_chapter_id: id })
+  if (error) throw error
+}
+export async function importChapterQuestions(chapterId: string, questions: ImportQuestion[]) {
+  const { data, error } = await requireSupabase().rpc('import_chapter_questions', {
+    p_chapter_id: chapterId,
+    p_questions: questions as unknown as Json,
+  })
+  if (error) throw error
+  return data?.[0] ?? { added: 0, skipped: 0 }
+}
+export async function countBankQuestions(): Promise<Map<string, number>> {
+  const { data, error } = await requireSupabase()
+    .from('assessment_questions')
+    .select('chapter_id')
+    .eq('status', 'active')
+    .not('chapter_id', 'is', null)
+  if (error) throw error
+  const m = new Map<string, number>()
+  for (const r of data) if (r.chapter_id) m.set(r.chapter_id, (m.get(r.chapter_id) ?? 0) + 1)
+  return m
+}
+export async function getBankKey(chapterId: string) {
+  const { data, error } = await requireSupabase().rpc('bank_answer_key', { p_chapter_id: chapterId })
+  if (error) throw error
+  return data
+}
+export async function retireBankQuestion(id: string) {
+  const { error } = await requireSupabase().rpc('retire_bank_question', { p_question_id: id })
+  if (error) throw error
+}
+export async function setDrawCount(assessmentId: string, drawCount: number | null) {
+  const { error } = await requireSupabase()
+    .from('assessments')
+    .update({ draw_count: drawCount })
+    .eq('id', assessmentId)
+  if (error) throw error
+}
+
+export async function mockChapters() {
+  const { data, error } = await requireSupabase().rpc('mock_chapters')
+  if (error) throw error
+  return data ?? []
+}
+export async function startMockTest(chapterIds: string[], count: number) {
+  const { data, error } = await requireSupabase().rpc('start_mock_test', {
+    p_chapter_ids: chapterIds,
+    p_count: count,
+  })
+  if (error) throw error
+  return data
+}
+export async function myMockTests() {
+  const { data, error } = await requireSupabase().rpc('my_mock_tests')
+  if (error) throw error
+  return data ?? []
+}
+export async function mockPaper(mockId: string) {
+  const { data, error } = await requireSupabase().rpc('mock_paper', { p_mock_id: mockId })
+  if (error) throw error
+  const byQ = new Map<
+    string,
+    {
+      id: string
+      position: number
+      prompt: string
+      marks: number
+      chosen: string | null
+      options: { id: string; sequence: number; option_text: string }[]
+    }
+  >()
+  for (const r of data ?? []) {
+    const q = byQ.get(r.question_id) ?? {
+      id: r.question_id,
+      position: r.question_position,
+      prompt: r.prompt,
+      marks: r.marks,
+      chosen: r.chosen_option_id,
+      options: [],
+    }
+    q.options.push({ id: r.option_id, sequence: r.option_sequence, option_text: r.option_text })
+    byQ.set(r.question_id, q)
+  }
+  return [...byQ.values()].sort((a, b) => a.position - b.position)
+}
+export async function saveMockAnswer(mockId: string, questionId: string, optionId: string) {
+  const { error } = await requireSupabase().rpc('save_mock_answer', {
+    p_mock_id: mockId,
+    p_question_id: questionId,
+    p_option_id: optionId,
+  })
+  if (error) throw error
+}
+export async function submitMockTest(mockId: string) {
+  const { data, error } = await requireSupabase().rpc('submit_mock_test', { p_mock_id: mockId })
+  if (error) throw error
+  return data?.[0] ?? null
+}
+export async function mockReview(mockId: string) {
+  const { data, error } = await requireSupabase().rpc('mock_review', { p_mock_id: mockId })
+  if (error) throw error
+  return data ?? []
 }

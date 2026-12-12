@@ -24,19 +24,19 @@ There is no custom application server. All authorisation is enforced **inside Po
 
 ## 2. Frontend structure (`src/`)
 
-| Folder | Responsibility |
-| --- | --- |
-| `app/` | App root, providers, router, route error boundary, workspace routing |
-| `layouts/` | Auth layout; authenticated shell (sidebar, header, breadcrumbs, workspace switcher, notification centre, user menu) |
-| `features/auth/` | Session provider, route guards, Zod form schemas |
-| `features/access/` | Access context provider, workspace definitions, pure permission helpers (mirrors of DB rules for UX) |
-| `pages/` | Route-level screens (auth, admin, participant, audit, account, workspace, modules, system) |
-| `components/ui/` | shadcn/ui-style primitives (Radix-based) |
-| `components/common/` | Shared app components (page header, states, status badges, form field, brand) |
-| `services/` | Typed data access to Supabase (admin, documents, profile) |
-| `modules/` | Module register (M01–M16) with honest status |
-| `lib/` | Env validation, Supabase client, query client, utilities |
-| `types/` | Generated database types, access-context types |
+| Folder               | Responsibility                                                                                                      |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `app/`               | App root, providers, router, route error boundary, workspace routing                                                |
+| `layouts/`           | Auth layout; authenticated shell (sidebar, header, breadcrumbs, workspace switcher, notification centre, user menu) |
+| `features/auth/`     | Session provider, route guards, Zod form schemas                                                                    |
+| `features/access/`   | Access context provider, workspace definitions, pure permission helpers (mirrors of DB rules for UX)                |
+| `pages/`             | Route-level screens (auth, admin, participant, audit, account, workspace, modules, system)                          |
+| `components/ui/`     | shadcn/ui-style primitives (Radix-based)                                                                            |
+| `components/common/` | Shared app components (page header, states, status badges, form field, brand)                                       |
+| `services/`          | Typed data access to Supabase (admin, documents, profile)                                                           |
+| `modules/`           | Module register (M01–M16) with honest status                                                                        |
+| `lib/`               | Env validation, Supabase client, query client, utilities                                                            |
+| `types/`             | Generated database types, access-context types                                                                      |
 
 Authenticated pages are code-split per route; vendor code is split into long-lived `react`, `supabase` and `vendor` chunks.
 
@@ -78,11 +78,11 @@ M15 Management intelligence ── reads governed KPIs from all modules
 
 ## 6. Environments
 
-| Environment | Frontend | Backend | Data |
-| --- | --- | --- | --- |
-| Local | `npm run dev` (localhost:5173) | `supabase start` (Docker) | Synthetic seed |
-| Development | Vercel (`develop` branch) | Supabase project `stdp-dev` | Synthetic only |
-| Preview | Vercel preview per pull request | `stdp-dev` (or Supabase branching) | Synthetic only |
-| Production | Vercel production (`main`) → `stdp.swetark.com` | Supabase project `stdp-prod` | Real, governed |
+| Environment | Frontend                                        | Backend                            | Data           |
+| ----------- | ----------------------------------------------- | ---------------------------------- | -------------- |
+| Local       | `npm run dev` (localhost:5173)                  | `supabase start` (Docker)          | Synthetic seed |
+| Development | Vercel (`develop` branch)                       | Supabase project `stdp-dev`        | Synthetic only |
+| Preview     | Vercel preview per pull request                 | `stdp-dev` (or Supabase branching) | Synthetic only |
+| Production  | Vercel production (`main`) → `stdp.swetark.com` | Supabase project `stdp-prod`       | Real, governed |
 
 See `docs/deployment/DEPLOYMENT.md`.

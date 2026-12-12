@@ -17,6 +17,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { QuestionPalette } from '@/features/exam/QuestionPalette'
+import { useReviewMarks } from '@/features/exam/review-marks'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn, toUserMessage } from '@/lib/utils'
 import {
@@ -53,8 +55,9 @@ export function ExamTakePage() {
 
 function ExamLoader(p: { attemptId: string; assessmentId: string; expiresAt: string | null }) {
   const paper = useQuery({
-    queryKey: ['exam', 'paper', p.assessmentId],
-    queryFn: () => getExamPaper(p.assessmentId),
+    queryKey: ['exam', 'paper', p.attemptId],
+    queryFn: () => getExamPaper(p.attemptId, p.assessmentId),
+    staleTime: Infinity,
   })
   const answers = useQuery({
     queryKey: ['exam', 'answers', p.attemptId],
@@ -98,6 +101,7 @@ function ExamRunner({
   const [confirm, setConfirm] = useState(false)
   const [now, setNow] = useState(() => Date.now())
   const autoSubmitted = useRef(false)
+  const { marks: reviewMarks, toggle: toggleReview } = useReviewMarks(attemptId)
   const total = paper.questions.length
   const q = paper.questions[index]
   const deadline = expiresAt ? new Date(expiresAt).getTime() : null
@@ -151,7 +155,7 @@ function ExamRunner({
     <>
       <PageHeader
         title={paper.assessment?.title ?? 'Exam'}
-        description={`Question ${index + 1} of ${total} · ${answered} answered`}
+        description={`Question ${index + 1} of ${total} · ${answered} answered · open book`}
         actions={
           remaining !== null ? (
             <div
@@ -216,6 +220,17 @@ function ExamRunner({
                 Saving…
               </p>
             )}
+            <div className="mt-4">
+              <Button
+                type="button"
+                variant={reviewMarks.has(q.id) ? 'default' : 'outline'}
+                size="sm"
+                aria-pressed={reviewMarks.has(q.id)}
+                onClick={() => toggleReview(q.id)}
+              >
+                {reviewMarks.has(q.id) ? 'Marked for review (click to clear)' : 'Mark for review'}
+              </Button>
+            </div>
             <div className="mt-6 flex items-center justify-between">
               <Button variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
                 Previous
@@ -234,27 +249,15 @@ function ExamRunner({
             <CardTitle className="text-sm">Questions</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-5 gap-2">
-              {paper.questions.map((x, i) => (
-                <button
-                  key={x.id}
-                  type="button"
-                  aria-label={`Question ${i + 1}${answers.has(x.id) ? ', answered' : ', not answered'}`}
-                  aria-current={i === index ? 'true' : undefined}
-                  onClick={() => setIndex(i)}
-                  className={cn(
-                    'h-9 rounded-md border text-sm font-medium focus-visible:ring-2 focus-visible:ring-ring',
-                    answers.has(x.id) ? 'border-primary bg-primary text-primary-foreground' : 'bg-background',
-                    i === index && 'ring-2 ring-ring ring-offset-2',
-                  )}
-                >
-                  {i + 1}
-                </button>
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              Filled = answered. You can return to any question before submitting.
-            </p>
+            <QuestionPalette
+              count={total}
+              current={index}
+              markOf={(i) => {
+                const id = paper.questions[i]?.id ?? ''
+                return reviewMarks.has(id) ? 'review' : answers.has(id) ? 'answered' : 'none'
+              }}
+              onSelect={setIndex}
+            />
             <Button className="mt-4 w-full" variant="secondary" onClick={() => setConfirm(true)}>
               Submit exam
             </Button>

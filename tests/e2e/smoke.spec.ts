@@ -25,6 +25,7 @@ test.describe('single-URL application shell', () => {
     '/admin/reminders',
     '/admin/email',
     '/partner',
+    '/participant/mock-tests',
     '/participant/invoices',
     '/finance/invoices',
     '/participant/opportunities',

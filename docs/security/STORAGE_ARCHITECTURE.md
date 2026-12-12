@@ -4,11 +4,11 @@ All application-managed files use **Supabase Storage** in **private** buckets. F
 
 ## Buckets (migration `…0006_documents_and_storage.sql`)
 
-| Bucket | Public | Size limit | Allowed types | Path convention | Who can read | Who can write |
-| --- | --- | --- | --- | --- | --- | --- |
-| `participant-documents` | No | 10 MB | PDF, JPEG, PNG, WebP | `<owner user id>/<uuid>-<sanitised name>` | Owner (active account); holders of `documents.read` in the document's organisation | Owner, own folder only. **No overwrite, no delete.** |
-| `profile-photos` | No | 2 MB | JPEG, PNG, WebP | `<user id>/<file>` | Owner only | Owner (insert/update/delete own folder) |
-| `organisation-documents` | No | 25 MB | PDF, images, DOCX, XLSX | `<organisation id>/<uuid>-<name>` | `documents.read` in that organisation | `documents.manage` in that organisation |
+| Bucket                   | Public | Size limit | Allowed types           | Path convention                           | Who can read                                                                       | Who can write                                        |
+| ------------------------ | ------ | ---------- | ----------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `participant-documents`  | No     | 10 MB      | PDF, JPEG, PNG, WebP    | `<owner user id>/<uuid>-<sanitised name>` | Owner (active account); holders of `documents.read` in the document's organisation | Owner, own folder only. **No overwrite, no delete.** |
+| `profile-photos`         | No     | 2 MB       | JPEG, PNG, WebP         | `<user id>/<file>`                        | Owner only                                                                         | Owner (insert/update/delete own folder)              |
+| `organisation-documents` | No     | 25 MB      | PDF, images, DOCX, XLSX | `<organisation id>/<uuid>-<name>`         | `documents.read` in that organisation                                              | `documents.manage` in that organisation              |
 
 Planned buckets (later phases): learning materials & training media (M05), assessment attachments & submissions (M08), certificates (M09), faculty and institutional documents (M06/M07), invoices & receipts (M13). Each will follow the same pattern: private, path-scoped, metadata in PostgreSQL.
 
@@ -20,7 +20,7 @@ Rules enforced in the database:
 
 - Metadata can only be registered by the owner, in their own folder, **for an object that actually exists** in storage.
 - Owners cannot change verification fields; verifiers cannot edit the owner's details; nobody verifies their own document.
-- No hard deletion through the API. Owners *withdraw* documents; the file and history remain.
+- No hard deletion through the API. Owners _withdraw_ documents; the file and history remain.
 
 ## Upload flow
 
