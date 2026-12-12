@@ -1,16 +1,16 @@
 # Production readiness — what stands between this build and real use
 
-**Updated:** 13 December 2026. Honest status after Phases 01–12. Nothing here is deployed; no public URL exists.
+**Updated:** 12 December 2026. Honest status after Phases 01–12. Nothing here is deployed; no public URL exists.
 
 ## 1. Evidence that exists
 - Local PostgreSQL 16 database suite (546 assertions, 20 files), unit tests, lint, typecheck, build and secret scan pass.
 - Earlier phases ran green in CI against a real Supabase stack (Phases 01–03).
-- Phases 04–12 have **not yet** run in CI or against `stdp-dev`.
+- Phases 04–12 (PR #7, merged to `main` as `d374735`) ran green in all four CI jobs, including the real-Supabase job (migrations, seed, 546 assertions).
+- Migrations 0013–0021 are applied to `stdp-dev` (history versions match the repository). Advisors show only the intended SECURITY DEFINER RPC warnings, the dashboard leaked-password setting, and an INFO that `reminder_log` has RLS and no policy by design (written only by the reminder functions). The database tests were NOT run on the live `stdp-dev` itself.
 
 ## 2. Not verified (must be done before anyone relies on the system)
 | Item | Why it matters |
 | --- | --- |
-| Apply migrations 0013–0021 to `stdp-dev`, run advisors | The cloud database does not yet have Phases 04–12 |
 | Browser walkthrough of every new screen against `stdp-dev` | Screens compile and have smoke deep links only; no end-to-end journey was exercised in a browser against Supabase |
 | Sign-up / password-reset e-mail delivery | Supabase's built-in mailer is rate-limited and not for production |
 | MFA enrolment and step-up | Needs TOTP enabled in the Supabase dashboard |
