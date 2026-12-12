@@ -179,3 +179,8 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-05.3 | Learning pathways: ordered programmes, advisory only (do not block enrolment). **Proposed, not an approved numbered decision.** | Proposed | migration 0024 |
 | PD-01.2 | E-mail copies of notifications through Resend (Project Authority choice, 12 Dec 2026); administrator-run sending, 48-hour expiry, per-person opt-out. **Proposed, not an approved numbered decision.** | Proposed | docs/deployment/EMAIL.md |
 | PD-05.4 | Session booking: active enrolment required, seat limit, cancel before start; attendance marked after start by the facilitator or an enrolment manager (never by the participant). **Proposed, not an approved numbered decision.** | Proposed | migration 0026 |
+| PD-09.5 | Public certificate verification by random code; shows name, programme, dates, status only. **Proposed (chosen by the Project Authority in chat), not an approved numbered decision.** | Proposed | migration 0027 |
+| PD-08.3 | Shuffle question and option order per attempt. **Proposed.** | Proposed | client |
+| PD-06.2 | Faculty levels; Trainer/Master Trainer need a valid Faculty Academy certificate; recorded promotions. **Proposed.** | Proposed | migration 0028 |
+| PD-07.3 | Partner workspace, nominations, joint-programme contribution; nominees enrol normally. **Proposed.** | Proposed | migration 0029 |
+| PD-10.4 | Progress weights, 14-day exceptions, reminders, snapshots and trend; no forecasting. **Proposed.** | Proposed | migration 0030 |

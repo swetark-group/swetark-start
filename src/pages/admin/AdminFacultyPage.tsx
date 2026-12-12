@@ -22,6 +22,7 @@ import {
   listPartnerships,
   setFacultyPartnership,
 } from '@/services/faculty'
+import { FacultyLevels } from '@/features/faculty/FacultyLevels'
 import { listCourses, listProgrammes } from '@/services/learning'
 import { listPeopleNames } from '@/services/learning-people'
 
@@ -175,6 +176,8 @@ export function AdminFacultyPage() {
           </CardContent>
         </Card>
       )}
+
+      <FacultyLevels faculty={faculty.data ?? []} who={who} />
 
       <Card className="mt-6">
         <CardHeader>

@@ -14,6 +14,7 @@ const LABEL: Record<string, string> = {
   invoice_overdue: 'Overdue invoices',
   certificate_expiring: 'Certificates expiring within 30 days',
   enrolment_pending: 'Enrolment requests waiting over 3 days',
+  learning_stalled: 'Active learners with no recorded progress for 14 days',
 }
 
 async function preview() {

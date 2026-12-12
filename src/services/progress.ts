@@ -57,3 +57,47 @@ export async function programmeProgress(programmeId: string) {
   if (error) throw error
   return data ?? []
 }
+
+/** Weighted progress policy, exceptions and trends (proposed design PD-10.4). */
+export async function getProgressPolicy(programmeId: string) {
+  const { data, error } = await requireSupabase()
+    .from('progress_policies')
+    .select('w_courses, w_assessments, w_milestones')
+    .eq('programme_id', programmeId)
+    .maybeSingle()
+  if (error) throw error
+  return data
+}
+export async function setProgressPolicy(programmeId: string, c: number, a: number, m: number) {
+  const { error } = await requireSupabase().rpc('set_progress_policy', {
+    p_programme_id: programmeId,
+    p_courses: c,
+    p_assessments: a,
+    p_milestones: m,
+  })
+  if (error) throw error
+}
+export async function clearProgressPolicy(programmeId: string) {
+  const { error } = await requireSupabase().rpc('clear_progress_policy', { p_programme_id: programmeId })
+  if (error) throw error
+}
+export async function programmeExceptions(programmeId: string) {
+  const { data, error } = await requireSupabase().rpc('programme_exceptions', { p_programme_id: programmeId })
+  if (error) throw error
+  return data ?? []
+}
+export async function takeProgressSnapshot() {
+  const { data, error } = await requireSupabase().rpc('take_progress_snapshot')
+  if (error) throw error
+  return data
+}
+export async function programmeTrend(programmeId: string) {
+  const { data, error } = await requireSupabase().rpc('programme_trend', { p_programme_id: programmeId })
+  if (error) throw error
+  return data ?? []
+}
+export async function myProgressHistory() {
+  const { data, error } = await requireSupabase().rpc('my_progress_history')
+  if (error) throw error
+  return data ?? []
+}

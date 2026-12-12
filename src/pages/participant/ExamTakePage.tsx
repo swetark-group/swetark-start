@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
+import { shufflePaper } from '@/features/exam/shuffle'
 import { CheckCircle2, Clock, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -77,7 +78,7 @@ function fmt(ms: number) {
 function ExamRunner({
   attemptId,
   expiresAt,
-  paper,
+  paper: rawPaper,
   initial,
 }: {
   attemptId: string
@@ -87,6 +88,10 @@ function ExamRunner({
   initial: Map<string, string>
 }) {
   const qc = useQueryClient()
+  const paper = useMemo(
+    () => ({ ...rawPaper, questions: shufflePaper(rawPaper.questions, attemptId) }),
+    [rawPaper, attemptId],
+  )
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState<Map<string, string>>(initial)
   const [unsaved, setUnsaved] = useState<Set<string>>(new Set())

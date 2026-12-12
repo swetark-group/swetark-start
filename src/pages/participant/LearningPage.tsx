@@ -7,6 +7,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toUserMessage } from '@/lib/utils'
+import { MyProgressHistory } from '@/features/progress/MyProgressHistory'
+import { MyNominations } from '@/features/partner/MyNominations'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { ScheduleCards } from '@/features/learning/ScheduleCards'
 import { myProgress } from '@/services/progress'
 import {
@@ -19,6 +22,7 @@ import {
 } from '@/services/learning'
 
 export function LearningPage() {
+  const { user } = useAuth()
   const qc = useQueryClient()
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
   const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
@@ -96,6 +100,8 @@ export function LearningPage() {
               </CardContent>
             </Card>
           )}
+          {user ? <MyNominations userId={user.id} /> : null}
+          <MyProgressHistory />
           <ScheduleCards courses={courses.data ?? []} />
           {programmes.data.filter((p) => p.status === 'published').length === 0 ? (
             <EmptyState title="No programmes are open" description="Published programmes appear here." />
