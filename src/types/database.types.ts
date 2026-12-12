@@ -726,6 +726,71 @@ export type Database = {
           },
         ]
       }
+      course_sessions: {
+        Row: {
+          cancel_reason: string | null
+          capacity: number | null
+          course_id: string
+          created_at: string
+          created_by: string | null
+          ends_at: string
+          facilitator_id: string | null
+          id: string
+          location: string | null
+          mode: Database['public']['Enums']['session_mode']
+          starts_at: string
+          status: Database['public']['Enums']['session_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cancel_reason?: string | null
+          capacity?: number | null
+          course_id: string
+          created_at?: string
+          created_by?: string | null
+          ends_at: string
+          facilitator_id?: string | null
+          id?: string
+          location?: string | null
+          mode?: Database['public']['Enums']['session_mode']
+          starts_at: string
+          status?: Database['public']['Enums']['session_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          cancel_reason?: string | null
+          capacity?: number | null
+          course_id?: string
+          created_at?: string
+          created_by?: string | null
+          ends_at?: string
+          facilitator_id?: string | null
+          id?: string
+          location?: string | null
+          mode?: Database['public']['Enums']['session_mode']
+          starts_at?: string
+          status?: Database['public']['Enums']['session_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'course_sessions_course_id_fkey'
+            columns: ['course_id']
+            referencedRelation: 'courses'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'course_sessions_facilitator_id_fkey'
+            columns: ['facilitator_id']
+            referencedRelation: 'faculty_profiles'
+            referencedColumns: ['user_id']
+          },
+        ]
+      }
       courses: {
         Row: {
           created_at: string
@@ -1410,6 +1475,43 @@ export type Database = {
             referencedColumns: ['id']
           },
         ]
+      }
+      learning_pathways: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          name: string
+          status: Database['public']['Enums']['programme_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          name?: string
+          status?: Database['public']['Enums']['programme_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
       }
       master_data_aliases: {
         Row: {
@@ -2555,6 +2657,56 @@ export type Database = {
             foreignKeyName: 'passport_verifications_skill_row_id_fkey'
             columns: ['skill_row_id']
             referencedRelation: 'passport_skills_classified'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      pathway_steps: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          pathway_id: string
+          programme_id: string
+          sequence: number
+          status: Database['public']['Enums']['record_status']
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          pathway_id: string
+          programme_id: string
+          sequence: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          pathway_id?: string
+          programme_id?: string
+          sequence?: number
+          status?: Database['public']['Enums']['record_status']
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'pathway_steps_pathway_id_fkey'
+            columns: ['pathway_id']
+            referencedRelation: 'learning_pathways'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'pathway_steps_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -3971,6 +4123,18 @@ export type Database = {
           total_marks: number
         }[]
       }
+      my_pathways: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          is_next: boolean
+          pathway_id: string
+          pathway_name: string
+          programme_id: string
+          programme_name: string
+          step_no: number
+          step_state: string
+        }[]
+      }
       my_progress: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -4560,6 +4724,8 @@ export type Database = {
       programme_status: 'draft' | 'published' | 'retired'
       record_status: 'active' | 'inactive' | 'archived'
       role_scope: 'platform' | 'organisation'
+      session_mode: 'online' | 'in_person' | 'hybrid'
+      session_status: 'scheduled' | 'cancelled'
       verification_level:
         'document_verified' | 'institution_verified' | 'employer_verified' | 'swetark_verified'
       verification_outcome: 'verified' | 'rejected'
@@ -4747,6 +4913,8 @@ export const Constants = {
       programme_status: ['draft', 'published', 'retired'],
       record_status: ['active', 'inactive', 'archived'],
       role_scope: ['platform', 'organisation'],
+      session_mode: ['online', 'in_person', 'hybrid'],
+      session_status: ['scheduled', 'cancelled'],
       verification_level: [
         'document_verified',
         'institution_verified',

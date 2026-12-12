@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.8.0 — Phase 17: M05 sessions and pathways
+
+- Migration 0024: `course_sessions`, `learning_pathways`, `pathway_steps`, RPC `my_pathways`. Admin screen `/admin/schedule`; participant Learning page shows upcoming sessions and pathway progress. 624 database assertions.
+
 ## 0.7.0 — Phase 16: study assistant
 
 - Migration 0023: `ai_requests` (own-read only) and RPCs `ai_begin_request` / `ai_finish_request` (participant only, no assistant during a live exam, 30 a day). Edge Function `supabase/functions/ai-assistant` (Claude or ChatGPT, keys only as Supabase secrets; returns "not switched on" when a key is missing). Screen `/participant/assistant`. M14 registry status changed from Blocked to Development in Progress. 604 database assertions.

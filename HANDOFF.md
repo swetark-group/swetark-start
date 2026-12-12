@@ -217,3 +217,7 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `CertificateView` (+ `links.ts`: `verifyUrlFor`, `isCertificateValid`), `CertificatePage`, route `participant/certification/:certificateId`, print CSS in `globals.css`. `CertificationPage` links each certificate and auto-verifies `?verify=<number>`. Dependency added: `qrcode` + `@types/qrcode`.
 - Deliberately NOT built: public (signed-out) verification. `verify_certificate` requires sign-in by design; exposing it to anonymous users is a privacy decision for the Project Authority (what may be shown to an employer or the public).
 - No server-side PDF; the browser prints to PDF. Unit tests added; the printed layout was not visually checked in a browser.
+
+## Phase 17 — M05 sessions and pathways (branch `feature/phase-17-sessions-pathways`)
+- Migration 0024 applied to `stdp-dev` (history `20261224000100`). `/admin/schedule` (needs `learning.manage`), participant Learning page cards. Not yet: seat booking, attendance, calendar export. Advisory pathways are a design choice awaiting your approval (PD-05.3).
+- Project Authority instruction (12 Dec 2026): complete modules M01–M05; ask only for decisions. Remaining plan: M03 printable passport, M01 e-mail outbox (Resend, inert until key), then review of M02/M04 gaps.
