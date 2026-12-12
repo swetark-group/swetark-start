@@ -12,6 +12,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
+import { QuestionBank } from '@/features/exam/QuestionBank'
 import { toUserMessage } from '@/lib/utils'
 import {
   createAssessment,
@@ -28,7 +29,13 @@ export function AdminAssessmentPage() {
   const { can } = useAccess()
   const manage = can('assessment.manage')
   const qc = useQueryClient()
-  const [form, setForm] = useState({ programme_id: '', title: '', max_score: '100', pass_mark: '50' })
+  const [form, setForm] = useState({
+    programme_id: '',
+    title: '',
+    max_score: '100',
+    pass_mark: '50',
+    duration: '',
+  })
   const [rec, setRec] = useState({ assessment: '', enrolment: '', score: '', notes: '' })
   const assessments = useQuery({ queryKey: ['assessment', 'list'], queryFn: listAssessments })
   const results = useQuery({ queryKey: ['assessment', 'results'], queryFn: listAssessmentResults })
@@ -56,6 +63,7 @@ export function AdminAssessmentPage() {
         title: form.title,
         max_score: Number(form.max_score),
         pass_mark: Number(form.pass_mark),
+        duration_minutes: form.duration ? Number(form.duration) : null,
       }),
     onSuccess: () => {
       toast.success('Assessment created as draft')
@@ -132,6 +140,15 @@ export function AdminAssessmentPage() {
                     />
                   </FormField>
                 </div>
+                <FormField label="Time limit in minutes (leave empty for no limit)">
+                  <Input
+                    type="number"
+                    min={1}
+                    max={600}
+                    value={form.duration}
+                    onChange={(e) => setForm({ ...form, duration: e.target.value })}
+                  />
+                </FormField>
                 <Button type="submit" disabled={create.isPending}>
                   Create assessment
                 </Button>
@@ -166,6 +183,7 @@ export function AdminAssessmentPage() {
                       </TableCell>
                       <TableCell>
                         {a.pass_mark}/{a.max_score}
+                        {a.duration_minutes ? ` · ${a.duration_minutes} min` : ''}
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline">{a.status}</Badge>
@@ -197,6 +215,8 @@ export function AdminAssessmentPage() {
           </CardContent>
         </Card>
       </div>
+
+      <QuestionBank assessments={assessments.data ?? []} canManage={manage} />
 
       <Card className="mt-6">
         <CardHeader>

@@ -169,6 +169,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'learning.enrol',
       },
       {
+        label: 'My exams',
+        to: '/participant/exams',
+        icon: ClipboardCheck,
+        permission: 'learning.enrol',
+      },
+      {
         label: 'My documents',
         to: '/participant/documents',
         icon: FileText,

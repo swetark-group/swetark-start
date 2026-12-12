@@ -366,6 +366,21 @@ export const routes: RouteObject[] = [
                     element: <RequirePermission permission="learning.enrol" />,
                     children: [
                       {
+                        path: 'exams',
+                        lazy: page(() => import('@/pages/participant/ExamsPage'), 'ExamsPage'),
+                        handle: crumb('My exams'),
+                      },
+                      {
+                        path: 'exams/:attemptId',
+                        lazy: page(() => import('@/pages/participant/ExamTakePage'), 'ExamTakePage'),
+                        handle: crumb('Exam'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.enrol" />,
+                    children: [
+                      {
                         path: 'invoices',
                         lazy: page(() => import('@/pages/participant/MyInvoicesPage'), 'MyInvoicesPage'),
                         handle: crumb('My invoices'),

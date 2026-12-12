@@ -1,0 +1,133 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useNavigate } from 'react-router'
+import { Clock, FileQuestion } from 'lucide-react'
+import { toast } from 'sonner'
+import { PageHeader } from '@/components/common/PageHeader'
+import { EmptyState, ErrorState } from '@/components/common/States'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
+import { Skeleton } from '@/components/ui/skeleton'
+import { toUserMessage } from '@/lib/utils'
+import { myExams, startExam, type MyExam } from '@/services/exam'
+
+export function ExamsPage() {
+  const nav = useNavigate()
+  const qc = useQueryClient()
+  const [confirm, setConfirm] = useState<MyExam | null>(null)
+  const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
+  const start = useMutation({
+    mutationFn: (id: string) => startExam(id),
+    onSuccess: (attempt) => {
+      setConfirm(null)
+      void qc.invalidateQueries({ queryKey: ['exam'] })
+      void nav(`/participant/exams/${attempt.id}`)
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+
+  if (exams.isError) return <ErrorState error={exams.error} onRetry={() => exams.refetch()} />
+  return (
+    <>
+      <PageHeader
+        title="My exams"
+        description="Online multiple-choice exams for programmes you are enrolled in. Your answers are saved as you go and the result is calculated automatically when you submit. Proposed design PD-08.2."
+      />
+      {exams.isPending ? (
+        <Skeleton className="h-32" />
+      ) : exams.data.length === 0 ? (
+        <EmptyState
+          icon={<FileQuestion className="size-6" aria-hidden />}
+          title="No exams available"
+          description="Exams appear here once you have an approved enrolment in a programme with a published exam."
+        />
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {exams.data.map((x) => (
+            <Card key={x.assessment_id}>
+              <CardHeader>
+                <CardTitle className="flex items-start justify-between gap-2">
+                  <span>{x.title}</span>
+                  {x.attempt_status === 'submitted' && (
+                    <Badge variant={x.outcome === 'pass' ? 'success' : 'destructive'}>
+                      {x.outcome === 'pass' ? 'Passed' : 'Not passed'}
+                    </Badge>
+                  )}
+                  {x.attempt_status === 'in_progress' && <Badge variant="warning">In progress</Badge>}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="grid gap-3 text-sm">
+                <p className="text-muted-foreground">{x.programme_name}</p>
+                <ul className="grid gap-1">
+                  <li>
+                    {x.question_count} questions · {x.total_marks} marks
+                  </li>
+                  <li className="flex items-center gap-1">
+                    <Clock className="size-3.5" aria-hidden />
+                    {x.duration_minutes ? `${x.duration_minutes} minutes` : 'No time limit'}
+                  </li>
+                  <li>
+                    Pass mark {x.pass_mark} of {x.max_score}
+                  </li>
+                </ul>
+                {x.attempt_status === 'submitted' && x.score !== null && (
+                  <p className="font-medium">
+                    Your score: {x.score} of {x.max_score}
+                  </p>
+                )}
+                <div>
+                  {!x.attempt_id && <Button onClick={() => setConfirm(x)}>Start exam</Button>}
+                  {x.attempt_status === 'in_progress' && (
+                    <Button onClick={() => void nav(`/participant/exams/${x.attempt_id}`)}>
+                      Resume exam
+                    </Button>
+                  )}
+                  {x.attempt_status === 'submitted' && (
+                    <Button variant="outline" onClick={() => void nav(`/participant/exams/${x.attempt_id}`)}>
+                      View result and review
+                    </Button>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      <Dialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Start “{confirm?.title}”?</DialogTitle>
+            <DialogDescription>
+              You have one attempt.{' '}
+              {confirm?.duration_minutes
+                ? `The ${confirm.duration_minutes}-minute timer starts now and cannot be paused; when it ends your saved answers are submitted automatically.`
+                : 'There is no time limit.'}{' '}
+              You can move between questions and change answers until you submit.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setConfirm(null)}>
+              Not yet
+            </Button>
+            <Button
+              disabled={start.isPending}
+              onClick={() => confirm && start.mutate(confirm.assessment_id!)}
+            >
+              Begin exam
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  )
+}

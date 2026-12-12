@@ -168,7 +168,8 @@ export const MODULES: readonly StdpModule[] = [
       'Assessment configuration, question banks, examinations, evaluation workflows and competency validation.',
     delivered: [
       'Assessments per programme with pass mark; results recorded by assessors (never for themselves), corrections supersede and keep history',
-      'Not yet: built under proposed design PD-08 (not an approved numbered decision); question banks, online examinations and evaluation workflows are not built',
+      'Online multiple-choice exams (PD-08.2): CSV question import, timed attempt with saved answers, automatic scoring into the assessment result, answer review after submitting, assessor can void an attempt for a retake',
+      'Not yet: built under proposed designs PD-08 / PD-08.2 (not approved numbered decisions); random question pools, shuffling, negative marking, proctoring and non-MCQ question types are not built',
     ],
     decisionSources: ['Proposed design PD-08'],
   },
