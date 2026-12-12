@@ -30,7 +30,7 @@ Built on branch `feature/phases-04-12-modules` (from `main` at `51ad4a3`) at the
 
 **Deliberately NOT built / blocked:** AI assistants (M14 — no approved AI provider, a paid service); adaptive learning (M11 — Section 9E approval not evidenced); e-mail/SMS/WhatsApp (no provider); payment gateway, refunds, credit notes, tax, revenue recognition; employer-level verification of passport claims; KPI master/scorecards/trends; certificate PDF/QR; geographical intelligence (6.9, no wording); Train-the-Trainer academy.
 
-**Not yet done for these phases:** migrations 0013–0021 must be applied to `stdp-dev` together (apply each in order with `apply_migration`, then rename the history version to the repository version), types regenerated from the cloud, advisors re-run, then PR + CI. See `docs/deployment/PRODUCTION_READINESS.md` for everything that stands between this and real use.
+**Status of these phases (12 Dec 2026):** PR #7 merged to `main` (`d374735`), CI green. Migrations 0013–0021 applied to `stdp-dev` and history versions renamed to the repository versions; advisors re-run (only intended warnings). **Not done:** types regenerated from the cloud (committed types come from the local DB), DB tests on the live `stdp-dev`, browser walkthrough. See `docs/deployment/PRODUCTION_READINESS.md` for everything that stands between this and real use.
 
 ---
 
@@ -182,8 +182,8 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 **Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm CI is green for PR #5, then work through the open Phase 02 items in §7. Do not deploy."
 
 
-## Phases 04–05 (branch `feature/phases-04-12-modules`, unmerged)
-- Built under proposed designs PD-04 / PD-05 (not approved numbered decisions). Migrations `20261214000100` and `20261214000200` are NOT yet applied to `stdp-dev`; apply all new migrations together at the end, rename history versions to the repo versions, regenerate types from the cloud.
+## Phases 04–12 (branch `feature/phases-04-12-modules`, merged in PR #7)
+- Built under proposed designs PD-04…PD-15 (not approved numbered decisions). Migrations 0013–0021 are applied to `stdp-dev`; regenerate types from the cloud when convenient.
 - Next: Phase 06 (M06 faculty, M07 partnerships) through Phase 12 per the plan.
 
 ## Phase 13 — Online MCQ exam (12 Dec 2026, branch `feature/phase-13-online-exam`)
