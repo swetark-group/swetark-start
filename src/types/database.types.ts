@@ -9,6 +9,104 @@ export type Database = {
   }
   public: {
     Tables: {
+      approval_requests: {
+        Row: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          justification: string
+          organisation_id: string
+          payload: NonNullable<Json>
+          requested_by: string
+          status: Database['public']['Enums']['approval_status']
+          type_code: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          id?: string
+          justification: string
+          organisation_id: string
+          payload: NonNullable<Json>
+          requested_by: string
+          status?: Database['public']['Enums']['approval_status']
+          type_code: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_reason?: string | null
+          id?: string
+          justification?: string
+          organisation_id?: string
+          payload?: NonNullable<Json>
+          requested_by?: string
+          status?: Database['public']['Enums']['approval_status']
+          type_code?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'approval_requests_organisation_id_fkey'
+            columns: ['organisation_id']
+            isOneToOne: false
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'approval_requests_requested_by_fkey'
+            columns: ['requested_by']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'approval_requests_type_code_fkey'
+            columns: ['type_code']
+            isOneToOne: false
+            referencedRelation: 'approval_types'
+            referencedColumns: ['code']
+          },
+        ]
+      }
+      approval_types: {
+        Row: {
+          approver_permission: string
+          code: string
+          description: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          approver_permission: string
+          code: string
+          description: string
+          name: string
+        }
+        Update: {
+          approver_permission?: string
+          code?: string
+          description?: string
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'approval_types_approver_permission_fkey'
+            columns: ['approver_permission']
+            isOneToOne: false
+            referencedRelation: 'permissions'
+            referencedColumns: ['code']
+          },
+        ]
+      }
       audit_events: {
         Row: {
           action: string
@@ -544,6 +642,125 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          id: string
+          kind: string
+          link: string | null
+          read_at: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          kind: string
+          link?: string | null
+          read_at?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          link?: string | null
+          read_at?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'notifications_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      organisation_invitations: {
+        Row: {
+          accepted_at: string | null
+          accepted_user_id: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          note: string | null
+          organisation_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          role_id: string
+          status: Database['public']['Enums']['invitation_status']
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_user_id?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          note?: string | null
+          organisation_id: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          role_id: string
+          status?: Database['public']['Enums']['invitation_status']
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_user_id?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          note?: string | null
+          organisation_id?: string
+          revoke_reason?: string | null
+          revoked_at?: string | null
+          revoked_by?: string | null
+          role_id?: string
+          status?: Database['public']['Enums']['invitation_status']
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'organisation_invitations_accepted_user_id_fkey'
+            columns: ['accepted_user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'organisation_invitations_organisation_id_fkey'
+            columns: ['organisation_id']
+            isOneToOne: false
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'organisation_invitations_role_id_fkey'
+            columns: ['role_id']
+            isOneToOne: false
+            referencedRelation: 'roles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       organisation_memberships: {
         Row: {
           created_at: string
@@ -825,6 +1042,34 @@ export type Database = {
         }
         Relationships: []
       }
+      storage_cleanup_log: {
+        Row: {
+          bucket_id: string
+          id: number
+          object_path: string
+          reason: string
+          requested_at: string
+          requested_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket_id: string
+          id?: never
+          object_path: string
+          reason: string
+          requested_at?: string
+          requested_by: string
+        }
+        Update: {
+          bucket_id?: string
+          id?: never
+          object_path?: string
+          reason?: string
+          requested_at?: string
+          requested_by?: string
+        }
+        Relationships: []
+      }
       system_settings: {
         Row: {
           allowed_values: Json | null
@@ -913,6 +1158,52 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      cancel_approval: {
+        Args: { p_request_id: string }
+        Returns: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          justification: string
+          organisation_id: string
+          payload: NonNullable<Json>
+          requested_by: string
+          status: Database['public']['Enums']['approval_status']
+          type_code: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'approval_requests'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      decide_approval: {
+        Args: { p_approve: boolean; p_reason: string; p_request_id: string }
+        Returns: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          justification: string
+          organisation_id: string
+          payload: NonNullable<Json>
+          requested_by: string
+          status: Database['public']['Enums']['approval_status']
+          type_code: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'approval_requests'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       find_master_data_duplicates: {
         Args: { p_name: string; p_type_code: string }
         Returns: {
@@ -924,6 +1215,50 @@ export type Database = {
         }[]
       }
       get_my_access_context: { Args: Record<PropertyKey, never>; Returns: Json }
+      invite_person: {
+        Args: {
+          p_email: string
+          p_note?: string
+          p_organisation_id: string
+          p_role_id: string
+        }
+        Returns: {
+          accepted_at: string | null
+          accepted_user_id: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          note: string | null
+          organisation_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          role_id: string
+          status: Database['public']['Enums']['invitation_status']
+          updated_at: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'organisation_invitations'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      list_orphan_uploads: {
+        Args: { p_min_age_hours?: number }
+        Returns: {
+          bucket_id: string
+          created_at: string
+          object_path: string
+          size_bytes: number
+        }[]
+      }
+      mark_all_notifications_read: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       master_data_merge: {
         Args: { p_reason: string; p_source_id: string; p_target_id: string }
         Returns: {
@@ -982,6 +1317,37 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      prepare_orphan_cleanup: {
+        Args: { p_bucket: string; p_paths: string[]; p_reason: string }
+        Returns: string[]
+      }
+      request_role_assignment: {
+        Args: {
+          p_justification: string
+          p_membership_id: string
+          p_role_id: string
+        }
+        Returns: {
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          decision_reason: string | null
+          id: string
+          justification: string
+          organisation_id: string
+          payload: NonNullable<Json>
+          requested_by: string
+          status: Database['public']['Enums']['approval_status']
+          type_code: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'approval_requests'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       resolve_master_data_record: {
         Args: { p_identifier: string }
         Returns: {
@@ -1009,13 +1375,41 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      revoke_invitation: {
+        Args: { p_invitation_id: string; p_reason: string }
+        Returns: {
+          accepted_at: string | null
+          accepted_user_id: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          note: string | null
+          organisation_id: string
+          revoke_reason: string | null
+          revoked_at: string | null
+          revoked_by: string | null
+          role_id: string
+          status: Database['public']['Enums']['invitation_status']
+          updated_at: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'organisation_invitations'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       account_status: 'pending' | 'active' | 'suspended' | 'deactivated'
+      approval_status: 'pending' | 'approved' | 'rejected' | 'cancelled'
       assignment_status: 'active' | 'revoked'
       document_category:
         'identity' | 'education' | 'professional' | 'experience' | 'resume' | 'certification' | 'other'
       document_status: 'active' | 'superseded' | 'withdrawn'
+      invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
       master_data_status:
         | 'proposed'
         | 'under_review'
@@ -1152,6 +1546,7 @@ export const Constants = {
   public: {
     Enums: {
       account_status: ['pending', 'active', 'suspended', 'deactivated'],
+      approval_status: ['pending', 'approved', 'rejected', 'cancelled'],
       assignment_status: ['active', 'revoked'],
       document_category: [
         'identity',
@@ -1163,6 +1558,7 @@ export const Constants = {
         'other',
       ],
       document_status: ['active', 'superseded', 'withdrawn'],
+      invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
       master_data_status: [
         'proposed',
         'under_review',

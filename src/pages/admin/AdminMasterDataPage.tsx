@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Database as DatabaseIcon, Plus, Users } from 'lucide-react'
+import { Database as DatabaseIcon, Plus, Upload, Users } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useAccess } from '@/features/access/AccessProvider'
 import { STATUS_LABEL, STATUS_ORDER, type MasterDataStatus } from '@/features/masterdata/lifecycle'
 import { MasterDataStatusBadge } from '@/features/masterdata/MasterDataStatusBadge'
+import { ImportDialog } from '@/features/masterdata/ImportDialog'
 import { RecordActions } from '@/features/masterdata/RecordActions'
 import { RecordDetailSheet } from '@/features/masterdata/RecordDetailSheet'
 import { RecordFormDialog } from '@/features/masterdata/RecordFormDialog'
@@ -26,6 +27,7 @@ export function AdminMasterDataPage() {
   const [statusFilter, setStatusFilter] = useState<MasterDataStatus | 'all'>('all')
   const [search, setSearch] = useState('')
   const [proposing, setProposing] = useState(false)
+  const [importing, setImporting] = useState(false)
   const [stewardsOpen, setStewardsOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
@@ -66,6 +68,11 @@ export function AdminMasterDataPage() {
             {type && can('masterdata.read') && (
               <Button variant="outline" onClick={() => setStewardsOpen(true)}>
                 <Users aria-hidden /> Stewards
+              </Button>
+            )}
+            {type && can('masterdata.propose') && (
+              <Button variant="outline" onClick={() => setImporting(true)}>
+                <Upload aria-hidden /> Import CSV
               </Button>
             )}
             {type && can('masterdata.propose') && (
@@ -238,6 +245,12 @@ export function AdminMasterDataPage() {
             parentOptions={(records.data ?? []).filter(
               (r) => r.status !== 'merged' && r.status !== 'archived',
             )}
+          />
+          <ImportDialog
+            open={importing}
+            onOpenChange={setImporting}
+            type={type}
+            existing={records.data ?? []}
           />
           <StewardsDialog open={stewardsOpen} onOpenChange={setStewardsOpen} type={type} />
         </>

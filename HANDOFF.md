@@ -12,12 +12,12 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 
 ## 2. Current state (honest summary)
 
-**Phase 02, milestone 1 (12 Dec 2026) — developed, tested locally, NOT yet pushed unless the git log shows otherwise:**
-- *Master data (decisions 10.85–10.88):* nine types named in 10.85, records with permanent identifiers (`SKL-000001` …), the 10.87 lifecycle, stewards (10.86), aliases, duplicate detection, controlled merge, identifier resolution, append-only status history. Screen: Administration → Master data.
-- *Configuration (10.83–10.84):* typed, validated settings changed only through `admin_set_setting()` with a mandatory reason; history from the audit trail. Screen: Administration → Configuration.
-- *Database:* migrations 0007–0009 applied to `stdp-dev` (history versions `20261212000100/0200/0300`); all foreign keys now indexed; Supabase advisors re-checked (no unindexed-FK warnings; remaining: intended SECURITY DEFINER RPCs, leaked-password protection).
-- *Tests:* 181 database assertions pass on PostgreSQL 16 + shim (new files `07`, `08`); 71 unit tests; 28 smoke e2e tests; lint, typecheck, build, secret scan pass. **The new database tests were NOT run on the live `stdp-dev`** (no test helper schema was installed there); the GitHub `supabase-integration` job runs them against a real Supabase stack. The two new browser journeys have only been written, not executed.
-- *Not built yet in Phase 02:* approval-workflow engine, notifications, invitations / adding existing people to organisations, administrator MFA enrolment, orphan-upload clean-up job, master-data bulk import, R-03 (organisations as governed masters). Decision 10.89 has no approved wording and is not implemented.
+**Phase 02 (12 Dec 2026) — developed and tested locally; milestone 1 pushed (PR #5); milestone 2 committed locally until pushed (check `git log` / §13):**
+- *Milestone 1 — master data (10.85–10.88) and configuration (10.83–10.84):* nine types, permanent identifiers, 10.87 lifecycle, stewards, aliases, duplicate detection, controlled merge, status history; typed settings changed only via `admin_set_setting()` with a reason. Screens: Administration → Master data, Configuration.
+- *Milestone 2 — workflows and safeguards:* in-app notifications (bell + `/notifications`); invitations (`/admin/invitations`: existing people are added directly, new e-mail addresses are attached once the address is confirmed); approval workflow (`/admin/approvals`: organisation administrators request a privileged role, a platform administrator decides; requester, approver and target must all differ); orphan-upload clean-up (`/admin/storage-cleanup`, permission `admin.storage.cleanup`, logged, orphans only, removal through the Storage API); master-data CSV import (≤500 rows); authenticator-app enrolment (`/account/security`) and second step (`/verify-mfa`).
+- *Database:* migrations 0007–0011 applied to `stdp-dev` (history versions renamed to the repository versions). Advisors: only the intended SECURITY DEFINER RPCs (each checks authority inside) and leaked-password protection (dashboard setting) remain.
+- *Tests:* 250 database assertions pass on PostgreSQL 16 + shim (files 01–10); 76 unit tests; 38 smoke e2e tests; lint, typecheck, build and secret scan pass. **The DB tests were NOT run on the live `stdp-dev`**; the `supabase-integration` CI job runs them on a real stack. **Not exercised in a browser against Supabase:** the new journeys, MFA enrolment/step-up (needs TOTP enabled in the dashboard), Storage-API removal of orphans, CSV import, notification polling.
+- *Not done:* **e-mail notifications** — Supabase's built-in mailer sends authentication e-mails only; a provider is a new paid service and needs the Project Authority's approval. Decision 10.89 has no approved wording. R-03 stays open (Project Authority's choice).
 
 **Phase 01 summary (unchanged):**
 
@@ -83,7 +83,7 @@ Business decisions: **none taken** — the handover decisions are recorded as ap
 ## 7. Pending development
 
 - Connect platforms and deploy (see §12 Next steps).
-- Phase 02 remaining — approval-workflow engine, notifications, adding people to organisations/invitations, administrator MFA enrolment, orphan-upload clean-up job, master-data bulk import, R-03, wording for decision 10.89. (Master data 10.85–10.88 and configuration 10.83–10.84: milestone 1 done — see §2.)
+- Phase 02 open items: e-mail notifications (provider needs approval), wording for decision 10.89, R-03 (left open), browser verification of the MFA, clean-up and import screens against `stdp-dev`.
 
 ## 8. What failed and why
 
@@ -151,6 +151,6 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 4. Register your own account, verify the e-mail, then make yourself super administrator once in the SQL editor: `select private.bootstrap_super_admin('<your e-mail>');` — note: the synthetic `superadmin@stdp.test` already holds that role on `stdp-dev`, so the function will refuse until that account's role is revoked; alternatively grant yourself roles while signed in as the synthetic super administrator.
 5. Review and merge the PR into `develop` once CI is green; protect `main`/`develop` (Settings → Branches) and enable secret scanning + push protection.
 6. Supply exact wording for the approved decision ranges and resolve R-01 … R-08.
-7. Phase 02 milestone 1 is done (see §2). Next: push the branch and check CI (incl. the real-Supabase job and the two new journeys), then continue Phase 02 with the approval-workflow engine, notifications and invitations. Hosting/Vercel remains deferred until the Project Authority decides to deploy.
+7. Phase 02 build is complete apart from the open items in §7. Next: confirm CI is green on PR #5, verify the new screens in a browser against `stdp-dev` (enable TOTP first), then decide on e-mail notifications. Hosting/Vercel remains deferred.
 
-**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm CI is green for the Phase 02 branch, then continue Phase 02 (approval workflows, notifications, invitations) against decisions 10.83–10.89. Do not deploy."
+**Next-session instruction:** "Read CLAUDE.md and HANDOFF.md. Confirm CI is green for PR #5, then work through the open Phase 02 items in §7. Do not deploy."

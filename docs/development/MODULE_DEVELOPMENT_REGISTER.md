@@ -38,7 +38,11 @@ Keep in sync with `src/modules/registry.ts`.
 | Append-only audit trail | M16 | Tested (database) | `06_audit_and_context.test.sql` |
 | Central system settings (registration, MFA switch, separate approver) | M16 | Tested (database); configuration screen developed, **not yet exercised in a browser against `stdp-dev`** | `02`, `03`, `08` DB tests |
 | Master-data framework: lifecycle, stewards, aliases, duplicates, merge (10.85–10.88) | M16 | Tested (database, 76 assertions); screen developed, browser journey written but **only run by CI** | `07` DB tests, `tests/e2e/supabase-journeys.spec.ts` |
-| Master-data bulk import, approval-workflow engine, notifications | M16/M01 | Development Pending (Phase 02) | — |
+| Notifications, invitations, role-approval workflow (TD-025…027) | M01 | Tested (database, 55 assertions); screens developed, **not exercised in a browser against `stdp-dev`** | `09` DB tests |
+| Orphan-upload clean-up (TD-028) | M16 | Tested (database, 14 assertions); Storage-API removal **untested** | `10` DB tests |
+| Master-data CSV import | M16 | Parser unit-tested; dialog **not exercised in a browser** | `csv.test.ts` |
+| Authenticator-app (TOTP) enrolment and step-up screens | M01/M16 | Developed; **untested** (needs TOTP enabled in the Supabase dashboard) | — |
+| E-mail notifications | M01 | **Blocked** — needs an approved provider | — |
 | Foreign-key covering indexes | M16 | Tested (database) | `08` DB test |
 | Self-registration → profile + participant role | M02 | Tested (database trigger; UI with mocked client) | `02_registration`, `routing.test.tsx` |
 | Login, registration, forgot/reset password, e-mail verification notice, logout | M01 | Tested with mocked Supabase; **live e-mail flows untested** | `routing.test.tsx`, e2e smoke |

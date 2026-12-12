@@ -133,6 +133,10 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | TD-022 | Aliases and stewards are retired by status, never deleted. A merged record keeps its identifier and points to the survivor; its name becomes an alias of the survivor. | Historical identifier mapping (10.88); history preservation. |
 | TD-023 | Settings are changed only through `admin_set_setting()` (reason ≥ 5 characters); direct `UPDATE` by API roles was revoked. `audit_events.change_reason` records the reason. | Accountability for configuration changes (MI-14). |
 | TD-024 | Names are unique per type (and per parent for hierarchical types) after case/whitespace normalisation; fuzzy matching deferred. | Simple, explainable duplicate control for the first framework milestone. |
+| TD-025 | Invitations never create accounts. Existing people are added directly; unknown e-mail addresses get a pending invitation (30 days) applied only after the address is confirmed. Platform roles are never invited. | Prevents role hijack through unconfirmed sign-up; keeps self-registration separate from authority. |
+| TD-026 | Privileged organisation roles are granted through an approval request. Requester, approver and target person must differ; approver needs a platform `admin.privileged_roles.assign` role; decisions carry a reason. | Maker–checker for powerful roles. |
+| TD-027 | Notifications are in-app only. E-mail needs an external provider (new paid service) and is not approved. | Supabase's built-in mailer sends authentication e-mails only. |
+| TD-028 | Orphan uploads are removed only by an administrator with `admin.storage.cleanup`, with a reason, after a logged request; no scheduled job. | Project Authority choice (admin-run report plus manual clean-up). |
 
 ---
 

@@ -32,6 +32,8 @@ Master data is platform-wide, so `read`/`propose` are checked "anywhere" (any or
 | Action | Required authority | Additional rules |
 | --- | --- | --- |
 | Grant/revoke a non-privileged organisation role | `admin.roles.assign` in that organisation (or platform) | Not on yourself; membership must be active |
+| Remove orphan uploads | `admin.storage.cleanup` (platform; super/group admin) | Logged, orphans only |
+| Request a privileged role | `admin.roles.assign` in the organisation | Not for yourself; a platform approver decides (never the requester) |
 | Grant/revoke a privileged organisation role | `admin.privileged_roles.assign` (platform) | Not on yourself |
 | Grant/revoke a platform role | `platform.roles.assign` (platform) | Only on root-organisation memberships; not on yourself |
 | Add a person to an organisation / change membership status | `admin.memberships.manage` in that organisation | Not your own membership |
