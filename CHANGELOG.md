@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.22.1 — Phase 41: draft an invoice for an enrolment on request (PD-13.7)
+
+- Found in the first browser test: an enrolment approved before the programme had a fee (or before Phase 39) never got a draft. Migration 0042 `20270111000100`: `draft_invoice_for_enrolment` (finance staff, active enrolment, no open invoice), sharing one drafting function with the approval trigger. 935 database assertions across 40 files.
+- UI: a Draft invoice button on active enrolments (Administration → Enrolments), shown to finance staff.
+
 ## 0.22.0 — Phase 40: shared tax rates (PD-13.8)
 
 - Migration 0041 `20270110000100`: `tax_rates.organisation_id` may be null (a rate for every organisation); `set_tax_rate` and `retire_tax_rate` accept it for a Super Administrator only; `set_invoice_tax`, `create_invoice_from_enrolment` and `create_quotation` accept shared rates. 920 database assertions across 39 files.

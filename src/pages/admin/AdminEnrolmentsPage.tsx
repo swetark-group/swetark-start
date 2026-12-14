@@ -9,7 +9,9 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
+import { draftInvoiceForEnrolment } from '@/services/commercial'
 import {
   decideEnrolment,
   listCourseProgress,
@@ -22,6 +24,8 @@ import { listPeopleNames } from '@/services/learning-people'
 
 export function AdminEnrolmentsPage() {
   const qc = useQueryClient()
+  const { can } = useAccess()
+  const canInvoice = can('commercial.manage')
   const [reason, setReason] = useState<Record<string, string>>({})
   const [open, setOpen] = useState<string | null>(null)
   const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
@@ -113,13 +117,32 @@ export function AdminEnrolmentsPage() {
                           </Button>
                         </div>
                       ) : e.status === 'active' ? (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => setOpen(open === e.id ? null : e.id)}
-                        >
-                          Course progress
-                        </Button>
+                        <span className="flex flex-wrap gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => setOpen(open === e.id ? null : e.id)}
+                          >
+                            Course progress
+                          </Button>
+                          {canInvoice && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() =>
+                                draftInvoiceForEnrolment(e.id).then(
+                                  () =>
+                                    toast.success(
+                                      'Draft invoice created. Open Finance → Invoices to review and issue it.',
+                                    ),
+                                  fail,
+                                )
+                              }
+                            >
+                              Draft invoice
+                            </Button>
+                          )}
+                        </span>
                       ) : null}
                     </TableCell>
                   </TableRow>

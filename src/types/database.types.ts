@@ -5355,6 +5355,10 @@ export type Database = {
         Returns: undefined
       }
       delete_saved_search: { Args: { p_id: string }; Returns: undefined }
+      draft_invoice_for_enrolment: {
+        Args: { p_enrolment_id: string }
+        Returns: string
+      }
       email_can_send: { Args: Record<PropertyKey, never>; Returns: boolean }
       email_queue_summary: {
         Args: Record<PropertyKey, never>

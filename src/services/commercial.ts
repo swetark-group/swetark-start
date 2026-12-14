@@ -170,6 +170,13 @@ export async function setInvoiceDiscount(
   if (error) throw error
 }
 
+export async function draftInvoiceForEnrolment(enrolmentId: string) {
+  const { error } = await requireSupabase().rpc('draft_invoice_for_enrolment', {
+    p_enrolment_id: enrolmentId,
+  })
+  if (error) throw error
+}
+
 export async function createInvoiceFromEnrolment(
   enrolmentId: string,
   dueOn: string | null,
