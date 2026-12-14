@@ -4595,7 +4595,7 @@ export type Database = {
           created_by: string | null
           id: string
           name: string
-          organisation_id: string
+          organisation_id: string | null
           percent: number
           status: Database['public']['Enums']['record_status']
         }
@@ -4605,7 +4605,7 @@ export type Database = {
           created_by?: string | null
           id?: string
           name: string
-          organisation_id: string
+          organisation_id?: string | null
           percent: number
           status?: Database['public']['Enums']['record_status']
         }
@@ -4614,7 +4614,7 @@ export type Database = {
           created_by?: string | null
           id?: string
           name?: string
-          organisation_id?: string
+          organisation_id?: string | null
           percent?: number
           status?: Database['public']['Enums']['record_status']
         }

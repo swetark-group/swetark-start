@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000 Phase 40 (shared tax rates)
+
+Migration 0041 `20270110000100` (PD-13.8): a tax rate with no organisation applies to every organisation; only a Super Administrator (permission `commercial.credit.approve`) can set or retire one. The Tax box on an invoice or quotation lists shared and the organisation's own rates. The migration contains `alter column ... drop not null`, which the Supabase connector may ask the owner to confirm. Not browser-tested.
+
 ## 2.00000000000000 Phase 39 (invoice discounts and automatic draft invoices)
 
 Migration 0040 `20270109000100` (PD-13.6, PD-13.7): per-invoice discount (percent or amount, optional reason, before tax) and a draft invoice created when an enrolment is approved. The fee is the enrolment organisation's if set, otherwise the latest active fee for the programme in any organisation; the invoice belongs to the fee's organisation. Self-registered participants belong to "STDP Participant Community", so the fee can sit under Swetark Group and still be used. The manual New draft invoice form still lists only members of the chosen organisation, which is why a community participant is not offered there. Only a draft is created: finance staff add a discount or tax and issue it (someone other than the addressee). The migration must be applied to stdp-dev before the new build is deployed. Not browser-tested.

@@ -136,9 +136,9 @@ export async function listTaxRates() {
   if (error) throw error
   return data
 }
-export async function setTaxRate(org: string, name: string, percent: number) {
+export async function setTaxRate(org: string | null, name: string, percent: number) {
   const { error } = await requireSupabase().rpc('set_tax_rate', {
-    p_org: org,
+    p_org: org as string,
     p_name: name,
     p_percent: percent,
   })
