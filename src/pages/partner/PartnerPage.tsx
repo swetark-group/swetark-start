@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { downloadCsv } from '@/lib/csv'
 import { toUserMessage } from '@/lib/utils'
 import { listPartnerships, PARTNERSHIP_LABEL } from '@/services/faculty'
 import { listProgrammes } from '@/services/learning'
@@ -19,6 +20,7 @@ import {
   listNominations,
   nominateParticipant,
   partnerOutcomes,
+  partnerReport,
   withdrawNomination,
 } from '@/services/partner'
 
@@ -35,6 +37,7 @@ export function PartnerPage() {
     enabled: !!mine,
   })
   const noms = useQuery({ queryKey: ['partner', 'nominations'], queryFn: listNominations })
+  const report = useQuery({ queryKey: ['partner', 'report'], queryFn: partnerReport })
   const outcomes = useQuery({ queryKey: ['partner', 'outcomes'], queryFn: partnerOutcomes })
   const progName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
   const refresh = () => qc.invalidateQueries({ queryKey: ['partner'] })
@@ -75,6 +78,58 @@ export function PartnerPage() {
         description="Your partnership, joint programmes and nominations. You see only the people you nominated, and only their nomination, enrolment and certification status. Proposed design PD-07.3."
       />
       <div className="grid gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Report by programme</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm">
+            {(report.data ?? []).length === 0 ? (
+              <p className="text-muted-foreground">No nominations yet.</p>
+            ) : (
+              <>
+                {(report.data ?? []).map((r) => (
+                  <p key={r.programme_id}>
+                    <strong>{r.programme_name}</strong>: {r.nominated} waiting, {r.accepted} accepted,{' '}
+                    {r.declined} declined, {r.withdrawn} withdrawn · {r.enrolled} enrolled, {r.completed}{' '}
+                    completed, {r.certified} certified
+                  </p>
+                ))}
+                <div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() =>
+                      downloadCsv('partner-report.csv', [
+                        [
+                          'Programme',
+                          'Waiting',
+                          'Accepted',
+                          'Declined',
+                          'Withdrawn',
+                          'Enrolled',
+                          'Completed',
+                          'Certified',
+                        ],
+                        ...(report.data ?? []).map((r) => [
+                          r.programme_name,
+                          r.nominated,
+                          r.accepted,
+                          r.declined,
+                          r.withdrawn,
+                          r.enrolled,
+                          r.completed,
+                          r.certified,
+                        ]),
+                      ])
+                    }
+                  >
+                    Download as CSV
+                  </Button>
+                </div>
+              </>
+            )}
+          </CardContent>
+        </Card>
         <Card>
           <CardHeader>
             <CardTitle>

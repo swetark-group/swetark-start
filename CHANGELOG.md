@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.19.0 — Phase 34: partner report (PD-07.4)
+
+- Migration 0038 `20270107000100`: `partner_report()` counts per programme of the partner's own nominees (nominated, accepted, declined, withdrawn, enrolled, completed, certified). 861 database assertions across 36 files.
+- UI: Report by programme card with CSV download on the partner workspace.
+
 ## 0.18.0 — Phase 33: interviews and management trends (PD-12.2, PD-15.4)
 
 - Migration 0037 `20270106000100`: `interviews` with `schedule_interview` and `cancel_interview`; `management_snapshots` with `take_management_snapshot` (private to the person who took it). 858 database assertions across 36 files.
