@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.16.0 — Phase 31: M13 fees, tax, quotations, credit notes, refunds (PD-13.1 to PD-13.5)
+
+- Migration 0035 `20270104000100`: `programme_fees`, `tax_rates`, `quotations`, `credit_notes`, `refunds`; permission `commercial.credit.approve` (Super Administrator only); invoice status `credited`; `issue_invoice` adds tax; balances, `receivables_summary`, `management_overview`, `void_invoice` and `reverse_payment` are net of credits and refunds. No prices or rates are created. 821 database assertions across 34 files.
+- UI: `/finance/pricing`, `/finance/quotations`, `/finance/adjustments`; tax choice and credit-note request on invoices; participants accept or decline quotations on My invoices. Subscriptions and revenue recognition are not built.
+
 ## 0.15.0 — Phase 30: M15 exports and action centre
 
 - CSV download (formula-safe) of the management overview, KPI scorecard and geography report; a Needs-attention list on the overview. No database change.

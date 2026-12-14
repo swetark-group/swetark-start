@@ -856,6 +856,65 @@ export type Database = {
           },
         ]
       }
+      credit_notes: {
+        Row: {
+          amount: number
+          credit_number: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          invoice_id: string
+          organisation_id: string
+          reason: string
+          requested_at: string
+          requested_by: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          credit_number?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          invoice_id: string
+          organisation_id: string
+          reason: string
+          requested_at?: string
+          requested_by: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          credit_number?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          invoice_id?: string
+          organisation_id?: string
+          reason?: string
+          requested_at?: string
+          requested_by?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'credit_notes_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'credit_notes_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       documents: {
         Row: {
           bucket_id: string
@@ -1665,6 +1724,11 @@ export type Database = {
           organisation_id: string
           participant_id: string | null
           status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
           total_amount: number | null
           void_reason: string | null
           voided_at: string | null
@@ -1684,6 +1748,11 @@ export type Database = {
           organisation_id: string
           participant_id?: string | null
           status?: Database['public']['Enums']['invoice_status']
+          subtotal?: number | null
+          tax_amount?: number | null
+          tax_name?: string | null
+          tax_percent?: number | null
+          tax_rate_id?: string | null
           total_amount?: number | null
           void_reason?: string | null
           voided_at?: string | null
@@ -1702,6 +1771,11 @@ export type Database = {
           organisation_id?: string
           participant_id?: string | null
           status?: Database['public']['Enums']['invoice_status']
+          subtotal?: number | null
+          tax_amount?: number | null
+          tax_name?: string | null
+          tax_percent?: number | null
+          tax_rate_id?: string | null
           total_amount?: number | null
           void_reason?: string | null
           voided_at?: string | null
@@ -1724,6 +1798,12 @@ export type Database = {
             foreignKeyName: 'invoices_participant_id_fkey'
             columns: ['participant_id']
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'invoices_tax_rate_id_fkey'
+            columns: ['tax_rate_id']
+            referencedRelation: 'tax_rates'
             referencedColumns: ['id']
           },
         ]
@@ -3332,6 +3412,53 @@ export type Database = {
         }
         Relationships: []
       }
+      programme_fees: {
+        Row: {
+          amount: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          id: string
+          organisation_id: string
+          programme_id: string
+          status: Database['public']['Enums']['record_status']
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          id?: string
+          organisation_id: string
+          programme_id: string
+          status?: Database['public']['Enums']['record_status']
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          id?: string
+          organisation_id?: string
+          programme_id?: string
+          status?: Database['public']['Enums']['record_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'programme_fees_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_fees_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       programme_milestones: {
         Row: {
           assessment_id: string | null
@@ -3605,6 +3732,183 @@ export type Database = {
           id?: never
         }
         Relationships: []
+      }
+      quotation_lines: {
+        Row: {
+          description: string
+          id: string
+          quantity: number
+          quotation_id: string
+          unit_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          id?: string
+          quantity: number
+          quotation_id: string
+          unit_amount: number
+        }
+        Update: {
+          description?: string
+          id?: string
+          quantity?: number
+          quotation_id?: string
+          unit_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'quotation_lines_quotation_id_fkey'
+            columns: ['quotation_id']
+            referencedRelation: 'quotations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      quotations: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          decided_at: string | null
+          id: string
+          invoice_id: string | null
+          organisation_id: string
+          participant_id: string
+          quotation_number: string | null
+          sent_at: string | null
+          status: string
+          tax_rate_id: string | null
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          decided_at?: string | null
+          id?: string
+          invoice_id?: string | null
+          organisation_id: string
+          participant_id: string
+          quotation_number?: string | null
+          sent_at?: string | null
+          status?: string
+          tax_rate_id?: string | null
+          valid_until?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          decided_at?: string | null
+          id?: string
+          invoice_id?: string | null
+          organisation_id?: string
+          participant_id?: string
+          quotation_number?: string | null
+          sent_at?: string | null
+          status?: string
+          tax_rate_id?: string | null
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'quotations_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'quotations_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'quotations_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'quotations_tax_rate_id_fkey'
+            columns: ['tax_rate_id']
+            referencedRelation: 'tax_rates'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      refunds: {
+        Row: {
+          amount: number
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          payment_id: string
+          reason: string
+          reference: string | null
+          requested_at: string
+          requested_by: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          invoice_id: string
+          method: Database['public']['Enums']['payment_method']
+          organisation_id: string
+          payment_id: string
+          reason: string
+          reference?: string | null
+          requested_at?: string
+          requested_by: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          invoice_id?: string
+          method?: Database['public']['Enums']['payment_method']
+          organisation_id?: string
+          payment_id?: string
+          reason?: string
+          reference?: string | null
+          requested_at?: string
+          requested_by?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'refunds_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'refunds_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'refunds_payment_id_fkey'
+            columns: ['payment_id']
+            referencedRelation: 'payments'
+            referencedColumns: ['id']
+          },
+        ]
       }
       reminder_log: {
         Row: {
@@ -3973,6 +4277,44 @@ export type Database = {
             foreignKeyName: 'talent_consents_participant_id_fkey'
             columns: ['participant_id']
             referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      tax_rates: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          organisation_id: string
+          percent: number
+          status: Database['public']['Enums']['record_status']
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          organisation_id: string
+          percent: number
+          status?: Database['public']['Enums']['record_status']
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          organisation_id?: string
+          percent?: number
+          status?: Database['public']['Enums']['record_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'tax_rates_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
             referencedColumns: ['id']
           },
         ]
@@ -4418,6 +4760,38 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      convert_quotation: {
+        Args: { p_due_on: string; p_quotation_id: string }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_exam_chapter: {
         Args: { p_programme_id: string; p_title: string }
         Returns: string
@@ -4444,6 +4818,11 @@ export type Database = {
           organisation_id: string
           participant_id: string | null
           status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
           total_amount: number | null
           void_reason: string | null
           voided_at: string | null
@@ -4452,6 +4831,73 @@ export type Database = {
         SetofOptions: {
           from: '*'
           to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_invoice_from_enrolment: {
+        Args: {
+          p_due_on: string
+          p_enrolment_id: string
+          p_tax_rate_id: string
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_quotation: {
+        Args: {
+          p_currency: string
+          p_lines: Json
+          p_org: string
+          p_participant: string
+          p_tax_rate: string
+          p_valid_until: string
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          decided_at: string | null
+          id: string
+          invoice_id: string | null
+          organisation_id: string
+          participant_id: string
+          quotation_number: string | null
+          sent_at: string | null
+          status: string
+          tax_rate_id: string | null
+          valid_until: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'quotations'
           isOneToOne: true
           isSetofReturn: false
         }
@@ -4502,6 +4948,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      decide_credit_note: {
+        Args: { p_approve: boolean; p_credit_id: string; p_note: string }
+        Returns: undefined
       }
       decide_employer_verification: {
         Args: { p_confirm: boolean; p_note: string; p_request_id: string }
@@ -4559,6 +5009,14 @@ export type Database = {
       }
       decide_nomination: {
         Args: { p_accept: boolean; p_nomination_id: string; p_reason: string }
+        Returns: undefined
+      }
+      decide_quotation: {
+        Args: { p_accept: boolean; p_quotation_id: string }
+        Returns: undefined
+      }
+      decide_refund: {
+        Args: { p_approve: boolean; p_note: string; p_refund_id: string }
         Returns: undefined
       }
       email_can_send: { Args: Record<PropertyKey, never>; Returns: boolean }
@@ -4746,6 +5204,11 @@ export type Database = {
           organisation_id: string
           participant_id: string | null
           status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
           total_amount: number | null
           void_reason: string | null
           voided_at: string | null
@@ -5240,6 +5703,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      request_credit_note: {
+        Args: { p_amount: number; p_invoice_id: string; p_reason: string }
+        Returns: string
+      }
       request_employer_verification: {
         Args: { p_employer_org: string; p_entry_id: string }
         Returns: string
@@ -5268,6 +5735,16 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      request_refund: {
+        Args: {
+          p_amount: number
+          p_method: Database['public']['Enums']['payment_method']
+          p_payment_id: string
+          p_reason: string
+          p_reference: string
+        }
+        Returns: string
       }
       request_role_assignment: {
         Args: {
@@ -5332,6 +5809,8 @@ export type Database = {
         Returns: undefined
       }
       retire_kpi_target: { Args: { p_target_id: string }; Returns: undefined }
+      retire_programme_fee: { Args: { p_fee_id: string }; Returns: undefined }
+      retire_tax_rate: { Args: { p_rate_id: string }; Returns: undefined }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
         Returns: undefined
@@ -5475,6 +5954,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      send_quotation: { Args: { p_quotation_id: string }; Returns: undefined }
       session_seats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5528,6 +6008,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_invoice_tax: {
+        Args: { p_invoice_id: string; p_rate_id: string }
+        Returns: undefined
+      }
       set_kpi_target: {
         Args: {
           p_end: string
@@ -5566,6 +6050,15 @@ export type Database = {
         Args: { p_country: string; p_region: string }
         Returns: undefined
       }
+      set_programme_fee: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_org: string
+          p_programme: string
+        }
+        Returns: string
+      }
       set_progress_policy: {
         Args: {
           p_assessments: number
@@ -5578,6 +6071,10 @@ export type Database = {
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
+      }
+      set_tax_rate: {
+        Args: { p_name: string; p_org: string; p_percent: number }
+        Returns: string
       }
       start_exam: {
         Args: { p_assessment_id: string }
@@ -5732,7 +6229,7 @@ export type Database = {
       faculty_tier: 'faculty' | 'trainer' | 'master_trainer' | 'mentor'
       framework_status: 'draft' | 'active' | 'retired'
       invitation_status: 'pending' | 'accepted' | 'revoked' | 'expired'
-      invoice_status: 'draft' | 'issued' | 'part_paid' | 'paid' | 'void'
+      invoice_status: 'draft' | 'issued' | 'part_paid' | 'paid' | 'void' | 'credited'
       master_data_status:
         | 'proposed'
         | 'under_review'
@@ -5919,7 +6416,7 @@ export const Constants = {
       faculty_tier: ['faculty', 'trainer', 'master_trainer', 'mentor'],
       framework_status: ['draft', 'active', 'retired'],
       invitation_status: ['pending', 'accepted', 'revoked', 'expired'],
-      invoice_status: ['draft', 'issued', 'part_paid', 'paid', 'void'],
+      invoice_status: ['draft', 'issued', 'part_paid', 'paid', 'void', 'credited'],
       master_data_status: [
         'proposed',
         'under_review',

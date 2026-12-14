@@ -23,6 +23,9 @@ import {
   listMembers,
   listPayments,
   receivablesSummary,
+  listTaxRates,
+  setInvoiceTax,
+  requestCreditNote,
   reconcilePayment,
   recordPayment,
   reversePayment,
@@ -55,6 +58,8 @@ export function InvoicesPage() {
     unit_amount: '',
   })
   const [open, setOpen] = useState<string | null>(null)
+  const rates = useQuery({ queryKey: ['commercial', 'tax'], queryFn: listTaxRates })
+  const [credit, setCredit] = useState({ amount: '', reason: '' })
   const [pay, setPay] = useState({
     amount: '',
     method: 'bank_transfer' as PaymentMethod,
@@ -141,8 +146,9 @@ export function InvoicesPage() {
       />
       <Alert className="mb-4">
         <AlertDescription>
-          Amounts stay in their own currency; nothing is converted. Refunds, credit notes, tax and revenue
-          recognition are not built.
+          Amounts stay in their own currency; nothing is converted. Tax rates and fees are typed in under Fees
+          and tax. Credit notes and refunds need a Super Administrator to approve them. Revenue recognition
+          and recurring billing are not built.
         </AlertDescription>
       </Alert>
       <Card className="mb-6">
@@ -305,6 +311,29 @@ export function InvoicesPage() {
             <CardTitle>{current.invoice_number ?? 'Draft invoice'}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm">
+            {current.status === 'draft' && manage && (
+              <FormField label="Tax">
+                <NativeSelect
+                  value={current.tax_rate_id ?? ''}
+                  onChange={(e) => setInvoiceTax(current.id, e.target.value || null).then(refresh, fail)}
+                >
+                  <option value="">No tax</option>
+                  {(rates.data ?? [])
+                    .filter((r) => r.organisation_id === current.organisation_id)
+                    .map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name} ({r.percent}%)
+                      </option>
+                    ))}
+                </NativeSelect>
+              </FormField>
+            )}
+            {current.tax_name && (
+              <p>
+                Subtotal {money(current.subtotal, current.currency)} · {current.tax_name}{' '}
+                {current.tax_percent}%: {money(current.tax_amount, current.currency)}
+              </p>
+            )}
             {(lines.data ?? []).map((l) => (
               <p key={l.id}>
                 {l.description} · {l.quantity} × {money(l.unit_amount, current.currency)}
@@ -402,6 +431,38 @@ export function InvoicesPage() {
                   Record payment
                 </Button>
               </form>
+            )}
+            {manage && ['issued', 'part_paid'].includes(current.status) && (
+              <div className="flex flex-wrap items-end gap-2 border-t pt-3">
+                <FormField label="Request a credit note: amount">
+                  <Input
+                    className="w-32"
+                    type="number"
+                    min={0}
+                    value={credit.amount}
+                    onChange={(e) => setCredit({ ...credit, amount: e.target.value })}
+                  />
+                </FormField>
+                <FormField label="Reason">
+                  <Input
+                    value={credit.reason}
+                    onChange={(e) => setCredit({ ...credit, reason: e.target.value })}
+                  />
+                </FormField>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!credit.amount || credit.reason.trim().length < 5}
+                  onClick={() =>
+                    requestCreditNote(current.id, Number(credit.amount), credit.reason).then(() => {
+                      toast.success('Credit note requested; a Super Administrator must approve it')
+                      setCredit({ amount: '', reason: '' })
+                    }, fail)
+                  }
+                >
+                  Request credit note
+                </Button>
+              </div>
             )}
             {manage && ['draft', 'issued'].includes(current.status) && (
               <div className="flex gap-2">

@@ -12,7 +12,7 @@ export async function listInvoices() {
   const { data, error } = await requireSupabase()
     .from('invoices')
     .select(
-      'id, invoice_number, organisation_id, participant_id, currency, total_amount, status, due_on, issued_at, void_reason',
+      'id, invoice_number, organisation_id, participant_id, currency, total_amount, subtotal, tax_name, tax_percent, tax_amount, tax_rate_id, status, due_on, issued_at, void_reason',
     )
     .order('created_at', { ascending: false })
     .limit(500)
@@ -102,4 +102,184 @@ export async function listMembers(organisationId: string) {
     .eq('status', 'active')
   if (error) throw error
   return data
+}
+
+// ---- fees, tax, quotations, credit notes, refunds (proposed designs PD-13.1 to PD-13.5; no prices are built in)
+export async function listFees() {
+  const { data, error } = await requireSupabase()
+    .from('programme_fees')
+    .select('id, organisation_id, programme_id, currency, amount')
+    .eq('status', 'active')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+export async function setFee(i: { org: string; programme: string; currency: string; amount: number }) {
+  const { error } = await requireSupabase().rpc('set_programme_fee', {
+    p_org: i.org,
+    p_programme: i.programme,
+    p_currency: i.currency,
+    p_amount: i.amount,
+  })
+  if (error) throw error
+}
+export async function retireFee(id: string) {
+  const { error } = await requireSupabase().rpc('retire_programme_fee', { p_fee_id: id })
+  if (error) throw error
+}
+export async function listTaxRates() {
+  const { data, error } = await requireSupabase()
+    .from('tax_rates')
+    .select('id, organisation_id, name, percent')
+    .eq('status', 'active')
+    .order('name')
+  if (error) throw error
+  return data
+}
+export async function setTaxRate(org: string, name: string, percent: number) {
+  const { error } = await requireSupabase().rpc('set_tax_rate', {
+    p_org: org,
+    p_name: name,
+    p_percent: percent,
+  })
+  if (error) throw error
+}
+export async function retireTaxRate(id: string) {
+  const { error } = await requireSupabase().rpc('retire_tax_rate', { p_rate_id: id })
+  if (error) throw error
+}
+export async function setInvoiceTax(invoiceId: string, rateId: string | null) {
+  const { error } = await requireSupabase().rpc('set_invoice_tax', {
+    p_invoice_id: invoiceId,
+    p_rate_id: rateId as string,
+  })
+  if (error) throw error
+}
+export async function createInvoiceFromEnrolment(
+  enrolmentId: string,
+  dueOn: string | null,
+  taxRateId: string | null,
+) {
+  const { error } = await requireSupabase().rpc('create_invoice_from_enrolment', {
+    p_enrolment_id: enrolmentId,
+    p_due_on: dueOn as string,
+    p_tax_rate_id: taxRateId as string,
+  })
+  if (error) throw error
+}
+
+export async function listQuotations() {
+  const { data, error } = await requireSupabase()
+    .from('quotations')
+    .select(
+      'id, quotation_number, organisation_id, participant_id, currency, valid_until, status, invoice_id, created_at',
+    )
+    .order('created_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
+export async function listQuotationLines(id: string) {
+  const { data, error } = await requireSupabase()
+    .from('quotation_lines')
+    .select('id, description, quantity, unit_amount')
+    .eq('quotation_id', id)
+  if (error) throw error
+  return data
+}
+export async function createQuotation(i: {
+  org: string
+  participant: string
+  currency: string
+  validUntil: string | null
+  taxRate: string | null
+  lines: { description: string; quantity: number; unit_amount: number }[]
+}) {
+  const { error } = await requireSupabase().rpc('create_quotation', {
+    p_org: i.org,
+    p_participant: i.participant,
+    p_currency: i.currency,
+    p_valid_until: i.validUntil as string,
+    p_tax_rate: i.taxRate as string,
+    p_lines: i.lines,
+  })
+  if (error) throw error
+}
+export async function sendQuotation(id: string) {
+  const { error } = await requireSupabase().rpc('send_quotation', { p_quotation_id: id })
+  if (error) throw error
+}
+export async function decideQuotation(id: string, accept: boolean) {
+  const { error } = await requireSupabase().rpc('decide_quotation', { p_quotation_id: id, p_accept: accept })
+  if (error) throw error
+}
+export async function convertQuotation(id: string, dueOn: string | null) {
+  const { error } = await requireSupabase().rpc('convert_quotation', {
+    p_quotation_id: id,
+    p_due_on: dueOn as string,
+  })
+  if (error) throw error
+}
+
+export async function listCreditNotes() {
+  const { data, error } = await requireSupabase()
+    .from('credit_notes')
+    .select(
+      'id, credit_number, invoice_id, organisation_id, amount, reason, status, requested_at, decision_note',
+    )
+    .order('requested_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
+export async function requestCreditNote(invoiceId: string, amount: number, reason: string) {
+  const { error } = await requireSupabase().rpc('request_credit_note', {
+    p_invoice_id: invoiceId,
+    p_amount: amount,
+    p_reason: reason,
+  })
+  if (error) throw error
+}
+export async function decideCreditNote(id: string, approve: boolean, note: string | null) {
+  const { error } = await requireSupabase().rpc('decide_credit_note', {
+    p_credit_id: id,
+    p_approve: approve,
+    p_note: note as string,
+  })
+  if (error) throw error
+}
+export async function listRefunds() {
+  const { data, error } = await requireSupabase()
+    .from('refunds')
+    .select(
+      'id, payment_id, invoice_id, organisation_id, amount, method, reference, reason, status, requested_at, decision_note',
+    )
+    .order('requested_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
+export async function requestRefund(i: {
+  paymentId: string
+  amount: number
+  method: PaymentMethod
+  reference: string | null
+  reason: string
+}) {
+  const { error } = await requireSupabase().rpc('request_refund', {
+    p_payment_id: i.paymentId,
+    p_amount: i.amount,
+    p_method: i.method,
+    p_reference: i.reference as string,
+    p_reason: i.reason,
+  })
+  if (error) throw error
+}
+export async function decideRefund(id: string, approve: boolean, note: string | null) {
+  const { error } = await requireSupabase().rpc('decide_refund', {
+    p_refund_id: id,
+    p_approve: approve,
+    p_note: note as string,
+  })
+  if (error) throw error
 }
