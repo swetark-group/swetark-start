@@ -5,11 +5,22 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { listInvoices, listPayments } from '@/services/commercial'
+import { toast } from 'sonner'
+import { useQueryClient } from '@tanstack/react-query'
+import { Button } from '@/components/ui/button'
+import { toUserMessage } from '@/lib/utils'
+import { decideQuotation, listInvoices, listPayments, listQuotations } from '@/services/commercial'
 
 export function MyInvoicesPage() {
   const invoices = useQuery({ queryKey: ['commercial', 'invoices'], queryFn: listInvoices })
   const payments = useQuery({ queryKey: ['commercial', 'payments'], queryFn: listPayments })
+  const quotes = useQuery({ queryKey: ['commercial', 'quotations'], queryFn: listQuotations })
+  const qc = useQueryClient()
+  const answer = (id: string, accept: boolean) =>
+    decideQuotation(id, accept).then(
+      () => qc.invalidateQueries({ queryKey: ['commercial'] }),
+      (e: unknown) => toast.error(toUserMessage(e)),
+    )
   if (invoices.isError) return <ErrorState error={invoices.error} onRetry={() => invoices.refetch()} />
   const fmt = (v: number | null, c: string) =>
     v == null ? '—' : new Intl.NumberFormat('en-IN', { style: 'currency', currency: c }).format(v)
@@ -19,6 +30,31 @@ export function MyInvoicesPage() {
         title="My invoices"
         description="Invoices addressed to you and the payments recorded against them. Payments are recorded by Swetark staff; there is no online payment here. Proposed design PD-13."
       />
+      {(quotes.data ?? []).length > 0 && (
+        <Card className="mb-6">
+          <CardContent className="grid gap-2 p-4 text-sm">
+            <p className="font-medium">Quotations for you</p>
+            {(quotes.data ?? []).map((q) => (
+              <div key={q.id} className="flex flex-wrap items-center gap-2">
+                <span>
+                  {q.quotation_number} · valid until {q.valid_until ?? 'no date'}
+                </span>
+                <Badge variant="outline">{q.status}</Badge>
+                {q.status === 'sent' && (
+                  <>
+                    <Button size="sm" onClick={() => answer(q.id, true)}>
+                      Accept
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => answer(q.id, false)}>
+                      Decline
+                    </Button>
+                  </>
+                )}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
       {invoices.isPending ? (
         <Skeleton className="h-32" />
       ) : invoices.data.length === 0 ? (

@@ -307,6 +307,21 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/finance/InvoicesPage'), 'InvoicesPage'),
                         handle: crumb('Invoices'),
                       },
+                      {
+                        path: 'pricing',
+                        lazy: page(() => import('@/pages/finance/PricingPage'), 'PricingPage'),
+                        handle: crumb('Fees and tax'),
+                      },
+                      {
+                        path: 'quotations',
+                        lazy: page(() => import('@/pages/finance/QuotationsPage'), 'QuotationsPage'),
+                        handle: crumb('Quotations'),
+                      },
+                      {
+                        path: 'adjustments',
+                        lazy: page(() => import('@/pages/finance/AdjustmentsPage'), 'AdjustmentsPage'),
+                        handle: crumb('Credit notes and refunds'),
+                      },
                     ],
                   },
                 ],
