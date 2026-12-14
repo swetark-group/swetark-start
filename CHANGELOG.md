@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.20.3 — Phase 38: void safeguards
+
+- Invoices: Void asks for confirmation first (names the invoice), and the typed reason is cleared after a successful void. Found while reviewing the first browser test, where a correctly prepared draft was voided instead of issued. No database change.
+
 ## 0.20.2 — Phase 37: confirm before issuing an invoice without tax
 
 - Invoices: when a tax rate exists for the organisation and the draft has none chosen, Issue asks "Issue without tax?" first (tax cannot be added after issue). Found in the first browser test. No database change.
