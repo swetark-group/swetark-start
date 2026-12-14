@@ -160,3 +160,10 @@ export async function leaveWaitlist(entryId: string) {
   const { error } = await requireSupabase().rpc('leave_waitlist', { p_entry_id: entryId })
   if (error) throw error
 }
+
+// ---- session reminders (proposed design PD-05.6)
+export async function sendSessionReminders(sessionId: string) {
+  const { data, error } = await requireSupabase().rpc('send_session_reminders', { p_session_id: sessionId })
+  if (error) throw error
+  return data
+}

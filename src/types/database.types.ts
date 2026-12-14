@@ -1883,6 +1883,7 @@ export type Database = {
           organisation_id: string
           period_end: string
           period_start: string
+          programme_id: string | null
           status: Database['public']['Enums']['record_status']
           target_value: number
         }
@@ -1896,6 +1897,7 @@ export type Database = {
           organisation_id: string
           period_end: string
           period_start: string
+          programme_id?: string | null
           status?: Database['public']['Enums']['record_status']
           target_value: number
         }
@@ -1908,6 +1910,7 @@ export type Database = {
           organisation_id?: string
           period_end?: string
           period_start?: string
+          programme_id?: string | null
           status?: Database['public']['Enums']['record_status']
           target_value?: number
         }
@@ -1916,6 +1919,12 @@ export type Database = {
             foreignKeyName: 'kpi_targets_organisation_id_fkey'
             columns: ['organisation_id']
             referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'kpi_targets_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
             referencedColumns: ['id']
           },
         ]
@@ -4318,6 +4327,38 @@ export type Database = {
           },
         ]
       }
+      session_reminders: {
+        Row: {
+          id: string
+          recipients: number
+          sent_at: string
+          sent_by: string
+          session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          recipients: number
+          sent_at?: string
+          sent_by: string
+          session_id: string
+        }
+        Update: {
+          id?: string
+          recipients?: number
+          sent_at?: string
+          sent_by?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'session_reminders_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'course_sessions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       session_waitlist: {
         Row: {
           created_at: string
@@ -5493,6 +5534,23 @@ export type Database = {
         }
       }
       join_waitlist: { Args: { p_session_id: string }; Returns: string }
+      kpi_progress: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          actual: number
+          metric_code: string
+          metric_name: string
+          notes: string
+          organisation_id: string
+          organisation_name: string
+          percent: number
+          period_end: string
+          period_start: string
+          programme_name: string
+          target_id: string
+          target_value: number
+        }[]
+      }
       kpi_scorecard: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6261,6 +6319,10 @@ export type Database = {
         Returns: string
       }
       send_quotation: { Args: { p_quotation_id: string }; Returns: undefined }
+      send_session_reminders: {
+        Args: { p_session_id: string }
+        Returns: number
+      }
       session_seats: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6324,6 +6386,18 @@ export type Database = {
           p_metric: string
           p_notes: string
           p_org: string
+          p_start: string
+          p_target: number
+        }
+        Returns: string
+      }
+      set_kpi_target_scoped: {
+        Args: {
+          p_end: string
+          p_metric: string
+          p_notes: string
+          p_org: string
+          p_programme: string
           p_start: string
           p_target: number
         }
