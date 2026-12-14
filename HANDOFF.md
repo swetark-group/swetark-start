@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000000000 stdp-dev data reset (14 Dec 2026, owner request)
+
+All users except `teamscspl2@gmail.com` (Super Administrator) were deleted from stdp-dev, with their memberships, profiles, invoices, enrolments, exam attempts/answers/results, notifications, queued e-mails, the AI request and the invitation. Kept: organisations, programme, course and 60 questions, fees and tax rate, roles, permissions, master data and the audit log (immutable; now 580 rows). Rows created by deleted users were re-attributed to teamscspl2 inside the same transaction, with the `set_record_metadata` triggers switched off for that step only and confirmed enabled afterwards. Invoice numbering restarted at INV-2026-000001. The seven `@stdp.test` demo accounts no longer exist in stdp-dev (they remain in the local seed). To test other roles, register accounts via Create account and assign roles in Administration. The reviewer must register again. One programme fee (INR 999, STDP Participant Community) looks like a test entry and is for the owner to remove.
+
 ## 2.000000000000 Phase 38 (void safeguards)
 
 Owner test: a draft with GST set was voided (reason typed by the owner) instead of issued. Void reasons are kept per invoice, so they do not carry across drafts. Void now asks for confirmation and clears the reason on success. As of the last check no invoice has been issued with tax in stdp-dev; all are void.
