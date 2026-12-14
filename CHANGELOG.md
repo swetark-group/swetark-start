@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.20.2 — Phase 37: confirm before issuing an invoice without tax
+
+- Invoices: when a tax rate exists for the organisation and the draft has none chosen, Issue asks "Issue without tax?" first (tax cannot be added after issue). Found in the first browser test. No database change.
+
 ## 0.20.1 — Phase 36: finance and navigation polish (from first browser test)
 
 - Fees and tax: "Choose an organisation first" shown beside the disabled Save buttons.

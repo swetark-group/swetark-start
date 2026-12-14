@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000 Phase 37 (issue-without-tax confirmation)
+
+Owner test: INV-2026-000001 was issued without GST because the optional Tax box in Details was left empty; the database behaved correctly (tax is fixed at issue). Issue now asks for confirmation when a tax rate exists and none is chosen. Tax is still never defaulted (accounting decision stays with the owner). The test invoice should be voided and re-issued with tax.
+
 ## 2.0000000000 Phase 36 (finance and navigation polish)
 
 First owner browser test (Finance workspace, 14 Dec 2026): Finance shows in the workspace switcher; fee, tax rate and draft invoice (GST 5% on INR 2500) worked; issuing an invoice addressed to yourself is refused by design (separation of duties). Polish only, no database change: hint beside disabled Save buttons, Issue disabled with a reason on own-addressed drafts, sidebar "Planned modules" renamed "Related modules". Still not browser-tested: every other workspace.
