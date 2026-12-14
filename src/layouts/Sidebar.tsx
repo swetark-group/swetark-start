@@ -93,7 +93,7 @@ export function SidebarContent({
           <div>
             {!collapsed && (
               <p className="mb-2 px-2.5 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase">
-                Planned modules
+                Related modules
               </p>
             )}
             <ul className="space-y-0.5">
@@ -103,7 +103,7 @@ export function SidebarContent({
                     to={`/modules/${m.code}`}
                     className={itemClass(collapsed)}
                     onClick={onNavigate}
-                    title={`${m.name} — not yet implemented (Phase ${String(m.plannedPhase).padStart(2, '0')})`}
+                    title={`${m.name} — in development (planned Phase ${String(m.plannedPhase).padStart(2, '0')})`}
                   >
                     <Clock className="size-4 shrink-0 opacity-70" aria-hidden />
                     {!collapsed && (

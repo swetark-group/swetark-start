@@ -138,6 +138,9 @@ export function PricingPage() {
                 >
                   Save fee
                 </Button>
+                {!org && (
+                  <p className="text-muted-foreground self-center text-sm">Choose an organisation first.</p>
+                )}
               </div>
             )}
           </CardContent>
@@ -191,6 +194,9 @@ export function PricingPage() {
                 >
                   Save tax rate
                 </Button>
+                {!org && (
+                  <p className="text-muted-foreground self-center text-sm">Choose an organisation first.</p>
+                )}
               </div>
             )}
           </CardContent>
