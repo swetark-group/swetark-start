@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router'
-import { Blocks, Clock, UserRound } from 'lucide-react'
+import { Blocks, UserRound } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { useAccess } from '@/features/access/AccessProvider'
 import { visibleNav } from '@/features/access/access-utils'
@@ -103,15 +103,12 @@ export function SidebarContent({
                     to={`/modules/${m.code}`}
                     className={itemClass(collapsed)}
                     onClick={onNavigate}
-                    title={`${m.name} — in development (planned Phase ${String(m.plannedPhase).padStart(2, '0')})`}
+                    title={`${m.name} — ${m.status}`}
                   >
-                    <Clock className="size-4 shrink-0 opacity-70" aria-hidden />
+                    <Blocks className="size-4 shrink-0 opacity-70" aria-hidden />
                     {!collapsed && (
                       <>
                         <span className="flex-1 truncate opacity-90">{m.name}</span>
-                        <span className="rounded bg-sidebar-accent px-1.5 py-0.5 text-[10px] text-sidebar-muted">
-                          P{String(m.plannedPhase).padStart(2, '0')}
-                        </span>
                       </>
                     )}
                   </NavLink>

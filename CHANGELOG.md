@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.22.2 — Phase 42: sidebar label clean-up
+
+- "Related modules" in the sidebar no longer shows a clock icon and a planned-phase badge (e.g. P10) for modules that are built; it shows the module icon and the registry status in the tooltip. UI only, no database change.
+- Supabase security advisor re-run after Phases 36–41: same findings as before (4 INFO RLS-no-policy, 1 anon-executable SECURITY DEFINER function by design for public certificate verification, 148 authenticated SECURITY DEFINER warnings, leaked-password protection off). Nothing new of a different kind.
+
 ## 0.22.1 — Phase 41: draft an invoice for an enrolment on request (PD-13.7)
 
 - Found in the first browser test: an enrolment approved before the programme had a fee (or before Phase 39) never got a draft. Migration 0042 `20270111000100`: `draft_invoice_for_enrolment` (finance staff, active enrolment, no open invoice), sharing one drafting function with the approval trigger. 935 database assertions across 40 files.
