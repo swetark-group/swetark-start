@@ -1780,6 +1780,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
           due_on: string | null
           enrolment_id: string | null
           id: string
@@ -1804,6 +1808,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           currency: string
+          discount_amount?: number | null
+          discount_reason?: string | null
+          discount_type?: string | null
+          discount_value?: number | null
           due_on?: string | null
           enrolment_id?: string | null
           id?: string
@@ -1827,6 +1835,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           currency?: string
+          discount_amount?: number | null
+          discount_reason?: string | null
+          discount_type?: string | null
+          discount_value?: number | null
           due_on?: string | null
           enrolment_id?: string | null
           id?: string
@@ -5077,6 +5089,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
           due_on: string | null
           enrolment_id: string | null
           id: string
@@ -5120,6 +5136,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
           due_on: string | null
           enrolment_id: string | null
           id: string
@@ -5156,6 +5176,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
           due_on: string | null
           enrolment_id: string | null
           id: string
@@ -5507,6 +5531,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
           due_on: string | null
           enrolment_id: string | null
           id: string
@@ -6373,6 +6401,15 @@ export type Database = {
           p_duration_minutes: number
           p_pass_percent: number
           p_programme_id: string
+        }
+        Returns: undefined
+      }
+      set_invoice_discount: {
+        Args: {
+          p_invoice_id: string
+          p_reason: string
+          p_type: string
+          p_value: number
         }
         Returns: undefined
       }

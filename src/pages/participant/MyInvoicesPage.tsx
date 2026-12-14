@@ -80,7 +80,14 @@ export function MyInvoicesPage() {
                   return (
                     <TableRow key={i.id}>
                       <TableCell>{i.invoice_number}</TableCell>
-                      <TableCell>{fmt(i.total_amount, i.currency)}</TableCell>
+                      <TableCell>
+                        {fmt(i.total_amount, i.currency)}
+                        {i.discount_amount ? (
+                          <span className="text-muted-foreground block text-xs">
+                            includes a discount of {fmt(i.discount_amount, i.currency)}
+                          </span>
+                        ) : null}
+                      </TableCell>
                       <TableCell>{fmt(paid, i.currency)}</TableCell>
                       <TableCell>{i.due_on ?? '—'}</TableCell>
                       <TableCell>

@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.21.0 — Phase 39: invoice discounts and automatic draft invoices (PD-13.6, PD-13.7)
+
+- Migration 0040 `20270109000100`: discount fields on invoices and `set_invoice_discount`; `issue_invoice` takes the discount off before tax; a trigger drafts an invoice (fee as the line, never issued automatically) when an enrolment is approved, notifying the organisation's finance staff. 902 database assertions across 38 files.
+- UI: Discount controls, a draft preview and an issued breakdown on the invoice Details panel; participants see "includes a discount of …". 117 unit tests.
+
 ## Unreleased — stdp-dev data reset
 
 - Environment data change only (no code or schema change): see HANDOFF.md, "stdp-dev data reset".
