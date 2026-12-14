@@ -302,7 +302,20 @@ export function InvoicesPage() {
                               ? 'You cannot issue an invoice addressed to yourself. Void it or ask someone else to issue it.'
                               : undefined
                           }
-                          onClick={() => issueInvoice(i.id).then(refresh, fail)}
+                          onClick={() => {
+                            const taxAvailable = (rates.data ?? []).some(
+                              (r) => r.organisation_id === i.organisation_id,
+                            )
+                            if (
+                              taxAvailable &&
+                              !i.tax_rate_id &&
+                              !window.confirm(
+                                'No tax is set on this invoice, and tax cannot be added after it is issued. Issue without tax?',
+                              )
+                            )
+                              return
+                            issueInvoice(i.id).then(refresh, fail)
+                          }}
                         >
                           Issue
                         </Button>
