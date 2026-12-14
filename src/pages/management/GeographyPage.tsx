@@ -1,6 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
+import { Button } from '@/components/ui/button'
+import { downloadCsv } from '@/lib/csv'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { geographyReport } from '@/services/passport'
@@ -14,6 +16,26 @@ export function GeographyPage() {
         title="Geography"
         description="Participants, current skills and issued certificates by the country and region people gave on their own profile. Counts only; groups of fewer than three people are hidden so nobody can be identified. Proposed design PD-03.9."
       />
+      <div className="mb-3">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!q.data}
+          onClick={() =>
+            downloadCsv('geography.csv', [
+              ['Country', 'Region', 'Participants', 'Skills', 'Certificates'],
+              ...(q.data ?? []).map((r) => {
+                const country = r.country_code === '--' ? 'Not stated' : r.country_code
+                return r.hidden
+                  ? [country, r.region, 'fewer than 3', '', '']
+                  : [country, r.region, r.participants, r.skills, r.certificates]
+              }),
+            ])
+          }
+        >
+          Download as CSV
+        </Button>
+      </div>
       {q.isPending ? (
         <Skeleton className="h-40" />
       ) : (

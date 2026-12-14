@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
+import { downloadCsv } from '@/lib/csv'
 import { toUserMessage } from '@/lib/utils'
 import { listOrganisations } from '@/services/admin'
 import { kpiScorecard, retireKpiTarget, setKpiTarget } from '@/services/passport'
@@ -64,6 +65,29 @@ export function KpiPage() {
         title="KPI scorecard"
         description="Targets are set by an administrator. Actual figures are counted from recorded data for the period; nothing is estimated. Proposed design PD-15.3."
       />
+      <div className="mb-3">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!card.data}
+          onClick={() =>
+            downloadCsv('kpi-scorecard.csv', [
+              ['Organisation', 'Measure', 'From', 'To', 'Target', 'Actual', 'Achieved %'],
+              ...(card.data ?? []).map((r) => [
+                r.organisation_name,
+                r.metric_name,
+                r.period_start,
+                r.period_end,
+                r.target_value,
+                r.actual,
+                r.percent,
+              ]),
+            ])
+          }
+        >
+          Download as CSV
+        </Button>
+      </div>
       <Card className="mb-6">
         <CardContent className="overflow-x-auto p-0">
           {card.isPending ? (
