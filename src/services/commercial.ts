@@ -12,7 +12,7 @@ export async function listInvoices() {
   const { data, error } = await requireSupabase()
     .from('invoices')
     .select(
-      'id, invoice_number, organisation_id, participant_id, currency, total_amount, subtotal, tax_name, tax_percent, tax_amount, tax_rate_id, status, due_on, issued_at, void_reason',
+      'id, invoice_number, organisation_id, participant_id, currency, total_amount, subtotal, tax_name, tax_percent, tax_amount, tax_rate_id, discount_type, discount_value, discount_reason, discount_amount, status, due_on, issued_at, void_reason',
     )
     .order('created_at', { ascending: false })
     .limit(500)
@@ -155,6 +155,21 @@ export async function setInvoiceTax(invoiceId: string, rateId: string | null) {
   })
   if (error) throw error
 }
+export async function setInvoiceDiscount(
+  invoiceId: string,
+  type: 'percent' | 'amount' | null,
+  value: number | null,
+  reason: string | null,
+) {
+  const { error } = await requireSupabase().rpc('set_invoice_discount', {
+    p_invoice_id: invoiceId,
+    p_type: type as string,
+    p_value: value as number,
+    p_reason: reason as string,
+  })
+  if (error) throw error
+}
+
 export async function createInvoiceFromEnrolment(
   enrolmentId: string,
   dueOn: string | null,

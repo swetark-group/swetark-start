@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { computeInvoiceTotals, type InvoiceDiscount } from '@/lib/invoice-math'
 import { toUserMessage } from '@/lib/utils'
 import {
   METHOD_LABEL,
@@ -25,6 +26,7 @@ import {
   listPayments,
   receivablesSummary,
   listTaxRates,
+  setInvoiceDiscount,
   setInvoiceTax,
   requestCreditNote,
   reconcilePayment,
@@ -69,6 +71,7 @@ export function InvoicesPage() {
     received_on: today,
   })
   const [reason, setReason] = useState<Record<string, string>>({})
+  const [disc, setDisc] = useState<Record<string, { type: string; value: string; reason: string }>>({})
   const orgId = form.org || orgs[0]?.id || ''
 
   const invoices = useQuery({ queryKey: ['commercial', 'invoices'], queryFn: listInvoices })
@@ -138,6 +141,23 @@ export function InvoicesPage() {
 
   if (invoices.isError) return <ErrorState error={invoices.error} onRetry={() => invoices.refetch()} />
   const current = invoices.data?.find((i) => i.id === open)
+  const dv = current
+    ? (disc[current.id] ?? {
+        type: current.discount_type ?? '',
+        value: current.discount_value != null ? String(current.discount_value) : '',
+        reason: current.discount_reason ?? '',
+      })
+    : { type: '', value: '', reason: '' }
+  const draftRate = current ? (rates.data ?? []).find((r) => r.id === current.tax_rate_id) : undefined
+  const storedDiscount: InvoiceDiscount =
+    current?.discount_type && current.discount_value != null
+      ? { type: current.discount_type as 'percent' | 'amount', value: Number(current.discount_value) }
+      : null
+  const preview = computeInvoiceTotals(
+    (lines.data ?? []).map((l) => ({ quantity: Number(l.quantity), unit_amount: Number(l.unit_amount) })),
+    storedDiscount,
+    draftRate ? Number(draftRate.percent) : null,
+  )
   const invPayments = (payments.data ?? []).filter((p) => p.invoice_id === open)
 
   return (
@@ -357,10 +377,91 @@ export function InvoicesPage() {
                 </NativeSelect>
               </FormField>
             )}
-            {current.tax_name && (
+            {current.status === 'draft' && manage && (
+              <div className="grid items-end gap-3 sm:grid-cols-4">
+                <FormField label="Discount">
+                  <NativeSelect
+                    value={dv.type}
+                    onChange={(e) => setDisc({ ...disc, [current.id]: { ...dv, type: e.target.value } })}
+                  >
+                    <option value="">No discount</option>
+                    <option value="percent">Percent (%)</option>
+                    <option value="amount">Fixed amount</option>
+                  </NativeSelect>
+                </FormField>
+                <FormField label={dv.type === 'percent' ? 'Percent' : 'Amount'}>
+                  <Input
+                    type="number"
+                    min={0}
+                    step="0.01"
+                    disabled={!dv.type}
+                    value={dv.value}
+                    onChange={(e) => setDisc({ ...disc, [current.id]: { ...dv, value: e.target.value } })}
+                  />
+                </FormField>
+                <FormField label="Reason (optional)">
+                  <Input
+                    maxLength={300}
+                    disabled={!dv.type}
+                    value={dv.reason}
+                    onChange={(e) => setDisc({ ...disc, [current.id]: { ...dv, reason: e.target.value } })}
+                  />
+                </FormField>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    if (dv.type && !(Number(dv.value) > 0)) {
+                      toast.error('Enter a discount above zero, or choose No discount')
+                      return
+                    }
+                    setInvoiceDiscount(
+                      current.id,
+                      (dv.type || null) as 'percent' | 'amount' | null,
+                      dv.type ? Number(dv.value) : null,
+                      dv.type ? dv.reason || null : null,
+                    ).then(() => {
+                      setDisc(({ [current.id]: _gone, ...rest }) => rest)
+                      toast.success(dv.type ? 'Discount saved' : 'Discount removed')
+                      refresh()
+                    }, fail)
+                  }}
+                >
+                  Apply discount
+                </Button>
+              </div>
+            )}
+            {current.status === 'draft' && lines.data && (
+              <p className="text-muted-foreground">
+                Preview: subtotal {money(preview.subtotal, current.currency)}
+                {current.discount_type && <> · discount −{money(preview.discountAmount, current.currency)}</>}
+                {draftRate && (
+                  <>
+                    {' '}
+                    · {draftRate.name} {draftRate.percent}%: {money(preview.tax, current.currency)}
+                  </>
+                )}{' '}
+                · total {money(preview.total, current.currency)}. Final figures are fixed when the invoice is
+                issued.
+              </p>
+            )}
+            {current.status !== 'draft' && current.subtotal != null && (
               <p>
-                Subtotal {money(current.subtotal, current.currency)} · {current.tax_name}{' '}
-                {current.tax_percent}%: {money(current.tax_amount, current.currency)}
+                Subtotal {money(current.subtotal, current.currency)}
+                {current.discount_amount != null && (
+                  <>
+                    {' '}
+                    · Discount{current.discount_type === 'percent' ? ` ${current.discount_value}%` : ''}: −
+                    {money(current.discount_amount, current.currency)}
+                    {current.discount_reason ? ` (${current.discount_reason})` : ''}
+                  </>
+                )}
+                {current.tax_name && (
+                  <>
+                    {' '}
+                    · {current.tax_name} {current.tax_percent}%: {money(current.tax_amount, current.currency)}
+                  </>
+                )}{' '}
+                · Total {money(current.total_amount, current.currency)}
               </p>
             )}
             {(lines.data ?? []).map((l) => (
