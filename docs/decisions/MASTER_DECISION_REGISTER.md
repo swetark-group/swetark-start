@@ -187,6 +187,11 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-03.9 | Geographical intelligence (6.9): counts of participants, skills and certificates by country and region from the participant's own profile; no individual locations; groups under 3 hidden. **Proposed** from the Project Authority's choice in chat. | Proposed | migration 0033 |
 | PD-11.1 | Adaptive learning (M11): weak chapters from the participant's own answers (under 60% over at least 5 questions), practice mock tests, skill gaps with programme suggestions. **Proposed** on the Project Authority's instruction of 14 Dec 2026; M11 approval itself is not evidenced. | Proposed | migration 0034 |
 | PD-15.3 | KPI scorecards (M15): fixed measure catalogue, administrator-entered targets, actuals counted from records. **Proposed** from the Project Authority's choice in chat. | Proposed | migration 0034 |
+| PD-13.1 | Programme fee price list (M13); an invoice can be drafted from an enrolment fee. No price is built in; administrator-entered. **Proposed** from the Project Authority's instruction in chat. | Proposed | migration 0035 |
+| PD-13.2 | Tax rates (M13) entered by an administrator; tax added at issue (subtotal x rate, 2 places). **Proposed.** | Proposed | migration 0035 |
+| PD-13.3 | Quotations (M13): draft, sent, accepted or declined by the participant, converted to a draft invoice. **Proposed.** | Proposed | migration 0035 |
+| PD-13.4 | Credit notes (M13) approved by Super Administrator only, never the requester; limited to the outstanding amount. **Proposed** from the Project Authority's answer. | Proposed | migration 0035 |
+| PD-13.5 | Refund records (M13), manual, approved by Super Administrator only, limited to the payment less earlier refunds. **Proposed** from the Project Authority's answer. | Proposed | migration 0035 |
 | PD-06.2 | Faculty levels; Trainer/Master Trainer need a valid Faculty Academy certificate; recorded promotions. **Proposed.** | Proposed | migration 0028 |
 | PD-07.3 | Partner workspace, nominations, joint-programme contribution; nominees enrol normally. **Proposed.** | Proposed | migration 0029 |
 | PD-10.4 | Progress weights, 14-day exceptions, reminders, snapshots and trend; no forecasting. **Proposed.** | Proposed | migration 0030 |
