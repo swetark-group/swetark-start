@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toUserMessage } from '@/lib/utils'
@@ -17,7 +18,12 @@ import {
   listApplications,
   listEmployers,
   listMyConsents,
+  deleteSavedSearch,
   listOpportunities,
+  listSavedSearches,
+  saveSearch,
+  EMPLOYMENT_TYPES,
+  WORKING_MODES,
   withdrawApplication,
   withdrawConsent,
 } from '@/services/employment'
@@ -25,6 +31,8 @@ import {
 export function OpportunitiesPage() {
   const qc = useQueryClient()
   const [employer, setEmployer] = useState('')
+  const [q, setQ] = useState({ keyword: '', mode: '', type: '', name: '' })
+  const searches = useQuery({ queryKey: ['employment', 'searches'], queryFn: listSavedSearches })
   const opps = useQuery({ queryKey: ['employment', 'opps'], queryFn: listOpportunities })
   const apps = useQuery({ queryKey: ['employment', 'apps'], queryFn: listApplications })
   const consents = useQuery({ queryKey: ['employment', 'consents'], queryFn: listMyConsents })
@@ -42,7 +50,16 @@ export function OpportunitiesPage() {
     onError: fail,
   })
   const activeConsents = (consents.data ?? []).filter((c) => c.status === 'active')
-  const open = (opps.data ?? []).filter((o) => o.status === 'open')
+  const open = (opps.data ?? []).filter(
+    (o) =>
+      o.status === 'open' &&
+      (!q.keyword ||
+        `${o.title} ${o.description ?? ''} ${o.location ?? ''}`
+          .toLowerCase()
+          .includes(q.keyword.toLowerCase())) &&
+      (!q.mode || o.working_mode === q.mode) &&
+      (!q.type || o.employment_type === q.type),
+  )
   const applied = new Set(
     (apps.data ?? [])
       .filter((a) => ['applied', 'shortlisted', 'offered', 'placed'].includes(a.status))
@@ -65,6 +82,89 @@ export function OpportunitiesPage() {
               <CardTitle>Open opportunities</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 text-sm">
+              <div className="flex flex-wrap items-end gap-2">
+                <Input
+                  aria-label="Keyword"
+                  className="w-48"
+                  placeholder="Keyword"
+                  value={q.keyword}
+                  onChange={(e) => setQ({ ...q, keyword: e.target.value })}
+                />
+                <NativeSelect
+                  aria-label="Working mode"
+                  value={q.mode}
+                  onChange={(e) => setQ({ ...q, mode: e.target.value })}
+                >
+                  <option value="">Any mode</option>
+                  {WORKING_MODES.map((m) => (
+                    <option key={m} value={m}>
+                      {m.replace('_', ' ')}
+                    </option>
+                  ))}
+                </NativeSelect>
+                <NativeSelect
+                  aria-label="Employment type"
+                  value={q.type}
+                  onChange={(e) => setQ({ ...q, type: e.target.value })}
+                >
+                  <option value="">Any type</option>
+                  {EMPLOYMENT_TYPES.map((m) => (
+                    <option key={m} value={m}>
+                      {m.replace('_', ' ')}
+                    </option>
+                  ))}
+                </NativeSelect>
+                <Input
+                  aria-label="Name for this search"
+                  className="w-44"
+                  placeholder="Name to save as"
+                  value={q.name}
+                  onChange={(e) => setQ({ ...q, name: e.target.value })}
+                />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={!q.name.trim()}
+                  onClick={() =>
+                    saveSearch({ name: q.name, keyword: q.keyword, mode: q.mode, type: q.type }).then(() => {
+                      toast.success('Search saved')
+                      setQ({ ...q, name: '' })
+                      void refresh()
+                    }, fail)
+                  }
+                >
+                  Save search
+                </Button>
+              </div>
+              {(searches.data ?? []).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {(searches.data ?? []).map((s) => (
+                    <span key={s.id} className="flex items-center gap-1 rounded border px-2 py-1">
+                      <button
+                        type="button"
+                        className="underline"
+                        onClick={() =>
+                          setQ({
+                            ...q,
+                            keyword: s.keyword ?? '',
+                            mode: s.working_mode ?? '',
+                            type: s.employment_type ?? '',
+                          })
+                        }
+                      >
+                        {s.name}
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Remove saved search ${s.name}`}
+                        onClick={() => deleteSavedSearch(s.id).then(refresh, fail)}
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))}
+                </div>
+              )}
               {open.length === 0 && <p className="text-muted-foreground">No opportunities are open.</p>}
               {open.map((o) => (
                 <div key={o.id} className="flex items-center justify-between gap-2">

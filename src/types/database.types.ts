@@ -3910,6 +3910,65 @@ export type Database = {
           },
         ]
       }
+      remedial_plans: {
+        Row: {
+          assigned_at: string
+          assigned_by: string
+          chapter_id: string
+          closed_at: string | null
+          due_on: string | null
+          id: string
+          note: string | null
+          organisation_id: string
+          participant_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string
+          assigned_by: string
+          chapter_id: string
+          closed_at?: string | null
+          due_on?: string | null
+          id?: string
+          note?: string | null
+          organisation_id: string
+          participant_id: string
+          status?: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string
+          chapter_id?: string
+          closed_at?: string | null
+          due_on?: string | null
+          id?: string
+          note?: string | null
+          organisation_id?: string
+          participant_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'remedial_plans_chapter_id_fkey'
+            columns: ['chapter_id']
+            referencedRelation: 'exam_chapters'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'remedial_plans_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'remedial_plans_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       reminder_log: {
         Row: {
           id: number
@@ -4054,6 +4113,47 @@ export type Database = {
         }
         Relationships: []
       }
+      saved_searches: {
+        Row: {
+          created_at: string
+          employment_type: string | null
+          id: string
+          keyword: string | null
+          name: string
+          participant_id: string
+          status: Database['public']['Enums']['record_status']
+          working_mode: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          employment_type?: string | null
+          id?: string
+          keyword?: string | null
+          name: string
+          participant_id: string
+          status?: Database['public']['Enums']['record_status']
+          working_mode?: string | null
+        }
+        Update: {
+          created_at?: string
+          employment_type?: string | null
+          id?: string
+          keyword?: string | null
+          name?: string
+          participant_id?: string
+          status?: Database['public']['Enums']['record_status']
+          working_mode?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'saved_searches_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       session_bookings: {
         Row: {
           attendance: Database['public']['Enums']['attendance_status'] | null
@@ -4116,6 +4216,65 @@ export type Database = {
           },
           {
             foreignKeyName: 'session_bookings_session_id_fkey'
+            columns: ['session_id']
+            referencedRelation: 'course_sessions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      session_waitlist: {
+        Row: {
+          created_at: string
+          enrolment_id: string
+          id: string
+          organisation_id: string
+          participant_id: string
+          resolved_at: string | null
+          session_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          enrolment_id: string
+          id?: string
+          organisation_id: string
+          participant_id: string
+          resolved_at?: string | null
+          session_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          enrolment_id?: string
+          id?: string
+          organisation_id?: string
+          participant_id?: string
+          resolved_at?: string | null
+          session_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'session_waitlist_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_waitlist_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_waitlist_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'session_waitlist_session_id_fkey'
             columns: ['session_id']
             referencedRelation: 'course_sessions'
             referencedColumns: ['id']
@@ -4663,6 +4822,16 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      assign_remedial_plan: {
+        Args: {
+          p_chapter: string
+          p_due_on: string
+          p_note: string
+          p_org: string
+          p_participant: string
+        }
+        Returns: string
+      }
       bank_answer_key: {
         Args: { p_chapter_id: string }
         Returns: {
@@ -4740,6 +4909,10 @@ export type Database = {
       }
       clear_progress_policy: {
         Args: { p_programme_id: string }
+        Returns: undefined
+      }
+      complete_remedial_plan: {
+        Args: { p_plan_id: string }
         Returns: undefined
       }
       confirm_my_availability: {
@@ -5019,6 +5192,7 @@ export type Database = {
         Args: { p_approve: boolean; p_note: string; p_refund_id: string }
         Returns: undefined
       }
+      delete_saved_search: { Args: { p_id: string }; Returns: undefined }
       email_can_send: { Args: Record<PropertyKey, never>; Returns: boolean }
       email_queue_summary: {
         Args: Record<PropertyKey, never>
@@ -5221,6 +5395,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      join_waitlist: { Args: { p_session_id: string }; Returns: string }
       kpi_scorecard: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5237,6 +5412,7 @@ export type Database = {
           target_value: number
         }[]
       }
+      leave_waitlist: { Args: { p_entry_id: string }; Returns: undefined }
       list_employers: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -5954,6 +6130,15 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      save_search: {
+        Args: {
+          p_employment_type: string
+          p_keyword: string
+          p_name: string
+          p_working_mode: string
+        }
+        Returns: string
+      }
       send_quotation: { Args: { p_quotation_id: string }; Returns: undefined }
       session_seats: {
         Args: Record<PropertyKey, never>
@@ -6193,6 +6378,10 @@ export type Database = {
       }
       withdraw_passport_entry: {
         Args: { p_entry_id: string }
+        Returns: undefined
+      }
+      withdraw_remedial_plan: {
+        Args: { p_plan_id: string }
         Returns: undefined
       }
       withdraw_skill: { Args: { p_skill_row_id: string }; Returns: undefined }

@@ -128,3 +128,27 @@ export async function candidateDetail(opportunityId: string, participantId: stri
   if (error) throw error
   return data ?? []
 }
+
+// ---- saved searches (proposed design PD-12.1)
+export async function listSavedSearches() {
+  const { data, error } = await requireSupabase()
+    .from('saved_searches')
+    .select('id, name, keyword, working_mode, employment_type')
+    .eq('status', 'active')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+export async function saveSearch(i: { name: string; keyword: string; mode: string; type: string }) {
+  const { error } = await requireSupabase().rpc('save_search', {
+    p_name: i.name,
+    p_keyword: i.keyword,
+    p_working_mode: i.mode,
+    p_employment_type: i.type,
+  })
+  if (error) throw error
+}
+export async function deleteSavedSearch(id: string) {
+  const { error } = await requireSupabase().rpc('delete_saved_search', { p_id: id })
+  if (error) throw error
+}

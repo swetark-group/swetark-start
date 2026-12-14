@@ -2,12 +2,16 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { downloadIcs, toIcs } from '@/lib/ics'
 import { toUserMessage } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { groupPathways, upcomingSessions } from '@/features/learning/schedule-utils'
 import {
   bookSession,
+  joinWaitlist,
+  leaveWaitlist,
+  listMyWaitlist,
   cancelBooking,
   listBookings,
   listSessions,
@@ -27,6 +31,8 @@ export function ScheduleCards({ courses }: { courses: Course[] }) {
   const { user } = useAuth()
   const bookings = useQuery({ queryKey: ['schedule', 'bookings'], queryFn: listBookings })
   const seats = useQuery({ queryKey: ['schedule', 'seats'], queryFn: sessionSeats })
+  const waits = useQuery({ queryKey: ['schedule', 'waitlist'], queryFn: listMyWaitlist })
+  const myWaits = (waits.data ?? []).filter((w) => w.participant_id === user?.id)
   const mine = (bookings.data ?? []).filter((b) => b.participant_id === user?.id && b.status === 'booked')
   const refresh = () => qc.invalidateQueries({ queryKey: ['schedule'] })
   const book = useMutation({
@@ -35,6 +41,19 @@ export function ScheduleCards({ courses }: { courses: Course[] }) {
       toast.success('Session booked')
       void refresh()
     },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const wait = useMutation({
+    mutationFn: joinWaitlist,
+    onSuccess: () => {
+      toast.success('You are on the waiting list. You will be booked automatically if a seat opens.')
+      void refresh()
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const unwait = useMutation({
+    mutationFn: leaveWaitlist,
+    onSuccess: () => void refresh(),
     onError: (e) => toast.error(toUserMessage(e)),
   })
   const unbook = useMutation({
@@ -88,12 +107,54 @@ export function ScheduleCards({ courses }: { courses: Course[] }) {
                     {x.capacity !== null ? ` · ${taken}/${x.capacity} seats` : ''}
                   </p>
                   {booking ? (
-                    <Button size="sm" variant="outline" onClick={() => unbook.mutate(booking.id)}>
-                      Cancel my booking
+                    <span className="flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          downloadIcs(
+                            'session.ics',
+                            toIcs(
+                              [
+                                {
+                                  uid: x.id,
+                                  title: title.get(x.course_id) ?? 'Course session',
+                                  start: x.starts_at,
+                                  end: x.ends_at,
+                                  location: x.location,
+                                },
+                              ],
+                              new Date().toISOString(),
+                            ),
+                          )
+                        }
+                      >
+                        Add to calendar
+                      </Button>
+                      <Button size="sm" variant="outline" onClick={() => unbook.mutate(booking.id)}>
+                        Cancel my booking
+                      </Button>
+                    </span>
+                  ) : myWaits.find((w) => w.session_id === x.id) ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => unwait.mutate(myWaits.find((w) => w.session_id === x.id)!.id)}
+                    >
+                      Leave waiting list
+                    </Button>
+                  ) : full ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={wait.isPending}
+                      onClick={() => wait.mutate(x.id)}
+                    >
+                      Full: join waiting list
                     </Button>
                   ) : (
-                    <Button size="sm" disabled={full || book.isPending} onClick={() => book.mutate(x.id)}>
-                      {full ? 'Full' : 'Book'}
+                    <Button size="sm" disabled={book.isPending} onClick={() => book.mutate(x.id)}>
+                      Book
                     </Button>
                   )}
                 </div>

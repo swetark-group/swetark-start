@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -11,7 +11,13 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { toUserMessage } from '@/lib/utils'
 import { getGaps, listFrameworks } from '@/services/competency'
-import { myWeakChapters, startMockTest } from '@/services/exam'
+import {
+  completeRemedialPlan,
+  listChapters,
+  listRemedialPlans,
+  myWeakChapters,
+  startMockTest,
+} from '@/services/exam'
 import { getSuggestions } from '@/services/learning'
 
 const GAP_LABEL: Record<string, string> = {
@@ -25,6 +31,11 @@ const GAP_LABEL: Record<string, string> = {
 export function LearningPlanPage() {
   const nav = useNavigate()
   const [framework, setFramework] = useState('')
+  const qc = useQueryClient()
+  const plans = useQuery({ queryKey: ['exam', 'remedial'], queryFn: listRemedialPlans })
+  const chapters = useQuery({ queryKey: ['exam', 'chapters'], queryFn: listChapters })
+  const chTitle = new Map((chapters.data ?? []).map((c) => [c.id, c.title]))
+  const openPlans = (plans.data ?? []).filter((p) => p.status === 'assigned')
   const weak = useQuery({ queryKey: ['exam', 'weak'], queryFn: myWeakChapters })
   const frameworks = useQuery({ queryKey: ['competency', 'frameworks'], queryFn: listFrameworks })
   const active = (frameworks.data ?? []).filter((f) => f.status === 'active')
@@ -57,6 +68,36 @@ export function LearningPlanPage() {
         description="What to work on next, from your own exam and mock-test answers and from the skills your role needs. Proposed design PD-11.1."
       />
       <div className="grid gap-6">
+        {openPlans.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Practice assigned to you</CardTitle>
+              <CardDescription>Set by your trainer. Mark it done when you have practised it.</CardDescription>
+            </CardHeader>
+            <CardContent className="grid gap-3 text-sm">
+              {openPlans.map((p) => (
+                <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+                  <span>
+                    {chTitle.get(p.chapter_id) ?? 'Chapter'}
+                    {p.due_on ? ` · due ${p.due_on}` : ''}
+                    {p.note ? ` · ${p.note}` : ''}
+                  </span>
+                  <Button
+                    size="sm"
+                    onClick={() =>
+                      completeRemedialPlan(p.id).then(
+                        () => qc.invalidateQueries({ queryKey: ['exam', 'remedial'] }),
+                        (e: unknown) => toast.error(toUserMessage(e)),
+                      )
+                    }
+                  >
+                    Mark done
+                  </Button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
         <Card>
           <CardHeader>
             <CardTitle>Chapters to revise</CardTitle>

@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000 Phase 32 (M05, M11, M12)
+
+Migration 0036 `20270105000100`: session waiting list (PD-05.5), trainer-assigned remedial plans (PD-11.2), saved opportunity searches (PD-12.1). Resend e-mail is on hold at the Project Authority's request. Not browser-tested.
+
 ## 2.00000 Phase 31 (M13)
 
 Migration 0035 `20270104000100`: price list, tax rates, quotations, credit notes, refunds (PD-13.1 to PD-13.5). The Project Authority entered no prices; administrators type fees and tax rates under Finance > Fees and tax. Credit notes and refunds are approved by a Super Administrator only, never the requester. Not built: subscriptions, revenue recognition, payment gateway. Not browser-tested.

@@ -134,6 +134,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: ClipboardCheck,
         permission: 'learning.enrolments.manage',
       },
+      {
+        label: 'Remedial plans',
+        to: '/admin/remedial-plans',
+        icon: ClipboardCheck,
+        permission: 'learning.enrolments.manage',
+      },
       { label: 'Faculty', to: '/admin/faculty', icon: Landmark, permission: 'faculty.manage' },
       { label: 'Partnerships', to: '/admin/partnerships', icon: Handshake, permission: 'partnerships.read' },
       {
