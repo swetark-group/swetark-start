@@ -192,6 +192,9 @@ Routine engineering decisions within the approved stack. Items marked ⚑ are fl
 | PD-13.3 | Quotations (M13): draft, sent, accepted or declined by the participant, converted to a draft invoice. **Proposed.** | Proposed | migration 0035 |
 | PD-13.4 | Credit notes (M13) approved by Super Administrator only, never the requester; limited to the outstanding amount. **Proposed** from the Project Authority's answer. | Proposed | migration 0035 |
 | PD-13.5 | Refund records (M13), manual, approved by Super Administrator only, limited to the payment less earlier refunds. **Proposed** from the Project Authority's answer. | Proposed | migration 0035 |
+| PD-05.5 | Session waiting list (M05): join when full; the longest-waiting person with an active enrolment is booked automatically on a cancellation. **Proposed.** | Proposed | migration 0036 |
+| PD-11.2 | Trainer-assigned remedial plans (M11): chapter, note, optional due date; participant marks done. No AI. **Proposed.** | Proposed | migration 0036 |
+| PD-12.1 | Saved opportunity searches (M12): keyword, working mode, employment type; up to 20 per participant. **Proposed.** | Proposed | migration 0036 |
 | PD-06.2 | Faculty levels; Trainer/Master Trainer need a valid Faculty Academy certificate; recorded promotions. **Proposed.** | Proposed | migration 0028 |
 | PD-07.3 | Partner workspace, nominations, joint-programme contribution; nominees enrol normally. **Proposed.** | Proposed | migration 0029 |
 | PD-10.4 | Progress weights, 14-day exceptions, reminders, snapshots and trend; no forecasting. **Proposed.** | Proposed | migration 0030 |

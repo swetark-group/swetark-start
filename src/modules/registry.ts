@@ -133,7 +133,7 @@ export const MODULES: readonly StdpModule[] = [
       'Programme suggestions from competency gaps',
       "Dated course sessions (online, in person or hybrid) with an active-faculty facilitator and cancel-with-reason; ordered learning pathways with each learner's place and next step (advisory, they do not block enrolment)",
       'Session booking with seat limits and an attendance register (marked by the facilitator or an enrolment manager)',
-      'Not yet: built under proposed designs PD-05, PD-05.2, PD-05.3 and PD-05.4, not approved numbered decisions; no waiting list, no calendar export, no automatic reminders for sessions',
+      'Not yet: built under proposed designs PD-05, PD-05.2, PD-05.3 and PD-05.4, not approved numbered decisions; no automatic reminders for sessions',
     ],
     decisionSources: ['Proposed design PD-05'],
   },
@@ -229,7 +229,8 @@ export const MODULES: readonly StdpModule[] = [
       'Learning plan (PD-11.1, built on your instruction; not an approved numbered decision): chapters you are weak in (under 60% over at least 5 questions) from your own exam and mock-test answers, with one-click practice',
       'Skill gaps against a competency framework with the published programmes that close them',
       'Per-chapter result on every drawn exam',
-      'Not yet: machine-learned recommendations, trainer-assigned remedial plans, adaptive question difficulty (not chosen)',
+      'Trainer-assigned remedial plans (PD-11.2, proposed): a chapter to practise, with note and due date; the participant marks it done',
+      'Not yet: machine-learned recommendations, adaptive question difficulty (not chosen)',
     ],
     decisionSources: [
       'Handover 03 §9E — named; approval not evidenced; built as a proposed design on the Project Authority instruction of 14 Dec 2026',
@@ -244,7 +245,7 @@ export const MODULES: readonly StdpModule[] = [
     delivered: [
       'Employer opportunities with required skills; applications (applied, shortlisted, offered, placed, rejected, withdrawn)',
       "Per-employer consent to share a passport summary (withdrawable, history kept); consented, available candidates matched on the employer's own required skills only",
-      'Not yet: built under proposed design PD-12 (not an approved numbered decision); saved searches, interview scheduling and job-board syndication are not built',
+      'Not yet: built under proposed design PD-12 (not an approved numbered decision); interview scheduling and job-board syndication are not built; saved searches are keyword, mode and type filters only (PD-12.1)',
     ],
     decisionSources: ['Handover 01 §6.4–6.6', 'Proposed design PD-12'],
   },

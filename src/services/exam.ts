@@ -319,3 +319,38 @@ export async function examChapterBreakdown(attemptId: string) {
   if (error) throw error
   return data ?? []
 }
+
+// ---- trainer-assigned remedial plans (proposed design PD-11.2)
+export async function listRemedialPlans() {
+  const { data, error } = await requireSupabase()
+    .from('remedial_plans')
+    .select('id, organisation_id, participant_id, chapter_id, note, due_on, status, assigned_at')
+    .order('assigned_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
+export async function assignRemedialPlan(i: {
+  org: string
+  participant: string
+  chapter: string
+  note: string | null
+  dueOn: string | null
+}) {
+  const { error } = await requireSupabase().rpc('assign_remedial_plan', {
+    p_org: i.org,
+    p_participant: i.participant,
+    p_chapter: i.chapter,
+    p_note: i.note as string,
+    p_due_on: i.dueOn as string,
+  })
+  if (error) throw error
+}
+export async function completeRemedialPlan(id: string) {
+  const { error } = await requireSupabase().rpc('complete_remedial_plan', { p_plan_id: id })
+  if (error) throw error
+}
+export async function withdrawRemedialPlan(id: string) {
+  const { error } = await requireSupabase().rpc('withdraw_remedial_plan', { p_plan_id: id })
+  if (error) throw error
+}

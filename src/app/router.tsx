@@ -154,6 +154,11 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/admin/AdminEnrolmentsPage'), 'AdminEnrolmentsPage'),
                         handle: crumb('Enrolments'),
                       },
+                      {
+                        path: 'remedial-plans',
+                        lazy: page(() => import('@/pages/admin/RemedialPlansPage'), 'RemedialPlansPage'),
+                        handle: crumb('Remedial plans'),
+                      },
                     ],
                   },
                   {

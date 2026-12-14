@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.17.0 — Phase 32: waiting list, remedial plans, saved searches (PD-05.5, PD-11.2, PD-12.1)
+
+- Migration 0036 `20270105000100`: `session_waitlist` with `join_waitlist`, `leave_waitlist` and automatic promotion in `cancel_booking`; `remedial_plans` with assign, complete and withdraw; `saved_searches` with save and delete. 842 database assertions across 35 files.
+- UI: join or leave a session waiting list and add a booked session to a calendar (.ics); Practice assigned card on the learning plan; `/admin/remedial-plans`; filters and saved searches on Opportunities.
+
 ## 0.16.0 — Phase 31: M13 fees, tax, quotations, credit notes, refunds (PD-13.1 to PD-13.5)
 
 - Migration 0035 `20270104000100`: `programme_fees`, `tax_rates`, `quotations`, `credit_notes`, `refunds`; permission `commercial.credit.approve` (Super Administrator only); invoice status `credited`; `issue_invoice` adds tax; balances, `receivables_summary`, `management_overview`, `void_invoice` and `reverse_payment` are net of credits and refunds. No prices or rates are created. 821 database assertions across 34 files.

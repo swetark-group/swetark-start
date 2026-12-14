@@ -142,3 +142,21 @@ export async function markAttendance(bookingId: string, present: boolean) {
   })
   if (error) throw error
 }
+
+// ---- waiting list (proposed design PD-05.5)
+export async function listMyWaitlist() {
+  const { data, error } = await requireSupabase()
+    .from('session_waitlist')
+    .select('id, session_id, participant_id, status')
+    .eq('status', 'waiting')
+  if (error) throw error
+  return data
+}
+export async function joinWaitlist(sessionId: string) {
+  const { error } = await requireSupabase().rpc('join_waitlist', { p_session_id: sessionId })
+  if (error) throw error
+}
+export async function leaveWaitlist(entryId: string) {
+  const { error } = await requireSupabase().rpc('leave_waitlist', { p_entry_id: entryId })
+  if (error) throw error
+}
