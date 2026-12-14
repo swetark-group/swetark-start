@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000000000000 Phase 41 (Draft invoice button)
+
+Owner screenshot showed an active enrolment with no invoice: it was approved before the Phase 39 trigger existed. Migration 0042 `20270111000100` adds `draft_invoice_for_enrolment(enrolment)` and a shared private drafter used by the trigger. The button is on Administration → Enrolments for finance staff. Only a draft is created. Not browser-tested.
+
 ## 2.000000000000000 Phase 40 (shared tax rates)
 
 Migration 0041 `20270110000100` (PD-13.8): a tax rate with no organisation applies to every organisation; only a Super Administrator (permission `commercial.credit.approve`) can set or retire one. The Tax box on an invoice or quotation lists shared and the organisation's own rates. The migration contains `alter column ... drop not null`, which the Supabase connector may ask the owner to confirm. Not browser-tested.
