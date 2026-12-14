@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
+import { InterviewControls } from '@/features/employment/InterviewControls'
 import { useAccess } from '@/features/access/AccessProvider'
 import { SKILL_LEVELS, levelLabel } from '@/features/competency/levels'
 import { toUserMessage } from '@/lib/utils'
@@ -20,6 +21,7 @@ import {
   candidateDetail,
   createOpportunity,
   decideApplication,
+  listInterviews,
   listApplications,
   listOpportunities,
   listOpportunitySkills,
@@ -69,6 +71,7 @@ export function EmployerOpportunitiesPage() {
     enabled: !!selected,
   })
   const apps = useQuery({ queryKey: ['employment', 'apps'], queryFn: listApplications })
+  const interviews = useQuery({ queryKey: ['employment', 'interviews'], queryFn: listInterviews })
   const talent = useQuery({
     queryKey: ['employment', 'talent', selected],
     queryFn: () => talentCandidates(selected!),
@@ -346,6 +349,12 @@ export function EmployerOpportunitiesPage() {
                           </Button>
                         ))}
                       </>
+                    )}
+                    {['shortlisted', 'offered'].includes(a.status) && (
+                      <InterviewControls
+                        applicationId={a.id}
+                        interviews={(interviews.data ?? []).filter((i) => i.application_id === a.id)}
+                      />
                     )}
                   </div>
                 ))}

@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000 Phase 33 (M12, M15)
+
+Migration 0037 `20270106000100`: interviews (PD-12.2) and manual management snapshots with a trend page (PD-15.4). Snapshots are not automatic and are private to the person who saved them. Not built: custom KPI formulas, server-generated passport PDF, partner reporting beyond nominations, job-board syndication. Not browser-tested.
+
 ## 2.000000 Phase 32 (M05, M11, M12)
 
 Migration 0036 `20270105000100`: session waiting list (PD-05.5), trainer-assigned remedial plans (PD-11.2), saved opportunity searches (PD-12.1). Resend e-mail is on hold at the Project Authority's request. Not browser-tested.

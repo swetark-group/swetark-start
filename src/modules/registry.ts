@@ -245,7 +245,7 @@ export const MODULES: readonly StdpModule[] = [
     delivered: [
       'Employer opportunities with required skills; applications (applied, shortlisted, offered, placed, rejected, withdrawn)',
       "Per-employer consent to share a passport summary (withdrawable, history kept); consented, available candidates matched on the employer's own required skills only",
-      'Not yet: built under proposed design PD-12 (not an approved numbered decision); interview scheduling and job-board syndication are not built; saved searches are keyword, mode and type filters only (PD-12.1)',
+      'Not yet: built under proposed design PD-12 (not an approved numbered decision); job-board syndication is not built; interview scheduling is built (PD-12.2); saved searches are keyword, mode and type filters only (PD-12.1)',
     ],
     decisionSources: ['Handover 01 §6.4–6.6', 'Proposed design PD-12'],
   },
@@ -292,7 +292,7 @@ export const MODULES: readonly StdpModule[] = [
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
       'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',
       'Geography report (PD-03.9); CSV download of the overview, scorecard and geography report; a "Needs attention" list with links',
-      'Not yet: built under proposed designs PD-15 / PD-15.3 (not approved numbered decisions); no custom KPI formulas, trend charts of management figures, or scheduled or PDF exports',
+      'Not yet: built under proposed designs PD-15 / PD-15.3 (not approved numbered decisions); no custom KPI formulas or scheduled or PDF exports; trends come from snapshots you save yourself (PD-15.4), not automatically',
     ],
     decisionSources: ['Handover 01 §6 (management dashboard)', 'Proposed design PD-15'],
   },

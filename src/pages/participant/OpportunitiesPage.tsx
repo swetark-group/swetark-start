@@ -8,6 +8,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { downloadIcs, toIcs } from '@/lib/ics'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -19,6 +20,7 @@ import {
   listEmployers,
   listMyConsents,
   deleteSavedSearch,
+  listInterviews,
   listOpportunities,
   listSavedSearches,
   saveSearch,
@@ -32,6 +34,8 @@ export function OpportunitiesPage() {
   const qc = useQueryClient()
   const [employer, setEmployer] = useState('')
   const [q, setQ] = useState({ keyword: '', mode: '', type: '', name: '' })
+  const interviews = useQuery({ queryKey: ['employment', 'interviews'], queryFn: listInterviews })
+  const myInterviews = (interviews.data ?? []).filter((i) => i.status === 'scheduled')
   const searches = useQuery({ queryKey: ['employment', 'searches'], queryFn: listSavedSearches })
   const opps = useQuery({ queryKey: ['employment', 'opps'], queryFn: listOpportunities })
   const apps = useQuery({ queryKey: ['employment', 'apps'], queryFn: listApplications })
@@ -73,6 +77,46 @@ export function OpportunitiesPage() {
         title="Opportunities"
         description="Open opportunities and who may see your passport summary. Employers see only the skills their own opportunity asks for, and only after you consent or apply. Proposed design PD-12."
       />
+      {myInterviews.length > 0 && (
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle>Your interviews</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm">
+            {myInterviews.map((i) => (
+              <div key={i.id} className="flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  {new Date(i.starts_at).toLocaleString()}
+                  {i.location ? ` · ${i.location}` : ''}
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    downloadIcs(
+                      'interview.ics',
+                      toIcs(
+                        [
+                          {
+                            uid: i.id,
+                            title: 'Interview',
+                            start: i.starts_at,
+                            end: i.ends_at,
+                            location: i.location,
+                          },
+                        ],
+                        new Date().toISOString(),
+                      ),
+                    )
+                  }
+                >
+                  Add to calendar
+                </Button>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
       {opps.isPending ? (
         <Skeleton className="h-32" />
       ) : (

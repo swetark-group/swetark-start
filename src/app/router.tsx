@@ -285,6 +285,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('Overview'),
                       },
                       {
+                        path: 'trends',
+                        lazy: page(() => import('@/pages/management/TrendsPage'), 'TrendsPage'),
+                        handle: crumb('Trends'),
+                      },
+                      {
                         path: 'kpi',
                         lazy: page(() => import('@/pages/management/KpiPage'), 'KpiPage'),
                         handle: crumb('KPI scorecard'),

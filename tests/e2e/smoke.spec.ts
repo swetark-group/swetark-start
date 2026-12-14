@@ -32,6 +32,7 @@ test.describe('single-URL application shell', () => {
     '/participant/mock-tests',
     '/participant/invoices',
     '/finance/invoices',
+    '/management/trends',
     '/admin/remedial-plans',
     '/finance/quotations',
     '/finance/pricing',

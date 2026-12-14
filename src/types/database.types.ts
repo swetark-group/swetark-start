@@ -1678,6 +1678,71 @@ export type Database = {
           },
         ]
       }
+      interviews: {
+        Row: {
+          application_id: string
+          cancelled_at: string | null
+          created_at: string
+          ends_at: string
+          id: string
+          location: string | null
+          note: string | null
+          organisation_id: string
+          participant_id: string
+          scheduled_by: string
+          starts_at: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          application_id: string
+          cancelled_at?: string | null
+          created_at?: string
+          ends_at: string
+          id?: string
+          location?: string | null
+          note?: string | null
+          organisation_id: string
+          participant_id: string
+          scheduled_by: string
+          starts_at: string
+          status?: string
+        }
+        Update: {
+          application_id?: string
+          cancelled_at?: string | null
+          created_at?: string
+          ends_at?: string
+          id?: string
+          location?: string | null
+          note?: string | null
+          organisation_id?: string
+          participant_id?: string
+          scheduled_by?: string
+          starts_at?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'interviews_application_id_fkey'
+            columns: ['application_id']
+            referencedRelation: 'applications'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'interviews_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'interviews_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       invoice_lines: {
         Row: {
           description: string
@@ -1889,6 +1954,37 @@ export type Database = {
           status?: Database['public']['Enums']['programme_status']
           updated_at?: string
           updated_by?: string | null
+        }
+        Relationships: []
+      }
+      management_snapshots: {
+        Row: {
+          id: string
+          metric: string
+          section: string
+          taken_at: string
+          taken_by: string
+          unit: string | null
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          metric: string
+          section: string
+          taken_at?: string
+          taken_by: string
+          unit?: string | null
+          value: number
+        }
+        Update: {
+          id?: string
+          metric?: string
+          section?: string
+          taken_at?: string
+          taken_by?: string
+          unit?: string | null
+          value?: number
         }
         Relationships: []
       }
@@ -4870,6 +4966,7 @@ export type Database = {
         }
       }
       cancel_booking: { Args: { p_booking_id: string }; Returns: undefined }
+      cancel_interview: { Args: { p_interview_id: string }; Returns: undefined }
       candidate_match_detail: {
         Args: { p_opportunity_id: string; p_participant_id: string }
         Returns: {
@@ -6139,6 +6236,16 @@ export type Database = {
         }
         Returns: string
       }
+      schedule_interview: {
+        Args: {
+          p_application_id: string
+          p_ends_at: string
+          p_location: string
+          p_note: string
+          p_starts_at: string
+        }
+        Returns: string
+      }
       send_quotation: { Args: { p_quotation_id: string }; Returns: undefined }
       session_seats: {
         Args: Record<PropertyKey, never>
@@ -6323,6 +6430,10 @@ export type Database = {
           raw_score: number
           total_marks: number
         }[]
+      }
+      take_management_snapshot: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       take_progress_snapshot: {
         Args: Record<PropertyKey, never>

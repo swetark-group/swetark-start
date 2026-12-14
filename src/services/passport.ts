@@ -312,3 +312,19 @@ export async function retireKpiTarget(id: string) {
   const { error } = await requireSupabase().rpc('retire_kpi_target', { p_target_id: id })
   if (error) throw error
 }
+
+// ---- management snapshots (proposed design PD-15.4)
+export async function takeManagementSnapshot() {
+  const { data, error } = await requireSupabase().rpc('take_management_snapshot')
+  if (error) throw error
+  return data
+}
+export async function listManagementSnapshots() {
+  const { data, error } = await requireSupabase()
+    .from('management_snapshots')
+    .select('taken_at, section, metric, value, unit')
+    .order('taken_at')
+    .limit(5000)
+  if (error) throw error
+  return data
+}
