@@ -223,10 +223,17 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M11',
     name: 'Adaptive Learning and Remedial Development',
     plannedPhase: 8,
-    status: 'Awaiting Approval',
+    status: 'Development in Progress',
     summary: 'Capability gaps, recommendations, remedial learning and personalised pathways.',
-    delivered: [],
-    decisionSources: ['Handover 03 §9E — named, approval not evidenced'],
+    delivered: [
+      'Learning plan (PD-11.1, built on your instruction; not an approved numbered decision): chapters you are weak in (under 60% over at least 5 questions) from your own exam and mock-test answers, with one-click practice',
+      'Skill gaps against a competency framework with the published programmes that close them',
+      'Per-chapter result on every drawn exam',
+      'Not yet: machine-learned recommendations, trainer-assigned remedial plans, adaptive question difficulty (not chosen)',
+    ],
+    decisionSources: [
+      'Handover 03 §9E — named; approval not evidenced; built as a proposed design on the Project Authority instruction of 14 Dec 2026',
+    ],
   },
   {
     code: 'M12',

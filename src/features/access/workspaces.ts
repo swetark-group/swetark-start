@@ -190,9 +190,10 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: ClipboardCheck,
         permission: 'learning.enrol',
       },
+      // 'Study assistant' (/participant/assistant) is hidden until the AI keys are added (Project Authority, 14 Dec 2026).
       {
-        label: 'Study assistant',
-        to: '/participant/assistant',
+        label: 'Learning plan',
+        to: '/participant/learning-plan',
         icon: Sparkles,
         permission: 'learning.enrol',
       },
@@ -216,6 +217,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     implemented: true,
     nav: [
       { label: 'Overview', to: '/management/overview', icon: BarChart3, permission: 'management.read' },
+      { label: 'KPI scorecard', to: '/management/kpi', icon: BarChart3, permission: 'management.read' },
       { label: 'Geography', to: '/management/geography', icon: BarChart3, permission: 'management.read' },
     ],
     plannedModules: [],

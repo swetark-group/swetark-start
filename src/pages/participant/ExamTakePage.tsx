@@ -17,6 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { ChapterBreakdown } from '@/features/exam/ChapterBreakdown'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -357,6 +358,7 @@ function ExamResult({ attemptId, assessmentId }: { attemptId: string; assessment
           </div>
         </CardContent>
       </Card>
+      <ChapterBreakdown attemptId={attemptId} />
 
       <h2 className="mb-3 text-lg font-semibold">Review</h2>
       <div className="grid gap-4">

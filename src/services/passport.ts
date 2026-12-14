@@ -283,3 +283,32 @@ export async function geographyReport() {
   if (error) throw error
   return data ?? []
 }
+
+/** KPI scorecards: targets are typed by an administrator; actuals come from recorded data (proposed design PD-15.3). */
+export async function kpiScorecard() {
+  const { data, error } = await requireSupabase().rpc('kpi_scorecard')
+  if (error) throw error
+  return data ?? []
+}
+export async function setKpiTarget(i: {
+  organisationId: string
+  metric: string
+  target: number
+  start: string
+  end: string
+  notes: string | null
+}) {
+  const { error } = await requireSupabase().rpc('set_kpi_target', {
+    p_org: i.organisationId,
+    p_metric: i.metric,
+    p_target: i.target,
+    p_start: i.start,
+    p_end: i.end,
+    p_notes: i.notes as string,
+  })
+  if (error) throw error
+}
+export async function retireKpiTarget(id: string) {
+  const { error } = await requireSupabase().rpc('retire_kpi_target', { p_target_id: id })
+  if (error) throw error
+}
