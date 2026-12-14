@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000 Phase 29 (M11, M15)
+
+Migration 0034 `20270103000100`: learning plan (PD-11.1) and KPI scorecards (PD-15.3). Study assistant menu item hidden. SMS left for later. Open dependabot PRs #2-#4 not reviewed.
+
 ## 2.000 Phase 28 (M03)
 
 Migration 0033 `20270102000100`: employer verification (PD-03.8) and geography report (PD-03.9). Employer users need the `employer` role in an employer organisation. Not browser-tested.

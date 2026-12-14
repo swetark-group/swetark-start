@@ -305,3 +305,17 @@ export async function setFinalExamSettings(i: {
   })
   if (error) throw error
 }
+
+/** Adaptive learning (proposed design PD-11.1): chapters a person is weak in, from their own answers. */
+export async function myWeakChapters() {
+  const { data, error } = await requireSupabase().rpc('my_weak_chapters')
+  if (error) throw error
+  return data ?? []
+}
+export async function examChapterBreakdown(attemptId: string) {
+  const { data, error } = await requireSupabase().rpc('exam_chapter_breakdown', {
+    p_attempt_id: attemptId,
+  })
+  if (error) throw error
+  return data ?? []
+}

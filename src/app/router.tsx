@@ -280,6 +280,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('Overview'),
                       },
                       {
+                        path: 'kpi',
+                        lazy: page(() => import('@/pages/management/KpiPage'), 'KpiPage'),
+                        handle: crumb('KPI scorecard'),
+                      },
+                      {
                         path: 'geography',
                         lazy: page(() => import('@/pages/management/GeographyPage'), 'GeographyPage'),
                         handle: crumb('Geography'),
@@ -421,6 +426,11 @@ export const routes: RouteObject[] = [
                         path: 'assistant',
                         lazy: page(() => import('@/pages/participant/AssistantPage'), 'AssistantPage'),
                         handle: crumb('Study assistant'),
+                      },
+                      {
+                        path: 'learning-plan',
+                        lazy: page(() => import('@/pages/participant/LearningPlanPage'), 'LearningPlanPage'),
+                        handle: crumb('Learning plan'),
                       },
                       {
                         path: 'mock-tests',

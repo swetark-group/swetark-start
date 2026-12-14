@@ -1728,6 +1728,53 @@ export type Database = {
           },
         ]
       }
+      kpi_targets: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          id: string
+          metric_code: string
+          notes: string | null
+          organisation_id: string
+          period_end: string
+          period_start: string
+          status: Database['public']['Enums']['record_status']
+          target_value: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          metric_code: string
+          notes?: string | null
+          organisation_id: string
+          period_end: string
+          period_start: string
+          status?: Database['public']['Enums']['record_status']
+          target_value: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          metric_code?: string
+          notes?: string | null
+          organisation_id?: string
+          period_end?: string
+          period_start?: string
+          status?: Database['public']['Enums']['record_status']
+          target_value?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'kpi_targets_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       learning_pathways: {
         Row: {
           code: string
@@ -4555,6 +4602,15 @@ export type Database = {
           question_sequence: number
         }[]
       }
+      exam_chapter_breakdown: {
+        Args: { p_attempt_id: string }
+        Returns: {
+          answered: number
+          chapter_title: string
+          correct: number
+          percent: number
+        }[]
+      }
       exam_paper: {
         Args: { p_attempt_id: string }
         Returns: {
@@ -4701,6 +4757,22 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      kpi_scorecard: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          actual: number
+          metric_code: string
+          metric_name: string
+          notes: string
+          organisation_id: string
+          organisation_name: string
+          percent: number
+          period_end: string
+          period_start: string
+          target_id: string
+          target_value: number
+        }[]
       }
       list_employers: {
         Args: Record<PropertyKey, never>
@@ -4933,6 +5005,19 @@ export type Database = {
           percent: number
           programme_id: string
           taken_on: string
+        }[]
+      }
+      my_weak_chapters: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          answered: number
+          chapter_id: string
+          chapter_title: string
+          correct: number
+          is_weak: boolean
+          percent: number
+          programme_id: string
+          programme_name: string
         }[]
       }
       nominate_participant: {
@@ -5246,6 +5331,7 @@ export type Database = {
         Args: { p_chapter_id: string }
         Returns: undefined
       }
+      retire_kpi_target: { Args: { p_target_id: string }; Returns: undefined }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
         Returns: undefined
@@ -5441,6 +5527,17 @@ export type Database = {
           p_programme_id: string
         }
         Returns: undefined
+      }
+      set_kpi_target: {
+        Args: {
+          p_end: string
+          p_metric: string
+          p_notes: string
+          p_org: string
+          p_start: string
+          p_target: number
+        }
+        Returns: string
       }
       set_my_availability: {
         Args: {
