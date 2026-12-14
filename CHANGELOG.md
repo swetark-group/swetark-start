@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## Unreleased — stdp-dev data reset
+
+- Environment data change only (no code or schema change): see HANDOFF.md, "stdp-dev data reset".
+
 ## 0.20.3 — Phase 38: void safeguards
 
 - Invoices: Void asks for confirmation first (names the invoice), and the typed reason is cleared after a successful void. Found while reviewing the first browser test, where a correctly prepared draft was voided instead of issued. No database change.
