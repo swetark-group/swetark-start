@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.18.0 — Phase 33: interviews and management trends (PD-12.2, PD-15.4)
+
+- Migration 0037 `20270106000100`: `interviews` with `schedule_interview` and `cancel_interview`; `management_snapshots` with `take_management_snapshot` (private to the person who took it). 858 database assertions across 36 files.
+- UI: schedule or cancel interviews on shortlisted or offered applications; applicants see interviews and add them to a calendar; `/management/trends`.
+
 ## 0.17.0 — Phase 32: waiting list, remedial plans, saved searches (PD-05.5, PD-11.2, PD-12.1)
 
 - Migration 0036 `20270105000100`: `session_waitlist` with `join_waitlist`, `leave_waitlist` and automatic promotion in `cancel_booking`; `remedial_plans` with assign, complete and withdraw; `saved_searches` with save and delete. 842 database assertions across 35 files.

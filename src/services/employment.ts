@@ -152,3 +152,33 @@ export async function deleteSavedSearch(id: string) {
   const { error } = await requireSupabase().rpc('delete_saved_search', { p_id: id })
   if (error) throw error
 }
+
+// ---- interviews (proposed design PD-12.2)
+export async function listInterviews() {
+  const { data, error } = await requireSupabase()
+    .from('interviews')
+    .select('id, application_id, participant_id, starts_at, ends_at, location, note, status')
+    .order('starts_at')
+  if (error) throw error
+  return data
+}
+export async function scheduleInterview(i: {
+  applicationId: string
+  startsAt: string
+  endsAt: string
+  location: string | null
+  note: string | null
+}) {
+  const { error } = await requireSupabase().rpc('schedule_interview', {
+    p_application_id: i.applicationId,
+    p_starts_at: new Date(i.startsAt).toISOString(),
+    p_ends_at: new Date(i.endsAt).toISOString(),
+    p_location: i.location as string,
+    p_note: i.note as string,
+  })
+  if (error) throw error
+}
+export async function cancelInterview(id: string) {
+  const { error } = await requireSupabase().rpc('cancel_interview', { p_interview_id: id })
+  if (error) throw error
+}

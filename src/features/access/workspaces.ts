@@ -224,6 +224,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     nav: [
       { label: 'Overview', to: '/management/overview', icon: BarChart3, permission: 'management.read' },
       { label: 'KPI scorecard', to: '/management/kpi', icon: BarChart3, permission: 'management.read' },
+      { label: 'Trends', to: '/management/trends', icon: BarChart3, permission: 'management.read' },
       { label: 'Geography', to: '/management/geography', icon: BarChart3, permission: 'management.read' },
     ],
     plannedModules: [],
