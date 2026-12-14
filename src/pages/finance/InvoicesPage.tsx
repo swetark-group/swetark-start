@@ -505,7 +505,14 @@ export function InvoicesPage() {
                 <Button
                   size="sm"
                   variant="outline"
-                  onClick={() => voidInvoice(current.id, reason[current.id] ?? '').then(refresh, fail)}
+                  onClick={() => {
+                    const what = current.invoice_number ?? 'this draft'
+                    if (!window.confirm(`Void ${what}? A voided invoice cannot be used again.`)) return
+                    voidInvoice(current.id, reason[current.id] ?? '').then(() => {
+                      setReason(({ [current.id]: _gone, ...rest }) => rest)
+                      refresh()
+                    }, fail)
+                  }}
                 >
                   Void invoice
                 </Button>

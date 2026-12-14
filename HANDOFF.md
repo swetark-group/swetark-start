@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000 Phase 38 (void safeguards)
+
+Owner test: a draft with GST set was voided (reason typed by the owner) instead of issued. Void reasons are kept per invoice, so they do not carry across drafts. Void now asks for confirmation and clears the reason on success. As of the last check no invoice has been issued with tax in stdp-dev; all are void.
+
 ## 2.00000000000 Phase 37 (issue-without-tax confirmation)
 
 Owner test: INV-2026-000001 was issued without GST because the optional Tax box in Details was left empty; the database behaved correctly (tax is fixed at issue). Issue now asks for confirmation when a tax rate exists and none is chosen. Tax is still never defaulted (accounting decision stays with the owner). The test invoice should be voided and re-issued with tax.
