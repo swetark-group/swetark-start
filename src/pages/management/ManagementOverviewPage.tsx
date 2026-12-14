@@ -1,7 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
+import { Link } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
+import { Button } from '@/components/ui/button'
+import { downloadCsv } from '@/lib/csv'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { requireSupabase } from '@/lib/supabase'
@@ -36,10 +39,25 @@ export function ManagementOverviewPage() {
       />
       <Alert className="mb-4">
         <AlertDescription>
-          Not built: KPI master, scorecards, targets, trend charts and exports. Money is shown per currency
-          and is never converted.
+          Money is shown per currency and is never converted. KPI targets are on the KPI scorecard page.
         </AlertDescription>
       </Alert>
+      <ActionCentre rows={q.data ?? []} />
+      <div className="mb-4">
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!q.data}
+          onClick={() =>
+            downloadCsv(`management-overview-${new Date().toISOString().slice(0, 10)}.csv`, [
+              ['Section', 'Measure', 'Value', 'Unit'],
+              ...(q.data ?? []).map((r) => [r.section, r.metric, r.value, r.unit]),
+            ])
+          }
+        >
+          Download as CSV
+        </Button>
+      </div>
       {q.isPending ? (
         <Skeleton className="h-48" />
       ) : (
@@ -68,5 +86,50 @@ export function ManagementOverviewPage() {
         </div>
       )}
     </>
+  )
+}
+
+const ACTIONS = [
+  {
+    metric: 'Enrolment requests waiting',
+    label: 'enrolment requests are waiting for a decision',
+    to: '/admin/enrolments',
+  },
+  { metric: 'Overdue invoices', label: 'invoices are overdue', to: '/finance/invoices' },
+  {
+    metric: 'Availability not recently reconfirmed',
+    label: 'people have not reconfirmed their availability',
+    to: '',
+  },
+]
+
+/** Things that need someone's attention, counted from recorded data. Only counts above zero are listed. */
+function ActionCentre({ rows }: { rows: { metric: string; value: number }[] }) {
+  const items = ACTIONS.map((a) => ({
+    ...a,
+    n: rows.filter((r) => r.metric === a.metric).reduce((t, r) => t + r.value, 0),
+  })).filter((a) => a.n > 0)
+  return (
+    <Card className="mb-4">
+      <CardHeader>
+        <CardTitle>Needs attention</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-1 text-sm">
+        {items.length === 0 ? (
+          <p className="text-muted-foreground">Nothing is waiting.</p>
+        ) : (
+          items.map((a) => (
+            <p key={a.metric}>
+              <strong>{a.n}</strong> {a.label}.{' '}
+              {a.to && (
+                <Link className="underline" to={a.to}>
+                  Open
+                </Link>
+              )}
+            </p>
+          ))
+        )}
+      </CardContent>
+    </Card>
   )
 }

@@ -286,7 +286,9 @@ export const MODULES: readonly StdpModule[] = [
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
     delivered: [
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
-      'Not yet: built under proposed design PD-15 (not an approved numbered decision); no KPI master, scorecards, targets, trend charts, exports or action centres',
+      'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',
+      'Geography report (PD-03.9); CSV download of the overview, scorecard and geography report; a "Needs attention" list with links',
+      'Not yet: built under proposed designs PD-15 / PD-15.3 (not approved numbered decisions); no custom KPI formulas, trend charts of management figures, or scheduled or PDF exports',
     ],
     decisionSources: ['Handover 01 §6 (management dashboard)', 'Proposed design PD-15'],
   },

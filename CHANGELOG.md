@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.15.0 — Phase 30: M15 exports and action centre
+
+- CSV download (formula-safe) of the management overview, KPI scorecard and geography report; a Needs-attention list on the overview. No database change.
+
 ## 0.14.0 — Phase 29: M11 learning plan and M15 KPI scorecards (PD-11.1, PD-15.3)
 
 - Migration 0034: `my_weak_chapters`, `exam_chapter_breakdown`, `kpi_targets` with `set_kpi_target`, `retire_kpi_target`, `kpi_scorecard`; permission `management.kpi.manage` (super admin, group admin). 789 database assertions across 33 files.
