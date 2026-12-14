@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.22.3 — Phase 43: add chapters from the programme page
+
+- Owner request: the administrator could only add chapters from Assessments. Administration → Learning → (a programme) now has a Chapters and modules card: list with question counts, add a chapter, remove a chapter (with confirmation), and a link to Assessments to upload each chapter's questions. Uses the existing chapter functions; shown to people with the assessment-manage permission. UI only, no database change.
+
 ## 0.22.2 — Phase 42: sidebar label clean-up
 
 - "Related modules" in the sidebar no longer shows a clock icon and a planned-phase badge (e.g. P10) for modules that are built; it shows the module icon and the registry status in the tooltip. UI only, no database change.

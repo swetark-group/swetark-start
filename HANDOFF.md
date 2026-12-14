@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000 Phase 43 (chapters on the programme page)
+
+UI only. Administration → Learning → programme: Chapters and modules card (add, list with question counts, remove). Chapters belong to a programme (exam_chapters.programme_id), not to a course row; questions are still uploaded under Assessments. Not browser-tested. The separate "invoice enrolled people" change (migration 20270112000100) is parked in a git stash on branch feature/phase-43-invoice-enrolled-addressees at the owner's request; it will need renumbering as Phase 44 if resumed.
+
 ## 2.00000000000000000 Phase 42 (sidebar labels)
 
 UI only. The sidebar "Related modules" list no longer shows a clock and a P-number badge for built modules. Security advisor re-run: no new kinds of finding (148 authenticated SECURITY DEFINER warnings, expected for the RPC design; leaked-password protection still off, the owner must turn it on in Supabase Authentication settings).
