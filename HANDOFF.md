@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000000000 Phase 42 (sidebar labels)
+
+UI only. The sidebar "Related modules" list no longer shows a clock and a P-number badge for built modules. Security advisor re-run: no new kinds of finding (148 authenticated SECURITY DEFINER warnings, expected for the RPC design; leaked-password protection still off, the owner must turn it on in Supabase Authentication settings).
+
 ## 2.0000000000000000 Phase 41 (Draft invoice button)
 
 Owner screenshot showed an active enrolment with no invoice: it was approved before the Phase 39 trigger existed. Migration 0042 `20270111000100` adds `draft_invoice_for_enrolment(enrolment)` and a shared private drafter used by the trigger. The button is on Administration → Enrolments for finance staff. Only a draft is created. Not browser-tested.
