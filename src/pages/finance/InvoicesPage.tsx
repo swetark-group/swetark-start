@@ -13,6 +13,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
 import {
   METHOD_LABEL,
@@ -41,6 +42,7 @@ const today = new Date().toISOString().slice(0, 10)
 
 export function InvoicesPage() {
   const { can, context } = useAccess()
+  const { user } = useAuth()
   const manage = can('commercial.manage')
   const record = can('payments.record')
   const reconcile = can('payments.reconcile')
@@ -292,9 +294,23 @@ export function InvoicesPage() {
                         Details
                       </Button>
                       {manage && i.status === 'draft' && (
-                        <Button size="sm" onClick={() => issueInvoice(i.id).then(refresh, fail)}>
+                        <Button
+                          size="sm"
+                          disabled={i.participant_id === user?.id}
+                          title={
+                            i.participant_id === user?.id
+                              ? 'You cannot issue an invoice addressed to yourself. Void it or ask someone else to issue it.'
+                              : undefined
+                          }
+                          onClick={() => issueInvoice(i.id).then(refresh, fail)}
+                        >
                           Issue
                         </Button>
+                      )}
+                      {manage && i.status === 'draft' && i.participant_id === user?.id && (
+                        <span className="text-muted-foreground self-center text-xs">
+                          Addressed to you — someone else must issue it
+                        </span>
                       )}
                     </TableCell>
                   </TableRow>

@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.20.1 — Phase 36: finance and navigation polish (from first browser test)
+
+- Fees and tax: "Choose an organisation first" shown beside the disabled Save buttons.
+- Invoices: Issue is disabled with an explanation on a draft addressed to the signed-in user (the database already refuses it; the page now says so before the click).
+- Sidebar: "Planned modules" renamed "Related modules", with the tooltip saying "in development" instead of "not yet implemented". No database change.
+
 ## 0.20.0 — Phase 35: more KPI measures and session reminders (PD-15.5, PD-05.6)
 
 - Migration 0039 `20270108000100`: KPI measures `enrolments_completed` and `sessions_attended`, optional programme scope (`set_kpi_target_scoped`, `kpi_progress`); `send_session_reminders` with a 12-hour guard. 874 database assertions across 37 files. The tests caught a null-handling hole in the first draft of the reminder permission check; it was fixed before release.

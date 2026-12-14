@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000000 Phase 36 (finance and navigation polish)
+
+First owner browser test (Finance workspace, 14 Dec 2026): Finance shows in the workspace switcher; fee, tax rate and draft invoice (GST 5% on INR 2500) worked; issuing an invoice addressed to yourself is refused by design (separation of duties). Polish only, no database change: hint beside disabled Save buttons, Issue disabled with a reason on own-addressed drafts, sidebar "Planned modules" renamed "Related modules". Still not browser-tested: every other workspace.
+
 ## 2.000000000 Phase 35 (M15, M05)
 
 Migration 0039 `20270108000100`: KPI measures and programme scope (PD-15.5), manual session reminders (PD-05.6). The old `kpi_scorecard()` and `set_kpi_target()` remain in the database but the app now uses `kpi_progress()` and `set_kpi_target_scoped()`. Still not built: payment gateway, AI, SMS, Resend, subscriptions and revenue recognition, passport PDF download. Not browser-tested.
