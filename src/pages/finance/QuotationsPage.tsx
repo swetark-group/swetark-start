@@ -150,7 +150,7 @@ export function QuotationsPage() {
                 >
                   <option value="">No tax</option>
                   {(rates.data ?? [])
-                    .filter((r) => r.organisation_id === orgId)
+                    .filter((r) => r.organisation_id === null || r.organisation_id === orgId)
                     .map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.name} ({r.percent}%)

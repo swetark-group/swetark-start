@@ -324,7 +324,7 @@ export function InvoicesPage() {
                           }
                           onClick={() => {
                             const taxAvailable = (rates.data ?? []).some(
-                              (r) => r.organisation_id === i.organisation_id,
+                              (r) => r.organisation_id === null || r.organisation_id === i.organisation_id,
                             )
                             if (
                               taxAvailable &&
@@ -368,7 +368,9 @@ export function InvoicesPage() {
                 >
                   <option value="">No tax</option>
                   {(rates.data ?? [])
-                    .filter((r) => r.organisation_id === current.organisation_id)
+                    .filter(
+                      (r) => r.organisation_id === null || r.organisation_id === current.organisation_id,
+                    )
                     .map((r) => (
                       <option key={r.id} value={r.id}>
                         {r.name} ({r.percent}%)
@@ -377,6 +379,15 @@ export function InvoicesPage() {
                 </NativeSelect>
               </FormField>
             )}
+            {current.status === 'draft' &&
+              manage &&
+              !(rates.data ?? []).some(
+                (r) => r.organisation_id === null || r.organisation_id === current.organisation_id,
+              ) && (
+                <p className="text-muted-foreground text-xs">
+                  No tax rates are set up for this organisation. Add one under Fees and tax.
+                </p>
+              )}
             {current.status === 'draft' && manage && (
               <div className="grid items-end gap-3 sm:grid-cols-4">
                 <FormField label="Discount">

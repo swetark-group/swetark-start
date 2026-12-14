@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.22.0 — Phase 40: shared tax rates (PD-13.8)
+
+- Migration 0041 `20270110000100`: `tax_rates.organisation_id` may be null (a rate for every organisation); `set_tax_rate` and `retire_tax_rate` accept it for a Super Administrator only; `set_invoice_tax`, `create_invoice_from_enrolment` and `create_quotation` accept shared rates. 920 database assertions across 39 files.
+- UI: "Applies to" choice on Fees and tax; invoices and quotations offer shared rates; a hint when an organisation has no tax rates.
+
 ## 0.21.0 — Phase 39: invoice discounts and automatic draft invoices (PD-13.6, PD-13.7)
 
 - Migration 0040 `20270109000100`: discount fields on invoices and `set_invoice_discount`; `issue_invoice` takes the discount off before tax; a trigger drafts an invoice (fee as the line, never issued automatically) when an enrolment is approved, notifying the organisation's finance staff. 902 database assertions across 38 files.
