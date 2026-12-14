@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000 Phase 35 (M15, M05)
+
+Migration 0039 `20270108000100`: KPI measures and programme scope (PD-15.5), manual session reminders (PD-05.6). The old `kpi_scorecard()` and `set_kpi_target()` remain in the database but the app now uses `kpi_progress()` and `set_kpi_target_scoped()`. Still not built: payment gateway, AI, SMS, Resend, subscriptions and revenue recognition, passport PDF download. Not browser-tested.
+
 ## 2.00000000 Phase 34 (M07)
 
 Migration 0038 `20270107000100`: partner report (PD-07.4), counts only for the partner's own nominees. The Project Authority chose to leave subscriptions and revenue recognition for later and to build nothing else this round. Not browser-tested.

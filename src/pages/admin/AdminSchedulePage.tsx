@@ -20,6 +20,7 @@ import {
   cancelSession,
   listBookings,
   markAttendance,
+  sendSessionReminders,
   createPathway,
   createSession,
   listPathways,
@@ -280,9 +281,26 @@ export function AdminSchedulePage() {
                               </Button>
                             </form>
                           ) : (
-                            <Button size="sm" variant="outline" onClick={() => setCancelId(x.id)}>
-                              Cancel session
-                            </Button>
+                            <span className="flex gap-2">
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  sendSessionReminders(x.id).then(
+                                    (n) =>
+                                      toast.success(
+                                        `Reminder sent to ${n} booked participant${n === 1 ? '' : 's'}`,
+                                      ),
+                                    fail,
+                                  )
+                                }
+                              >
+                                Send reminders
+                              </Button>
+                              <Button size="sm" variant="outline" onClick={() => setCancelId(x.id)}>
+                                Cancel session
+                              </Button>
+                            </span>
                           ))}
                       </TableCell>
                     </TableRow>

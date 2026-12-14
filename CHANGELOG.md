@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.20.0 — Phase 35: more KPI measures and session reminders (PD-15.5, PD-05.6)
+
+- Migration 0039 `20270108000100`: KPI measures `enrolments_completed` and `sessions_attended`, optional programme scope (`set_kpi_target_scoped`, `kpi_progress`); `send_session_reminders` with a 12-hour guard. 874 database assertions across 37 files. The tests caught a null-handling hole in the first draft of the reminder permission check; it was fixed before release.
+- UI: programme filter and new measures on the KPI page; Send reminders on the admin schedule.
+
 ## 0.19.0 — Phase 34: partner report (PD-07.4)
 
 - Migration 0038 `20270107000100`: `partner_report()` counts per programme of the partner's own nominees (nominated, accepted, declined, withdrawn, enrolled, completed, certified). 861 database assertions across 36 files.

@@ -13,6 +13,7 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { downloadCsv } from '@/lib/csv'
 import { toUserMessage } from '@/lib/utils'
 import { listOrganisations } from '@/services/admin'
+import { listProgrammes } from '@/services/learning'
 import { kpiScorecard, retireKpiTarget, setKpiTarget } from '@/services/passport'
 
 const METRICS = [
@@ -20,6 +21,8 @@ const METRICS = [
   { value: 'certificates_issued', label: 'Certificates issued' },
   { value: 'exams_passed', label: 'Exam results passed' },
   { value: 'members_joined', label: 'People joined' },
+  { value: 'enrolments_completed', label: 'Enrolments completed' },
+  { value: 'sessions_attended', label: 'Session places attended' },
 ]
 
 export function KpiPage() {
@@ -33,7 +36,9 @@ export function KpiPage() {
     start: '',
     end: '',
     notes: '',
+    programme: '',
   })
+  const programmes = useQuery({ queryKey: ['learning', 'programmes', 'all'], queryFn: listProgrammes })
   const card = useQuery({ queryKey: ['management', 'kpi'], queryFn: kpiScorecard })
   const orgs = useQuery({ queryKey: ['admin', 'organisations'], queryFn: listOrganisations, enabled: manage })
   const save = useMutation({
@@ -45,6 +50,7 @@ export function KpiPage() {
         start: f.start,
         end: f.end,
         notes: f.notes || null,
+        programmeId: f.programme || null,
       }),
     onSuccess: () => {
       toast.success('Target saved')
@@ -63,7 +69,7 @@ export function KpiPage() {
     <>
       <PageHeader
         title="KPI scorecard"
-        description="Targets are set by an administrator. Actual figures are counted from recorded data for the period; nothing is estimated. Proposed design PD-15.3."
+        description="Targets are set by an administrator. Actual figures are counted from recorded data for the period; nothing is estimated. Some measures can be limited to one programme. Proposed designs PD-15.3 and PD-15.5."
       />
       <div className="mb-3">
         <Button
@@ -72,10 +78,11 @@ export function KpiPage() {
           disabled={!card.data}
           onClick={() =>
             downloadCsv('kpi-scorecard.csv', [
-              ['Organisation', 'Measure', 'From', 'To', 'Target', 'Actual', 'Achieved %'],
+              ['Organisation', 'Measure', 'Programme', 'From', 'To', 'Target', 'Actual', 'Achieved %'],
               ...(card.data ?? []).map((r) => [
                 r.organisation_name,
                 r.metric_name,
+                r.programme_name ?? 'All programmes',
                 r.period_start,
                 r.period_end,
                 r.target_value,
@@ -109,7 +116,10 @@ export function KpiPage() {
                 {card.data.map((r) => (
                   <tr key={r.target_id} className="border-b">
                     <td className="p-3">{r.organisation_name}</td>
-                    <td className="p-3">{r.metric_name}</td>
+                    <td className="p-3">
+                      {r.metric_name}
+                      {r.programme_name ? ` · ${r.programme_name}` : ''}
+                    </td>
                     <td className="p-3">
                       {r.period_start} to {r.period_end}
                     </td>
@@ -158,6 +168,16 @@ export function KpiPage() {
                 {METRICS.map((m) => (
                   <option key={m.value} value={m.value}>
                     {m.label}
+                  </option>
+                ))}
+              </NativeSelect>
+            </FormField>
+            <FormField label="Programme (optional)">
+              <NativeSelect value={f.programme} onChange={(e) => setF({ ...f, programme: e.target.value })}>
+                <option value="">All programmes</option>
+                {(programmes.data ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
                   </option>
                 ))}
               </NativeSelect>
