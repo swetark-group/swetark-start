@@ -5773,6 +5773,20 @@ export type Database = {
           participant_name: string
         }[]
       }
+      partner_report: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          accepted: number
+          certified: number
+          completed: number
+          declined: number
+          enrolled: number
+          nominated: number
+          programme_id: string
+          programme_name: string
+          withdrawn: number
+        }[]
+      }
       prepare_orphan_cleanup: {
         Args: { p_bucket: string; p_paths: string[]; p_reason: string }
         Returns: string[]

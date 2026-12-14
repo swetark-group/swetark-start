@@ -59,3 +59,9 @@ export async function setContribution(linkId: string, contribution: Contribution
     .eq('id', linkId)
   if (error) throw error
 }
+
+export async function partnerReport() {
+  const { data, error } = await requireSupabase().rpc('partner_report')
+  if (error) throw error
+  return data ?? []
+}
