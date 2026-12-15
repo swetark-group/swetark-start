@@ -2,6 +2,10 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.23.4 — Phase 48: tests default to 100 questions, 100 marks, pass mark 50
+
+- Owner request: each test is 100 questions for 100 marks, pass mark 50. The final exam form (new and edit course) now starts at 100 questions and pass mark 50, and the mock test starts at 100 questions. Final exam scores were already scaled to a maximum of 100, so 100 questions at 1 mark each gives 100 marks. If a course has fewer than 100 questions, a test uses all it has. Administrators can still change the numbers per course. No database change.
+
 ## 0.23.3 — Phase 47: chapters are optional per course
 
 - Owner request: some courses have chapters and some do not. New course now asks "Does this course have chapters?": Yes (how many, each with PDF and MCQs) or No (one PDF and one set of MCQs for the whole course). Edit course shows a course without chapters as "Study material and MCQs" (no chapter name, rename or remove), and still lets the administrator add chapters later.

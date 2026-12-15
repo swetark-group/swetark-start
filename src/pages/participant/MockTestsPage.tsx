@@ -29,7 +29,7 @@ export function MockTestsPage() {
   const nav = useNavigate()
   const qc = useQueryClient()
   const [picked, setPicked] = useState<Set<string>>(new Set())
-  const [count, setCount] = useState('20')
+  const [count, setCount] = useState('100')
   const chapters = useQuery({ queryKey: ['mock', 'chapters'], queryFn: mockChapters })
   const tests = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests })
   const start = useMutation({

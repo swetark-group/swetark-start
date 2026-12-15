@@ -569,7 +569,7 @@ function FinalExamForm({
   current: Awaited<ReturnType<typeof finalExamFor>>
   onSaved: () => void
 }) {
-  const [draw, setDraw] = useState(current?.draw_count ? String(current.draw_count) : '')
+  const [draw, setDraw] = useState(current?.draw_count ? String(current.draw_count) : '100')
   const [mins, setMins] = useState(current?.duration_minutes ? String(current.duration_minutes) : '')
   const [pass, setPass] = useState(current ? String(current.pass_mark) : '50')
   const save = useMutation({
@@ -600,7 +600,7 @@ function FinalExamForm({
       <CardContent className="grid gap-3 sm:grid-cols-3">
         <FormField
           label="Questions per exam"
-          description="Drawn at random from all the questions; each attempt differs"
+          description="100 questions at 1 mark each = 100 marks, pass mark 50. Drawn at random; each attempt differs"
         >
           <Input type="number" min={1} max={500} value={draw} onChange={(e) => setDraw(e.target.value)} />
         </FormField>

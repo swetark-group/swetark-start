@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000000000000000 Phase 48 (test defaults)
+
+Defaults only (UI): final exam 100 questions / pass 50, mock test 100 questions. Scores are scaled to 100 by the database. No migration.
+
 ## 2.0000000000000000000000 Phase 47 (optional chapters)
 
 Courses may have chapters or not (Course builder: new and edit). Implemented in the UI only, no migration: a course without chapters = exactly one chapter named like the course (`isWholeCourse` in `question-text.ts`). Unit-tested; not yet tried by the owner in the live app.
