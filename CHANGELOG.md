@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.23.3 — Phase 47: chapters are optional per course
+
+- Owner request: some courses have chapters and some do not. New course now asks "Does this course have chapters?": Yes (how many, each with PDF and MCQs) or No (one PDF and one set of MCQs for the whole course). Edit course shows a course without chapters as "Study material and MCQs" (no chapter name, rename or remove), and still lets the administrator add chapters later.
+- No database change: a course without chapters keeps its PDF and MCQs in one hidden chapter that carries the course's name (renaming the course renames it too). Final exam, mock tests and Study material work as before.
+
 ## 0.23.2 — Phase 46: MCQ upload accepts more file types
 
 - Owner request: the MCQ upload (Course builder: new course and edit course) now accepts CSV, Excel (.xlsx), Word (.docx), text-based PDF and plain text (.txt), not only CSV.

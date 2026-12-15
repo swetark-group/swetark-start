@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
 import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
-import { parseQuestionText } from '@/features/course-builder/question-text'
+import { isWholeCourse, parseQuestionText } from '@/features/course-builder/question-text'
 import { toUserMessage } from '@/lib/utils'
 import {
   checkMaterialFile,
@@ -48,21 +48,44 @@ export function EditCourse({ programmeId }: { programmeId: string }) {
   const programme = programmes.data?.find((p) => p.id === programmeId)
   const mine = (chapters.data ?? []).filter((c) => c.programme_id === programmeId)
   if (!programme) return <p className="text-sm text-muted-foreground">Loading…</p>
+  const whole = isWholeCourse(programme.name, mine)
 
   return (
     <div className="grid gap-6">
-      <Details key={programme.id} programme={programme} onSaved={refresh} />
+      <Details
+        key={programme.id}
+        programme={programme}
+        wholeChapterId={whole ? (mine[0]?.id ?? null) : null}
+        onSaved={refresh}
+      />
       <Card>
         <CardHeader>
-          <CardTitle>Chapters, study material and MCQs</CardTitle>
+          <CardTitle>{whole ? 'Study material and MCQs' : 'Chapters, study material and MCQs'}</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
           {mine.length === 0 && (
-            <p className="text-sm text-muted-foreground">No chapters yet. Add the first one below.</p>
+            <p className="text-sm text-muted-foreground">
+              Nothing added yet. Add chapters below, or add one PDF and one set of MCQs for the whole course.
+            </p>
           )}
           {mine.map((c) => (
-            <ChapterCard key={c.id} chapter={c} count={counts.data?.get(c.id) ?? 0} onChanged={refresh} />
+            <ChapterCard
+              key={c.id}
+              chapter={c}
+              whole={whole}
+              count={counts.data?.get(c.id) ?? 0}
+              onChanged={refresh}
+            />
           ))}
+          {mine.length === 0 && (
+            <AddChapter programmeId={programmeId} courseName={programme.name} whole onAdded={refresh} />
+          )}
+          {whole && (
+            <p className="text-sm text-muted-foreground">
+              This course has no chapters. To split it into chapters, add one below; the material above then
+              becomes chapter 1.
+            </p>
+          )}
           <AddChapter programmeId={programmeId} onAdded={refresh} />
         </CardContent>
       </Card>
@@ -73,9 +96,11 @@ export function EditCourse({ programmeId }: { programmeId: string }) {
 
 function Details({
   programme,
+  wholeChapterId,
   onSaved,
 }: {
   programme: NonNullable<Awaited<ReturnType<typeof listProgrammes>>[number]>
+  wholeChapterId: string | null
   onSaved: () => void
 }) {
   const [f, setF] = useState({
@@ -84,12 +109,16 @@ function Details({
     status: programme.status,
   })
   const save = useMutation({
-    mutationFn: () =>
-      updateProgramme(programme.id, {
+    mutationFn: async () => {
+      await updateProgramme(programme.id, {
         name: f.name.trim(),
         description: f.description.trim() || null,
         status: f.status as 'draft' | 'published' | 'retired',
-      }),
+      })
+      // A course without chapters keeps its material under a chapter named like the course: keep them in step.
+      if (wholeChapterId && f.name.trim() !== programme.name)
+        await renameChapter(wholeChapterId, f.name.trim())
+    },
     onSuccess: () => {
       toast.success('Course details saved')
       onSaved()
@@ -134,7 +163,17 @@ function Details({
   )
 }
 
-function AddChapter({ programmeId, onAdded }: { programmeId: string; onAdded: () => void }) {
+function AddChapter({
+  programmeId,
+  courseName,
+  whole = false,
+  onAdded,
+}: {
+  programmeId: string
+  courseName?: string
+  whole?: boolean
+  onAdded: () => void
+}) {
   const [title, setTitle] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [csv, setCsv] = useState('')
@@ -143,7 +182,7 @@ function AddChapter({ programmeId, onAdded }: { programmeId: string; onAdded: ()
   const fileProblem = file ? checkMaterialFile(file) : null
   const add = useMutation({
     mutationFn: async () => {
-      const id = await createChapter(programmeId, title.trim())
+      const id = await createChapter(programmeId, whole ? (courseName ?? '').trim() : title.trim())
       const done: string[] = ['chapter created']
       try {
         if (file) {
@@ -172,10 +211,14 @@ function AddChapter({ programmeId, onAdded }: { programmeId: string; onAdded: ()
   })
   return (
     <fieldset className="grid gap-3 rounded-md border border-dashed p-4" key={key}>
-      <legend className="px-1 text-sm font-semibold">Add a chapter</legend>
-      <FormField label="Chapter name">
-        <Input value={title} onChange={(e) => setTitle(e.target.value)} />
-      </FormField>
+      <legend className="px-1 text-sm font-semibold">
+        {whole ? 'Add study material and MCQs for the whole course (no chapters)' : 'Add a chapter'}
+      </legend>
+      {!whole && (
+        <FormField label="Chapter name">
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+        </FormField>
+      )}
       <FormField label="Study material (PDF)" error={fileProblem ?? undefined}>
         <input
           type="file"
@@ -199,10 +242,12 @@ function AddChapter({ programmeId, onAdded }: { programmeId: string; onAdded: ()
 
 function ChapterCard({
   chapter,
+  whole = false,
   count,
   onChanged,
 }: {
   chapter: Chapter
+  whole?: boolean
   count: number
   onChanged: () => void
 }) {
@@ -240,31 +285,33 @@ function ChapterCard({
   })
   return (
     <section className="grid gap-3 rounded-md border p-4" aria-label={`Chapter ${chapter.title}`}>
-      <div className="flex flex-wrap items-end gap-2">
-        <FormField label={`Chapter ${chapter.sequence}`} className="min-w-60 flex-1">
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} />
-        </FormField>
-        <Button
-          variant="outline"
-          disabled={rename.isPending || !title.trim() || title.trim() === chapter.title}
-          onClick={() => rename.mutate()}
-        >
-          Rename
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            if (
-              window.confirm(
-                `Remove the chapter "${chapter.title}"? Its questions stay on record but are no longer used.`,
+      {!whole && (
+        <div className="flex flex-wrap items-end gap-2">
+          <FormField label={`Chapter ${chapter.sequence}`} className="min-w-60 flex-1">
+            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+          </FormField>
+          <Button
+            variant="outline"
+            disabled={rename.isPending || !title.trim() || title.trim() === chapter.title}
+            onClick={() => rename.mutate()}
+          >
+            Rename
+          </Button>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              if (
+                window.confirm(
+                  `Remove the chapter "${chapter.title}"? Its questions stay on record but are no longer used.`,
+                )
               )
-            )
-              retireChapter(chapter.id).then(onChanged, fail)
-          }}
-        >
-          Remove
-        </Button>
-      </div>
+                retireChapter(chapter.id).then(onChanged, fail)
+            }}
+          >
+            Remove
+          </Button>
+        </div>
+      )}
 
       <div className="grid gap-2 text-sm">
         <p>
@@ -306,7 +353,7 @@ function ChapterCard({
 
       <div className="grid gap-2">
         <p className="text-sm">
-          <strong>MCQs:</strong> {count} in this chapter{' '}
+          <strong>MCQs:</strong> {count} {whole ? 'in this course' : 'in this chapter'}{' '}
           <Button size="sm" variant="outline" onClick={() => setShowQs((v) => !v)}>
             {showQs ? 'Hide' : 'View and edit'}
           </Button>
@@ -553,7 +600,7 @@ function FinalExamForm({
       <CardContent className="grid gap-3 sm:grid-cols-3">
         <FormField
           label="Questions per exam"
-          description="Drawn at random from all chapters; each attempt differs"
+          description="Drawn at random from all the questions; each attempt differs"
         >
           <Input type="number" min={1} max={500} value={draw} onChange={(e) => setDraw(e.target.value)} />
         </FormField>
