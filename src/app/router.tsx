@@ -629,4 +629,6 @@ export const routes: RouteObject[] = [
   },
 ]
 
-export const createRouter = () => createBrowserRouter(routes)
+// The app may be served from a sub-path (GitHub Pages: /<repository>/); Vite exposes it as BASE_URL.
+export const createRouter = () =>
+  createBrowserRouter(routes, { basename: import.meta.env.BASE_URL.replace(/\/+$/, '') || '/' })
