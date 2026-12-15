@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000 Phase 46 (MCQ file types)
+
+MCQ upload in the Course builder reads CSV, .xlsx, .docx, text-based PDF and .txt (`src/features/course-builder/read-questions-file.ts`, free-text parser `src/features/exam/free-text.ts`). Unit-tested with synthetic sample files; not yet tried by the owner in the live app with their own question papers. PDF/Word layout must be numbered questions, options A–D, "Answer: X"; other layouts will report what could not be read. Google sign-in confirmed working by the owner (existing Google client in Supabase; test user teamscspl2 only while the Google app is in Testing mode).
+
 ## 2.00000000000000000000 Phase 45 (GitHub Pages)
 
 Hosting moved from Netlify (credits exhausted; the old Netlify site stays live but cannot be redeployed) to GitHub Pages via `.github/workflows/pages.yml`. Address: https://swetark-group.github.io/swetark-talent-development-programme/ . Needs the owner to set Settings → Pages → Source: GitHub Actions (cannot be done through the session's API access), and a GitHub plan that allows Pages on a private repository (otherwise the repository must be made public: owner decision). Supabase Site URL / Redirect URLs and the Google OAuth JavaScript origin must be updated to the new address. Verified locally in Chrome under the sub-path (login, register, verify, not-found, Google button); not yet verified on the live Pages address.

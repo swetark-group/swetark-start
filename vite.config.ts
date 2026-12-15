@@ -32,6 +32,13 @@ export default defineConfig({
               priority: 30,
             },
             { name: 'supabase', test: /node_modules[\\/]@supabase[\\/]/, priority: 20 },
+            // File readers for the MCQ upload: loaded only when a file is chosen, never with the app.
+            { name: 'reader-pdf', test: /node_modules[\\/]pdfjs-dist[\\/]/, priority: 25 },
+            {
+              name: 'reader-office',
+              test: /node_modules[\\/](mammoth|read-excel-file|jszip|pako|lop|bluebird|underscore|xmlbuilder|dingbat-to-unicode|option|path-is-absolute|argparse|base64-js|immediate|lie|readable-stream|safe-buffer|setimmediate|core-util-is|inherits|isarray|string_decoder|util-deprecate|fflate|@xmldom)[\\/]/,
+              priority: 25,
+            },
             { name: 'vendor', test: /node_modules[\\/]/, priority: 10 },
           ],
         },

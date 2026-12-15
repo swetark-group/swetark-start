@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.23.2 — Phase 46: MCQ upload accepts more file types
+
+- Owner request: the MCQ upload (Course builder: new course and edit course) now accepts CSV, Excel (.xlsx), Word (.docx), text-based PDF and plain text (.txt), not only CSV.
+- Excel and CSV use the template columns. Word, PDF and text use numbered questions, options A–F and an "Answer: B" line (an "Answer key" list at the end also works). Whatever is uploaded becomes the same editable text with the same live check, so the person reviews and corrects it before anything is saved. Nothing is guessed: a question with no recognisable answer is reported and skipped.
+- Not supported, and the page says so: scanned or photographed PDFs (no text to read), old .xls and .doc files (save as .xlsx / .docx), files over 15 MB.
+- The readers load only when a file is chosen, so the app's main download is unchanged. New dependencies: `read-excel-file`, `mammoth`, `pdfjs-dist` (free, no service). Tests use small synthetic sample files.
+
 ## 0.23.1 — Phase 45: publish from GitHub (GitHub Pages)
 
 - Owner request: Netlify credits ran out, so the site is published from GitHub instead. New workflow `.github/workflows/pages.yml` builds the app on every push to `main` (or by hand from the Actions tab) and publishes it to GitHub Pages at `https://swetark-group.github.io/swetark-talent-development-programme/`.
