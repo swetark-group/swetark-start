@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000 Phase 49 (sample row)
+
+Importer skips the template sample row (`SAMPLE_QUESTION` in `src/features/exam/csv.ts`). UI/parse only.
+
 ## 2.00000000000000000000000 Phase 48 (test defaults)
 
 Defaults only (UI): final exam 100 questions / pass 50, mock test 100 questions. Scores are scaled to 100 by the database. No migration.
