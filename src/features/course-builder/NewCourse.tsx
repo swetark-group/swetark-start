@@ -26,7 +26,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
   const [hasChapters, setHasChapters] = useState(true)
   const [count, setCount] = useState('1')
   const [rows, setRows] = useState<Row[]>([blank()])
-  const [exam, setExam] = useState({ draw: '', mins: '', pass: '50' })
+  const [exam, setExam] = useState({ draw: '100', mins: '', pass: '50' })
   const [log, setLog] = useState<{ text: string; ok: boolean }[]>([])
   const [busy, setBusy] = useState(false)
   const [createdId, setCreatedId] = useState<string | null>(null)
@@ -236,7 +236,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <FormField
             label="Questions per exam"
-            description="Drawn at random from all the questions, different for each person"
+            description="100 questions at 1 mark each = 100 marks, pass mark 50. Drawn at random, different for each person. Clear it for no final exam."
           >
             <Input
               type="number"
