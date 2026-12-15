@@ -107,6 +107,7 @@ function Details({
     name: programme.name,
     description: programme.description ?? '',
     status: programme.status,
+    free: programme.free_for_students,
   })
   const save = useMutation({
     mutationFn: async () => {
@@ -114,6 +115,7 @@ function Details({
         name: f.name.trim(),
         description: f.description.trim() || null,
         status: f.status as 'draft' | 'published' | 'retired',
+        free_for_students: f.free,
       })
       // A course without chapters keeps its material under a chapter named like the course: keep them in step.
       if (wholeChapterId && f.name.trim() !== programme.name)
@@ -153,6 +155,18 @@ function Details({
             onChange={(e) => setF({ ...f, description: e.target.value })}
           />
         </FormField>
+        <label className="flex items-start gap-2 text-sm sm:col-span-2">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={f.free}
+            onChange={(e) => setF({ ...f, free: e.target.checked })}
+          />
+          <span>
+            Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone else
+            pays the fee. Applies to enrolments approved from now on.
+          </span>
+        </label>
         <div className="sm:col-span-2">
           <Button disabled={save.isPending || !f.name.trim()} onClick={() => save.mutate()}>
             Save details

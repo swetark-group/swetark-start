@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.24.0 — Phase 50: courses free for students (PD-13.8)
+
+- Owner request: keep courses free for students, charge everyone else. Each course has a "Free for students" tick box (Course builder: new and edit course).
+- New "Student sign up" page (`/register/student`, same app and same sign-in): e-mail or Google; it records only the institution and creates a PENDING request. Existing accounts can ask on a new "Student status" page. Administrators with "Assign roles" review requests under Administration → Student requests; approving grants the Student role (nobody can approve themselves, and nothing in the browser can grant the role).
+- An approved student's enrolment in a free-for-students course drafts a zero-amount invoice (as chosen by the owner); everyone else gets the fee as before. A fee must still be set for the others. Applies to enrolments approved from now on; existing invoices are not changed.
+- Migration `20270114000100_student_free_courses.sql` (new table `student_requests`, `programmes.free_for_students`, request and review functions, sign-up trigger, invoice drafting updated); DB tests 28 new assertions. The administrator checks eligibility by hand (e.g. a student ID); the app does not verify documents.
+
 ## 0.23.5 — Phase 49: the template's sample row is never imported
 
 - The CSV template's example row ("Sample question: which option is correct?") is now skipped by the importer, so leaving it in a file no longer adds a fake question. Applies to every upload type. No database change.

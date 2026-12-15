@@ -266,6 +266,7 @@ export const MODULES: readonly StdpModule[] = [
       'Credit notes and refunds requested by finance staff and approved by a Super Administrator only (never the requester); balances net of both',
       'Tax rates entered once for every organisation (Super Administrator) or for one organisation; the Tax box on an invoice offers both',
       'Invoice discounts (percent or fixed amount, optional reason) taken off before tax; a draft invoice with the programme fee filled in is created automatically when an enrolment is approved (staff then add a discount or tax and issue it)',
+      'Free for students (PD-13.8): a course can be marked free for students; administrators approve students; their invoice is 0',
       'Not yet: all built under proposed designs PD-13.x (not approved numbered decisions); NO payment gateway, subscriptions/recurring billing or revenue recognition (need accounting policy)',
     ],
     decisionSources: ['Handover 03 §14J (14.3241–14.3600)', 'Proposed design PD-13'],

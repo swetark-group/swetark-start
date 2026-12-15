@@ -47,6 +47,7 @@ export const routes: RouteObject[] = [
             children: [
               { path: 'login', element: <LoginPage /> },
               { path: 'register', element: <RegisterPage /> },
+              { path: 'register/student', element: <RegisterPage student /> },
               { path: 'forgot-password', element: <ForgotPasswordPage /> },
               { path: 'verify-email', element: <VerifyEmailPage /> },
             ],
@@ -128,6 +129,19 @@ export const routes: RouteObject[] = [
                           'AdminStorageCleanupPage',
                         ),
                         handle: crumb('Orphan uploads'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.roles.assign" />,
+                    children: [
+                      {
+                        path: 'student-requests',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminStudentRequestsPage'),
+                          'AdminStudentRequestsPage',
+                        ),
+                        handle: crumb('Student requests'),
                       },
                     ],
                   },
@@ -461,6 +475,14 @@ export const routes: RouteObject[] = [
                         path: 'learning-plan',
                         lazy: page(() => import('@/pages/participant/LearningPlanPage'), 'LearningPlanPage'),
                         handle: crumb('Learning plan'),
+                      },
+                      {
+                        path: 'student-status',
+                        lazy: page(
+                          () => import('@/pages/participant/StudentStatusPage'),
+                          'StudentStatusPage',
+                        ),
+                        handle: crumb('Student status'),
                       },
                       {
                         path: 'study-material',
