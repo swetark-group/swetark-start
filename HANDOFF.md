@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000000000000000000 Phase 47 (optional chapters)
+
+Courses may have chapters or not (Course builder: new and edit). Implemented in the UI only, no migration: a course without chapters = exactly one chapter named like the course (`isWholeCourse` in `question-text.ts`). Unit-tested; not yet tried by the owner in the live app.
+
 ## 2.000000000000000000000 Phase 46 (MCQ file types)
 
 MCQ upload in the Course builder reads CSV, .xlsx, .docx, text-based PDF and .txt (`src/features/course-builder/read-questions-file.ts`, free-text parser `src/features/exam/free-text.ts`). Unit-tested with synthetic sample files; not yet tried by the owner in the live app with their own question papers. PDF/Word layout must be numbered questions, options A–D, "Answer: X"; other layouts will report what could not be read. Google sign-in confirmed working by the owner (existing Google client in Supabase; test user teamscspl2 only while the Google app is in Testing mode).

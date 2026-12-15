@@ -23,6 +23,7 @@ const blank = (): Row => ({ title: '', file: null, csv: '' })
 /** Create a programme (course) with all its chapters, chapter PDFs and MCQs in one window (proposed design PD-08.5). */
 export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => void }) {
   const [form, setForm] = useState({ code: '', name: '', description: '', hours: '', publish: true })
+  const [hasChapters, setHasChapters] = useState(true)
   const [count, setCount] = useState('1')
   const [rows, setRows] = useState<Row[]>([blank()])
   const [exam, setExam] = useState({ draw: '', mins: '', pass: '50' })
@@ -40,21 +41,26 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
   const setRow = (i: number, patch: Partial<Row>) =>
     setRows((prev) => prev.map((r, k) => (k === i ? { ...r, ...patch } : r)))
 
+  // Without chapters the course keeps one PDF and one set of MCQs, stored under a single chapter named like the course.
+  const used: Row[] = hasChapters ? rows : [{ ...(rows[0] ?? blank()), title: form.name.trim() }]
   const problems = (): string[] => {
     const out: string[] = []
     if (!form.code.trim()) out.push('Enter a programme code.')
     if (!form.name.trim()) out.push('Enter the course name.')
-    const titles = rows.map((r) => r.title.trim().toLowerCase())
-    rows.forEach((r, i) => {
-      if (!r.title.trim()) out.push(`Chapter ${i + 1} needs a name.`)
-      else if (titles.indexOf(r.title.trim().toLowerCase()) !== i)
-        out.push(`Chapter ${i + 1} repeats a chapter name.`)
+    const titles = used.map((r) => r.title.trim().toLowerCase())
+    used.forEach((r, i) => {
+      const who = hasChapters ? `Chapter ${i + 1}` : 'The course'
+      if (hasChapters) {
+        if (!r.title.trim()) out.push(`${who} needs a name.`)
+        else if (titles.indexOf(r.title.trim().toLowerCase()) !== i)
+          out.push(`${who} repeats a chapter name.`)
+      }
       if (r.file) {
         const m = checkMaterialFile(r.file)
-        if (m) out.push(`Chapter ${i + 1}: ${m}`)
+        if (m) out.push(`${who}: ${m}`)
       }
       const parsed = parseQuestionText(r.csv)
-      if (parsed && parsed.errors.length > 0) out.push(`Chapter ${i + 1}: fix the MCQ file first.`)
+      if (parsed && parsed.errors.length > 0) out.push(`${who}: fix the MCQ file first.`)
     })
     if (
       exam.draw &&
@@ -87,10 +93,10 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
         })
         say('Course added')
       }
-      for (const [i, r] of rows.entries()) {
-        const label = `Chapter ${i + 1} (${r.title.trim()})`
+      for (const [i, r] of used.entries()) {
+        const label = hasChapters ? `Chapter ${i + 1} (${r.title.trim()})` : 'Course study material'
         const chapterId = await createChapter(programmeId, r.title.trim())
-        say(`${label}: created`)
+        say(`${label}: ${hasChapters ? 'created' : 'set up'}`)
         if (r.file) {
           await uploadChapterMaterial(programmeId, chapterId, r.file)
           say(`${label}: PDF uploaded`)
@@ -170,18 +176,45 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
 
       <Card>
         <CardHeader>
-          <CardTitle>2. Chapters, study material and MCQs</CardTitle>
+          <CardTitle>2. Study material and MCQs</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4">
-          <FormField label="How many chapters?" className="max-w-40">
-            <Input type="number" min={1} max={60} value={count} onChange={(e) => resize(e.target.value)} />
-          </FormField>
-          {rows.map((r, i) => (
+          <fieldset className="grid gap-2 text-sm">
+            <legend className="font-medium">Does this course have chapters?</legend>
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="has-chapters"
+                checked={hasChapters}
+                onChange={() => setHasChapters(true)}
+              />
+              Yes, it has chapters (a PDF and MCQs for each)
+            </label>
+            <label className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="has-chapters"
+                checked={!hasChapters}
+                onChange={() => setHasChapters(false)}
+              />
+              No chapters: one PDF and one set of MCQs for the whole course
+            </label>
+          </fieldset>
+          {hasChapters && (
+            <FormField label="How many chapters?" className="max-w-40">
+              <Input type="number" min={1} max={60} value={count} onChange={(e) => resize(e.target.value)} />
+            </FormField>
+          )}
+          {(hasChapters ? rows : rows.slice(0, 1)).map((r, i) => (
             <fieldset key={i} className="grid gap-3 rounded-md border p-4">
-              <legend className="px-1 text-sm font-semibold">Chapter {i + 1}</legend>
-              <FormField label="Chapter name">
-                <Input value={r.title} onChange={(e) => setRow(i, { title: e.target.value })} />
-              </FormField>
+              <legend className="px-1 text-sm font-semibold">
+                {hasChapters ? `Chapter ${i + 1}` : 'Whole course'}
+              </legend>
+              {hasChapters && (
+                <FormField label="Chapter name">
+                  <Input value={r.title} onChange={(e) => setRow(i, { title: e.target.value })} />
+                </FormField>
+              )}
               <FormField label="Study material (PDF, up to 25 MB)">
                 <input
                   type="file"
@@ -203,7 +236,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <FormField
             label="Questions per exam"
-            description="Drawn at random from all chapters, different for each person"
+            description="Drawn at random from all the questions, different for each person"
           >
             <Input
               type="number"
