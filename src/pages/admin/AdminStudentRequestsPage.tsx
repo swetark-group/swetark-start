@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useAccess } from '@/features/access/AccessProvider'
 import { formatDateTime, toUserMessage } from '@/lib/utils'
 import { lookupPeople } from '@/services/admin'
-import { listStudentRequests, reviewStudentRequest } from '@/services/students'
+import { idCardUrl, listStudentRequests, reviewStudentRequest } from '@/services/students'
 import { ReasonDialog } from './ReasonDialog'
 
 const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' } as const
@@ -41,7 +41,7 @@ export function AdminStudentRequestsPage() {
     <>
       <PageHeader
         title="Student requests"
-        description="People who say they are students. Approve only after you have checked, for example a student ID or a letter from the institution. Approved students get courses marked free for students at no charge."
+        description="People who say they are students, with the institution, course and a photo of their ID card. Open the ID card, check it, then approve or reject. Approved students get courses marked free for students at no charge."
       />
       {list.isPending && <Skeleton className="h-32 w-full" />}
       {list.isError && <ErrorState error={list.error} onRetry={() => list.refetch()} />}
@@ -69,7 +69,22 @@ export function AdminStudentRequestsPage() {
                     </TableCell>
                     <TableCell className="max-w-xs whitespace-normal">
                       {r.institution}
-                      {r.details && <span className="block text-xs text-muted-foreground">{r.details}</span>}
+                      {r.course && <span className="block text-xs text-muted-foreground">{r.course}</span>}
+                      {r.id_card_path && (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          className="mt-1"
+                          onClick={() =>
+                            idCardUrl(r.id_card_path!).then(
+                              (u) => window.open(u, '_blank', 'noopener'),
+                              (e) => toast.error(toUserMessage(e)),
+                            )
+                          }
+                        >
+                          View ID card
+                        </Button>
+                      )}
                       {r.decision_note && (
                         <span className="block text-xs text-muted-foreground">
                           Decision: {r.decision_note}

@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.24.1 — Phase 51: student request = institution, course and ID card upload (PD-13.8, continued)
+
+- Owner request: the Student status form has three fields only: school, college or university; course; and an ID card upload (JPG, PNG, WEBP or PDF, up to 5 MB). All three are required.
+- The ID card goes to a private storage bucket (`student-ids`) under the uploader's own folder. Only the uploader and administrators who can review student requests can open it, through a short-lived link; the "View ID card" button is on Administration → Student requests. Files are never overwritten or deleted by people.
+- The Student sign-up page no longer asks for the institution: a sign-up cannot attach a file before the e-mail is confirmed. It creates an ordinary account; the student then sends the three fields from Student status (Google sign-up lands there directly). The Phase 50 sign-up trigger is removed.
+- Migration `20270115000100_student_id_card.sql`; DB test 43 extended (34 assertions). Open point for the Project Authority: ID cards are personal data and are kept indefinitely; a retention rule is needed before real use.
+
 ## 0.24.0 — Phase 50: courses free for students (PD-13.8)
 
 - Owner request: keep courses free for students, charge everyone else. Each course has a "Free for students" tick box (Course builder: new and edit course).
