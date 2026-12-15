@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/common/FormField'
+import { GoogleButton } from '@/features/auth/GoogleButton'
 import { loginSchema, type LoginValues } from '@/features/auth/schemas'
 import { appUrl, requireSupabase } from '@/lib/supabase'
 import { toUserMessage } from '@/lib/utils'
@@ -73,6 +74,10 @@ export function LoginPage() {
           <AlertDescription>Your password has been updated.</AlertDescription>
         </Alert>
       )}
+
+      <div className="mt-6">
+        <GoogleButton mode="signin" />
+      </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
         <FormField label="E-mail address" error={errors.email?.message}>

@@ -75,7 +75,7 @@ test.describe('single-URL application shell', () => {
 test.describe('authentication pages', () => {
   test('sign-in validates input client-side', async ({ page }) => {
     await page.goto('/login')
-    await page.getByRole('button', { name: 'Sign in' }).click()
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click()
     await expect(page.getByText('Enter your e-mail address')).toBeVisible()
     await expect(page.getByText('Enter your password')).toBeVisible()
   })

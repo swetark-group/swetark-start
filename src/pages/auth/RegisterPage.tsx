@@ -7,6 +7,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { FormField } from '@/components/common/FormField'
+import { GoogleButton } from '@/features/auth/GoogleButton'
 import { PASSWORD_MIN_LENGTH, registerSchema, type RegisterValues } from '@/features/auth/schemas'
 import { appUrl, requireSupabase } from '@/lib/supabase'
 import { toUserMessage } from '@/lib/utils'
@@ -57,6 +58,10 @@ export function RegisterPage() {
         One account for your whole professional journey. Additional roles (faculty, employer, partner) are
         added to the same account by an administrator.
       </p>
+
+      <div className="mt-6">
+        <GoogleButton mode="signup" />
+      </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
         <FormField label="Full name" error={errors.fullName?.message}>

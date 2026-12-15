@@ -1,0 +1,574 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { FormField } from '@/components/common/FormField'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { NativeSelect } from '@/components/ui/native-select'
+import { Textarea } from '@/components/ui/textarea'
+import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
+import { parseQuestionText } from '@/features/course-builder/question-text'
+import { toUserMessage } from '@/lib/utils'
+import {
+  checkMaterialFile,
+  countBankQuestions,
+  createChapter,
+  finalExamFor,
+  getBankKey,
+  importChapterQuestions,
+  listChapters,
+  materialUrl,
+  renameChapter,
+  replaceBankQuestion,
+  retireBankQuestion,
+  retireChapter,
+  setFinalExamSettings,
+  uploadChapterMaterial,
+} from '@/services/exam'
+import { listProgrammes, updateProgramme } from '@/services/learning'
+
+type Chapter = Awaited<ReturnType<typeof listChapters>>[number]
+type KeyRow = Awaited<ReturnType<typeof getBankKey>>[number]
+
+const fail = (e: unknown) => toast.error(toUserMessage(e))
+const sizeText = (b: number | null) => (b ? `${(b / 1024 / 1024).toFixed(1)} MB` : '')
+
+/** Edit anything in an existing course: details, chapters, PDFs, questions and the final exam. */
+export function EditCourse({ programmeId }: { programmeId: string }) {
+  const qc = useQueryClient()
+  const refresh = () => {
+    void qc.invalidateQueries({ queryKey: ['exam'] })
+    void qc.invalidateQueries({ queryKey: ['learning'] })
+  }
+  const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
+  const chapters = useQuery({ queryKey: ['exam', 'chapters'], queryFn: listChapters })
+  const counts = useQuery({ queryKey: ['exam', 'bank-counts'], queryFn: countBankQuestions })
+  const programme = programmes.data?.find((p) => p.id === programmeId)
+  const mine = (chapters.data ?? []).filter((c) => c.programme_id === programmeId)
+  if (!programme) return <p className="text-sm text-muted-foreground">Loading…</p>
+
+  return (
+    <div className="grid gap-6">
+      <Details key={programme.id} programme={programme} onSaved={refresh} />
+      <Card>
+        <CardHeader>
+          <CardTitle>Chapters, study material and MCQs</CardTitle>
+        </CardHeader>
+        <CardContent className="grid gap-4">
+          {mine.length === 0 && (
+            <p className="text-sm text-muted-foreground">No chapters yet. Add the first one below.</p>
+          )}
+          {mine.map((c) => (
+            <ChapterCard key={c.id} chapter={c} count={counts.data?.get(c.id) ?? 0} onChanged={refresh} />
+          ))}
+          <AddChapter programmeId={programmeId} onAdded={refresh} />
+        </CardContent>
+      </Card>
+      <FinalExam key={programmeId} programmeId={programmeId} />
+    </div>
+  )
+}
+
+function Details({
+  programme,
+  onSaved,
+}: {
+  programme: NonNullable<Awaited<ReturnType<typeof listProgrammes>>[number]>
+  onSaved: () => void
+}) {
+  const [f, setF] = useState({
+    name: programme.name,
+    description: programme.description ?? '',
+    status: programme.status,
+  })
+  const save = useMutation({
+    mutationFn: () =>
+      updateProgramme(programme.id, {
+        name: f.name.trim(),
+        description: f.description.trim() || null,
+        status: f.status as 'draft' | 'published' | 'retired',
+      }),
+    onSuccess: () => {
+      toast.success('Course details saved')
+      onSaved()
+    },
+    onError: fail,
+  })
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          {programme.code} <Badge variant="outline">{programme.status}</Badge>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-3 sm:grid-cols-2">
+        <FormField label="Course name">
+          <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+        </FormField>
+        <FormField label="Status">
+          <NativeSelect
+            value={f.status}
+            onChange={(e) => setF({ ...f, status: e.target.value as typeof f.status })}
+          >
+            <option value="draft">Draft (hidden)</option>
+            <option value="published">Published</option>
+            <option value="retired">Retired</option>
+          </NativeSelect>
+        </FormField>
+        <FormField label="Description" className="sm:col-span-2">
+          <Textarea
+            rows={2}
+            value={f.description}
+            onChange={(e) => setF({ ...f, description: e.target.value })}
+          />
+        </FormField>
+        <div className="sm:col-span-2">
+          <Button disabled={save.isPending || !f.name.trim()} onClick={() => save.mutate()}>
+            Save details
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+function AddChapter({ programmeId, onAdded }: { programmeId: string; onAdded: () => void }) {
+  const [title, setTitle] = useState('')
+  const [file, setFile] = useState<File | null>(null)
+  const [csv, setCsv] = useState('')
+  const [key, setKey] = useState(0)
+  const parsed = parseQuestionText(csv)
+  const fileProblem = file ? checkMaterialFile(file) : null
+  const add = useMutation({
+    mutationFn: async () => {
+      const id = await createChapter(programmeId, title.trim())
+      const done: string[] = ['chapter created']
+      try {
+        if (file) {
+          await uploadChapterMaterial(programmeId, id, file)
+          done.push('PDF uploaded')
+        }
+        if (parsed && parsed.questions.length > 0) {
+          const r = await importChapterQuestions(id, parsed.questions)
+          done.push(`${r.added} questions added`)
+        }
+      } catch (e) {
+        onAdded()
+        throw new Error(`Chapter was created, but: ${toUserMessage(e)}. Fix it in the chapter below.`)
+      }
+      return done
+    },
+    onSuccess: (done) => {
+      toast.success(done.join(', '))
+      setTitle('')
+      setFile(null)
+      setCsv('')
+      setKey((k) => k + 1)
+      onAdded()
+    },
+    onError: fail,
+  })
+  return (
+    <fieldset className="grid gap-3 rounded-md border border-dashed p-4" key={key}>
+      <legend className="px-1 text-sm font-semibold">Add a chapter</legend>
+      <FormField label="Chapter name">
+        <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+      </FormField>
+      <FormField label="Study material (PDF)" error={fileProblem ?? undefined}>
+        <input
+          type="file"
+          accept="application/pdf,.pdf"
+          className="text-sm"
+          onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+        />
+      </FormField>
+      <QuestionsCsv text={csv} onText={setCsv} />
+      <div>
+        <Button
+          disabled={add.isPending || !title.trim() || !!fileProblem || (!!parsed && parsed.errors.length > 0)}
+          onClick={() => add.mutate()}
+        >
+          Add chapter
+        </Button>
+      </div>
+    </fieldset>
+  )
+}
+
+function ChapterCard({
+  chapter,
+  count,
+  onChanged,
+}: {
+  chapter: Chapter
+  count: number
+  onChanged: () => void
+}) {
+  const [title, setTitle] = useState(chapter.title)
+  const [csv, setCsv] = useState('')
+  const [showQs, setShowQs] = useState(false)
+  const [pdf, setPdf] = useState<File | null>(null)
+  const parsed = parseQuestionText(csv)
+  const pdfProblem = pdf ? checkMaterialFile(pdf) : null
+  const rename = useMutation({
+    mutationFn: () => renameChapter(chapter.id, title),
+    onSuccess: () => {
+      toast.success('Chapter renamed')
+      onChanged()
+    },
+    onError: fail,
+  })
+  const upload = useMutation({
+    mutationFn: () => uploadChapterMaterial(chapter.programme_id, chapter.id, pdf!),
+    onSuccess: () => {
+      toast.success('Study material saved')
+      setPdf(null)
+      onChanged()
+    },
+    onError: fail,
+  })
+  const add = useMutation({
+    mutationFn: () => importChapterQuestions(chapter.id, parsed!.questions),
+    onSuccess: (r) => {
+      toast.success(`${r.added} added${r.skipped ? `, ${r.skipped} already there (skipped)` : ''}`)
+      setCsv('')
+      onChanged()
+    },
+    onError: fail,
+  })
+  return (
+    <section className="grid gap-3 rounded-md border p-4" aria-label={`Chapter ${chapter.title}`}>
+      <div className="flex flex-wrap items-end gap-2">
+        <FormField label={`Chapter ${chapter.sequence}`} className="min-w-60 flex-1">
+          <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+        </FormField>
+        <Button
+          variant="outline"
+          disabled={rename.isPending || !title.trim() || title.trim() === chapter.title}
+          onClick={() => rename.mutate()}
+        >
+          Rename
+        </Button>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            if (
+              window.confirm(
+                `Remove the chapter "${chapter.title}"? Its questions stay on record but are no longer used.`,
+              )
+            )
+              retireChapter(chapter.id).then(onChanged, fail)
+          }}
+        >
+          Remove
+        </Button>
+      </div>
+
+      <div className="grid gap-2 text-sm">
+        <p>
+          <strong>Study material:</strong>{' '}
+          {chapter.material_path ? (
+            <>
+              {chapter.material_name} ({sizeText(chapter.material_size)}){' '}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  materialUrl(chapter.material_path!).then((u) => window.open(u, '_blank', 'noopener'), fail)
+                }
+              >
+                Open
+              </Button>
+            </>
+          ) : (
+            <span className="text-muted-foreground">none uploaded yet</span>
+          )}
+        </p>
+        <div className="flex flex-wrap items-end gap-2">
+          <FormField
+            label={chapter.material_path ? 'Replace the PDF' : 'Upload the PDF'}
+            error={pdfProblem ?? undefined}
+          >
+            <input
+              type="file"
+              accept="application/pdf,.pdf"
+              className="text-sm"
+              onChange={(e) => setPdf(e.target.files?.[0] ?? null)}
+            />
+          </FormField>
+          <Button disabled={!pdf || !!pdfProblem || upload.isPending} onClick={() => upload.mutate()}>
+            {chapter.material_path ? 'Replace' : 'Upload'}
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid gap-2">
+        <p className="text-sm">
+          <strong>MCQs:</strong> {count} in this chapter{' '}
+          <Button size="sm" variant="outline" onClick={() => setShowQs((v) => !v)}>
+            {showQs ? 'Hide' : 'View and edit'}
+          </Button>
+        </p>
+        {showQs && <QuestionList chapterId={chapter.id} onChanged={onChanged} />}
+        <QuestionsCsv text={csv} onText={setCsv} label="Add more MCQs (CSV)" />
+        <div>
+          <Button
+            disabled={!parsed || parsed.errors.length > 0 || add.isPending}
+            onClick={() => add.mutate()}
+          >
+            Add these questions
+          </Button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function QuestionList({ chapterId, onChanged }: { chapterId: string; onChanged: () => void }) {
+  const key = useQuery({ queryKey: ['exam', 'bank-key', chapterId], queryFn: () => getBankKey(chapterId) })
+  const [editing, setEditing] = useState<string | null>(null)
+  const qc = useQueryClient()
+  const grouped = new Map<string, KeyRow[]>()
+  for (const r of key.data ?? []) grouped.set(r.question_id, [...(grouped.get(r.question_id) ?? []), r])
+  const done = () => {
+    setEditing(null)
+    void qc.invalidateQueries({ queryKey: ['exam'] })
+    onChanged()
+  }
+  if (key.isLoading) return <p className="text-sm text-muted-foreground">Loading questions…</p>
+  if (grouped.size === 0) return <p className="text-sm text-muted-foreground">No questions yet.</p>
+  return (
+    <ol className="grid gap-3 text-sm">
+      {[...grouped.values()].map((rows, n) => {
+        const first = rows[0]!
+        return (
+          <li key={first.question_id} className="rounded border p-3">
+            {editing === first.question_id ? (
+              <QuestionEditor rows={rows} onCancel={() => setEditing(null)} onSaved={done} />
+            ) : (
+              <>
+                <p>
+                  <span className="mr-1 font-semibold">{n + 1}.</span>
+                  {first.prompt}{' '}
+                  <span className="text-muted-foreground">
+                    ({first.marks} mark{first.marks === 1 ? '' : 's'})
+                  </span>
+                </p>
+                <ul className="ml-5 list-disc">
+                  {rows.map((o) => (
+                    <li
+                      key={o.option_sequence}
+                      className={o.is_correct ? 'font-semibold text-emerald-700' : ''}
+                    >
+                      {o.option_text}
+                      {o.is_correct ? ' ✓' : ''}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-2 flex gap-2">
+                  <Button size="sm" variant="outline" onClick={() => setEditing(first.question_id)}>
+                    Edit
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      if (window.confirm('Remove this question? It stops being drawn; past exams keep it.'))
+                        retireBankQuestion(first.question_id).then(done, fail)
+                    }}
+                  >
+                    Remove
+                  </Button>
+                </div>
+              </>
+            )}
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function QuestionEditor({
+  rows,
+  onCancel,
+  onSaved,
+}: {
+  rows: KeyRow[]
+  onCancel: () => void
+  onSaved: () => void
+}) {
+  const first = rows[0]!
+  const [prompt, setPrompt] = useState(first.prompt)
+  const [explanation, setExplanation] = useState(first.explanation ?? '')
+  const [marks, setMarks] = useState(String(first.marks))
+  const [opts, setOpts] = useState(rows.map((r) => ({ text: r.option_text, correct: r.is_correct })))
+  const valid =
+    prompt.trim() !== '' &&
+    opts.length >= 2 &&
+    opts.every((o) => o.text.trim() !== '') &&
+    opts.filter((o) => o.correct).length === 1 &&
+    Number(marks) > 0 &&
+    Number(marks) <= 100
+  const save = useMutation({
+    mutationFn: () =>
+      replaceBankQuestion(first.question_id, {
+        prompt,
+        explanation,
+        marks: Number(marks),
+        options: opts.map((o) => ({ text: o.text.trim(), correct: o.correct })),
+      }),
+    onSuccess: () => {
+      toast.success('Question saved')
+      onSaved()
+    },
+    onError: fail,
+  })
+  return (
+    <div className="grid gap-2">
+      <FormField label="Question">
+        <Textarea rows={2} value={prompt} onChange={(e) => setPrompt(e.target.value)} />
+      </FormField>
+      {opts.map((o, i) => (
+        <div key={i} className="flex items-center gap-2">
+          <input
+            type="radio"
+            name={`correct-${first.question_id}`}
+            aria-label={`Option ${i + 1} is correct`}
+            checked={o.correct}
+            onChange={() => setOpts(opts.map((x, k) => ({ ...x, correct: k === i })))}
+          />
+          <Input
+            aria-label={`Option ${i + 1}`}
+            value={o.text}
+            onChange={(e) => setOpts(opts.map((x, k) => (k === i ? { ...x, text: e.target.value } : x)))}
+          />
+          {opts.length > 2 && (
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              onClick={() => setOpts(opts.filter((_, k) => k !== i))}
+            >
+              Remove
+            </Button>
+          )}
+        </div>
+      ))}
+      {opts.length < 6 && (
+        <div>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() => setOpts([...opts, { text: '', correct: false }])}
+          >
+            Add option
+          </Button>
+        </div>
+      )}
+      <div className="grid gap-2 sm:grid-cols-[8rem_1fr]">
+        <FormField label="Marks">
+          <Input
+            type="number"
+            min={0.5}
+            max={100}
+            step="0.5"
+            value={marks}
+            onChange={(e) => setMarks(e.target.value)}
+          />
+        </FormField>
+        <FormField label="Explanation (optional)">
+          <Input value={explanation} onChange={(e) => setExplanation(e.target.value)} />
+        </FormField>
+      </div>
+      <div className="flex gap-2">
+        <Button disabled={!valid || save.isPending} onClick={() => save.mutate()}>
+          Save question
+        </Button>
+        <Button variant="outline" onClick={onCancel}>
+          Cancel
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+function FinalExam({ programmeId }: { programmeId: string }) {
+  const qc = useQueryClient()
+  const current = useQuery({
+    queryKey: ['exam', 'final', programmeId],
+    queryFn: () => finalExamFor(programmeId),
+  })
+  if (current.isLoading) return null
+  return (
+    <FinalExamForm
+      key={current.data?.id ?? 'none'}
+      programmeId={programmeId}
+      current={current.data ?? null}
+      onSaved={() => void qc.invalidateQueries({ queryKey: ['exam'] })}
+    />
+  )
+}
+
+function FinalExamForm({
+  programmeId,
+  current,
+  onSaved,
+}: {
+  programmeId: string
+  current: Awaited<ReturnType<typeof finalExamFor>>
+  onSaved: () => void
+}) {
+  const [draw, setDraw] = useState(current?.draw_count ? String(current.draw_count) : '')
+  const [mins, setMins] = useState(current?.duration_minutes ? String(current.duration_minutes) : '')
+  const [pass, setPass] = useState(current ? String(current.pass_mark) : '50')
+  const save = useMutation({
+    mutationFn: () =>
+      setFinalExamSettings({
+        programmeId,
+        drawCount: Number(draw),
+        durationMinutes: mins ? Number(mins) : null,
+        passPercent: Number(pass),
+      }),
+    onSuccess: () => {
+      toast.success('Final exam saved')
+      onSaved()
+    },
+    onError: fail,
+  })
+  const ok =
+    Number.isInteger(Number(draw)) &&
+    Number(draw) >= 1 &&
+    Number(draw) <= 500 &&
+    Number(pass) >= 0 &&
+    Number(pass) <= 100
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Final exam</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-3 sm:grid-cols-3">
+        <FormField
+          label="Questions per exam"
+          description="Drawn at random from all chapters; each attempt differs"
+        >
+          <Input type="number" min={1} max={500} value={draw} onChange={(e) => setDraw(e.target.value)} />
+        </FormField>
+        <FormField label="Minutes (blank = no limit)">
+          <Input type="number" min={1} max={600} value={mins} onChange={(e) => setMins(e.target.value)} />
+        </FormField>
+        <FormField label="Pass mark (%)">
+          <Input type="number" min={0} max={100} value={pass} onChange={(e) => setPass(e.target.value)} />
+        </FormField>
+        <div className="sm:col-span-3">
+          <Button disabled={!ok || save.isPending} onClick={() => save.mutate()}>
+            Save final exam
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

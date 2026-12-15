@@ -252,9 +252,10 @@ export function AdminLearningPage() {
             <CardContent className="grid gap-3">
               <p className="text-sm text-muted-foreground">
                 Chapters belong to this programme. Each chapter has its own question bank, used for the
-                chapter mock tests and for the final exam. Add questions to a chapter under{' '}
-                <Link className="underline" to="/admin/assessments">
-                  Assessments
+                chapter mock tests and for the final exam. To create a whole course in one go, or to upload
+                PDFs and edit questions, use the{' '}
+                <Link className="underline" to="/admin/course-builder">
+                  Course builder
                 </Link>
                 .
               </p>

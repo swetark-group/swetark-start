@@ -30,6 +30,7 @@ const mock = vi.hoisted(() => {
       getSession: vi.fn(async () => ({ data: { session: state.session } })),
       onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: () => {} } } })),
       signInWithPassword: vi.fn(async (_args: unknown) => ({ data: {}, error: null })),
+      signInWithOAuth: vi.fn(async (_args: unknown) => ({ data: {}, error: null })),
       signUp: vi.fn(async (_args: unknown) => ({ data: { session: null, user: null }, error: null })),
       signOut: vi.fn(async () => ({ error: null })),
     },
@@ -140,6 +141,22 @@ describe('authentication forms', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Sign in' }))
     expect(await screen.findByText('Enter your e-mail address')).toBeInTheDocument()
     expect(mock.client.auth.signInWithPassword).not.toHaveBeenCalled()
+  })
+
+  it('offers Google sign-in and sign-up, returning to the app afterwards', async () => {
+    renderAt('/login')
+    await userEvent.click(await screen.findByRole('button', { name: 'Sign in with Google' }))
+    await waitFor(() => expect(mock.client.auth.signInWithOAuth).toHaveBeenCalledTimes(1))
+    expect(mock.client.auth.signInWithOAuth).toHaveBeenLastCalledWith({
+      provider: 'google',
+      options: { redirectTo: 'http://localhost:5173/app' },
+    })
+    expect(await screen.findByRole('link', { name: 'Create an account' })).toBeInTheDocument()
+  })
+
+  it('shows a Google sign-up button on the registration page', async () => {
+    renderAt('/register')
+    expect(await screen.findByRole('button', { name: 'Sign up with Google' })).toBeInTheDocument()
   })
 
   it('registers with a display name only — never a role', async () => {

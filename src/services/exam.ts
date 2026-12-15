@@ -171,7 +171,9 @@ export async function getResult(resultId: string) {
 export async function listChapters() {
   const { data, error } = await requireSupabase()
     .from('exam_chapters')
-    .select('id, programme_id, title, sequence, status')
+    .select(
+      'id, programme_id, title, sequence, status, material_path, material_name, material_size, material_updated_at',
+    )
     .eq('status', 'active')
     .order('programme_id')
     .order('sequence')
@@ -353,4 +355,96 @@ export async function completeRemedialPlan(id: string) {
 export async function withdrawRemedialPlan(id: string) {
   const { error } = await requireSupabase().rpc('withdraw_remedial_plan', { p_plan_id: id })
   if (error) throw error
+}
+
+// ---- course builder: study material, chapter rename and question replacement (proposed design PD-08.5)
+export const MATERIAL_BUCKET = 'course-materials'
+export const MAX_MATERIAL_BYTES = 25 * 1024 * 1024
+
+/** Storage path for a chapter's PDF: <programme>/<chapter>/<timestamp>-<safe name>. A replacement is always a new path. */
+export function buildMaterialPath(
+  programmeId: string,
+  chapterId: string,
+  fileName: string,
+  now = Date.now(),
+) {
+  const safe =
+    fileName
+      .normalize('NFKD')
+      .replace(/[^A-Za-z0-9._-]+/g, '-')
+      .replace(/^[.-]+/, '')
+      .slice(-80) || 'material.pdf'
+  return `${programmeId}/${chapterId}/${now}-${safe}`
+}
+
+export function checkMaterialFile(file: File): string | null {
+  if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))
+    return 'Study material must be a PDF.'
+  if (file.size === 0) return 'The PDF is empty.'
+  if (file.size > MAX_MATERIAL_BYTES) return 'The PDF is larger than 25 MB.'
+  return null
+}
+
+export async function uploadChapterMaterial(programmeId: string, chapterId: string, file: File) {
+  const problem = checkMaterialFile(file)
+  if (problem) throw new Error(problem)
+  const sb = requireSupabase()
+  const path = buildMaterialPath(programmeId, chapterId, file.name)
+  const { error: upErr } = await sb.storage
+    .from(MATERIAL_BUCKET)
+    .upload(path, file, { upsert: false, contentType: 'application/pdf', cacheControl: 'private, max-age=0' })
+  if (upErr) throw upErr
+  const { error } = await sb.rpc('set_chapter_material', {
+    p_chapter_id: chapterId,
+    p_path: path,
+    p_name: file.name.slice(0, 200),
+    p_size: file.size,
+  })
+  if (error) throw error
+}
+
+export async function materialUrl(path: string): Promise<string> {
+  const { data, error } = await requireSupabase().storage.from(MATERIAL_BUCKET).createSignedUrl(path, 300)
+  if (error) throw error
+  return data.signedUrl
+}
+
+export async function renameChapter(chapterId: string, title: string) {
+  const { error } = await requireSupabase().rpc('rename_exam_chapter', {
+    p_chapter_id: chapterId,
+    p_title: title,
+  })
+  if (error) throw error
+}
+
+export async function replaceBankQuestion(
+  questionId: string,
+  q: { prompt: string; explanation: string; marks: number; options: { text: string; correct: boolean }[] },
+) {
+  const { data, error } = await requireSupabase().rpc('replace_bank_question', {
+    p_question_id: questionId,
+    p_prompt: q.prompt,
+    p_explanation: q.explanation,
+    p_marks: q.marks,
+    p_options: q.options as unknown as Json,
+  })
+  if (error) throw error
+  return data
+}
+
+export async function myStudyMaterial() {
+  const { data, error } = await requireSupabase().rpc('my_study_material')
+  if (error) throw error
+  return data ?? []
+}
+
+export async function finalExamFor(programmeId: string) {
+  const { data, error } = await requireSupabase()
+    .from('assessments')
+    .select('id, draw_count, pass_mark, duration_minutes')
+    .eq('programme_id', programmeId)
+    .not('draw_count', 'is', null)
+    .maybeSingle()
+  if (error) throw error
+  return data
 }
