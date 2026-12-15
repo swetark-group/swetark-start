@@ -123,6 +123,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
       { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
+      {
+        label: 'Student requests',
+        to: '/admin/student-requests',
+        icon: GraduationCap,
+        permission: 'admin.roles.assign',
+      },
       { label: 'Course builder', to: '/admin/course-builder', icon: Blocks, permission: 'learning.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
@@ -184,6 +190,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       {
         label: 'My learning',
         to: '/participant/learning',
+        icon: GraduationCap,
+        permission: 'learning.enrol',
+      },
+      {
+        label: 'Student status',
+        to: '/participant/student-status',
         icon: GraduationCap,
         permission: 'learning.enrol',
       },

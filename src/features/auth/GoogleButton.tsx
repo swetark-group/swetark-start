@@ -6,7 +6,14 @@ import { appUrl, requireSupabase } from '@/lib/supabase'
 import { toUserMessage } from '@/lib/utils'
 
 /** Sign in or sign up with a Google account (Supabase OAuth, PKCE). Works once the Google provider is enabled in Supabase. */
-export function GoogleButton({ mode }: { mode: 'signin' | 'signup' }) {
+export function GoogleButton({
+  mode,
+  redirectPath = '/app',
+}: {
+  mode: 'signin' | 'signup'
+  /** Where to land after Google (a student sign-up lands on the student status page). */
+  redirectPath?: string
+}) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const go = async () => {
@@ -14,7 +21,7 @@ export function GoogleButton({ mode }: { mode: 'signin' | 'signup' }) {
     setError(null)
     const { error: err } = await requireSupabase().auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo: appUrl('/app') },
+      options: { redirectTo: appUrl(redirectPath) },
     })
     if (err) {
       setBusy(false)

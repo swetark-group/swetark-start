@@ -22,7 +22,14 @@ const blank = (): Row => ({ title: '', file: null, csv: '' })
 
 /** Create a programme (course) with all its chapters, chapter PDFs and MCQs in one window (proposed design PD-08.5). */
 export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => void }) {
-  const [form, setForm] = useState({ code: '', name: '', description: '', hours: '', publish: true })
+  const [form, setForm] = useState({
+    code: '',
+    name: '',
+    description: '',
+    hours: '',
+    publish: true,
+    freeForStudents: false,
+  })
   const [hasChapters, setHasChapters] = useState(true)
   const [count, setCount] = useState('1')
   const [rows, setRows] = useState<Row[]>([blank()])
@@ -82,6 +89,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
           code: form.code,
           name: form.name,
           description: form.description,
+          freeForStudents: form.freeForStudents,
         })
         setCreatedId(programmeId)
         say('Programme created')
@@ -170,6 +178,18 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
               onChange={(e) => setForm({ ...form, publish: e.target.checked })}
             />
             Publish when saved (participants can enrol)
+          </label>
+          <label className="flex items-start gap-2 text-sm sm:col-span-2">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.freeForStudents}
+              onChange={(e) => setForm({ ...form, freeForStudents: e.target.checked })}
+            />
+            <span>
+              Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone
+              else pays the fee you set under Finance → Fees and tax.
+            </span>
           </label>
         </CardContent>
       </Card>

@@ -3710,6 +3710,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          free_for_students: boolean
           id: string
           is_faculty_academy: boolean
           name: string
@@ -3724,6 +3725,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          free_for_students?: boolean
           id?: string
           is_faculty_academy?: boolean
           name: string
@@ -3737,6 +3739,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          free_for_students?: boolean
           id?: string
           is_faculty_academy?: boolean
           name?: string
@@ -4519,6 +4522,62 @@ export type Database = {
           requested_by?: string
         }
         Relationships: []
+      }
+      student_requests: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          details: string | null
+          id: string
+          institution: string
+          organisation_id: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          details?: string | null
+          id?: string
+          institution: string
+          organisation_id: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          details?: string | null
+          id?: string
+          institution?: string
+          organisation_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'student_requests_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
       }
       system_settings: {
         Row: {
@@ -6189,6 +6248,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      request_student_status: {
+        Args: { p_details?: string; p_institution: string }
+        Returns: string
+      }
       resolve_master_data_record: {
         Args: { p_identifier: string }
         Returns: {
@@ -6229,6 +6292,10 @@ export type Database = {
       retire_tax_rate: { Args: { p_rate_id: string }; Returns: undefined }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
+        Returns: undefined
+      }
+      review_student_request: {
+        Args: { p_approve: boolean; p_note?: string; p_request_id: string }
         Returns: undefined
       }
       revise_passport_entry: {

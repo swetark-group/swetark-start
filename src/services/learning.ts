@@ -3,7 +3,7 @@ import { requireSupabase } from '@/lib/supabase'
 export async function listProgrammes() {
   const { data, error } = await requireSupabase()
     .from('programmes')
-    .select('id, code, name, description, status, capacity')
+    .select('id, code, name, description, status, capacity, free_for_students')
     .order('code')
   if (error) throw error
   return data
@@ -15,6 +15,7 @@ export async function createProgramme(i: {
   name: string
   description?: string
   capacity?: number
+  freeForStudents?: boolean
 }): Promise<string> {
   const { data, error } = await requireSupabase()
     .from('programmes')
@@ -23,6 +24,7 @@ export async function createProgramme(i: {
       name: i.name.trim(),
       description: i.description?.trim() || null,
       capacity: i.capacity ?? null,
+      free_for_students: i.freeForStudents ?? false,
     })
     .select('id')
     .single()
@@ -37,6 +39,7 @@ export async function updateProgramme(
     capacity?: number | null
     name?: string
     description?: string | null
+    free_for_students?: boolean
   },
 ) {
   const { error } = await requireSupabase().from('programmes').update(patch).eq('id', id)

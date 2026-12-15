@@ -1,0 +1,103 @@
+import { useState } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { FormField } from '@/components/common/FormField'
+import { PageHeader } from '@/components/common/PageHeader'
+import { ErrorState } from '@/components/common/States'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Textarea } from '@/components/ui/textarea'
+import { useAccess } from '@/features/access/AccessProvider'
+import { formatDateTime, toUserMessage } from '@/lib/utils'
+import { myStudentRequests, requestStudentStatus } from '@/services/students'
+
+const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' } as const
+
+/** Ask for student status. Courses marked "free for students" are free once an administrator approves (proposed design PD-13.8). */
+export function StudentStatusPage() {
+  const { context } = useAccess()
+  const qc = useQueryClient()
+  const requests = useQuery({ queryKey: ['student-requests', 'mine'], queryFn: myStudentRequests })
+  const [institution, setInstitution] = useState('')
+  const [details, setDetails] = useState('')
+  const isStudent = !!context?.memberships.some((m) => m.roles.some((r) => r.code === 'student'))
+  const pending = (requests.data ?? []).some((r) => r.status === 'pending')
+  const send = useMutation({
+    mutationFn: () => requestStudentStatus(institution, details),
+    onSuccess: () => {
+      toast.success('Your request was sent. An administrator will review it.')
+      setInstitution('')
+      setDetails('')
+      void qc.invalidateQueries({ queryKey: ['student-requests'] })
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  return (
+    <>
+      <PageHeader
+        title="Student status"
+        description="Courses marked free for students are free only for people an administrator has approved as students."
+      />
+      {isStudent && (
+        <Card className="mb-6">
+          <CardContent className="pt-6 text-sm">
+            <Badge variant="success">Student</Badge> You are approved as a student. Courses marked free for
+            students are free for you.
+          </CardContent>
+        </Card>
+      )}
+      {!isStudent && !pending && (
+        <Card className="mb-6">
+          <CardHeader>
+            <CardTitle>Ask for student status</CardTitle>
+          </CardHeader>
+          <CardContent className="grid max-w-xl gap-3">
+            <FormField label="School, college or university">
+              <Input value={institution} onChange={(e) => setInstitution(e.target.value)} maxLength={200} />
+            </FormField>
+            <FormField label="Course, year or student ID (optional)">
+              <Textarea
+                rows={2}
+                value={details}
+                onChange={(e) => setDetails(e.target.value)}
+                maxLength={500}
+              />
+            </FormField>
+            <div>
+              <Button
+                disabled={institution.trim().length < 2 || send.isPending}
+                onClick={() => send.mutate()}
+              >
+                Send request
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+      {requests.isPending && <Skeleton className="h-16 w-full" />}
+      {requests.isError && <ErrorState error={requests.error} />}
+      {(requests.data ?? []).length > 0 && (
+        <Card>
+          <CardHeader>
+            <CardTitle>Your requests</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-3 text-sm">
+            {requests.data!.map((r) => (
+              <div key={r.id} className="rounded border p-3">
+                <p>
+                  <Badge variant={VARIANT[r.status as keyof typeof VARIANT]}>{r.status}</Badge>{' '}
+                  <strong>{r.institution}</strong>{' '}
+                  <span className="text-muted-foreground">{formatDateTime(r.created_at)}</span>
+                </p>
+                {r.decision_note && <p className="mt-1 text-muted-foreground">Note: {r.decision_note}</p>}
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      )}
+    </>
+  )
+}

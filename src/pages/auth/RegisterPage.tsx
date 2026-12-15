@@ -12,9 +12,10 @@ import { PASSWORD_MIN_LENGTH, registerSchema, type RegisterValues } from '@/feat
 import { appUrl, requireSupabase } from '@/lib/supabase'
 import { toUserMessage } from '@/lib/utils'
 
-export function RegisterPage() {
+export function RegisterPage({ student = false }: { student?: boolean }) {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
+  const [institution, setInstitution] = useState('')
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -29,6 +30,10 @@ export function RegisterPage() {
 
   const onSubmit = form.handleSubmit(async (raw) => {
     setError(null)
+    if (student && institution.trim().length < 2) {
+      setError('Enter the name of your school, college or university.')
+      return
+    }
     const values = registerSchema.parse(raw)
     // Only the display name travels in metadata. Roles are NEVER accepted from
     // the client — the database assigns the default participant role.
@@ -36,7 +41,11 @@ export function RegisterPage() {
       email: values.email,
       password: values.password,
       options: {
-        data: { full_name: values.fullName },
+        // A student sign-up only records the institution. It creates a request that an administrator reviews;
+        // the Student role is never granted from the browser.
+        data: student
+          ? { full_name: values.fullName, student_institution: institution.trim() }
+          : { full_name: values.fullName },
         emailRedirectTo: appUrl('/login?verified=1'),
       },
     })
@@ -53,17 +62,30 @@ export function RegisterPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight">Create your STDP account</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">
+        {student ? 'Student sign up' : 'Create your STDP account'}
+      </h1>
+      {student && (
+        <p className="mt-1 text-sm text-muted-foreground">
+          Courses marked free for students are free for approved students. After you sign up, an administrator
+          checks that you are a student before your courses become free.
+        </p>
+      )}
       <p className="mt-1 text-sm text-muted-foreground">
         One account for your whole professional journey. Additional roles (faculty, employer, partner) are
         added to the same account by an administrator.
       </p>
 
       <div className="mt-6">
-        <GoogleButton mode="signup" />
+        <GoogleButton mode="signup" redirectPath={student ? '/participant/student-status' : '/app'} />
       </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
+        {student && (
+          <FormField label="School, college or university">
+            <Input value={institution} onChange={(e) => setInstitution(e.target.value)} maxLength={200} />
+          </FormField>
+        )}
         <FormField label="Full name" error={errors.fullName?.message}>
           <Input autoComplete="name" {...form.register('fullName')} />
         </FormField>
@@ -115,6 +137,16 @@ export function RegisterPage() {
         <Link to="/login" className="font-medium text-primary hover:underline">
           Sign in
         </Link>
+        <br />
+        {student ? (
+          <Link to="/register" className="font-medium text-primary hover:underline">
+            Not a student? Create a normal account
+          </Link>
+        ) : (
+          <Link to="/register/student" className="font-medium text-primary hover:underline">
+            Are you a student? Student sign up
+          </Link>
+        )}
       </p>
     </div>
   )
