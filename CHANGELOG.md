@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.23.1 — Phase 45: publish from GitHub (GitHub Pages)
+
+- Owner request: Netlify credits ran out, so the site is published from GitHub instead. New workflow `.github/workflows/pages.yml` builds the app on every push to `main` (or by hand from the Actions tab) and publishes it to GitHub Pages at `https://swetark-group.github.io/swetark-talent-development-programme/`.
+- The app now works from a sub-path: Vite `base` (set by `VITE_BASE`) and the router basename; the build also writes `404.html` so deep links and the Google sign-in return address work. Normal local runs and CI are unchanged.
+- Owner steps: Settings → Pages → Source = GitHub Actions; Supabase Site URL and Redirect URLs and the Google OAuth origin must use the new address. A private repository can publish Pages only on a paid GitHub plan.
+
 ## 0.23.0 — Phase 44: one-window course builder, study material and Google sign-in (PD-08.5)
 
 - Administration → Course builder: create a course (details, how many chapters, each chapter's name, PDF and MCQ CSV, final exam, publish) in one window; open any course to rename chapters, replace PDFs, view/edit/remove questions, add chapters and change the final exam.
