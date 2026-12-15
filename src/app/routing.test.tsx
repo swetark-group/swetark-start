@@ -179,12 +179,11 @@ describe('authentication forms', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/verify-email'))
   })
 
-  it('student sign-up asks for the institution and sends it as metadata, never a role', async () => {
+  it('student sign-up creates an ordinary account (no role, no institution in the sign-up)', async () => {
     renderAt('/register/student')
     const user = userEvent.setup()
     expect(await screen.findByRole('heading', { name: 'Student sign up' })).toBeInTheDocument()
-    await user.type(await screen.findByLabelText('School, college or university'), 'Test College')
-    await user.type(screen.getByLabelText('Full name'), 'Synthetic Student')
+    await user.type(await screen.findByLabelText('Full name'), 'Synthetic Student')
     await user.type(screen.getByLabelText('E-mail address'), 'student@stdp.test')
     await user.type(screen.getByLabelText('Password'), 'Valid-Passw0rd')
     await user.type(screen.getByLabelText('Confirm password'), 'Valid-Passw0rd')
@@ -196,22 +195,6 @@ describe('authentication forms', () => {
     const args = mock.client.auth.signUp.mock.calls.at(-1)![0] as {
       options: { data: Record<string, unknown> }
     }
-    expect(args.options.data).toEqual({ full_name: 'Synthetic Student', student_institution: 'Test College' })
-  })
-
-  it('student sign-up needs the institution', async () => {
-    renderAt('/register/student')
-    const user = userEvent.setup()
-    await user.type(await screen.findByLabelText('Full name'), 'Synthetic Student')
-    await user.type(screen.getByLabelText('E-mail address'), 'student2@stdp.test')
-    await user.type(screen.getByLabelText('Password'), 'Valid-Passw0rd')
-    await user.type(screen.getByLabelText('Confirm password'), 'Valid-Passw0rd')
-    await user.click(screen.getByRole('checkbox'))
-    const calls = mock.client.auth.signUp.mock.calls.length
-    await act(async () => {
-      await user.click(screen.getByRole('button', { name: 'Create account' }))
-    })
-    expect(await screen.findByText(/Enter the name of your school/)).toBeInTheDocument()
-    expect(mock.client.auth.signUp.mock.calls.length).toBe(calls)
+    expect(args.options.data).toEqual({ full_name: 'Synthetic Student' })
   })
 })

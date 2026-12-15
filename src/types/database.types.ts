@@ -4525,6 +4525,7 @@ export type Database = {
       }
       student_requests: {
         Row: {
+          course: string | null
           created_at: string
           created_by: string | null
           decided_at: string | null
@@ -4532,6 +4533,9 @@ export type Database = {
           decision_note: string | null
           details: string | null
           id: string
+          id_card_name: string | null
+          id_card_path: string | null
+          id_card_size: number | null
           institution: string
           organisation_id: string
           status: string
@@ -4541,6 +4545,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          course?: string | null
           created_at?: string
           created_by?: string | null
           decided_at?: string | null
@@ -4548,6 +4553,9 @@ export type Database = {
           decision_note?: string | null
           details?: string | null
           id?: string
+          id_card_name?: string | null
+          id_card_path?: string | null
+          id_card_size?: number | null
           institution: string
           organisation_id: string
           status?: string
@@ -4556,6 +4564,7 @@ export type Database = {
           user_id: string
         }
         Update: {
+          course?: string | null
           created_at?: string
           created_by?: string | null
           decided_at?: string | null
@@ -4563,6 +4572,9 @@ export type Database = {
           decision_note?: string | null
           details?: string | null
           id?: string
+          id_card_name?: string | null
+          id_card_path?: string | null
+          id_card_size?: number | null
           institution?: string
           organisation_id?: string
           status?: string
@@ -6249,7 +6261,13 @@ export type Database = {
         }
       }
       request_student_status: {
-        Args: { p_details?: string; p_institution: string }
+        Args: {
+          p_course: string
+          p_id_name: string
+          p_id_path: string
+          p_id_size: number
+          p_institution: string
+        }
         Returns: string
       }
       resolve_master_data_record: {

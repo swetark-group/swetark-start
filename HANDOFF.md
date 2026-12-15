@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000000000000000000 Phase 51 (student ID card)
+
+Student request now needs institution, course and an ID card file (private bucket `student-ids`, migration 20270115000100, test 43 extended). Apply the migration to stdp-dev before merging. Sign-up trigger removed. DECISION NEEDED from the owner: how long ID cards are kept (no deletion exists in the app). Not tried by the owner in the live app.
+
 ## 2.0000000000000000000000000 Phase 50 (free for students)
 
 Free-for-students courses (PD-13.8, proposed): migration 20270114000100 + test 43, services/students.ts, StudentStatusPage, AdminStudentRequestsPage, `/register/student`, tick box in the Course builder. Must be applied to stdp-dev before merging (check list_migrations). Not tried by the owner in the live app. Zero-amount invoices, once issued, stay "issued" (the status becomes paid only for amounts above 0): decide with the owner whether to auto-close them. Administrators approve by hand (e.g. a student ID); the app does not verify documents.

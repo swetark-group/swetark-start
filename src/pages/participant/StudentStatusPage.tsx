@@ -9,10 +9,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { Textarea } from '@/components/ui/textarea'
 import { useAccess } from '@/features/access/AccessProvider'
 import { formatDateTime, toUserMessage } from '@/lib/utils'
-import { myStudentRequests, requestStudentStatus } from '@/services/students'
+import { checkIdCard, myStudentRequests, requestStudentStatus } from '@/services/students'
 
 const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' } as const
 
@@ -22,15 +21,20 @@ export function StudentStatusPage() {
   const qc = useQueryClient()
   const requests = useQuery({ queryKey: ['student-requests', 'mine'], queryFn: myStudentRequests })
   const [institution, setInstitution] = useState('')
-  const [details, setDetails] = useState('')
+  const [course, setCourse] = useState('')
+  const [idCard, setIdCard] = useState<File | null>(null)
+  const [fileKey, setFileKey] = useState(0)
   const isStudent = !!context?.memberships.some((m) => m.roles.some((r) => r.code === 'student'))
+  const idProblem = idCard ? checkIdCard(idCard) : null
   const pending = (requests.data ?? []).some((r) => r.status === 'pending')
   const send = useMutation({
-    mutationFn: () => requestStudentStatus(institution, details),
+    mutationFn: () => requestStudentStatus({ institution, course, idCard: idCard! }),
     onSuccess: () => {
       toast.success('Your request was sent. An administrator will review it.')
       setInstitution('')
-      setDetails('')
+      setCourse('')
+      setIdCard(null)
+      setFileKey((k) => k + 1)
       void qc.invalidateQueries({ queryKey: ['student-requests'] })
     },
     onError: (e) => toast.error(toUserMessage(e)),
@@ -58,17 +62,31 @@ export function StudentStatusPage() {
             <FormField label="School, college or university">
               <Input value={institution} onChange={(e) => setInstitution(e.target.value)} maxLength={200} />
             </FormField>
-            <FormField label="Course, year or student ID (optional)">
-              <Textarea
-                rows={2}
-                value={details}
-                onChange={(e) => setDetails(e.target.value)}
-                maxLength={500}
+            <FormField label="Course">
+              <Input value={course} onChange={(e) => setCourse(e.target.value)} maxLength={200} />
+            </FormField>
+            <FormField
+              label="ID card"
+              description="A clear photo or scan of your student ID card (JPG, PNG, WEBP or PDF, up to 5 MB). Only you and the administrators who review requests can see it."
+              error={idProblem ?? undefined}
+            >
+              <input
+                key={fileKey}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,application/pdf"
+                className="text-sm"
+                onChange={(e) => setIdCard(e.target.files?.[0] ?? null)}
               />
             </FormField>
             <div>
               <Button
-                disabled={institution.trim().length < 2 || send.isPending}
+                disabled={
+                  institution.trim().length < 2 ||
+                  course.trim().length < 2 ||
+                  !idCard ||
+                  !!idProblem ||
+                  send.isPending
+                }
                 onClick={() => send.mutate()}
               >
                 Send request
@@ -89,7 +107,8 @@ export function StudentStatusPage() {
               <div key={r.id} className="rounded border p-3">
                 <p>
                   <Badge variant={VARIANT[r.status as keyof typeof VARIANT]}>{r.status}</Badge>{' '}
-                  <strong>{r.institution}</strong>{' '}
+                  <strong>{r.institution}</strong>
+                  {r.course ? `, ${r.course}` : ''}{' '}
                   <span className="text-muted-foreground">{formatDateTime(r.created_at)}</span>
                 </p>
                 {r.decision_note && <p className="mt-1 text-muted-foreground">Note: {r.decision_note}</p>}

@@ -15,7 +15,6 @@ import { toUserMessage } from '@/lib/utils'
 export function RegisterPage({ student = false }: { student?: boolean }) {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
-  const [institution, setInstitution] = useState('')
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: {
@@ -30,10 +29,6 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
 
   const onSubmit = form.handleSubmit(async (raw) => {
     setError(null)
-    if (student && institution.trim().length < 2) {
-      setError('Enter the name of your school, college or university.')
-      return
-    }
     const values = registerSchema.parse(raw)
     // Only the display name travels in metadata. Roles are NEVER accepted from
     // the client — the database assigns the default participant role.
@@ -41,11 +36,7 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
       email: values.email,
       password: values.password,
       options: {
-        // A student sign-up only records the institution. It creates a request that an administrator reviews;
-        // the Student role is never granted from the browser.
-        data: student
-          ? { full_name: values.fullName, student_institution: institution.trim() }
-          : { full_name: values.fullName },
+        data: { full_name: values.fullName },
         emailRedirectTo: appUrl('/login?verified=1'),
       },
     })
@@ -67,8 +58,9 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
       </h1>
       {student && (
         <p className="mt-1 text-sm text-muted-foreground">
-          Courses marked free for students are free for approved students. After you sign up, an administrator
-          checks that you are a student before your courses become free.
+          Courses marked free for students are free for approved students. Create your account here, sign in,
+          then open Student status in the menu and send your school, course and ID card. An administrator
+          checks them before your courses become free. Signing up with Google takes you straight to that page.
         </p>
       )}
       <p className="mt-1 text-sm text-muted-foreground">
@@ -81,11 +73,6 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
       </div>
 
       <form onSubmit={onSubmit} noValidate className="mt-6 grid gap-4">
-        {student && (
-          <FormField label="School, college or university">
-            <Input value={institution} onChange={(e) => setInstitution(e.target.value)} maxLength={200} />
-          </FormField>
-        )}
         <FormField label="Full name" error={errors.fullName?.message}>
           <Input autoComplete="name" {...form.register('fullName')} />
         </FormField>
