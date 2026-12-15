@@ -15,8 +15,8 @@ export async function createProgramme(i: {
   name: string
   description?: string
   capacity?: number
-}) {
-  const { error } = await requireSupabase()
+}): Promise<string> {
+  const { data, error } = await requireSupabase()
     .from('programmes')
     .insert({
       code: i.code.trim().toUpperCase(),
@@ -24,12 +24,20 @@ export async function createProgramme(i: {
       description: i.description?.trim() || null,
       capacity: i.capacity ?? null,
     })
+    .select('id')
+    .single()
   if (error) throw error
+  return data.id
 }
 
 export async function updateProgramme(
   id: string,
-  patch: { status?: 'draft' | 'published' | 'retired'; capacity?: number | null },
+  patch: {
+    status?: 'draft' | 'published' | 'retired'
+    capacity?: number | null
+    name?: string
+    description?: string | null
+  },
 ) {
   const { error } = await requireSupabase().from('programmes').update(patch).eq('id', id)
   if (error) throw error

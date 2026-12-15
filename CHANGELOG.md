@@ -2,6 +2,18 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.23.0 — Phase 44: one-window course builder, study material and Google sign-in (PD-08.5)
+
+- Administration → Course builder: create a course (details, how many chapters, each chapter's name, PDF and MCQ CSV, final exam, publish) in one window; open any course to rename chapters, replace PDFs, view/edit/remove questions, add chapters and change the final exam.
+- Migration 0044 `20270113000100`: private `course-materials` bucket (PDF, 25 MB; managers upload, no overwrite or delete), chapter material columns, `set_chapter_material`, `rename_exam_chapter`, `replace_bank_question` (retire and record a corrected copy), `my_study_material`. 962 database assertions across 41 files.
+- Participant page Study material: chapter PDFs of enrolled programmes only.
+- Sign in with Google and Sign up with Google buttons (Supabase OAuth); they work once the Google provider is switched on in Supabase.
+- Data reset on stdp-dev (not a code change): only the Super Administrator remained; the root organisation was renamed Swetark Talent Development and became the sign-up organisation; later all courses, questions and fees were removed at the owner's request.
+
+## 0.22.3 — Phase 43: add chapters from the programme page
+
+- Owner request: the administrator could only add chapters from Assessments. Administration → Learning → (a programme) now has a Chapters and modules card: list with question counts, add a chapter, remove a chapter (with confirmation), and a link to Assessments to upload each chapter's questions. Uses the existing chapter functions; shown to people with the assessment-manage permission. UI only, no database change.
+
 ## 0.22.2 — Phase 42: sidebar label clean-up
 
 - "Related modules" in the sidebar no longer shows a clock icon and a planned-phase badge (e.g. P10) for modules that are built; it shows the module icon and the registry status in the tooltip. UI only, no database change.

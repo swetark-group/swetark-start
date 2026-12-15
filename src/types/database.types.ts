@@ -1439,6 +1439,10 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          material_name: string | null
+          material_path: string | null
+          material_size: number | null
+          material_updated_at: string | null
           programme_id: string
           sequence: number
           status: Database['public']['Enums']['record_status']
@@ -1449,6 +1453,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          material_name?: string | null
+          material_path?: string | null
+          material_size?: number | null
+          material_updated_at?: string | null
           programme_id: string
           sequence?: number
           status?: Database['public']['Enums']['record_status']
@@ -1458,6 +1466,10 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          material_name?: string | null
+          material_path?: string | null
+          material_size?: number | null
+          material_updated_at?: string | null
           programme_id?: string
           sequence?: number
           status?: Database['public']['Enums']['record_status']
@@ -5833,6 +5845,19 @@ export type Database = {
           taken_on: string
         }[]
       }
+      my_study_material: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chapter_id: string
+          chapter_sequence: number
+          chapter_title: string
+          material_name: string
+          material_path: string
+          material_size: number
+          programme_id: string
+          programme_name: string
+        }[]
+      }
       my_weak_chapters: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6079,6 +6104,20 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      rename_exam_chapter: {
+        Args: { p_chapter_id: string; p_title: string }
+        Returns: undefined
+      }
+      replace_bank_question: {
+        Args: {
+          p_explanation: string
+          p_marks: number
+          p_options: Json
+          p_prompt: string
+          p_question_id: string
+        }
+        Returns: string
       }
       request_credit_note: {
         Args: { p_amount: number; p_invoice_id: string; p_reason: string }
@@ -6361,6 +6400,15 @@ export type Database = {
           booked: number
           session_id: string
         }[]
+      }
+      set_chapter_material: {
+        Args: {
+          p_chapter_id: string
+          p_name: string
+          p_path: string
+          p_size: number
+        }
+        Returns: undefined
       }
       set_faculty_academy: {
         Args: { p_flag: boolean; p_programme_id: string }

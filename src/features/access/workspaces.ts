@@ -5,6 +5,8 @@ import {
   Award,
   BadgeCheck,
   BarChart3,
+  Blocks,
+  BookOpen,
   Briefcase,
   Building2,
   ClipboardCheck,
@@ -121,6 +123,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
       { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
+      { label: 'Course builder', to: '/admin/course-builder', icon: Blocks, permission: 'learning.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
         label: 'Schedule and pathways',
@@ -182,6 +185,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         label: 'My learning',
         to: '/participant/learning',
         icon: GraduationCap,
+        permission: 'learning.enrol',
+      },
+      {
+        label: 'Study material',
+        to: '/participant/study-material',
+        icon: BookOpen,
         permission: 'learning.enrol',
       },
       {

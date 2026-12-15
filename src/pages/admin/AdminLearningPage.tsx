@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -11,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { useAccess } from '@/features/access/AccessProvider'
 import { SKILL_LEVELS } from '@/features/competency/levels'
 import { toUserMessage } from '@/lib/utils'
 import {
@@ -24,10 +26,14 @@ import {
   removeProgrammeSkill,
   updateProgramme,
 } from '@/services/learning'
+import { countBankQuestions, createChapter, listChapters, retireChapter } from '@/services/exam'
 import { listApprovedRecords } from '@/services/passport'
 
 export function AdminLearningPage() {
   const qc = useQueryClient()
+  const { can } = useAccess()
+  const canChapters = can('assessment.manage')
+  const [chapterTitle, setChapterTitle] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
   const [form, setForm] = useState({ code: '', name: '', description: '', capacity: '' })
   const [course, setCourse] = useState({ title: '', sequence: '1', hours: '', practical: false })
@@ -45,6 +51,9 @@ export function AdminLearningPage() {
     queryFn: () => listProgrammeSkills(selected!),
     enabled: !!selected,
   })
+  const chapters = useQuery({ queryKey: ['exam', 'chapters'], queryFn: listChapters })
+  const bankCounts = useQuery({ queryKey: ['exam', 'bank-counts'], queryFn: countBankQuestions })
+  const myChapters = (chapters.data ?? []).filter((c) => c.programme_id === selected)
   const skillName = new Map((skills.data ?? []).map((s) => [s.id, s.name]))
   const refresh = () => qc.invalidateQueries({ queryKey: ['learning'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
@@ -86,6 +95,15 @@ export function AdminLearningPage() {
         practical: false,
       })
       void refresh()
+    },
+    onError: fail,
+  })
+  const addChapter = useMutation({
+    mutationFn: () => createChapter(selected!, chapterTitle),
+    onSuccess: () => {
+      toast.success('Chapter added')
+      setChapterTitle('')
+      void qc.invalidateQueries({ queryKey: ['exam'] })
     },
     onError: fail,
   })
@@ -224,6 +242,72 @@ export function AdminLearningPage() {
               >
                 Retire
               </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Chapters and modules</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-3">
+              <p className="text-sm text-muted-foreground">
+                Chapters belong to this programme. Each chapter has its own question bank, used for the
+                chapter mock tests and for the final exam. To create a whole course in one go, or to upload
+                PDFs and edit questions, use the{' '}
+                <Link className="underline" to="/admin/course-builder">
+                  Course builder
+                </Link>
+                .
+              </p>
+              {myChapters.length === 0 && (
+                <p className="text-sm text-muted-foreground">No chapters in this programme yet.</p>
+              )}
+              {myChapters.map((c) => (
+                <div key={c.id} className="flex items-center justify-between text-sm">
+                  <span>
+                    {c.sequence}. {c.title} · {bankCounts.data?.get(c.id) ?? 0} questions
+                  </span>
+                  {canChapters && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        if (
+                          window.confirm(
+                            `Remove the chapter "${c.title}"? Its questions stay on record but are no longer used.`,
+                          )
+                        )
+                          retireChapter(c.id).then(
+                            () => void qc.invalidateQueries({ queryKey: ['exam'] }),
+                            fail,
+                          )
+                      }}
+                    >
+                      Remove
+                    </Button>
+                  )}
+                </div>
+              ))}
+              {canChapters ? (
+                <form
+                  className="flex flex-wrap items-end gap-2"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    addChapter.mutate()
+                  }}
+                >
+                  <FormField label="Chapter or module name">
+                    <Input value={chapterTitle} onChange={(e) => setChapterTitle(e.target.value)} required />
+                  </FormField>
+                  <Button type="submit" disabled={addChapter.isPending}>
+                    Add chapter
+                  </Button>
+                </form>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  You need the permission to manage assessments to add chapters.
+                </p>
+              )}
             </CardContent>
           </Card>
 

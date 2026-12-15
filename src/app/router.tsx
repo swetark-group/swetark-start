@@ -140,6 +140,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('Programmes'),
                       },
                       {
+                        path: 'course-builder',
+                        lazy: page(() => import('@/pages/admin/CourseBuilderPage'), 'CourseBuilderPage'),
+                        handle: crumb('Course builder'),
+                      },
+                      {
                         path: 'schedule',
                         lazy: page(() => import('@/pages/admin/AdminSchedulePage'), 'AdminSchedulePage'),
                         handle: crumb('Schedule and pathways'),
@@ -456,6 +461,14 @@ export const routes: RouteObject[] = [
                         path: 'learning-plan',
                         lazy: page(() => import('@/pages/participant/LearningPlanPage'), 'LearningPlanPage'),
                         handle: crumb('Learning plan'),
+                      },
+                      {
+                        path: 'study-material',
+                        lazy: page(
+                          () => import('@/pages/participant/StudyMaterialPage'),
+                          'StudyMaterialPage',
+                        ),
+                        handle: crumb('Study material'),
                       },
                       {
                         path: 'mock-tests',
