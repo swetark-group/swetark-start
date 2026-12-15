@@ -9,6 +9,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - An approved student's enrolment in a free-for-students course drafts a zero-amount invoice (as chosen by the owner); everyone else gets the fee as before. A fee must still be set for the others. Applies to enrolments approved from now on; existing invoices are not changed.
 - Migration `20270114000100_student_free_courses.sql` (new table `student_requests`, `programmes.free_for_students`, request and review functions, sign-up trigger, invoice drafting updated); DB tests 28 new assertions. The administrator checks eligibility by hand (e.g. a student ID); the app does not verify documents.
 
+## 0.23.5 — Phase 49: the template's sample row is never imported
+
+- The CSV template's example row ("Sample question: which option is correct?") is now skipped by the importer, so leaving it in a file no longer adds a fake question. Applies to every upload type. No database change.
+
 ## 0.23.4 — Phase 48: tests default to 100 questions, 100 marks, pass mark 50
 
 - Owner request: each test is 100 questions for 100 marks, pass mark 50. The final exam form (new and edit course) now starts at 100 questions and pass mark 50, and the mock test starts at 100 questions. Final exam scores were already scaled to a maximum of 100, so 100 questions at 1 mark each gives 100 marks. If a course has fewer than 100 questions, a test uses all it has. Administrators can still change the numbers per course. No database change.

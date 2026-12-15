@@ -77,6 +77,8 @@ export function toQuestions(rows: string[][]): { questions: ImportQuestion[]; er
   rows.slice(1).forEach((r, i) => {
     const line = i + 2
     const prompt = (r[qCol] ?? '').trim()
+    // The downloadable template contains one example row; it is never imported as a real question.
+    if (prompt === SAMPLE_QUESTION) return
     const options = optCols
       .map((o) => ({ idx: o.idx, text: (r[o.c] ?? '').trim() }))
       .filter((o) => o.text !== '')
@@ -102,6 +104,8 @@ export function toQuestions(rows: string[][]): { questions: ImportQuestion[]; er
   return { questions, errors }
 }
 
+export const SAMPLE_QUESTION = 'Sample question: which option is correct?'
+
 export const CSV_TEMPLATE =
   'question,option_1,option_2,option_3,option_4,correct,marks,explanation\n' +
-  '"Sample question: which option is correct?","First option","Second option","Third option","Fourth option",2,1,"Optional explanation shown after the exam"\n'
+  `"${SAMPLE_QUESTION}","First option","Second option","Third option","Fourth option",2,1,"Optional explanation shown after the exam"\n`
