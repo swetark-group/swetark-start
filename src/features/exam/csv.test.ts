@@ -46,3 +46,13 @@ describe('toQuestions', () => {
     expect(toQuestions(parseCsv('foo,bar\n1,2')).errors.length).toBeGreaterThan(0)
   })
 })
+
+describe('template sample row', () => {
+  it('is skipped, not imported as a question', async () => {
+    const { CSV_TEMPLATE } = await import('@/features/exam/csv')
+    const csv = CSV_TEMPLATE + 'Real question?,Yes,No,,,1,1,\n'
+    const { questions, errors } = toQuestions(parseCsv(csv))
+    expect(errors).toEqual([])
+    expect(questions.map((q) => q.prompt)).toEqual(['Real question?'])
+  })
+})
