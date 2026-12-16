@@ -222,6 +222,19 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="certification.manage" />,
+                    children: [
+                      {
+                        path: 'certificate-designs',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminCertificateDesignsPage'),
+                          'AdminCertificateDesignsPage',
+                        ),
+                        handle: crumb('Certificate designs'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="certification.read" />,
                     children: [
                       {

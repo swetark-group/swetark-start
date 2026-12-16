@@ -2,6 +2,15 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.26.0 — Phase 54: certificate designs chosen in the admin panel (PD-09.7)
+
+- Owner request: the certificate design is supplied by the Project Authority (navy and gold "Royal Prestige", same layout for every course) and an administrator can change the design later, even give each course its own.
+- New admin page **Certificate designs** (permission `certification.manage`): list of designs with previews, **Make default**, **Change**, **Retire**; a **New design** editor (upload a PNG, JPG or WEBP picture up to 5 MB, then click on the picture to place the participant name, course name, date, and optionally the certificate number and a QR code; size and colour per item); and a table giving each course its own design or "Use the default design".
+- Every certificate is drawn on its course's design (else the default): the picture with the participant's name, the course name and the issue date written on it. A revoked or expired certificate shows a "Not valid" mark. Print / save as PDF uses the same view.
+- The supplied design ships with the app (`public/certificates/royal-prestige.webp`) and is the first default. Its picture is the file supplied by the Project Authority.
+- Migration `20270117000100_certificate_designs.sql` (table, private bucket `certificate-designs`, RPCs); DB test 45 (15 assertions); unit 145; e2e 116.
+- Open point: the layout is positioned from the supplied picture and checked on a local render; check a real certificate print once a student passes the final exam.
+
 ## 0.25.0 — Phase 53: Courses page, profile approval, automatic certificate (PD-13.9, PD-09.6)
 
 - Owner request: all courses are visible to students in a separate **Courses** page, but nobody can enrol until an administrator approves their profile; **My learning** shows only the courses a person is enrolled in (with links to study material, mock tests, final exam and certificate).

@@ -8,6 +8,7 @@ import { CertificateView } from '@/features/certification/CertificateView'
 import { verifyUrlFor } from '@/features/certification/links'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { envResult } from '@/lib/env'
+import { designForProgramme, designImageUrl } from '@/services/certificate-designs'
 import { listCertificates, listProgrammes } from '@/services/learning'
 import { getMyProfileName } from '@/services/profile'
 
@@ -21,8 +22,18 @@ export function CertificatePage() {
     queryFn: () => getMyProfileName(user!.id),
     enabled: !!user,
   })
+  const programmeId = certs.data?.find((x) => x.id === certificateId)?.programme_id
+  const design = useQuery({
+    queryKey: ['cert', 'design', programmeId],
+    queryFn: async () => {
+      const d = await designForProgramme(programmeId!)
+      return d ? { design: d, imageUrl: await designImageUrl(d.image_path) } : null
+    },
+    enabled: !!programmeId,
+  })
   if (certs.isError) return <ErrorState error={certs.error} onRetry={() => certs.refetch()} />
-  if (certs.isPending || programmes.isPending || name.isPending) return <Skeleton className="h-64" />
+  if (certs.isPending || programmes.isPending || name.isPending || (!!programmeId && design.isPending))
+    return <Skeleton className="h-64" />
   const c = certs.data.find((x) => x.id === certificateId && x.participant_id === user?.id)
   if (!c) return <EmptyState title="Certificate not found" description="It may not belong to your account." />
   const programme = programmes.data?.find((p) => p.id === c.programme_id)?.name ?? 'Programme'
@@ -49,6 +60,16 @@ export function CertificatePage() {
         issuedAt={c.issued_at}
         validUntil={c.valid_until}
         status={c.status}
+        design={
+          design.data
+            ? {
+                imageUrl: design.data.imageUrl,
+                width: design.data.design.image_width,
+                height: design.data.design.image_height,
+                layout: design.data.design.layout,
+              }
+            : undefined
+        }
         verifyUrl={verifyUrlFor(envResult.ok ? envResult.env.appUrl : window.location.origin, c.verify_code)}
       />
     </>

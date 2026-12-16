@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import QRCode from 'qrcode'
+import type { DesignLayout } from '@/services/certificate-designs'
+import { CertificateCanvas } from './CertificateCanvas'
 import { isCertificateValid } from './links'
 
 export interface CertificateViewProps {
@@ -10,6 +12,8 @@ export interface CertificateViewProps {
   validUntil: string | null
   status: string
   verifyUrl: string
+  /** The chosen design. Without one, the plain built-in layout is used. */
+  design?: { imageUrl: string; width: number; height: number; layout: DesignLayout }
 }
 
 export function CertificateView(p: CertificateViewProps) {
@@ -22,6 +26,42 @@ export function CertificateView(p: CertificateViewProps) {
     }
   }, [p.verifyUrl])
   const valid = isCertificateValid(p.status, p.validUntil)
+  if (p.design) {
+    return (
+      <section
+        id="certificate"
+        aria-label={`Certificate ${p.number}`}
+        className="relative mx-auto w-full max-w-4xl bg-white shadow-sm print:shadow-none"
+        style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
+      >
+        <CertificateCanvas
+          imageUrl={p.design.imageUrl}
+          width={p.design.width}
+          height={p.design.height}
+          layout={p.design.layout}
+          text={{
+            name: p.holderName,
+            course: p.programmeName,
+            date: new Date(p.issuedAt).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric',
+            }),
+            number: p.number,
+            qrUrl: qr,
+          }}
+        />
+        {!valid && (
+          <p
+            role="status"
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 -rotate-12 text-center text-5xl font-bold tracking-widest text-red-700/60 uppercase"
+          >
+            Not valid · {p.status}
+          </p>
+        )}
+      </section>
+    )
+  }
   return (
     <section
       id="certificate"
