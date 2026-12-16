@@ -1,16 +1,26 @@
 import { CSV_TEMPLATE, parseCsv, toQuestions } from '@/features/exam/csv'
+import { TEXT_TEMPLATE } from '@/features/exam/free-text'
 
 export function parseQuestionText(text: string) {
   return text.trim() ? toQuestions(parseCsv(text)) : null
 }
 
-export function downloadCsvTemplate() {
-  const url = URL.createObjectURL(new Blob([CSV_TEMPLATE], { type: 'text/csv' }))
+function download(content: string, type: string, name: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }))
   const a = document.createElement('a')
   a.href = url
-  a.download = 'stdp-mcq-template.csv'
+  a.download = name
   a.click()
   URL.revokeObjectURL(url)
+}
+
+export function downloadCsvTemplate() {
+  download(CSV_TEMPLATE, 'text/csv', 'stdp-mcq-template.csv')
+}
+
+/** For Word and PDF: the person fills it in, then saves it as .docx or "Save as PDF" and uploads it. */
+export function downloadTextTemplate() {
+  download(TEXT_TEMPLATE, 'text/plain', 'stdp-mcq-word-pdf-template.txt')
 }
 
 /**

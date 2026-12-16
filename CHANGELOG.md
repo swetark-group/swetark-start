@@ -9,6 +9,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Owner request: a certificate is issued **automatically** when the final exam is passed, with no administrator approval. The enrolment becomes completed and the participant is notified. The certificate design is still to be supplied; the plain placeholder layout stays and only the participant name, course name and date change.
 - Migration `20270116000100_profile_approval_auto_certificate.sql`; DB test 44 (15 assertions); test 30 adjusted (after passing, no further attempt because the enrolment is completed); seed marks synthetic accounts approved. Unit 142 tests, e2e 114.
 - Not tried against the live site yet: the whole flow with real people and real course papers.
+## 0.24.2 — Phase 52: visible file boxes and a Word/PDF question template
+
+- Owner request: every upload field ("Choose file / No file chosen") now has a visible dashed border, a filled "Choose file" button and a clear focus state (one global style in `globals.css`, so every present and future upload field gets it).
+- Owner question answered in the app: the Course builder shows how a Word, PDF or text question file must look (numbered questions, options A–D, an `Answer: B` line, optional `Explanation:`, or an "Answer key" list) and has a "Word / PDF template" download next to the CSV/Excel template. The template's sample question is skipped on import. Unit test added. Scanned PDFs still cannot be read.
 
 ## 0.24.1 — Phase 51: student request = institution, course and ID card upload (PD-13.8, continued)
 

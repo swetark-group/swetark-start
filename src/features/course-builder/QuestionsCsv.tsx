@@ -1,11 +1,16 @@
 import { useState } from 'react'
 import { Download } from 'lucide-react'
 import { FormField } from '@/components/common/FormField'
+import { TEXT_TEMPLATE } from '@/features/exam/free-text'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { QUESTION_FILE_ACCEPT, readQuestionsFile } from '@/features/course-builder/read-questions-file'
-import { downloadCsvTemplate, parseQuestionText } from '@/features/course-builder/question-text'
+import {
+  downloadCsvTemplate,
+  downloadTextTemplate,
+  parseQuestionText,
+} from '@/features/course-builder/question-text'
 
 /**
  * Questions for one chapter: upload a CSV, Excel, Word, text or PDF file, or paste CSV text.
@@ -57,13 +62,33 @@ export function QuestionsCsv({
           />
         </FormField>
         <Button type="button" variant="outline" size="sm" onClick={downloadCsvTemplate}>
-          <Download className="size-4" aria-hidden /> CSV template
+          <Download className="size-4" aria-hidden /> CSV / Excel template
+        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={downloadTextTemplate}>
+          <Download className="size-4" aria-hidden /> Word / PDF template
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
         Excel (.xlsx) and CSV use the template columns. Word (.docx), text-based PDF and .txt use numbered
         questions, options A–D and an "Answer: B" line. Scanned PDFs cannot be read.
       </p>
+      <details className="text-xs text-muted-foreground">
+        <summary className="cursor-pointer font-medium text-foreground">
+          How a Word or PDF question file must look
+        </summary>
+        <pre className="mt-2 overflow-x-auto rounded-md border bg-muted/40 p-3 whitespace-pre-wrap">
+          {TEXT_TEMPLATE}
+        </pre>
+        <ul className="mt-2 list-disc pl-5">
+          <li>Number each question (1. or Q1. or 1)), then give the options A., B., C., D. in order.</li>
+          <li>Put the correct option on its own line: Answer: B. "Explanation:" is optional.</li>
+          <li>Or leave out the Answer lines and add an "Answer key" list at the end (1-B, 2-A, …).</li>
+          <li>
+            Download the template, fill it in a text editor or Word, save as .docx or Save as PDF, and upload
+            it. The app reads the text of the file; a scanned photo of a paper cannot be read.
+          </li>
+        </ul>
+      </details>
       {busy && (
         <p className="text-sm" role="status">
           Reading the file…

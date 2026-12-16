@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseCsv, toQuestions } from '@/features/exam/csv'
-import { parseFreeText, questionsToCsv, rowsToCsv } from '@/features/exam/free-text'
+import { TEXT_TEMPLATE, parseFreeText, questionsToCsv, rowsToCsv } from '@/features/exam/free-text'
 
 const SAMPLE = `Chapter 1 quiz
 1. What is 2 + 2?
@@ -81,5 +81,15 @@ describe('conversion to CSV', () => {
     const { questions, errors } = toQuestions(parseCsv(csv))
     expect(errors).toEqual([])
     expect(questions[0]?.prompt).toBe('Say "hi", ok?')
+  })
+})
+
+describe('Word / PDF template', () => {
+  it('is read by the importer: the sample question is skipped, the second question is imported', () => {
+    const parsed = parseFreeText(TEXT_TEMPLATE)
+    expect(parsed.errors).toEqual([])
+    const { questions } = toQuestions(parseCsv(questionsToCsv(parsed.questions)))
+    expect(questions).toHaveLength(1)
+    expect(questions[0]?.options.findIndex((o) => o.correct)).toBe(2)
   })
 })
