@@ -266,6 +266,7 @@ export const MODULES: readonly StdpModule[] = [
       'Credit notes and refunds requested by finance staff and approved by a Super Administrator only (never the requester); balances net of both',
       'Tax rates entered once for every organisation (Super Administrator) or for one organisation; the Tax box on an invoice offers both',
       'Invoice discounts (percent or fixed amount, optional reason) taken off before tax; a draft invoice with the programme fee filled in is created automatically when an enrolment is approved (staff then add a discount or tax and issue it)',
+      'Certificate designs (PD-09.7): the administrator picks the design picture and where the name, course and date go; a default and one per course: proposed design',
       'Courses page, profile approval before enrolment (PD-13.9) and automatic certificate on passing the final exam (PD-09.6): proposed designs',
       'Free for students (PD-13.8): a course can be marked free for students; administrators approve students; their invoice is 0',
       'Not yet: all built under proposed designs PD-13.x (not approved numbered decisions); NO payment gateway, subscriptions/recurring billing or revenue recognition (need accounting policy)',

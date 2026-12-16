@@ -485,6 +485,55 @@ export type Database = {
           },
         ]
       }
+      certificate_designs: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_height: number
+          image_path: string
+          image_width: number
+          is_default: boolean
+          layout: NonNullable<Json>
+          name: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_height: number
+          image_path: string
+          image_width: number
+          is_default?: boolean
+          layout: NonNullable<Json>
+          name: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_height?: number
+          image_path?: string
+          image_width?: number
+          is_default?: boolean
+          layout?: NonNullable<Json>
+          name?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       certificate_skills: {
         Row: {
           certificate_id: string
@@ -3718,6 +3767,7 @@ export type Database = {
       programmes: {
         Row: {
           capacity: number | null
+          certificate_design_id: string | null
           code: string
           created_at: string
           created_by: string | null
@@ -3733,6 +3783,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           capacity?: number | null
+          certificate_design_id?: string | null
           code: string
           created_at?: string
           created_by?: string | null
@@ -3747,6 +3798,7 @@ export type Database = {
         }
         Update: {
           capacity?: number | null
+          certificate_design_id?: string | null
           code?: string
           created_at?: string
           created_by?: string | null
@@ -3759,7 +3811,14 @@ export type Database = {
           updated_at?: string
           updated_by?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'programmes_certificate_design_id_fkey'
+            columns: ['certificate_design_id']
+            referencedRelation: 'certificate_designs'
+            referencedColumns: ['id']
+          },
+        ]
       }
       progress_policies: {
         Row: {
@@ -5132,6 +5191,30 @@ export type Database = {
         Args: { p_enrolment_id: string }
         Returns: string[]
       }
+      certificate_design_for_programme: {
+        Args: { p_programme_id: string }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_height: number
+          image_path: string
+          image_width: number
+          is_default: boolean
+          layout: NonNullable<Json>
+          name: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'certificate_designs'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       claim_skill: {
         Args: { p_note: string; p_skill_id: string }
         Returns: {
@@ -6330,6 +6413,7 @@ export type Database = {
         Args: { p_question_id: string }
         Returns: undefined
       }
+      retire_certificate_design: { Args: { p_id: string }; Returns: undefined }
       retire_exam_chapter: {
         Args: { p_chapter_id: string }
         Returns: undefined
@@ -6427,6 +6511,38 @@ export type Database = {
           kind: string
           sent: number
         }[]
+      }
+      save_certificate_design: {
+        Args: {
+          p_description: string
+          p_height: number
+          p_id: string
+          p_image_path: string
+          p_layout: Json
+          p_name: string
+          p_width: number
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_height: number
+          image_path: string
+          image_width: number
+          is_default: boolean
+          layout: NonNullable<Json>
+          name: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'certificate_designs'
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       save_exam_answer: {
         Args: {
@@ -6526,6 +6642,10 @@ export type Database = {
           p_path: string
           p_size: number
         }
+        Returns: undefined
+      }
+      set_default_certificate_design: {
+        Args: { p_id: string }
         Returns: undefined
       }
       set_faculty_academy: {
@@ -6635,6 +6755,10 @@ export type Database = {
       set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
       set_my_location: {
         Args: { p_country: string; p_region: string }
+        Returns: undefined
+      }
+      set_programme_certificate_design: {
+        Args: { p_design_id: string; p_programme_id: string }
         Returns: undefined
       }
       set_programme_fee: {

@@ -164,6 +164,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'assessment.record',
       },
       { label: 'Certification', to: '/admin/certification', icon: Award, permission: 'certification.read' },
+      {
+        label: 'Certificate designs',
+        to: '/admin/certificate-designs',
+        icon: Award,
+        permission: 'certification.manage',
+      },
       { label: 'Reminders', to: '/admin/reminders', icon: SlidersHorizontal, permission: 'automation.run' },
       { label: 'E-mail', to: '/admin/email', icon: Mail, permission: 'automation.run' },
       { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
