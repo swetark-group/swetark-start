@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.29.0 — Phase 61: new look and cursor effects
+
+- New colour theme (indigo and violet brand, cyan and amber accents), soft coloured page background, gradient buttons, gradient page titles, a deep-indigo sidebar with a highlighted active item, lifted cards and highlighted table rows on hover, and a short fade-in on every page.
+- Cursor effects (mouse and trackpad only): a soft glow and a trailing ring that follow the pointer and grow over links and buttons, a sparkle trail, a ripple on click, and a light that follows the pointer across cards. The normal mouse pointer is never hidden and nothing blocks clicks.
+- A sparkle button in the top bar turns the effects on and off (remembered per browser). They start off for people whose system asks for reduced motion, and are hidden when printing.
+- No database change. Unit tests (150) and the 116 smoke tests pass.
+
 ## 0.28.0 — Phase 60: learning streak and "practise my mistakes" (PD-10.5, PD-11.3)
 
 - My learning shows a day-streak card (days in a row, longest run, days with something submitted) counted only from the person's own submitted mock tests and exams (UTC days). Shown once there is any activity.

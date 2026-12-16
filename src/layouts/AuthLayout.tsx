@@ -15,10 +15,18 @@ const YEAR = new Date().getFullYear()
 export function AuthLayout() {
   return (
     <div className="grid min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="relative hidden overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex lg:flex-col">
+      <aside className="sidebar-surface relative hidden overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex lg:flex-col">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-sidebar-highlight/10 blur-3xl"
+          className="fx-float pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-sidebar-highlight/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="fx-float pointer-events-none absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-violet/40 blur-3xl [animation-delay:-3s] [animation-duration:9s]"
+        />
+        <div
+          aria-hidden
+          className="fx-float pointer-events-none absolute top-1/3 left-1/2 size-48 rounded-full bg-amber/20 blur-3xl [animation-delay:-5s] [animation-duration:11s]"
         />
         <BrandMark inverted />
         <div className="relative mt-auto max-w-md">
