@@ -8,45 +8,49 @@
  * assets are supplied). Colours are OKLCH; every foreground/background pair
  * meets WCAG AA contrast.
  */
+/* Phase 61 palette: indigo and violet brand, cyan and amber accents. Pairs checked for readable contrast. */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 
-  --background: oklch(0.985 0.003 250);
-  --foreground: oklch(0.22 0.03 255);
+  --background: oklch(0.975 0.008 275);
+  --foreground: oklch(0.22 0.04 275);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 255);
+  --card-foreground: oklch(0.22 0.04 275);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.03 255);
+  --popover-foreground: oklch(0.22 0.04 275);
 
-  /* Swetark navy */
-  --primary: oklch(0.33 0.08 252);
-  --primary-foreground: oklch(0.98 0.005 250);
-  --secondary: oklch(0.955 0.01 250);
-  --secondary-foreground: oklch(0.28 0.05 252);
-  --muted: oklch(0.96 0.006 250);
-  --muted-foreground: oklch(0.47 0.025 255);
-  /* Teal accent */
-  --accent: oklch(0.95 0.03 190);
-  --accent-foreground: oklch(0.32 0.06 195);
-  --destructive: oklch(0.55 0.2 27);
+  --primary: oklch(0.42 0.18 277);
+  --primary-foreground: oklch(0.99 0.004 275);
+  --violet: oklch(0.5 0.21 298);
+  --secondary: oklch(0.945 0.025 280);
+  --secondary-foreground: oklch(0.3 0.1 277);
+  --muted: oklch(0.955 0.012 275);
+  --muted-foreground: oklch(0.47 0.03 275);
+  --accent: oklch(0.93 0.06 205);
+  --accent-foreground: oklch(0.3 0.08 225);
+  --amber: oklch(0.8 0.16 78);
+  --destructive: oklch(0.55 0.21 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --success: oklch(0.52 0.12 155);
+  --success: oklch(0.5 0.13 160);
   --success-foreground: oklch(0.98 0 0);
-  --warning: oklch(0.72 0.15 75);
-  --warning-foreground: oklch(0.25 0.05 60);
-  --info: oklch(0.55 0.13 240);
+  --warning: oklch(0.78 0.16 78);
+  --warning-foreground: oklch(0.25 0.06 60);
+  --info: oklch(0.55 0.16 245);
 
-  --border: oklch(0.91 0.01 250);
-  --input: oklch(0.88 0.012 250);
-  --ring: oklch(0.55 0.12 230);
+  --border: oklch(0.91 0.015 275);
+  --input: oklch(0.86 0.02 275);
+  --ring: oklch(0.58 0.2 285);
 
-  --sidebar: oklch(0.25 0.06 253);
-  --sidebar-foreground: oklch(0.92 0.015 250);
-  --sidebar-muted: oklch(0.72 0.03 250);
-  --sidebar-accent: oklch(0.32 0.07 252);
+  --sidebar: oklch(0.2 0.09 278);
+  --sidebar-foreground: oklch(0.93 0.02 280);
+  --sidebar-muted: oklch(0.75 0.04 280);
+  --sidebar-accent: oklch(0.31 0.13 285);
   --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.32 0.05 252);
-  --sidebar-highlight: oklch(0.8 0.11 190);
+  --sidebar-border: oklch(0.3 0.08 280);
+  --sidebar-highlight: oklch(0.84 0.13 195);
+
+  --gradient-brand: linear-gradient(135deg, var(--primary), var(--violet));
+  --gradient-sidebar: linear-gradient(180deg, oklch(0.23 0.1 280), oklch(0.17 0.08 262));
 }
 
 @theme inline {
@@ -80,6 +84,8 @@
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
+  --color-violet: var(--violet);
+  --color-amber: var(--amber);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -111,6 +117,207 @@
   }
 }
 
+@layer components {
+  /* Page title, sidebar, buttons and cards: colour and motion (Phase 61). All motion is off when effects are off. */
+  .brand-gradient {
+    background-image: var(--gradient-brand);
+  }
+  .sidebar-surface {
+    background-image: var(--gradient-sidebar);
+  }
+  .fx-title {
+    background-image: linear-gradient(90deg, var(--primary), var(--violet) 60%, oklch(0.55 0.15 215));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .fx-float {
+    animation: fx-float 7s ease-in-out infinite;
+  }
+  .fx-page-enter {
+    animation: fx-page-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html[data-effects='on'] [data-slot='card'] {
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease,
+      border-color 200ms ease;
+    background-image: radial-gradient(
+      320px circle at var(--mx, -999px) var(--my, -999px),
+      oklch(0.7 0.16 285 / 0.1),
+      transparent 70%
+    );
+  }
+  html[data-effects='on'] [data-slot='card']:hover {
+    transform: translateY(-2px);
+    border-color: oklch(0.7 0.1 285);
+    box-shadow:
+      0 10px 28px -12px oklch(0.45 0.18 280 / 0.35),
+      0 2px 6px -2px oklch(0.45 0.18 280 / 0.15);
+  }
+  html[data-effects='on'] [data-slot='button']:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  html[data-effects='on'] [data-slot='button']:not(:disabled):active {
+    transform: translateY(0) scale(0.97);
+  }
+  html[data-effects='on'] tbody tr {
+    transition: background-color 150ms ease;
+  }
+  html[data-effects='on'] tbody tr:hover {
+    background-color: oklch(0.95 0.03 285 / 0.6);
+  }
+
+  /* Cursor effects */
+  .cursor-fx {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+  }
+  .cursor-fx > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    will-change: transform;
+  }
+  .cursor-fx[data-active='true'] > .fx-spot,
+  .cursor-fx[data-active='true'] > .fx-dot,
+  .cursor-fx[data-active='true'] > .fx-ring {
+    opacity: 1;
+  }
+  .fx-spot {
+    width: 36rem;
+    height: 36rem;
+    margin: -18rem 0 0 -18rem;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      oklch(0.7 0.17 285 / 0.16),
+      oklch(0.8 0.12 200 / 0.07) 40%,
+      transparent 68%
+    );
+    transition: opacity 300ms ease;
+  }
+  .fx-ring {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: -1.125rem 0 0 -1.125rem;
+    border-radius: 9999px;
+    border: 2px solid oklch(0.58 0.2 285 / 0.75);
+    transition:
+      opacity 200ms ease,
+      width 200ms ease,
+      height 200ms ease,
+      margin 200ms ease,
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+  .fx-ring.is-link {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin: -1.625rem 0 0 -1.625rem;
+    background-color: oklch(0.7 0.17 285 / 0.14);
+    border-color: oklch(0.75 0.15 195 / 0.9);
+  }
+  .fx-ring.is-text {
+    width: 0.25rem;
+    height: 1.6rem;
+    margin: -0.8rem 0 0 -0.125rem;
+    border-radius: 9999px;
+    border-color: oklch(0.58 0.2 285 / 0.9);
+  }
+  .fx-ring.is-down {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: -0.75rem 0 0 -0.75rem;
+    background-color: oklch(0.8 0.16 78 / 0.3);
+    border-color: oklch(0.8 0.16 78);
+  }
+  .fx-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: -0.25rem 0 0 -0.25rem;
+    border-radius: 9999px;
+    background: var(--gradient-brand);
+    transition: opacity 200ms ease;
+  }
+  .fx-burst {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4rem;
+    height: 4rem;
+    margin: -2rem 0 0 -2rem;
+    border-radius: 9999px;
+    border: 2px solid oklch(0.75 0.15 195);
+    opacity: 0;
+    animation: fx-burst 600ms ease-out forwards;
+  }
+  .fx-trail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin: -0.325rem 0 0 -0.325rem;
+    border-radius: 9999px;
+    background: oklch(0.7 0.17 285);
+    opacity: 0.55;
+    animation: fx-trail 650ms ease-out forwards;
+  }
+}
+
+@keyframes fx-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fx-burst {
+  from {
+    opacity: 0.9;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+@keyframes fx-trail {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+@keyframes fx-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+html[data-effects='off'] .fx-page-enter,
+html[data-effects='off'] .fx-float {
+  animation: none;
+}
+html[data-effects='off'] .cursor-fx {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -121,6 +328,14 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: 'cv11', 'ss01';
+    background-image:
+      radial-gradient(60rem 36rem at 0% 0%, oklch(0.9 0.07 285 / 0.45), transparent 60%),
+      radial-gradient(48rem 30rem at 100% 0%, oklch(0.92 0.07 200 / 0.4), transparent 60%),
+      radial-gradient(44rem 30rem at 100% 100%, oklch(0.94 0.07 80 / 0.35), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: oklch(0.58 0.2 285 / 0.28);
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
@@ -136,6 +351,9 @@
 }
 
 @media print {
+  .cursor-fx {
+    display: none !important;
+  }
   body * {
     visibility: hidden;
   }

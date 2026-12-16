@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
 import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { Button } from '@/components/ui/button'
+import { EffectsToggle } from '@/features/effects/EffectsToggle'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -24,6 +25,7 @@ function readCollapsed() {
 export function AppLayout() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const { pathname } = useLocation()
 
   const toggle = () => {
     setCollapsed((c) => {
@@ -63,7 +65,7 @@ export function AppLayout() {
       </Sheet>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-card/95 px-3 backdrop-blur sm:px-4">
+        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-primary/10 bg-card/80 px-3 shadow-[0_1px_0_0_oklch(0.7_0.15_285/0.25)] backdrop-blur-md sm:px-4">
           <Button
             variant="ghost"
             size="icon"
@@ -88,13 +90,14 @@ export function AppLayout() {
           </div>
           <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
             <EnvironmentBadge />
+            <EffectsToggle />
             <WorkspaceSwitcher />
             <NotificationCentre />
             <UserMenu />
           </div>
         </header>
         <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 outline-none sm:px-6 lg:px-8">
-          <div className="mx-auto w-full max-w-7xl">
+          <div key={pathname} className="fx-page-enter mx-auto w-full max-w-7xl">
             <Outlet />
           </div>
         </main>

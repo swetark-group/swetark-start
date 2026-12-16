@@ -10,10 +10,10 @@ const itemClass =
   (collapsed: boolean) =>
   ({ isActive }: { isActive: boolean }) =>
     cn(
-      'group flex items-center gap-3 rounded-md px-2.5 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-sidebar-highlight',
+      'group relative flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-sidebar-highlight',
       isActive
-        ? 'bg-sidebar-accent text-sidebar-accent-foreground'
-        : 'text-sidebar-foreground/85 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
+        ? 'bg-sidebar-accent text-sidebar-accent-foreground shadow-[inset_3px_0_0_0_var(--sidebar-highlight)]'
+        : 'text-sidebar-foreground/85 hover:translate-x-0.5 hover:bg-sidebar-accent/60 hover:text-sidebar-accent-foreground',
       collapsed && 'justify-center px-0',
     )
 
@@ -41,7 +41,7 @@ export function SidebarContent({
   const items = [...home, ...nav]
 
   return (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+    <div className="sidebar-surface flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div
         className={cn(
           'flex h-14 items-center border-b border-sidebar-border px-4',

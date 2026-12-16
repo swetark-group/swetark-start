@@ -16,7 +16,9 @@ export function BrandMark({
         aria-hidden
         className={cn(
           'grid size-8 shrink-0 place-items-center rounded-lg text-sm font-bold',
-          inverted ? 'bg-sidebar-highlight text-sidebar' : 'bg-primary text-primary-foreground',
+          inverted
+            ? 'bg-gradient-to-br from-sidebar-highlight to-amber text-sidebar shadow-lg shadow-sidebar-highlight/20'
+            : 'brand-gradient text-primary-foreground shadow-md shadow-primary/30',
         )}
       >
         S

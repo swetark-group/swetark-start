@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 61 (new look and cursor effects)
+
+Styling only: tokens and effect classes in `src/styles/globals.css`; `src/features/effects/` (CursorEffects, EffectsToggle, effects-preference); button, card, sidebar, page header, brand mark and auth layout restyled. No migration. Not yet seen by the Project Authority on the live site; colours are a first proposal and easy to change in `:root`.
+
 ## 2.000000000000000000000000000000000 Phase 60 (streak and mistakes practice)
 
 Migration 20270119 (apply to stdp-dev BEFORE merging), DB test 47. `my_activity_streak()` and `start_mock_test_from_mistakes()`; card on My learning and a checkbox on Mock tests. Proposed PD-10.5 and PD-11.3. Not yet tried by a person in the live app.
