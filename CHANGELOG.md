@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.27.0 — Phase 58: PDF downloads of management reports (PD-15.6)
+
+- Owner choice: "Download as PDF" next to "Download as CSV" on the Management overview, KPI scorecard and Geography report. A plain A4-landscape table with the title and date made, the header repeated on every page, the figures exactly as on screen. The PDF library (jsPDF) is loaded only when a PDF is downloaded, so the main app does not get larger.
+- Unit tests (150). No migration. Scheduled exports are still not built (they need a background runner).
+
 ## 0.26.3 — Phase 57: honest module status
 
 - The module registry listed the certificate-design, Courses page and profile-approval items under M13 by mistake; moved to M09 and M05.

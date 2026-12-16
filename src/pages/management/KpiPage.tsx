@@ -11,6 +11,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
 import { downloadCsv } from '@/lib/csv'
+import { downloadPdf } from '@/lib/pdf'
 import { toUserMessage } from '@/lib/utils'
 import { listOrganisations } from '@/services/admin'
 import { listProgrammes } from '@/services/learning'
@@ -93,6 +94,31 @@ export function KpiPage() {
           }
         >
           Download as CSV
+        </Button>
+        <Button
+          className="ml-2"
+          variant="outline"
+          size="sm"
+          disabled={!card.data}
+          onClick={() =>
+            void downloadPdf(
+              'kpi-scorecard.pdf',
+              'KPI scorecard',
+              ['Organisation', 'Measure', 'Programme', 'From', 'To', 'Target', 'Actual', 'Achieved %'],
+              (card.data ?? []).map((r) => [
+                r.organisation_name,
+                r.metric_name,
+                r.programme_name ?? 'All programmes',
+                r.period_start,
+                r.period_end,
+                r.target_value,
+                r.actual,
+                r.percent,
+              ]),
+            )
+          }
+        >
+          Download as PDF
         </Button>
       </div>
       <Card className="mb-6">

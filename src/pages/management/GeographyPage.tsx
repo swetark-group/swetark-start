@@ -3,6 +3,7 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
 import { downloadCsv } from '@/lib/csv'
+import { downloadPdf } from '@/lib/pdf'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { geographyReport } from '@/services/passport'
@@ -34,6 +35,27 @@ export function GeographyPage() {
           }
         >
           Download as CSV
+        </Button>
+        <Button
+          className="ml-2"
+          variant="outline"
+          size="sm"
+          disabled={!q.data}
+          onClick={() =>
+            void downloadPdf(
+              'geography.pdf',
+              'Geography',
+              ['Country', 'Region', 'Participants', 'Skills', 'Certificates'],
+              (q.data ?? []).map((r) => {
+                const country = r.country_code === '--' ? 'Not stated' : r.country_code
+                return r.hidden
+                  ? [country, r.region, 'fewer than 3', '', '']
+                  : [country, r.region, r.participants, r.skills, r.certificates]
+              }),
+            )
+          }
+        >
+          Download as PDF
         </Button>
       </div>
       {q.isPending ? (
