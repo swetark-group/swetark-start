@@ -1,6 +1,6 @@
 # STDP Development Handover
 
-**Updated:** 13 December 2026 — Phases 04–12 built on `feature/phases-04-12-modules` (proposed designs)
+**Updated:** 16 December 2026 — see the newest entries below (Phases 53–58). Older text: Phases 04–12 built on `feature/phases-04-12-modules` (proposed designs)
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
@@ -13,6 +13,15 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 ## 2.00000000000000000000000000000000 Phase 58 (PDF reports)
 
 `src/lib/pdf.ts` (jsPDF, lazy-loaded) and PDF buttons on three management pages. PD-15.6 PROPOSED. Not opened in a PDF viewer by a person yet.
+
+## 2.00000000000000000000000000000001 Phases 53–57 (16 December 2026)
+
+- **Phase 53** (PR #44): Courses page; profile approval before enrolment (`profiles.approval_status`, admin page Profile approvals; existing accounts approved by the migration; seed users approved in `supabase/seed.sql`); passing the FINAL exam issues the certificate automatically (`private.auto_issue_certificate` called from `private.finish_exam`). Migration 20270116. PD-13.9, PD-09.6 PROPOSED.
+- **Phase 54** (PR #45): certificate designs. Table `certificate_designs`, private bucket `certificate-designs`, admin page Certificate designs, `CertificateView` draws on the chosen design. First design: `public/certificates/royal-prestige.webp` (supplied by the Project Authority). Migration 20270117. PD-09.7 PROPOSED.
+- **Phase 55** (PR #46): My learning links carry `?course=<id>`; Study material, Mock tests, Exams, Certification filter by it.
+- **Phase 56** (PR #47): `@supabase full flow` journey in `tests/e2e/supabase-journeys.spec.ts` (runs in the CI job "Real Supabase stack"; cannot run on the dev machine, no Docker).
+- **Phase 57** (PR #48): module registry fixed; "Remaining gaps" table in `docs/development/MODULE_DEVELOPMENT_REGISTER.md`.
+- Applied to stdp-dev: everything through 20270117. Not tried by a person in the live app: the Course builder, student sign-up and ID card, certificate print.
 
 ## 2.000000000000000000000000000 Phase 52 (file boxes, Word/PDF template)
 
