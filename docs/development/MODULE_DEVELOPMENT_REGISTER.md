@@ -1,6 +1,6 @@
 # Module Development Register
 
-**Updated:** 13 December 2026 — Phases 04–12 built under proposed designs (not approved numbered decisions). Branch `feature/phases-04-12-modules`; migrations 0013–0021 are NOT yet applied to `stdp-dev`.
+**Updated:** 16 December 2026 — all migrations through 20270117 are applied to `stdp-dev` and the site is on GitHub Pages. Everything below is built under proposed designs (not approved numbered decisions). No module is complete; see "Remaining gaps" at the end.
 **Rule:** a module or feature is never marked complete because a screen or navigation item exists. "Tested" below means automated tests were actually executed in this session; "Deployed" is used only after a verified live URL.
 Keep in sync with `src/modules/registry.ts`.
 
@@ -67,3 +67,19 @@ Keep in sync with `src/modules/registry.ts`.
 | Adding existing people to organisations / invitations | M01 | Development Pending (Phase 02) | Labelled in UI |
 | Administrator MFA enrolment UI | M01 | Development Pending | DB gate exists (off) |
 | Malware scanning / quarantine | M16 | Development Pending (pre-production) | — |
+
+## Remaining gaps (16 December 2026)
+
+Nothing here is hidden behind a screen; each item needs a decision or an outside service before it can be built honestly.
+
+| Module | Gap | Why it is not built |
+| --- | --- | --- |
+| M01 / M16 | E-mail notifications | Provider not approved (Resend on hold) |
+| M13 | Payment gateway; subscriptions and recurring billing; revenue recognition | Gateway on hold; subscriptions "leave for later"; revenue recognition needs an accounting policy |
+| M14 | AI assistant live with a provider; SMS and WhatsApp; background jobs | Keys not added; providers not chosen; no background runner approved |
+| M11 | Machine-learned recommendations, adaptive difficulty | Not chosen; the approved wording for 9E is not evidenced |
+| M10 | Forecasting, streaks | Forecasts would be estimates; not chosen |
+| M12 | Job-board syndication | Not chosen |
+| M15 | Scheduled and PDF exports; free-form KPI formulas | Needs a background runner; not chosen |
+| M16 | Decision 10.89; authenticator-app screens not exercised in a browser | Wording unavailable; needs the Supabase MFA setting |
+| All | Real-use testing in the browser against `stdp-dev` (Course builder, student sign-up, ID card, certificate print) | Only automated tests were run; the learning flow journey passes in CI (Phase 56) |
