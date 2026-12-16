@@ -2,6 +2,14 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.25.0 — Phase 53: Courses page, profile approval, automatic certificate (PD-13.9, PD-09.6)
+
+- Owner request: all courses are visible to students in a separate **Courses** page, but nobody can enrol until an administrator approves their profile; **My learning** shows only the courses a person is enrolled in (with links to study material, mock tests, final exam and certificate).
+- Owner answer: the approval is a general profile approval for everyone. New sign-ups are pending; accounts that existed before this change were approved by the migration. New admin page **Profile approvals** (approve in one click, reject with a reason). Approving a student request approves the profile too. The enrolment request is refused by the database until the profile is approved.
+- Owner request: a certificate is issued **automatically** when the final exam is passed, with no administrator approval. The enrolment becomes completed and the participant is notified. The certificate design is still to be supplied; the plain placeholder layout stays and only the participant name, course name and date change.
+- Migration `20270116000100_profile_approval_auto_certificate.sql`; DB test 44 (15 assertions); test 30 adjusted (after passing, no further attempt because the enrolment is completed); seed marks synthetic accounts approved. Unit 142 tests, e2e 114.
+- Not tried against the live site yet: the whole flow with real people and real course papers.
+
 ## 0.24.1 — Phase 51: student request = institution, course and ID card upload (PD-13.8, continued)
 
 - Owner request: the Student status form has three fields only: school, college or university; course; and an ID card upload (JPG, PNG, WEBP or PDF, up to 5 MB). All three are required.

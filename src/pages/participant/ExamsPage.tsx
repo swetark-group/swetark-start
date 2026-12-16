@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { useNavigate } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { Clock, FileQuestion } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -70,6 +70,15 @@ export function ExamsPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="grid gap-3 text-sm">
+                {x.is_drawn && x.best_outcome === 'pass' && (
+                  <p role="status">
+                    You passed. Your certificate was issued automatically — open{' '}
+                    <Link className="underline" to="/participant/certification">
+                      Certification
+                    </Link>{' '}
+                    to view and print it.
+                  </p>
+                )}
                 <p className="text-muted-foreground">{x.programme_name}</p>
                 <ul className="grid gap-1">
                   <li>

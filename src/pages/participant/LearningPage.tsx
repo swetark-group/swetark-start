@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
@@ -17,7 +18,6 @@ import {
   listCourses,
   listEnrolments,
   listProgrammes,
-  requestEnrolment,
   withdrawEnrolment,
 } from '@/services/learning'
 
@@ -40,28 +40,22 @@ export function LearningPage() {
   const mineProgress = useQuery({ queryKey: ['progress', 'mine'], queryFn: myProgress })
   const refresh = () => qc.invalidateQueries({ queryKey: ['learning'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
-  const enrol = useMutation({
-    mutationFn: requestEnrolment,
-    onSuccess: () => {
-      toast.success('Enrolment requested — your administrator will decide')
-      void refresh()
-    },
-    onError: fail,
-  })
   const withdraw = useMutation({
     mutationFn: withdrawEnrolment,
     onSuccess: () => void refresh(),
     onError: fail,
   })
 
-  const mine = (enrolments.data ?? []).filter((e) => e.status === 'requested' || e.status === 'active')
+  const mine = (enrolments.data ?? []).filter(
+    (e) => e.status === 'requested' || e.status === 'active' || e.status === 'completed',
+  )
   const name = (id: string) => programmes.data?.find((p) => p.id === id)?.name ?? 'Programme'
 
   return (
     <>
       <PageHeader
         title="My learning"
-        description="Browse published programmes and request enrolment. Progress is recorded by your learning administrator. Proposed design PD-05."
+        description="The courses you are enrolled in, with your progress, mock tests, final exam and certificate. To find and enrol in more courses, open Courses. Proposed design PD-05."
       />
       {programmes.isError ? (
         <ErrorState error={programmes.error} onRetry={() => programmes.refetch()} />
@@ -69,7 +63,17 @@ export function LearningPage() {
         <Skeleton className="h-32" />
       ) : (
         <div className="grid gap-6">
-          {mine.length > 0 && (
+          {mine.length === 0 ? (
+            <EmptyState
+              title="You are not enrolled in any course yet"
+              description="Open Courses to see every course and request enrolment."
+              action={
+                <Button asChild>
+                  <Link to="/participant/courses">Browse courses</Link>
+                </Button>
+              }
+            />
+          ) : (
             <Card>
               <CardHeader>
                 <CardTitle>My enrolments</CardTitle>
@@ -80,7 +84,7 @@ export function LearningPage() {
                     (p) => p.enrolment_id === e.id && p.status === 'completed',
                   ).length
                   return (
-                    <div key={e.id} className="flex items-center justify-between gap-2 text-sm">
+                    <div key={e.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
                       <span>
                         {name(e.programme_id)} <Badge variant="outline">{e.status}</Badge>
                         {e.status === 'active' &&
@@ -91,9 +95,32 @@ export function LearningPage() {
                               : ` · ${done} course${done === 1 ? '' : 's'} completed`
                           })()}
                       </span>
-                      <Button size="sm" variant="outline" onClick={() => withdraw.mutate(e.id)}>
-                        Withdraw
-                      </Button>
+                      {e.status !== 'completed' && (
+                        <Button size="sm" variant="outline" onClick={() => withdraw.mutate(e.id)}>
+                          Withdraw
+                        </Button>
+                      )}
+                      {e.status === 'requested' && (
+                        <span className="block basis-full text-xs text-muted-foreground">
+                          Waiting for your administrator to approve this enrolment.
+                        </span>
+                      )}
+                      {e.status !== 'requested' && (
+                        <span className="flex basis-full flex-wrap gap-3 text-xs">
+                          <Link className="underline" to="/participant/study-material">
+                            Study material
+                          </Link>
+                          <Link className="underline" to="/participant/mock-tests">
+                            Mock tests
+                          </Link>
+                          <Link className="underline" to="/participant/exams">
+                            Final exam
+                          </Link>
+                          <Link className="underline" to="/participant/certification">
+                            Certificate
+                          </Link>
+                        </span>
+                      )}
                     </div>
                   )
                 })}
@@ -102,45 +129,9 @@ export function LearningPage() {
           )}
           {user ? <MyNominations userId={user.id} /> : null}
           <MyProgressHistory />
-          <ScheduleCards courses={courses.data ?? []} />
-          {programmes.data.filter((p) => p.status === 'published').length === 0 ? (
-            <EmptyState title="No programmes are open" description="Published programmes appear here." />
-          ) : (
-            programmes.data
-              .filter((p) => p.status === 'published')
-              .map((p) => {
-                const taken = mine.some((e) => e.programme_id === p.id)
-                return (
-                  <Card key={p.id}>
-                    <CardHeader>
-                      <CardTitle>{p.name}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="grid gap-2 text-sm">
-                      {p.description && <p>{p.description}</p>}
-                      <ul className="list-disc pl-5">
-                        {(courses.data ?? [])
-                          .filter((c) => c.programme_id === p.id)
-                          .map((c) => (
-                            <li key={c.id}>
-                              {c.title}
-                              {c.hours ? ` · ${c.hours} h` : ''}
-                            </li>
-                          ))}
-                      </ul>
-                      <div>
-                        <Button
-                          size="sm"
-                          disabled={taken || enrol.isPending}
-                          onClick={() => enrol.mutate(p.id)}
-                        >
-                          {taken ? 'Already requested' : 'Request enrolment'}
-                        </Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                )
-              })
-          )}
+          <ScheduleCards
+            courses={(courses.data ?? []).filter((c) => mine.some((e) => e.programme_id === c.programme_id))}
+          />
         </div>
       )}
     </>
