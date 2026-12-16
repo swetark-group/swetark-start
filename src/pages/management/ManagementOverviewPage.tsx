@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { downloadCsv } from '@/lib/csv'
+import { downloadPdf } from '@/lib/pdf'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { requireSupabase } from '@/lib/supabase'
@@ -56,6 +57,22 @@ export function ManagementOverviewPage() {
           }
         >
           Download as CSV
+        </Button>
+        <Button
+          className="ml-2"
+          variant="outline"
+          size="sm"
+          disabled={!q.data}
+          onClick={() =>
+            void downloadPdf(
+              `management-overview-${new Date().toISOString().slice(0, 10)}.pdf`,
+              'Management overview',
+              ['Section', 'Measure', 'Value', 'Unit'],
+              (q.data ?? []).map((r) => [r.section, r.metric, r.value, r.unit]),
+            )
+          }
+        >
+          Download as PDF
         </Button>
       </div>
       {q.isPending ? (
