@@ -233,6 +233,21 @@ export async function mockChapters() {
   if (error) throw error
   return data ?? []
 }
+export async function startMockTestFromMistakes(chapterIds: string[], count: number) {
+  const { data, error } = await requireSupabase().rpc('start_mock_test_from_mistakes', {
+    p_chapter_ids: chapterIds,
+    p_count: count,
+  })
+  if (error) throw error
+  return data
+}
+
+export async function myActivityStreak() {
+  const { data, error } = await requireSupabase().rpc('my_activity_streak')
+  if (error) throw error
+  return data?.[0] ?? { current_streak: 0, longest_streak: 0, active_days: 0, last_active: null }
+}
+
 export async function startMockTest(chapterIds: string[], count: number) {
   const { data, error } = await requireSupabase().rpc('start_mock_test', {
     p_chapter_ids: chapterIds,

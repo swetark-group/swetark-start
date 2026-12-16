@@ -23,6 +23,7 @@ import {
   myMockTests,
   saveMockAnswer,
   startMockTest,
+  startMockTestFromMistakes,
   submitMockTest,
 } from '@/services/exam'
 
@@ -33,10 +34,14 @@ export function MockTestsPage() {
   const qc = useQueryClient()
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [count, setCount] = useState('100')
+  const [mistakesOnly, setMistakesOnly] = useState(false)
   const chapters = useQuery({ queryKey: ['mock', 'chapters'], queryFn: mockChapters })
   const tests = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests })
   const start = useMutation({
-    mutationFn: () => startMockTest([...picked], Number(count)),
+    mutationFn: () =>
+      mistakesOnly
+        ? startMockTestFromMistakes([...picked], Number(count))
+        : startMockTest([...picked], Number(count)),
     onSuccess: (id) => {
       void qc.invalidateQueries({ queryKey: ['mock'] })
       void nav(`/participant/mock-tests/${id}`)
@@ -122,6 +127,21 @@ export function MockTestsPage() {
                 />
               </FormField>
             </div>
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="mt-1"
+                checked={mistakesOnly}
+                onChange={(e) => setMistakesOnly(e.target.checked)}
+              />
+              <span>
+                Only questions I got wrong before
+                <span className="block text-xs text-muted-foreground">
+                  Uses your own submitted mock tests and exams. A question leaves this list once your latest
+                  answer to it is right. Proposed design PD-11.3.
+                </span>
+              </span>
+            </label>
             <div>
               <Button disabled={picked.size === 0 || start.isPending} onClick={() => start.mutate()}>
                 Start mock test

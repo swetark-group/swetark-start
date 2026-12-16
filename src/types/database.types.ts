@@ -5924,6 +5924,15 @@ export type Database = {
           question_position: number
         }[]
       }
+      my_activity_streak: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          active_days: number
+          current_streak: number
+          last_active: string
+          longest_streak: number
+        }[]
+      }
       my_competency_gaps: {
         Args: { p_framework_id: string }
         Returns: {
@@ -6814,6 +6823,10 @@ export type Database = {
         }
       }
       start_mock_test: {
+        Args: { p_chapter_ids: string[]; p_count: number }
+        Returns: string
+      }
+      start_mock_test_from_mistakes: {
         Args: { p_chapter_ids: string[]; p_count: number }
         Returns: string
       }

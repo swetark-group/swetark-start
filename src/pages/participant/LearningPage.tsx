@@ -12,6 +12,7 @@ import { MyProgressHistory } from '@/features/progress/MyProgressHistory'
 import { MyNominations } from '@/features/partner/MyNominations'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { courseLink } from '@/features/learning/course-filter'
+import { myActivityStreak } from '@/services/exam'
 import { ScheduleCards } from '@/features/learning/ScheduleCards'
 import { myProgress } from '@/services/progress'
 import {
@@ -38,6 +39,7 @@ export function LearningPage() {
     queryFn: async () => (await Promise.all((programmes.data ?? []).map((p) => listCourses(p.id)))).flat(),
     enabled: !!programmes.data?.length,
   })
+  const streak = useQuery({ queryKey: ['mock', 'streak'], queryFn: myActivityStreak })
   const mineProgress = useQuery({ queryKey: ['progress', 'mine'], queryFn: myProgress })
   const refresh = () => qc.invalidateQueries({ queryKey: ['learning'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
@@ -58,6 +60,20 @@ export function LearningPage() {
         title="My learning"
         description="The courses you are enrolled in, with your progress, mock tests, final exam and certificate. To find and enrol in more courses, open Courses. Proposed design PD-05."
       />
+      {streak.data && streak.data.active_days > 0 && (
+        <Card className="mb-4">
+          <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-1 py-4 text-sm" role="status">
+            <span>
+              <strong className="text-lg">{streak.data.current_streak}</strong> day
+              {streak.data.current_streak === 1 ? '' : 's'} in a row
+            </span>
+            <span className="text-muted-foreground">
+              Longest {streak.data.longest_streak} · {streak.data.active_days} days with a mock test or exam
+              submitted (UTC days). Proposed design PD-10.5.
+            </span>
+          </CardContent>
+        </Card>
+      )}
       {programmes.isError ? (
         <ErrorState error={programmes.error} onRetry={() => programmes.refetch()} />
       ) : programmes.isPending ? (

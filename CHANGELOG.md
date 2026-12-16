@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.28.0 — Phase 60: learning streak and "practise my mistakes" (PD-10.5, PD-11.3)
+
+- My learning shows a day-streak card (days in a row, longest run, days with something submitted) counted only from the person's own submitted mock tests and exams (UTC days). Shown once there is any activity.
+- Mock tests gain "Only questions I got wrong before": a test made from questions whose latest recorded answer (mock test or exam) was wrong; a question drops off once answered right. If none, a clear message.
+- Migration `20270119000100_streak_and_mistakes_practice.sql`; DB test 47 (8 assertions; 1038 in all). Both are proposed designs, not approved decisions.
+
 ## 0.27.1 — Phase 59: administrators are told about new profiles waiting for approval
 
 - Gap found while checking the flow: a new sign-up waited for approval but nobody was told. When a new person registers, administrators who may assign roles in their organisation now get a notification "New profile waiting for approval" linking to Profile approvals.
