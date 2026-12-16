@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000000000000000000000000 Phase 58 (PDF reports)
+
+`src/lib/pdf.ts` (jsPDF, lazy-loaded) and PDF buttons on three management pages. PD-15.6 PROPOSED. Not opened in a PDF viewer by a person yet.
+
 ## 2.000000000000000000000000000 Phase 52 (file boxes, Word/PDF template)
 
 UI only, no migration. Global `input[type=file]` style in `src/styles/globals.css`; `TEXT_TEMPLATE` in `src/features/exam/free-text.ts`; "Word / PDF template" button and layout help in `QuestionsCsv.tsx`.
