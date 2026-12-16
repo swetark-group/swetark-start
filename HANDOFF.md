@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 59 (pending profile notice)
+
+Migration 20270118 (apply to stdp-dev BEFORE merging), DB test 46. Trigger on `membership_roles` notifies approvers when a participant registers with a pending profile.
+
 ## 2.00000000000000000000000000000000 Phase 58 (PDF reports)
 
 `src/lib/pdf.ts` (jsPDF, lazy-loaded) and PDF buttons on three management pages. PD-15.6 PROPOSED. Not opened in a PDF viewer by a person yet.
