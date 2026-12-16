@@ -136,6 +136,14 @@ export const routes: RouteObject[] = [
                     element: <RequirePermission permission="admin.roles.assign" />,
                     children: [
                       {
+                        path: 'profile-approvals',
+                        lazy: page(
+                          () => import('@/pages/admin/AdminProfileApprovalsPage'),
+                          'AdminProfileApprovalsPage',
+                        ),
+                        handle: crumb('Profile approvals'),
+                      },
+                      {
                         path: 'student-requests',
                         lazy: page(
                           () => import('@/pages/admin/AdminStudentRequestsPage'),
@@ -475,6 +483,11 @@ export const routes: RouteObject[] = [
                         path: 'learning-plan',
                         lazy: page(() => import('@/pages/participant/LearningPlanPage'), 'LearningPlanPage'),
                         handle: crumb('Learning plan'),
+                      },
+                      {
+                        path: 'courses',
+                        lazy: page(() => import('@/pages/participant/CoursesPage'), 'CoursesPage'),
+                        handle: crumb('Courses'),
                       },
                       {
                         path: 'student-status',

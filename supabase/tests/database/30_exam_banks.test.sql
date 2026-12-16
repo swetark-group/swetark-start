@@ -71,7 +71,7 @@ where p.option_text = 'right';
 select tests.throws($$select public.save_exam_answer(current_setting('test.att3')::uuid, current_setting('test.qa1')::uuid, current_setting('test.ob1')::uuid)$$, 'an option of another question is refused', '23514');
 select public.submit_exam(current_setting('test.att3')::uuid);
 select tests.ok((select best_outcome = 'pass' and best_score > 90 from public.my_exams() where is_drawn), 'an almost-full-marks attempt passes (the one odd question was not answered by text)');
-select tests.throws($$select public.start_exam(current_setting('test.a')::uuid)$$, 'no further attempt once passed', '23514');
+select tests.throws($$select public.start_exam(current_setting('test.a')::uuid)$$, 'no further attempt once passed (the certificate is issued and the enrolment is completed)', '42501');
 select tests.ok((select count(*) from public.exam_review(current_setting('test.att3')::uuid)) = 60, 'the review shows the drawn paper');
 reset role;
 select tests.ok((select count(*) from public.assessment_results where is_current and participant_id = tests.user_id('participant@stdp.test')) = 1, 'exactly one current result');

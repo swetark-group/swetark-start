@@ -92,3 +92,6 @@ begin
   insert into public.membership_roles (membership_id, role_id)
   select v_m, id from public.roles where code = 'student';
 end $$;
+
+-- Synthetic accounts are treated as already approved (profile approval applies to new sign-ups).
+update public.profiles set approval_status = 'approved', approval_decided_at = now(), approval_note = 'Synthetic seed account';

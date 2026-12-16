@@ -1,0 +1,146 @@
+import { Link } from 'react-router'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { toast } from 'sonner'
+import { PageHeader } from '@/components/common/PageHeader'
+import { EmptyState, ErrorState } from '@/components/common/States'
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useAuth } from '@/features/auth/AuthProvider'
+import { toUserMessage } from '@/lib/utils'
+import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
+import { getMyApproval } from '@/services/profile-approval'
+
+/**
+ * All published courses. Anyone can look; enrolling needs the administrator to have approved the person's profile.
+ * Only the courses a person is enrolled in appear under My learning (proposed design PD-13.9).
+ */
+export function CoursesPage() {
+  const { user } = useAuth()
+  const qc = useQueryClient()
+  const approval = useQuery({
+    queryKey: ['profile-approval', user?.id],
+    queryFn: () => getMyApproval(user!.id),
+    enabled: !!user,
+  })
+  const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
+  const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
+  const courses = useQuery({
+    queryKey: ['learning', 'all-courses', (programmes.data ?? []).length],
+    queryFn: async () => (await Promise.all((programmes.data ?? []).map((p) => listCourses(p.id)))).flat(),
+    enabled: !!programmes.data?.length,
+  })
+  const enrol = useMutation({
+    mutationFn: requestEnrolment,
+    onSuccess: () => {
+      toast.success('Enrolment requested — your administrator will decide')
+      void qc.invalidateQueries({ queryKey: ['learning'] })
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+
+  const approved = approval.data?.status === 'approved'
+  const mine = new Map(
+    (enrolments.data ?? [])
+      .filter((e) => e.status === 'requested' || e.status === 'active' || e.status === 'completed')
+      .map((e) => [e.programme_id, e.status]),
+  )
+  const published = (programmes.data ?? []).filter((p) => p.status === 'published')
+
+  return (
+    <>
+      <PageHeader
+        title="Courses"
+        description="Every course that is open. You can look at all of them; you can enrol once an administrator has approved your profile. The courses you enrol in appear under My learning."
+      />
+      {approval.data && !approved && (
+        <Alert className="mb-4" role="status">
+          <AlertTitle>
+            {approval.data.status === 'rejected'
+              ? 'Your profile was not approved'
+              : 'Your profile is waiting for approval'}
+          </AlertTitle>
+          <AlertDescription>
+            {approval.data.status === 'rejected' && approval.data.note
+              ? `Reason: ${approval.data.note}. `
+              : 'An administrator will check it. '}
+            You cannot enrol until it is approved. Students can speed this up by sending their ID card on the{' '}
+            <Link className="underline" to="/participant/student-status">
+              Student status
+            </Link>{' '}
+            page.
+          </AlertDescription>
+        </Alert>
+      )}
+      {programmes.isError ? (
+        <ErrorState error={programmes.error} onRetry={() => programmes.refetch()} />
+      ) : programmes.isPending ? (
+        <Skeleton className="h-32" />
+      ) : published.length === 0 ? (
+        <EmptyState title="No courses are open" description="Published courses appear here." />
+      ) : (
+        <div className="grid gap-6">
+          {published.map((p) => {
+            const state = mine.get(p.id)
+            return (
+              <Card key={p.id}>
+                <CardHeader>
+                  <CardTitle>{p.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-2 text-sm">
+                  {p.description && <p>{p.description}</p>}
+                  <ul className="list-disc pl-5">
+                    {(courses.data ?? [])
+                      .filter((c) => c.programme_id === p.id)
+                      .map((c) => (
+                        <li key={c.id}>
+                          {c.title}
+                          {c.hours ? ` · ${c.hours} h` : ''}
+                        </li>
+                      ))}
+                  </ul>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {state ? (
+                      <>
+                        <Badge variant={state === 'requested' ? 'info' : 'success'}>
+                          {state === 'requested'
+                            ? 'Requested'
+                            : state === 'completed'
+                              ? 'Completed'
+                              : 'Enrolled'}
+                        </Badge>
+                        <Link className="underline" to="/participant/learning">
+                          Open in My learning
+                        </Link>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          size="sm"
+                          disabled={!approved || enrol.isPending}
+                          aria-describedby={approved ? undefined : 'enrol-blocked'}
+                          onClick={() => enrol.mutate(p.id)}
+                        >
+                          Request enrolment
+                        </Button>
+                        {!approved && (
+                          <span id="enrol-blocked" className="text-muted-foreground">
+                            {approval.isPending
+                              ? 'Checking your profile…'
+                              : 'Available after your profile is approved.'}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+      )}
+    </>
+  )
+}

@@ -355,6 +355,14 @@ function ExamResult({ attemptId, assessmentId }: { attemptId: string; assessment
               Recorded score {result.data?.score ?? '…'} of {info.data?.max_score}; pass mark{' '}
               {info.data?.pass_mark}
             </p>
+            {passed && (
+              <p className="mt-1 text-xs">
+                Passing the final exam issues your certificate automatically.{' '}
+                <Link className="underline" to="/participant/certification">
+                  Open Certification
+                </Link>
+              </p>
+            )}
           </div>
         </CardContent>
       </Card>

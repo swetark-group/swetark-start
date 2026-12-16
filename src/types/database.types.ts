@@ -3495,6 +3495,10 @@ export type Database = {
       profiles: {
         Row: {
           account_status: Database['public']['Enums']['account_status']
+          approval_decided_at: string | null
+          approval_decided_by: string | null
+          approval_note: string | null
+          approval_status: string
           avatar_path: string | null
           country_code: string | null
           created_at: string
@@ -3511,6 +3515,10 @@ export type Database = {
         ComputedFields: never
         Insert: {
           account_status?: Database['public']['Enums']['account_status']
+          approval_decided_at?: string | null
+          approval_decided_by?: string | null
+          approval_note?: string | null
+          approval_status?: string
           avatar_path?: string | null
           country_code?: string | null
           created_at?: string
@@ -3526,6 +3534,10 @@ export type Database = {
         }
         Update: {
           account_status?: Database['public']['Enums']['account_status']
+          approval_decided_at?: string | null
+          approval_decided_by?: string | null
+          approval_note?: string | null
+          approval_status?: string
           avatar_path?: string | null
           country_code?: string | null
           created_at?: string
@@ -4937,6 +4949,10 @@ export type Database = {
         }
         Returns: {
           account_status: Database['public']['Enums']['account_status']
+          approval_decided_at: string | null
+          approval_decided_by: string | null
+          approval_note: string | null
+          approval_status: string
           avatar_path: string | null
           country_code: string | null
           created_at: string
@@ -5699,6 +5715,19 @@ export type Database = {
           size_bytes: number
         }[]
       }
+      list_profile_approvals: {
+        Args: { p_status?: string }
+        Returns: {
+          approval_decided_at: string
+          approval_note: string
+          approval_status: string
+          email: string
+          full_name: string
+          joined_at: string
+          stdp_id: string
+          user_id: string
+        }[]
+      }
       management_overview: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6310,6 +6339,10 @@ export type Database = {
       retire_tax_rate: { Args: { p_rate_id: string }; Returns: undefined }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
+        Returns: undefined
+      }
+      review_profile: {
+        Args: { p_approve: boolean; p_note?: string; p_user_id: string }
         Returns: undefined
       }
       review_student_request: {
