@@ -1,6 +1,7 @@
+import logo from '@/assets/swetark-logo.png'
 import { cn } from '@/lib/utils'
 
-/** Temporary text-based Swetark branding until official brand assets are supplied. */
+/** Swetark logo (supplied by the Project Authority) with the programme name. */
 export function BrandMark({
   className,
   inverted = false,
@@ -12,17 +13,7 @@ export function BrandMark({
 }) {
   return (
     <div className={cn('flex items-center gap-2.5', className)}>
-      <span
-        aria-hidden
-        className={cn(
-          'grid size-8 shrink-0 place-items-center rounded-lg text-sm font-bold',
-          inverted
-            ? 'bg-gradient-to-br from-sidebar-highlight to-amber text-sidebar shadow-lg shadow-sidebar-highlight/20'
-            : 'brand-gradient text-primary-foreground shadow-md shadow-primary/30',
-        )}
-      >
-        S
-      </span>
+      <img src={logo} alt="" aria-hidden className="h-10 w-auto shrink-0 object-contain" />
       {!compact && (
         <span className="flex flex-col leading-tight">
           <span

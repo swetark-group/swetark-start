@@ -139,27 +139,12 @@
   }
   html[data-effects='on'] [data-slot='card'] {
     transition:
-      transform 200ms ease,
       box-shadow 200ms ease,
       border-color 200ms ease;
-    background-image: radial-gradient(
-      320px circle at var(--mx, -999px) var(--my, -999px),
-      oklch(0.7 0.16 285 / 0.1),
-      transparent 70%
-    );
   }
   html[data-effects='on'] [data-slot='card']:hover {
-    transform: translateY(-2px);
-    border-color: oklch(0.7 0.1 285);
-    box-shadow:
-      0 10px 28px -12px oklch(0.45 0.18 280 / 0.35),
-      0 2px 6px -2px oklch(0.45 0.18 280 / 0.15);
-  }
-  html[data-effects='on'] [data-slot='button']:not(:disabled):hover {
-    transform: translateY(-1px);
-  }
-  html[data-effects='on'] [data-slot='button']:not(:disabled):active {
-    transform: translateY(0) scale(0.97);
+    border-color: oklch(0.75 0.06 280);
+    box-shadow: 0 6px 18px -10px oklch(0.45 0.18 280 / 0.3);
   }
   html[data-effects='on'] tbody tr {
     transition: background-color 150ms ease;
@@ -168,7 +153,7 @@
     background-color: oklch(0.95 0.03 285 / 0.6);
   }
 
-  /* Cursor effects */
+  /* Cursor accent: one small ring that trails the pointer */
   .cursor-fx {
     pointer-events: none;
     position: fixed;
@@ -176,97 +161,40 @@
     z-index: 100;
     overflow: hidden;
   }
-  .cursor-fx > * {
+  .fx-ring {
     position: absolute;
     top: 0;
     left: 0;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin: -0.875rem 0 0 -0.875rem;
+    border-radius: 9999px;
+    border: 1.5px solid oklch(0.42 0.18 277 / 0.55);
     opacity: 0;
     will-change: transform;
+    transition:
+      opacity 200ms ease,
+      width 150ms ease,
+      height 150ms ease,
+      margin 150ms ease,
+      background-color 150ms ease;
   }
-  .cursor-fx[data-active='true'] > .fx-spot,
-  .cursor-fx[data-active='true'] > .fx-dot,
   .cursor-fx[data-active='true'] > .fx-ring {
     opacity: 1;
   }
-  .fx-spot {
-    width: 36rem;
-    height: 36rem;
-    margin: -18rem 0 0 -18rem;
-    border-radius: 9999px;
-    background: radial-gradient(
-      circle,
-      oklch(0.7 0.17 285 / 0.16),
-      oklch(0.8 0.12 200 / 0.07) 40%,
-      transparent 68%
-    );
-    transition: opacity 300ms ease;
-  }
-  .fx-ring {
-    width: 2.25rem;
-    height: 2.25rem;
-    margin: -1.125rem 0 0 -1.125rem;
-    border-radius: 9999px;
-    border: 2px solid oklch(0.58 0.2 285 / 0.75);
-    transition:
-      opacity 200ms ease,
-      width 200ms ease,
-      height 200ms ease,
-      margin 200ms ease,
-      background-color 200ms ease,
-      border-color 200ms ease;
-  }
   .fx-ring.is-link {
-    width: 3.25rem;
-    height: 3.25rem;
-    margin: -1.625rem 0 0 -1.625rem;
-    background-color: oklch(0.7 0.17 285 / 0.14);
-    border-color: oklch(0.75 0.15 195 / 0.9);
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+    background-color: oklch(0.42 0.18 277 / 0.08);
   }
   .fx-ring.is-text {
-    width: 0.25rem;
-    height: 1.6rem;
-    margin: -0.8rem 0 0 -0.125rem;
-    border-radius: 9999px;
-    border-color: oklch(0.58 0.2 285 / 0.9);
+    opacity: 0 !important;
   }
   .fx-ring.is-down {
-    width: 1.5rem;
-    height: 1.5rem;
-    margin: -0.75rem 0 0 -0.75rem;
-    background-color: oklch(0.8 0.16 78 / 0.3);
-    border-color: oklch(0.8 0.16 78);
-  }
-  .fx-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    margin: -0.25rem 0 0 -0.25rem;
-    border-radius: 9999px;
-    background: var(--gradient-brand);
-    transition: opacity 200ms ease;
-  }
-  .fx-burst {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 4rem;
-    height: 4rem;
-    margin: -2rem 0 0 -2rem;
-    border-radius: 9999px;
-    border: 2px solid oklch(0.75 0.15 195);
-    opacity: 0;
-    animation: fx-burst 600ms ease-out forwards;
-  }
-  .fx-trail {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0.65rem;
-    height: 0.65rem;
-    margin: -0.325rem 0 0 -0.325rem;
-    border-radius: 9999px;
-    background: oklch(0.7 0.17 285);
-    opacity: 0.55;
-    animation: fx-trail 650ms ease-out forwards;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: -0.625rem 0 0 -0.625rem;
   }
 }
 
@@ -278,26 +206,6 @@
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes fx-burst {
-  from {
-    opacity: 0.9;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-@keyframes fx-trail {
-  from {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.1);
   }
 }
 @keyframes fx-float {
