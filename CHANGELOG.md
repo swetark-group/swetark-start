@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.26.1 — Phase 55: course links open only that course
+
+- Owner report: from My learning, Study material (and the other links) opened the material of every enrolled course. Each link now carries the course (`?course=<id>`), so Study material, Mock tests, Final exam and Certificate show only that course, with a "Showing only <course> · Show all my courses" line. The side-menu items still show all the person's courses.
+- UI only, no migration. Unit test added (147). Exams are matched by course name because the exam list does not return the course id.
+
 ## 0.26.0 — Phase 54: certificate designs chosen in the admin panel (PD-09.7)
 
 - Owner request: the certificate design is supplied by the Project Authority (navy and gold "Royal Prestige", same layout for every course) and an administrator can change the design later, even give each course its own.

@@ -5,14 +5,17 @@ import { EmptyState, ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
+import { useCourseFilter } from '@/features/learning/course-filter'
 import { toUserMessage } from '@/lib/utils'
 import { materialUrl, myStudyMaterial } from '@/services/exam'
 
 /** Chapter PDFs for the programmes the signed-in person is enrolled in (proposed design PD-08.5). */
 export function StudyMaterialPage() {
+  const course = useCourseFilter()
   const q = useQuery({ queryKey: ['study-material'], queryFn: myStudyMaterial })
   const byProgramme = new Map<string, { name: string; rows: NonNullable<typeof q.data> }>()
-  for (const r of q.data ?? []) {
+  for (const r of (q.data ?? []).filter((x) => !course || x.programme_id === course)) {
     const g = byProgramme.get(r.programme_id) ?? { name: r.programme_name, rows: [] }
     g.rows.push(r)
     byProgramme.set(r.programme_id, g)
@@ -23,6 +26,9 @@ export function StudyMaterialPage() {
         title="Study material"
         description="The chapters of your enrolled programmes, with their PDFs."
       />
+      {course && byProgramme.size > 0 && (
+        <CourseFilterNote name={[...byProgramme.values()][0]!.name} path="/participant/study-material" />
+      )}
       {q.isLoading && <Skeleton className="h-24 w-full" />}
       {q.isError && <ErrorState error={q.error} />}
       {q.data && byProgramme.size === 0 && (

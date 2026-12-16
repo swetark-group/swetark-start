@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
+import { useCourseFilter } from '@/features/learning/course-filter'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
 import { shuffled } from '@/features/exam/shuffle'
@@ -27,6 +29,7 @@ import {
 /** Mock tests: practice papers from chosen chapters. Never recorded as an assessment result (proposed design PD-08.4). */
 export function MockTestsPage() {
   const nav = useNavigate()
+  const course = useCourseFilter()
   const qc = useQueryClient()
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [count, setCount] = useState('100')
@@ -40,6 +43,11 @@ export function MockTestsPage() {
     },
     onError: (e) => toast.error(toUserMessage(e)),
   })
+  const shown = (chapters.data ?? []).filter((c) => !course || c.programme_id === course)
+  const shownTitles = new Set(shown.map((c) => c.chapter_title))
+  const shownTests = (tests.data ?? []).filter(
+    (t) => !course || (t.chapter_titles ?? []).some((x) => shownTitles.has(x)),
+  )
   const programmeOfPicked = (chapters.data ?? []).find((c) => picked.has(c.chapter_id))?.programme_id
   const available = (chapters.data ?? [])
     .filter((c) => picked.has(c.chapter_id))
@@ -47,8 +55,7 @@ export function MockTestsPage() {
 
   if (chapters.isError) return <ErrorState error={chapters.error} onRetry={() => chapters.refetch()} />
   const byProgramme = new Map<string, NonNullable<typeof chapters.data>>()
-  for (const c of chapters.data ?? [])
-    byProgramme.set(c.programme_name, [...(byProgramme.get(c.programme_name) ?? []), c])
+  for (const c of shown) byProgramme.set(c.programme_name, [...(byProgramme.get(c.programme_name) ?? []), c])
 
   return (
     <>
@@ -56,9 +63,12 @@ export function MockTestsPage() {
         title="Mock tests"
         description="Practise with questions from one or more chapters. Mock tests are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
       />
+      {course && shown[0] && (
+        <CourseFilterNote name={shown[0].programme_name} path="/participant/mock-tests" />
+      )}
       {chapters.isPending ? (
         <Skeleton className="h-32" />
-      ) : (chapters.data ?? []).length === 0 ? (
+      ) : shown.length === 0 ? (
         <EmptyState
           title="No chapters available yet"
           description="Chapters appear here when you are enrolled in a programme whose questions have been uploaded."
@@ -120,13 +130,13 @@ export function MockTestsPage() {
           </CardContent>
         </Card>
       )}
-      {(tests.data ?? []).length > 0 && (
+      {shownTests.length > 0 && (
         <Card className="mt-6">
           <CardHeader>
             <CardTitle>Your mock tests</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm">
-            {(tests.data ?? []).map((t) => (
+            {shownTests.map((t) => (
               <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
                 <span>
                   {new Date(t.started_at).toLocaleDateString()} · {(t.chapter_titles ?? []).join(', ')} ·{' '}

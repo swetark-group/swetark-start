@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
+import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
+import { useCourseFilter } from '@/features/learning/course-filter'
+import { listProgrammes } from '@/services/learning'
 import { Clock, FileQuestion } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
@@ -24,7 +27,15 @@ export function ExamsPage() {
   const nav = useNavigate()
   const qc = useQueryClient()
   const [confirm, setConfirm] = useState<MyExam | null>(null)
+  const course = useCourseFilter()
   const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
+  const programmes = useQuery({
+    queryKey: ['learning', 'programmes'],
+    queryFn: listProgrammes,
+    enabled: !!course,
+  })
+  const courseName = programmes.data?.find((p) => p.id === course)?.name
+  const shown = (exams.data ?? []).filter((x) => !course || !courseName || x.programme_name === courseName)
   const start = useMutation({
     mutationFn: (id: string) => startExam(id),
     onSuccess: (attempt) => {
@@ -42,9 +53,10 @@ export function ExamsPage() {
         title="My exams"
         description="Online multiple-choice exams for programmes you are enrolled in (open book). The final exam is built for you from the question bank, and a new attempt gives a new set of questions. Your answers are saved as you go and the result is calculated automatically when you submit. Proposed designs PD-08.2 and PD-08.4."
       />
+      {course && courseName && <CourseFilterNote name={courseName} path="/participant/exams" />}
       {exams.isPending ? (
         <Skeleton className="h-32" />
-      ) : exams.data.length === 0 ? (
+      ) : shown.length === 0 ? (
         <EmptyState
           icon={<FileQuestion className="size-6" aria-hidden />}
           title="No exams available"
@@ -52,7 +64,7 @@ export function ExamsPage() {
         />
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
-          {exams.data.map((x) => (
+          {shown.map((x) => (
             <Card key={x.assessment_id}>
               <CardHeader>
                 <CardTitle className="flex items-start justify-between gap-2">
