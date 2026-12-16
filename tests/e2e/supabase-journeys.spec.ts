@@ -1,3 +1,4 @@
+import { createClient } from '@supabase/supabase-js'
 import { expect, test, type Page } from '@playwright/test'
 
 /**
@@ -88,5 +89,113 @@ test.describe('@supabase journeys', () => {
     await expect(page).toHaveURL(/\/login$/)
     await page.goto('/participant')
     await expect(page).toHaveURL(/\/login$/)
+  })
+})
+
+/**
+ * The whole learning flow in the browser: an administrator sets up a course with a final exam, a person asks to enrol,
+ * the administrator approves the enrolment, then the person opens the course (and only that course) in My learning,
+ * starts a mock test, passes the final exam and is shown the certificate that was issued automatically.
+ * Setup and the administrator's decision use the same database functions the screens call.
+ */
+test.describe('@supabase full flow', () => {
+  test('course, enrolment, study material, mock test, final exam and automatic certificate', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000)
+    const url = process.env.VITE_SUPABASE_URL!
+    const key = process.env.VITE_SUPABASE_ANON_KEY!
+    const admin = createClient(url, key, { auth: { persistSession: false } })
+    const signedIn = await admin.auth.signInWithPassword({
+      email: 'superadmin@stdp.test',
+      password: PASSWORD,
+    })
+    expect(signedIn.error).toBeNull()
+
+    const code = `E2E-${Date.now()}`
+    const name = `E2E Flow ${code}`
+    const prog = await admin
+      .from('programmes')
+      .insert({ code, name, status: 'published' })
+      .select('id')
+      .single()
+    expect(prog.error).toBeNull()
+    const programmeId = prog.data!.id
+    const chapter = await admin.rpc('create_exam_chapter', {
+      p_programme_id: programmeId,
+      p_title: 'Whole course',
+    })
+    expect(chapter.error).toBeNull()
+    const questions = Array.from({ length: 6 }, (_, n) => ({
+      prompt: `Question ${n + 1}: choose the right answer`,
+      options: [{ text: 'Right answer', correct: true }, { text: 'Wrong answer' }],
+    }))
+    const imported = await admin.rpc('import_chapter_questions', {
+      p_chapter_id: chapter.data as string,
+      p_questions: questions,
+    })
+    expect(imported.error).toBeNull()
+    const settings = await admin.rpc('set_final_exam_settings', {
+      p_programme_id: programmeId,
+      p_draw_count: 5,
+      p_duration_minutes: 30,
+      p_pass_percent: 50,
+    })
+    expect(settings.error).toBeNull()
+
+    // The person finds the course on the Courses page and asks to enrol.
+    await signIn(page, 'participant@stdp.test')
+    await expect(page).toHaveURL(/\/participant$/)
+    await page.goto('/participant/courses')
+    const card = page
+      .locator('[class*="rounded"]')
+      .filter({ hasText: name })
+      .filter({ has: page.getByRole('button', { name: 'Request enrolment' }) })
+      .last()
+    await card.getByRole('button', { name: 'Request enrolment' }).click()
+    await expect(page.getByText('Requested', { exact: true }).first()).toBeVisible()
+
+    // The administrator approves the enrolment.
+    const enrolment = await admin.from('enrolments').select('id').eq('programme_id', programmeId).single()
+    expect(enrolment.error).toBeNull()
+    const decided = await admin.rpc('decide_enrolment', {
+      p_enrolment_id: enrolment.data!.id,
+      p_approve: true,
+      p_reason: '',
+    })
+    expect(decided.error).toBeNull()
+
+    // My learning shows the course; its Study material link is limited to that course.
+    await page.goto('/participant/learning')
+    await expect(page.getByText(name).first()).toBeVisible()
+    await page.locator(`a[href*="study-material?course=${programmeId}"]`).click()
+    await expect(page.getByText(/Showing only/)).toBeVisible()
+    await expect(page.getByText('1. Whole course')).toBeVisible()
+
+    // Mock test.
+    await page.goto(`/participant/mock-tests?course=${programmeId}`)
+    await page.getByLabel(/Whole course/).check()
+    await page.getByLabel('Number of questions').fill('3')
+    await page.getByRole('button', { name: 'Start mock test' }).click()
+    await expect(page.getByText(/Question \d: choose the right answer/)).toBeVisible()
+
+    // Final exam: answer every question correctly and submit.
+    await page.goto(`/participant/exams?course=${programmeId}`)
+    await page.getByRole('button', { name: 'Start exam' }).click()
+    await page.getByRole('button', { name: 'Begin exam' }).click()
+    await expect(page).toHaveURL(/\/participant\/exams\/[0-9a-f-]{36}$/)
+    for (let i = 0; i < 5; i++) {
+      await page.getByLabel(/Right answer/).check()
+      if (i < 4) await page.getByRole('button', { name: 'Next', exact: true }).click()
+    }
+    await page.getByRole('button', { name: 'Review and submit' }).click()
+    await page.getByRole('button', { name: 'Submit now' }).click()
+    await expect(page.getByText(/Passing the final exam issues your certificate/)).toBeVisible()
+
+    // The certificate was issued without any administrator step and opens with its design.
+    await page.goto(`/participant/certification?course=${programmeId}`)
+    await page.getByRole('link', { name: 'View / print' }).click()
+    await expect(page.getByTestId('certificate-canvas')).toBeVisible()
+    await expect(page.getByText(name).first()).toBeVisible()
   })
 })
