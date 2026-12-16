@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.26.2 — Phase 56: full learning-flow journey test
+
+- New automated browser journey `@supabase full flow` (runs in the "Real Supabase stack" CI job, not on a laptop): sets up a course with a six-question bank and a final exam, a seeded participant requests enrolment on the Courses page, the enrolment is approved, My learning shows the course and its Study material link shows only that course, a mock test starts, the final exam is passed and the automatically issued certificate opens on its design.
+- Setup and the administrator's decision call the same database functions the screens call; the participant steps are driven through the real screens. Course creation through the Course builder screen and sign-up with e-mail confirmation are NOT covered by this journey.
+- Test only, no application change, no migration.
+
 ## 0.26.1 — Phase 55: course links open only that course
 
 - Owner report: from My learning, Study material (and the other links) opened the material of every enrolled course. Each link now carries the course (`?course=<id>`), so Study material, Mock tests, Final exam and Certificate show only that course, with a "Showing only <course> · Show all my courses" line. The side-menu items still show all the person's courses.
