@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.26.3 — Phase 57: honest module status
+
+- The module registry listed the certificate-design, Courses page and profile-approval items under M13 by mistake; moved to M09 and M05.
+- The module development register was dated 13 December and said migrations were not applied; updated, with a "Remaining gaps" table of what is not built and why. No module is marked complete.
+
 ## 0.26.2 — Phase 56: full learning-flow journey test
 
 - New automated browser journey `@supabase full flow` (runs in the "Real Supabase stack" CI job, not on a laptop): sets up a course with a six-question bank and a final exam, a seeded participant requests enrolment on the Courses page, the enrolment is approved, My learning shows the course and its Study material link shows only that course, a mock test starts, the final exam is passed and the automatically issued certificate opens on its design.
