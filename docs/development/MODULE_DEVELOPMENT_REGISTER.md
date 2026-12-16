@@ -80,6 +80,6 @@ Nothing here is hidden behind a screen; each item needs a decision or an outside
 | M11 | Machine-learned recommendations, adaptive difficulty | Not chosen; the approved wording for 9E is not evidenced |
 | M10 | Forecasting, streaks | Forecasts would be estimates; not chosen |
 | M12 | Job-board syndication | Not chosen |
-| M15 | Scheduled and PDF exports; free-form KPI formulas | Needs a background runner; not chosen |
+| M15 | Scheduled exports; free-form KPI formulas | Needs a background runner; not chosen |
 | M16 | Decision 10.89; authenticator-app screens not exercised in a browser | Wording unavailable; needs the Supabase MFA setting |
 | All | Real-use testing in the browser against `stdp-dev` (Course builder, student sign-up, ID card, certificate print) | Only automated tests were run; the learning flow journey passes in CI (Phase 56) |
