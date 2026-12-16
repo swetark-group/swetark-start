@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.27.1 — Phase 59: administrators are told about new profiles waiting for approval
+
+- Gap found while checking the flow: a new sign-up waited for approval but nobody was told. When a new person registers, administrators who may assign roles in their organisation now get a notification "New profile waiting for approval" linking to Profile approvals.
+- Migration `20270118000100_pending_profile_notice.sql`; DB test 46 (4 assertions; 1030 in all). In-app notice only: e-mail is still on hold.
+
 ## 0.27.0 — Phase 58: PDF downloads of management reports (PD-15.6)
 
 - Owner choice: "Download as PDF" next to "Download as CSV" on the Management overview, KPI scorecard and Geography report. A plain A4-landscape table with the title and date made, the header repeated on every page, the figures exactly as on screen. The PDF library (jsPDF) is loaded only when a PDF is downloaded, so the main app does not get larger.
