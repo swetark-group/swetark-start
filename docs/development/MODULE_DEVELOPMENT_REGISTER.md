@@ -78,7 +78,7 @@ Nothing here is hidden behind a screen; each item needs a decision or an outside
 | M13 | Payment gateway; subscriptions and recurring billing; revenue recognition | Gateway on hold; subscriptions "leave for later"; revenue recognition needs an accounting policy |
 | M14 | AI assistant live with a provider; SMS and WhatsApp; background jobs | Keys not added; providers not chosen; no background runner approved |
 | M11 | Machine-learned recommendations, adaptive difficulty | Not chosen; the approved wording for 9E is not evidenced |
-| M10 | Forecasting, streaks | Forecasts would be estimates; not chosen |
+| M10 | Forecasting | Forecasts would be estimates; not chosen |
 | M12 | Job-board syndication | Not chosen |
 | M15 | Scheduled exports; free-form KPI formulas | Needs a background runner; not chosen |
 | M16 | Decision 10.89; authenticator-app screens not exercised in a browser | Wording unavailable; needs the Supabase MFA setting |

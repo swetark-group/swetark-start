@@ -218,6 +218,7 @@ export const MODULES: readonly StdpModule[] = [
       'Programme milestones (course reached, assessment passed, manual); course and assessment milestones are derived from recorded data',
       'Progress counts for participants and cohort progress for administrators; nothing is estimated',
       'Optional weights per programme for courses, assessments and milestones (empty parts are left out and the rest scaled)',
+      'Day streak on My learning from your own submitted mock tests and exams (PD-10.5, proposed)',
       "Exceptions list of learners with nothing recorded for 14 days, a matching administrator-run reminder, and recorded progress snapshots with a cohort trend and each learner's own history",
       'Not yet: built under proposed designs PD-10 and PD-10.4 (not approved numbered decisions); no forecasting (it would be an estimate) or learner-validated progress',
     ],
@@ -231,6 +232,7 @@ export const MODULES: readonly StdpModule[] = [
     summary: 'Capability gaps, recommendations, remedial learning and personalised pathways.',
     delivered: [
       'Learning plan (PD-11.1, built on your instruction; not an approved numbered decision): chapters you are weak in (under 60% over at least 5 questions) from your own exam and mock-test answers, with one-click practice',
+      'Practise my mistakes (PD-11.3, proposed): a mock test of questions whose latest answer was wrong',
       'Skill gaps against a competency framework with the published programmes that close them',
       'Per-chapter result on every drawn exam',
       'Trainer-assigned remedial plans (PD-11.2, proposed): a chapter to practise, with note and due date; the participant marks it done',
