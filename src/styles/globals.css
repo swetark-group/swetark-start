@@ -92,6 +92,25 @@
   --color-sidebar-highlight: var(--sidebar-highlight);
 }
 
+@layer components {
+  /* Every "Choose file / No file chosen" box is outlined so it is easy to find (all upload fields). */
+  input[type='file'] {
+    @apply block w-full max-w-md cursor-pointer rounded-md border-2 border-dashed border-primary/60 bg-muted/30 p-2 text-sm;
+  }
+  input[type='file']:hover {
+    @apply border-primary bg-muted/50;
+  }
+  input[type='file']:focus-visible {
+    @apply border-solid border-primary outline-2 outline-offset-2 outline-ring;
+  }
+  input[type='file']:disabled {
+    @apply cursor-not-allowed opacity-60;
+  }
+  input[type='file']::file-selector-button {
+    @apply mr-3 cursor-pointer rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
