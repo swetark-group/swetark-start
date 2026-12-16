@@ -219,7 +219,7 @@ export const MODULES: readonly StdpModule[] = [
       'Progress counts for participants and cohort progress for administrators; nothing is estimated',
       'Optional weights per programme for courses, assessments and milestones (empty parts are left out and the rest scaled)',
       "Exceptions list of learners with nothing recorded for 14 days, a matching administrator-run reminder, and recorded progress snapshots with a cohort trend and each learner's own history",
-      'Not yet: built under proposed designs PD-10 and PD-10.4 (not approved numbered decisions); no forecasting (it would be an estimate), streaks or learner-validated progress',
+      'Not yet: built under proposed designs PD-10 and PD-10.4 (not approved numbered decisions); no forecasting (it would be an estimate) or learner-validated progress',
     ],
     decisionSources: ['Handover 03 §9D (9.901–9.1260)', 'Proposed design PD-10'],
   },
