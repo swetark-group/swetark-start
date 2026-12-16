@@ -11,6 +11,7 @@ import { toUserMessage } from '@/lib/utils'
 import { MyProgressHistory } from '@/features/progress/MyProgressHistory'
 import { MyNominations } from '@/features/partner/MyNominations'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { courseLink } from '@/features/learning/course-filter'
 import { ScheduleCards } from '@/features/learning/ScheduleCards'
 import { myProgress } from '@/services/progress'
 import {
@@ -107,16 +108,25 @@ export function LearningPage() {
                       )}
                       {e.status !== 'requested' && (
                         <span className="flex basis-full flex-wrap gap-3 text-xs">
-                          <Link className="underline" to="/participant/study-material">
+                          <Link
+                            className="underline"
+                            to={courseLink('/participant/study-material', e.programme_id)}
+                          >
                             Study material
                           </Link>
-                          <Link className="underline" to="/participant/mock-tests">
+                          <Link
+                            className="underline"
+                            to={courseLink('/participant/mock-tests', e.programme_id)}
+                          >
                             Mock tests
                           </Link>
-                          <Link className="underline" to="/participant/exams">
+                          <Link className="underline" to={courseLink('/participant/exams', e.programme_id)}>
                             Final exam
                           </Link>
-                          <Link className="underline" to="/participant/certification">
+                          <Link
+                            className="underline"
+                            to={courseLink('/participant/certification', e.programme_id)}
+                          >
                             Certificate
                           </Link>
                         </span>

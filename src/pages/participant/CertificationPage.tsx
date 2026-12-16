@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
+import { useCourseFilter } from '@/features/learning/course-filter'
 import { levelLabel } from '@/features/competency/levels'
 import {
   getMyCompetencyStatus,
@@ -27,12 +29,16 @@ export function CertificationPage() {
     const n = params.get('verify')
     if (n) void verifyCertificate(n).then(setChecked)
   }, [params])
+  const course = useCourseFilter()
   const status = useQuery({ queryKey: ['cert', 'status'], queryFn: getMyCompetencyStatus })
   const certs = useQuery({ queryKey: ['cert', 'list'], queryFn: listCertificates })
   const results = useQuery({ queryKey: ['assessment', 'results'], queryFn: listAssessmentResults })
   const assessments = useQuery({ queryKey: ['assessment', 'list'], queryFn: listAssessments })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
   const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
+  const aProgramme = new Map((assessments.data ?? []).map((a) => [a.id, a.programme_id]))
+  const myCerts = (certs.data ?? []).filter((c) => !course || c.programme_id === course)
+  const myResults = (results.data ?? []).filter((r) => !course || aProgramme.get(r.assessment_id) === course)
   const aTitle = new Map((assessments.data ?? []).map((a) => [a.id, a.title]))
 
   if (certs.isError) return <ErrorState error={certs.error} onRetry={() => certs.refetch()} />
@@ -42,6 +48,9 @@ export function CertificationPage() {
         title="Certification"
         description="Your current competency status, certificates and assessment results. Proposed design PD-09."
       />
+      {course && pName.get(course) && (
+        <CourseFilterNote name={pName.get(course)!} path="/participant/certification" />
+      )}
       {certs.isPending || status.isPending ? (
         <Skeleton className="h-32" />
       ) : (
@@ -73,8 +82,8 @@ export function CertificationPage() {
               <CardTitle>My certificates</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm">
-              {(certs.data ?? []).length === 0 && <p className="text-muted-foreground">None yet.</p>}
-              {(certs.data ?? []).map((c) => (
+              {myCerts.length === 0 && <p className="text-muted-foreground">None yet.</p>}
+              {myCerts.map((c) => (
                 <p key={c.id}>
                   {c.certificate_number} · {pName.get(c.programme_id)} ·{' '}
                   <Badge variant={c.status === 'issued' ? 'success' : 'muted'}>{c.status}</Badge>
@@ -91,8 +100,8 @@ export function CertificationPage() {
               <CardTitle>My assessment results</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-1 text-sm">
-              {(results.data ?? []).length === 0 && <p className="text-muted-foreground">None yet.</p>}
-              {(results.data ?? []).map((r) => (
+              {myResults.length === 0 && <p className="text-muted-foreground">None yet.</p>}
+              {myResults.map((r) => (
                 <p key={r.id}>
                   {aTitle.get(r.assessment_id) ?? 'Assessment'} · {r.score} · {r.outcome}
                 </p>
