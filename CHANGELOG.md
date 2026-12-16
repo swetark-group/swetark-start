@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.29.1 — Phase 62: Swetark logo and a simpler cursor
+
+- The Swetark logo supplied by the Project Authority replaces the temporary "S" tile at the top left of the sidebar and on the sign-in pages (background made transparent so it sits on the dark panel; kept in `src/assets/swetark-logo.png`).
+- Cursor effect simplified to one small ring that trails the mouse and grows slightly over links and buttons. Removed: pointer glow, sparkle trail, click ripple, light on cards and the lift on hover. The sparkle on/off button stays.
+- No database change.
+
 ## 0.29.0 — Phase 61: new look and cursor effects
 
 - New colour theme (indigo and violet brand, cyan and amber accents), soft coloured page background, gradient buttons, gradient page titles, a deep-indigo sidebar with a highlighted active item, lifted cards and highlighted table rows on hover, and a short fade-in on every page.

@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 62 (logo, simpler cursor)
+
+Logo in `src/assets/swetark-logo.png` used by `BrandMark`. Cursor reduced to one ring (`CursorEffects.tsx`, `.fx-ring` in globals.css). Favicon (`public/favicon.svg`) is still the old one; no official brand guide supplied.
+
 ## 2.000000000000000000000000000000000 Phase 61 (new look and cursor effects)
 
 Styling only: tokens and effect classes in `src/styles/globals.css`; `src/features/effects/` (CursorEffects, EffectsToggle, effects-preference); button, card, sidebar, page header, brand mark and auth layout restyled. No migration. Not yet seen by the Project Authority on the live site; colours are a first proposal and easy to change in `:root`.
