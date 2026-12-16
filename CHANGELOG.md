@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.24.2 — Phase 52: visible file boxes and a Word/PDF question template
+
+- Owner request: every upload field ("Choose file / No file chosen") now has a visible dashed border, a filled "Choose file" button and a clear focus state (one global style in `globals.css`, so every present and future upload field gets it).
+- Owner question answered in the app: the Course builder shows how a Word, PDF or text question file must look (numbered questions, options A–D, an `Answer: B` line, optional `Explanation:`, or an "Answer key" list) and has a "Word / PDF template" download next to the CSV/Excel template. The template's sample question is skipped on import. Unit test added. Scanned PDFs still cannot be read.
+
 ## 0.24.1 — Phase 51: student request = institution, course and ID card upload (PD-13.8, continued)
 
 - Owner request: the Student status form has three fields only: school, college or university; course; and an ID card upload (JPG, PNG, WEBP or PDF, up to 5 MB). All three are required.

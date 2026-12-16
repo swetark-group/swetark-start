@@ -10,6 +10,7 @@
  * An "Answer key" list at the end of the file ("1-B  2-D  3-A …") is used for questions with no Answer line.
  * Nothing is guessed: a question without a recognisable answer is reported, not imported.
  */
+import { SAMPLE_QUESTION } from '@/features/exam/csv'
 import type { ImportQuestion } from '@/features/exam/csv'
 
 const QUESTION_START = /^\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,4})\s*[.):-]\s+(.*\S.*)$/i
@@ -164,3 +165,20 @@ export function rowsToCsv(rows: unknown[][]): string {
       .join('\n') + '\n'
   )
 }
+
+/** Layout for Word, PDF and text files. The sample question is skipped on import, like the CSV sample row. */
+export const TEXT_TEMPLATE = `1. ${SAMPLE_QUESTION}
+A. First option
+B. Second option
+C. Third option
+D. Fourth option
+Answer: B
+Explanation: Optional explanation shown after the exam
+
+2. Write the next question here
+A. First option
+B. Second option
+C. Third option
+D. Fourth option
+Answer: C
+`

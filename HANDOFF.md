@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000 Phase 52 (file boxes, Word/PDF template)
+
+UI only, no migration. Global `input[type=file]` style in `src/styles/globals.css`; `TEXT_TEMPLATE` in `src/features/exam/free-text.ts`; "Word / PDF template" button and layout help in `QuestionsCsv.tsx`.
+
 ## 2.00000000000000000000000000 Phase 51 (student ID card)
 
 Student request now needs institution, course and an ID card file (private bucket `student-ids`, migration 20270115000100, test 43 extended). Apply the migration to stdp-dev before merging. Sign-up trigger removed. DECISION NEEDED from the owner: how long ID cards are kept (no deletion exists in the app). Not tried by the owner in the live app.
