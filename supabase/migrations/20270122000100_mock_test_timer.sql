@@ -1,4 +1,4 @@
--- Phase 65 (proposed design PD-08.5): optional countdown timer for mock tests.
+-- Phase 65 (proposed design PD-08.6): optional countdown timer for mock tests.
 -- The student chooses to time a mock test and how many minutes; the clock is kept by the server
 -- (expires_at), answers are refused once time is up, and the screen submits automatically at zero.
 -- Final exams already have their own timer (assessments.duration_minutes -> exam_attempts.expires_at).

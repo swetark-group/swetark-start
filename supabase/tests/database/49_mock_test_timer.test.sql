@@ -1,4 +1,4 @@
--- Phase 65: optional mock test timer (proposed PD-08.5)
+-- Phase 65: optional mock test timer (proposed PD-08.6)
 begin;
 select tests.authenticate_as('superadmin@stdp.test');
 insert into public.programmes (code, name, status) values ('PRG-TMR', 'Timer course', 'published');

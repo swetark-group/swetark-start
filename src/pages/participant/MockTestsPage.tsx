@@ -152,7 +152,7 @@ export function MockTestsPage() {
                   Timed
                   <span className="block text-xs text-muted-foreground">
                     A countdown runs from the moment you start; your saved answers are submitted automatically
-                    at zero. Proposed design PD-08.5.
+                    at zero. Proposed design PD-08.6.
                   </span>
                 </span>
               </label>

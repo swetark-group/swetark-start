@@ -2,7 +2,7 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
-## 0.31.0 — Phase 65: exam timer (PD-08.5)
+## 0.31.0 — Phase 65: exam timer (PD-08.6)
 
 - Final exams: the existing countdown is now a fixed clock at the top of the screen that turns red in the last five minutes, warns at 10, 5 and 1 minutes and submits automatically at zero. Time is set per course in the course builder (blank = no limit); GC and GIFT CITY are set to 100 minutes.
 - Mock tests: an optional "Timed" tick box with minutes (default one per question). The server keeps the clock and refuses answers once time is up; the screen submits automatically.
