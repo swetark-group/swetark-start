@@ -5,9 +5,14 @@ select set_config('test.org', (select organisation_id::text from public.organisa
 select tests.authenticate_as('superadmin@stdp.test');
 select tests.ok((select count(*) from public.fees_not_paid()) = 0, 'nobody owes anything at first');
 select public.create_invoice(current_setting('test.org')::uuid, tests.user_id('participant@stdp.test'), null, 'INR', current_date + 30, '[{"description":"Fee","quantity":1,"unit_amount":1000}]'::jsonb);
-select tests.ok((select count(*) from public.fees_not_paid()) = 0, 'a draft invoice is not counted');
+select tests.ok((select count(*) = 1 and bool_and(outstanding = 1000 and unissued_count = 1) from public.fees_not_paid()), 'a draft invoice counts for staff, as not yet issued, with its amount');
+reset role;
+select tests.authenticate_as('participant@stdp.test');
+select tests.ok((select count(*) from public.fees_not_paid()) = 0, 'but the person is not told about a draft they have not been sent');
+reset role;
+select tests.authenticate_as('superadmin@stdp.test');
 select public.issue_invoice((select id from public.invoices limit 1));
-select tests.ok((select count(*) = 1 and bool_and(outstanding = 1000 and invoice_count = 1 and currency = 'INR') from public.fees_not_paid()), 'an issued invoice with nothing paid counts, with its amount, for a person who can read finance');
+select tests.ok((select count(*) = 1 and bool_and(outstanding = 1000 and invoice_count = 1 and unissued_count = 0 and currency = 'INR') from public.fees_not_paid()), 'once issued it counts as issued, with its amount, for a person who can read finance');
 -- a zero-amount invoice (free for students) never counts
 select public.create_invoice(current_setting('test.org')::uuid, tests.user_id('participant@stdp.test'), null, 'INR', null, '[{"description":"Free","quantity":1,"unit_amount":0}]'::jsonb);
 select public.issue_invoice((select id from public.invoices where status = 'draft' limit 1));

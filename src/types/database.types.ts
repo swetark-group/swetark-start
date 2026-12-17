@@ -5626,6 +5626,7 @@ export type Database = {
           oldest_due_on: string
           outstanding: number
           participant_id: string
+          unissued_count: number
         }[]
       }
       find_master_data_duplicates: {
