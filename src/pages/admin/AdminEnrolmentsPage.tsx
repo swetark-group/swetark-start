@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { FeesNotPaidBadge } from '@/features/commercial/FeesNotPaidBadge'
 import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
 import { draftInvoiceForEnrolment } from '@/services/commercial'
@@ -90,7 +91,9 @@ export function AdminEnrolmentsPage() {
               <TableBody>
                 {enrolments.data.map((e) => (
                   <TableRow key={e.id}>
-                    <TableCell>{who(e.participant_id)}</TableCell>
+                    <TableCell>
+                      {who(e.participant_id)} <FeesNotPaidBadge userId={e.participant_id} className="ml-1" />
+                    </TableCell>
                     <TableCell>{pName.get(e.programme_id) ?? 'Programme'}</TableCell>
                     <TableCell>
                       <Badge variant="outline">{e.status}</Badge>

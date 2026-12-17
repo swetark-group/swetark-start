@@ -22,6 +22,7 @@ import { Label } from '@/components/ui/label'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
+import { FeesNotPaidBadge } from '@/features/commercial/FeesNotPaidBadge'
 import { useAccess } from '@/features/access/AccessProvider'
 import { canAssignRole, canInOrganisation } from '@/features/access/access-utils'
 import {
@@ -156,7 +157,7 @@ export function AdminPeoplePage() {
                     <TableRow key={m.id}>
                       <TableCell>
                         <div className="font-medium">
-                          {person}{' '}
+                          {person} <FeesNotPaidBadge userId={m.user_id} className="ml-1" />
                           {self && (
                             <Badge variant="muted" className="ml-1">
                               You

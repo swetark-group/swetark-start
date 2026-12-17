@@ -1,3 +1,4 @@
+import { FeesNotPaidBadge } from '@/features/commercial/FeesNotPaidBadge'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -220,7 +221,10 @@ export function AdminProgressPage() {
                   <TableBody>
                     {(cohort.data ?? []).map((c) => (
                       <TableRow key={c.enrolment_id}>
-                        <TableCell>{names.data?.get(c.participant_id) ?? 'Participant'}</TableCell>
+                        <TableCell>
+                          {names.data?.get(c.participant_id) ?? 'Participant'}{' '}
+                          <FeesNotPaidBadge userId={c.participant_id} className="ml-1" />
+                        </TableCell>
                         <TableCell>
                           {c.courses_done}/{c.courses_total}
                         </TableCell>

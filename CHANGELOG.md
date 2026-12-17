@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.30.0 — Phase 63: "Fees not paid" against a person's name (PD-13.10)
+
+- A red "Fees not paid" tag now appears beside a person's name on People, Enrolments, Progress and Certification (admin) and as a notice on their own My learning page. Hovering shows the balance due and the earliest due date, to people who may see finance figures.
+- Counted: an issued or part-paid invoice whose balance is still above zero after payments, credit notes and refunds. Not counted: draft or void invoices and zero-amount invoices (free for students).
+- Who sees it: the person, holders of commercial.read (with the amount), and holders of learning.enrolments.manage or admin.users.read (flag only, no amount).
+- Migration `20270120000100_fees_not_paid.sql` (`fees_not_paid()`); DB test 48 (9 assertions; 1047 in all); unit test for the tag. Proposed design, not an approved decision.
+
 ## 0.29.1 — Phase 62: Swetark logo and a simpler cursor
 
 - The Swetark logo supplied by the Project Authority replaces the temporary "S" tile at the top left of the sidebar and on the sign-in pages (background made transparent so it sits on the dark panel; kept in `src/assets/swetark-logo.png`).

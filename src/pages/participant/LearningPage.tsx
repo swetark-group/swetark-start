@@ -12,6 +12,7 @@ import { MyProgressHistory } from '@/features/progress/MyProgressHistory'
 import { MyNominations } from '@/features/partner/MyNominations'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { courseLink } from '@/features/learning/course-filter'
+import { OwnFeesNotice } from '@/features/commercial/OwnFeesNotice'
 import { myActivityStreak } from '@/services/exam'
 import { ScheduleCards } from '@/features/learning/ScheduleCards'
 import { myProgress } from '@/services/progress'
@@ -60,6 +61,7 @@ export function LearningPage() {
         title="My learning"
         description="The courses you are enrolled in, with your progress, mock tests, final exam and certificate. To find and enrol in more courses, open Courses. Proposed design PD-05."
       />
+      <OwnFeesNotice />
       {streak.data && streak.data.active_days > 0 && (
         <Card className="mb-4">
           <CardContent className="flex flex-wrap items-center gap-x-6 gap-y-1 py-4 text-sm" role="status">
