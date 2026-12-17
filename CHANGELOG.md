@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.32.0 — Phase 66: mark for review without answering (PD-08.7)
+
+- In final exams and mock tests every question can be marked for review without answering it ("Mark for review without answering"). Its number turns red in the question list; blue still means answered and marked, green answered. The legend and screen-reader labels say so, and the final exam's submit confirmation counts questions marked for review and not answered.
+- Front end only, no database change; unit tests added (palette and colour rule). Proposed design.
+
 ## 0.31.0 — Phase 65: exam timer (PD-08.6)
 
 - Final exams: the existing countdown is now a fixed clock at the top of the screen that turns red in the last five minutes, warns at 10, 5 and 1 minutes and submits automatically at zero. Time is set per course in the course builder (blank = no limit); GC and GIFT CITY are set to 100 minutes.

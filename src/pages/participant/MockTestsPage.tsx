@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
 import { ExamTimer } from '@/features/exam/ExamTimer'
+import { questionMark } from '@/features/exam/question-mark'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
 import { shuffled } from '@/features/exam/shuffle'
@@ -343,8 +344,17 @@ function MockQuestions({
                 aria-pressed={marks.has(q.id)}
                 onClick={() => toggle(q.id)}
               >
-                {marks.has(q.id) ? 'Marked for review (click to clear)' : 'Mark for review'}
+                {marks.has(q.id)
+                  ? 'Marked for review (click to clear)'
+                  : answers.has(q.id)
+                    ? 'Mark for review'
+                    : 'Mark for review without answering'}
               </Button>
+              {!answers.has(q.id) && (
+                <span className="ml-3 text-xs text-muted-foreground">
+                  You can mark a question for review without answering it; its number turns red.
+                </span>
+              )}
             </div>
             <div className="mt-6 flex items-center justify-between">
               <Button variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
@@ -370,7 +380,7 @@ function MockQuestions({
               current={index}
               markOf={(i) => {
                 const id = paper[i]?.id ?? ''
-                return marks.has(id) ? 'review' : answers.has(id) ? 'answered' : 'none'
+                return questionMark(answers.has(id), marks.has(id))
               }}
               onSelect={setIndex}
             />
