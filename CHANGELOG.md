@@ -6,6 +6,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 - "Begin exam" on My exams now opens an Instructions page: the number of questions, the time allowed, what the green, blue, red and unchanged question-number colours mean, and that the timer is in the top right corner (omitted for an untimed exam).
 - "Start exam" on that page becomes clickable after five minutes. The wait continues if the page is reloaded (kept in the browser for up to an hour) and the exam clock only starts when Start exam is pressed. Each new attempt needs the reading time again.
+- The page also tells the student: open book; one answer per question, saved as it is chosen and changeable until submit; how to move between questions; the total marks and **no negative marking** (confirmed by the Project Authority and by the scoring code, which only adds marks for correct answers); the pass mark and automatic certificate; a new attempt gives different questions (final exams drawn from the bank); closing or refreshing does not stop the clock (timed exams); one stable connection and one tab; warnings at 10, 5 and 1 minutes. An "I have read and understood these instructions" tick box must be ticked as well as the reading time before Start exam works.
 - Reading time is a build setting (`VITE_EXAM_READ_SECONDS`, default 300); browser tests set it to 3 seconds. The wait is enforced on the screen only, not by the database. Front end only; unit tests and the browser journey updated. Proposed design.
 
 ## 0.32.0 — Phase 66: mark for review without answering (PD-08.7)

@@ -12,7 +12,7 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 
 ## 2.000000000000000000000000000000000 Phase 67 (exam instructions page)
 
-`ExamInstructionsPage.tsx` at `/participant/exams/:assessmentId/instructions`; My exams "Begin exam" goes there and the old confirm dialog was removed. `VITE_EXAM_READ_SECONDS` (default 300) is set to 3 in `playwright.config.ts` only. The five-minute wait is a screen rule: a determined student could still call `start_exam` directly; enforcing it in the database is possible if wanted. Proposed PD-08.8.
+`ExamInstructionsPage.tsx` at `/participant/exams/:assessmentId/instructions`; My exams "Begin exam" goes there and the old confirm dialog was removed. `VITE_EXAM_READ_SECONDS` (default 300) is set to 3 in `playwright.config.ts` only. The five-minute wait is a screen rule: a determined student could still call `start_exam` directly; enforcing it in the database is possible if wanted. Proposed PD-08.8. The Project Authority asked for all suggested extra instructions (open book, answers saved automatically, navigation, marks and no negative marking, pass mark and certificate, retakes, do not leave the page, stable connection and one tab, warnings) plus an "I have read and understood" tick box, and said the screen-only five-minute rule should stay as it is (no database enforcement).
 
 ## 2.000000000000000000000000000000000 Phase 66 (mark for review without answering)
 

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Navigate, useNavigate, useParams } from 'react-router'
 import { toast } from 'sonner'
@@ -25,6 +26,7 @@ export function ExamInstructionsPage() {
   const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
   const readKey = `stdp-exam-read-${assessmentId}`
   const left = useReadingCountdown(readKey, examReadSeconds())
+  const [understood, setUnderstood] = useState(false)
   const start = useMutation({
     mutationFn: () => startExam(assessmentId),
     onSuccess: (attempt) => {
@@ -43,6 +45,7 @@ export function ExamInstructionsPage() {
     return <Navigate to={`/participant/exams/${exam.attempt_id}`} replace />
   }
   const ready = left === 0
+  const eachMark = exam.question_count > 0 ? exam.max_score / exam.question_count : 0
 
   return (
     <>
@@ -100,19 +103,80 @@ export function ExamInstructionsPage() {
             {exam.duration_minutes ? (
               <li>
                 The timer is visible in the <strong>top right corner</strong> of the screen throughout the
-                test.
+                test. You will get a warning when 10, 5 and 1 minutes are left.
               </li>
             ) : null}
+            <li>
+              This exam is <strong>open book</strong>: you may refer to your course material.
+            </li>
+            <li>
+              Choose <strong>one answer</strong> for each question. Each answer is saved as soon as you choose
+              it, and you can change it at any time before you submit. If you see an &ldquo;Answer not
+              saved&rdquo; message, choose the answer again.
+            </li>
+            <li>
+              Use <strong>Previous</strong> and <strong>Next</strong>, or click any question number in the
+              list, to move between questions. When you have finished, use Review and submit.
+            </li>
+            <li>
+              The test is out of <strong>{exam.max_score} marks</strong>
+              {Number.isInteger(eachMark) && eachMark > 0
+                ? `, and each question carries ${eachMark} ${eachMark === 1 ? 'mark' : 'marks'}`
+                : ''}
+              . There is <strong>no negative marking</strong>: a wrong answer or an unanswered question scores
+              zero, and marks are never taken away.
+            </li>
+            <li>
+              The pass mark is{' '}
+              <strong>
+                {exam.pass_mark} out of {exam.max_score}
+              </strong>
+              . If you pass the final exam, your certificate is issued automatically.
+            </li>
+            {exam.is_drawn ? (
+              <li>
+                If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
+                questions, and your best score counts.
+              </li>
+            ) : null}
+            <li>
+              {exam.duration_minutes ? (
+                <>
+                  <strong>Do not close or refresh the page during the test.</strong> Closing it, refreshing it
+                  or losing your connection does not stop the clock. If this happens, return to My exams and
+                  press Resume exam: your saved answers will still be there.
+                </>
+              ) : (
+                <>
+                  <strong>Do not close or refresh the page during the test.</strong> If this happens, return
+                  to My exams and press Resume exam: your saved answers will still be there.
+                </>
+              )}
+            </li>
+            <li>
+              Use a stable internet connection, and keep the exam open in <strong>one tab only</strong>.
+            </li>
           </ol>
 
-          <div className="grid gap-2 border-t pt-4">
+          <div className="grid gap-3 border-t pt-4">
+            <label className="flex items-start gap-2 text-sm">
+              <input
+                type="checkbox"
+                className="mt-0.5"
+                checked={understood}
+                onChange={(e) => setUnderstood(e.target.checked)}
+              />
+              I have read and understood these instructions.
+            </label>
             <p role="status" className="text-sm text-muted-foreground">
-              {ready
-                ? 'You can now start the exam.'
-                : `You can start the exam in ${formatRemaining(left)}. Your exam clock has not started.`}
+              {!ready
+                ? `You can start the exam in ${formatRemaining(left)}. Your exam clock has not started.`
+                : understood
+                  ? 'You can now start the exam.'
+                  : 'Tick the box above to confirm you have read the instructions, then press Start exam.'}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button disabled={!ready || start.isPending} onClick={() => start.mutate()}>
+              <Button disabled={!ready || !understood || start.isPending} onClick={() => start.mutate()}>
                 Start exam
               </Button>
               <Button variant="outline" onClick={() => void nav('/participant/exams')}>
