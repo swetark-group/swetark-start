@@ -25,7 +25,6 @@ select tests.throws($$select public.start_exam((select id from public.assessment
 select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-EXAM'))$$, 'the participant enrols');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 reset role;
 select set_config('test.a', (select id::text from public.assessments where title = 'MCQ test'), false);
 select set_config('test.q1', (select id::text from public.assessment_questions where prompt = 'Capital of France?'), false);

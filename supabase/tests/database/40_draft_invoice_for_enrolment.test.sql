@@ -9,17 +9,16 @@ reset role;
 select set_config('test.prog', (select id::text from public.programmes where code = 'PRG-LATE'), false);
 select set_config('test.prog2', (select id::text from public.programmes where code = 'PRG-PEND'), false);
 
--- the participant enrols in both; only the first is approved, and no fee exists yet
+-- the participant enrols in both (active at once); no fee exists yet
 select tests.authenticate_as('participant@stdp.test');
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.prog')), 'enrolment in the first programme');
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.prog2')), 'enrolment in the second programme');
 reset role;
-select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.prog')), 'the first enrolment is approved');
-reset role;
 select set_config('test.enr', (select id::text from public.enrolments where programme_id = current_setting('test.prog')::uuid), false);
 select set_config('test.enr2', (select id::text from public.enrolments where programme_id = current_setting('test.prog2')::uuid), false);
-select tests.ok((select count(*) = 0 from public.invoices where enrolment_id = current_setting('test.enr')::uuid), 'no fee yet, so no invoice came with the approval');
+-- the second enrolment is put back to requested by the database owner, to prove only an active enrolment can be invoiced
+update public.enrolments set status = 'requested' where id = current_setting('test.enr2')::uuid;
+select tests.ok((select count(*) = 0 from public.invoices where enrolment_id = current_setting('test.enr')::uuid), 'no fee yet, so no invoice came with the enrolment');
 
 select tests.authenticate_as('verifier@stdp.test');
 select tests.throws(format($$select public.draft_invoice_for_enrolment('%s')$$, current_setting('test.enr')), 'no fee, no invoice', '23514');

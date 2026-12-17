@@ -35,7 +35,7 @@ export function CoursesPage() {
   const enrol = useMutation({
     mutationFn: requestEnrolment,
     onSuccess: () => {
-      toast.success('Enrolment requested — your administrator will decide')
+      toast.success('You are enrolled. Open My learning to start.')
       void qc.invalidateQueries({ queryKey: ['learning'] })
     },
     onError: (e) => toast.error(toUserMessage(e)),
@@ -53,7 +53,7 @@ export function CoursesPage() {
     <>
       <PageHeader
         title="Courses"
-        description="Every course that is open. You can look at all of them; you can enrol once an administrator has approved your profile. The courses you enrol in appear under My learning."
+        description="Every course that is open. You can look at all of them; you can enrol as soon as an administrator has approved your profile. Enrolling needs no further approval. The courses you enrol in appear under My learning."
       />
       {approval.data && !approved && (
         <Alert className="mb-4" role="status">
@@ -123,7 +123,7 @@ export function CoursesPage() {
                           aria-describedby={approved ? undefined : 'enrol-blocked'}
                           onClick={() => enrol.mutate(p.id)}
                         >
-                          Request enrolment
+                          Enrol now
                         </Button>
                         {!approved && (
                           <span id="enrol-blocked" className="text-muted-foreground">

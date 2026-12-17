@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.34.0 — Phase 68: enrolment without administrator approval (PD-05.7)
+
+- A person whose profile is approved (PD-13.9, unchanged) is enrolled as soon as they press **Enrol now** on the Courses page: the enrolment is active at once, recorded as automatic, and the draft invoice (PD-13.7) is still created. The programme capacity is now enforced at enrolment ("The programme is full"). Enrolling twice in the same programme is refused.
+- The Enrolments page in Administration no longer has Approve or Decline; it lists enrolments, course progress and invoice drafting. Administrators are no longer sent an "enrolment requested" notification. Any enrolment still waiting was made active by the migration (none existed in stdp-dev).
+- `decide_enrolment` is kept in the database but nothing calls it and it only works on a requested enrolment, which can no longer be created. Migration 20270123000100; DB test 50 added and 24 existing tests updated; browser journey updated. Proposed design; changes PD-05.2 on the Project Authority's instruction.
+
 ## 0.33.0 — Phase 67: exam instructions page (PD-08.8)
 
 - "Begin exam" on My exams now opens an Instructions page: the number of questions, the time allowed, what the green, blue, red and unchanged question-number colours mean, and that the timer is in the top right corner (omitted for an untimed exam).

@@ -6,7 +6,6 @@ import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { FeesNotPaidBadge } from '@/features/commercial/FeesNotPaidBadge'
@@ -14,7 +13,6 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
 import { draftInvoiceForEnrolment } from '@/services/commercial'
 import {
-  decideEnrolment,
   listCourseProgress,
   listCourses,
   listEnrolments,
@@ -27,7 +25,6 @@ export function AdminEnrolmentsPage() {
   const qc = useQueryClient()
   const { can } = useAccess()
   const canInvoice = can('commercial.manage')
-  const [reason, setReason] = useState<Record<string, string>>({})
   const [open, setOpen] = useState<string | null>(null)
   const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
@@ -52,11 +49,6 @@ export function AdminEnrolmentsPage() {
   const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
   const who = (id: string) => names.data?.get(id) ?? 'Participant'
 
-  const decide = useMutation({
-    mutationFn: (v: { id: string; approve: boolean }) => decideEnrolment(v.id, v.approve, reason[v.id] ?? ''),
-    onSuccess: () => void refresh(),
-    onError: fail,
-  })
   const record = useMutation({
     mutationFn: (v: { course: string; status: 'not_started' | 'in_progress' | 'completed' }) =>
       recordCourseProgress(open!, v.course, v.status),
@@ -68,14 +60,14 @@ export function AdminEnrolmentsPage() {
     <>
       <PageHeader
         title="Enrolments"
-        description="Decide enrolment requests for your organisation and record course progress. You cannot decide your own enrolment. Proposed design PD-05."
+        description="People are enrolled as soon as they enrol: no approval is needed. Here you can see them, record course progress and draft invoices. Proposed design PD-05."
       />
       {enrolments.isError ? (
         <ErrorState error={enrolments.error} onRetry={() => enrolments.refetch()} />
       ) : enrolments.isPending ? (
         <Skeleton className="h-32" />
       ) : enrolments.data.length === 0 ? (
-        <EmptyState title="No enrolments" description="Requests appear here when participants enrol." />
+        <EmptyState title="No enrolments" description="Enrolments appear here when participants enrol." />
       ) : (
         <Card>
           <CardContent className="p-0">
@@ -99,27 +91,7 @@ export function AdminEnrolmentsPage() {
                       <Badge variant="outline">{e.status}</Badge>
                     </TableCell>
                     <TableCell>
-                      {e.status === 'requested' ? (
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Input
-                            aria-label={`Reason for ${who(e.participant_id)}`}
-                            className="w-44"
-                            placeholder="Reason (needed to decline)"
-                            value={reason[e.id] ?? ''}
-                            onChange={(ev) => setReason({ ...reason, [e.id]: ev.target.value })}
-                          />
-                          <Button size="sm" onClick={() => decide.mutate({ id: e.id, approve: true })}>
-                            Approve
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => decide.mutate({ id: e.id, approve: false })}
-                          >
-                            Decline
-                          </Button>
-                        </div>
-                      ) : e.status === 'active' ? (
+                      {e.status === 'active' ? (
                         <span className="flex flex-wrap gap-2">
                           <Button
                             size="sm"

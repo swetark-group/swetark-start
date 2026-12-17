@@ -35,7 +35,6 @@ select tests.authenticate_as('faculty@stdp.test');
 select public.request_enrolment(current_setting('test.prog')::uuid);
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select public.decide_enrolment(id, true, null) from public.enrolments;
 reset role;
 
 select set_config('test.qa1', (select id::text from public.assessment_questions where prompt = 'A question 1' and chapter_id = current_setting('test.ca')::uuid), false);

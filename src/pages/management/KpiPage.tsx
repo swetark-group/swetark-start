@@ -18,7 +18,7 @@ import { listProgrammes } from '@/services/learning'
 import { kpiScorecard, retireKpiTarget, setKpiTarget } from '@/services/passport'
 
 const METRICS = [
-  { value: 'enrolments_started', label: 'Enrolments approved' },
+  { value: 'enrolments_started', label: 'Enrolments started' },
   { value: 'certificates_issued', label: 'Certificates issued' },
   { value: 'exams_passed', label: 'Exam results passed' },
   { value: 'members_joined', label: 'People joined' },

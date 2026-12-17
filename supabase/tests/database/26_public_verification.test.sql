@@ -7,7 +7,6 @@ select tests.authenticate_as('participant@stdp.test');
 select public.request_enrolment((select id from public.programmes where code = 'PRG-V'));
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 reset role;
 insert into public.certificates (certificate_number, participant_id, enrolment_id, programme_id, organisation_id, issued_by)
 select 'STDP-2026-900001', e.participant_id, e.id, e.programme_id, e.organisation_id, '00000000-0000-4000-a000-000000000001' from public.enrolments e limit 1;

@@ -20,8 +20,6 @@ select tests.lives(format($$select public.request_enrolment('%s')$$, current_set
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.prog2')), 'enrolment in the programme without a fee');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.prog')), 'the first enrolment is approved');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.prog2')), 'the second enrolment is approved');
 reset role;
 
 -- a draft invoice exists for the first enrolment only, with the fee as its line

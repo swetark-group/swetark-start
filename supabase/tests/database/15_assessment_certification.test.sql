@@ -23,7 +23,6 @@ select tests.ok((select gap_status from public.my_competency_gaps((select id fro
 select tests.throws($$select public.record_assessment_result((select id from public.assessments where title = 'Final exam'), (select id from public.enrolments limit 1), 80, null)$$, 'a participant cannot record results', '42501');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 reset role;
 
 select tests.authenticate_as('superadmin@stdp.test');

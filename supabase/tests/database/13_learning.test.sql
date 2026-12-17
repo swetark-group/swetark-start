@@ -23,18 +23,16 @@ select tests.throws($$select public.request_enrolment((select id from public.pro
 reset role;
 select tests.authenticate_as('participant@stdp.test');
 select tests.throws($$select public.request_enrolment(gen_random_uuid())$$, 'unknown programme', '23514');
-select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'a participant requests enrolment');
-select tests.throws($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'a second open request is refused', '23505');
+select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'a participant enrols');
+select tests.ok((select status from public.enrolments limit 1) = 'active', 'the enrolment is active at once, with no approval step');
+select tests.throws($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'enrolling twice is refused', '23505');
 select tests.throws($$update public.enrolments set status = 'active'$$, 'enrolment status cannot be changed directly', '42501');
 select tests.throws($$select public.decide_enrolment((select id from public.enrolments limit 1), true, null)$$, 'a participant cannot decide enrolments', '42501');
 reset role;
 
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.ok(exists (select 1 from public.notifications where kind = 'enrolment.requested'), 'the organisation administrator is notified');
-select tests.throws($$select public.decide_enrolment((select id from public.enrolments limit 1), false, 'no')$$, 'a rejection needs a reason', '22023');
-select tests.lives($$select public.decide_enrolment((select id from public.enrolments limit 1), true, 'Eligible')$$, 'the administrator approves');
-select tests.ok((select status from public.enrolments limit 1) = 'active', 'the enrolment is active');
-select tests.throws($$select public.decide_enrolment((select id from public.enrolments limit 1), true, null)$$, 'a decided enrolment cannot be decided again', '23514');
+select tests.ok(not exists (select 1 from public.notifications where kind = 'enrolment.requested'), 'administrators are not asked to approve anything');
+select tests.throws($$select public.decide_enrolment((select id from public.enrolments limit 1), true, null)$$, 'an enrolment that is already active cannot be decided', '23514');
 select tests.lives($$select public.record_course_progress((select id from public.enrolments limit 1), (select id from public.courses where title = 'Statistics 101'), 'completed', 'Passed')$$, 'progress is recorded by the administrator');
 select tests.lives($$select public.record_course_progress((select id from public.enrolments limit 1), (select id from public.courses where title = 'Statistics 101'), 'in_progress', 'Redo')$$, 'progress can be corrected (audited)');
 select tests.throws($$select public.record_course_progress((select id from public.enrolments limit 1), gen_random_uuid(), 'completed', null)$$, 'a course outside the programme is refused', '23514');
@@ -43,18 +41,14 @@ reset role;
 select tests.authenticate_as('participant@stdp.test');
 select tests.ok((select count(*) from public.course_progress) = 1, 'the participant sees their own progress');
 select tests.throws($$select public.record_course_progress((select id from public.enrolments limit 1), (select id from public.courses limit 1), 'completed', null)$$, 'a participant cannot record their own progress', '42501');
-select tests.ok(exists (select 1 from public.notifications where kind = 'enrolment.decided'), 'the participant is told the decision');
 reset role;
 
--- capacity (1): a second person is refused on approval.
+-- capacity (1): a second person is refused at enrolment.
 -- unistudent also belongs to the university; end that membership so the participant organisation is deterministic
 update public.organisation_memberships set status = 'ended'
  where user_id = tests.user_id('unistudent@stdp.test') and organisation_id <> tests.org_id('STDP-PARTICIPANTS');
 select tests.authenticate_as('unistudent@stdp.test');
-select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'a second participant requests');
-reset role;
-select tests.authenticate_as('orgadmin@stdp.test');
-select tests.throws($$select public.decide_enrolment((select id from public.enrolments where participant_id = tests.user_id('unistudent@stdp.test')), true, null)$$, 'the programme is full at capacity', '23514');
+select tests.throws($$select public.request_enrolment((select id from public.programmes where code = 'PRG-DATA'))$$, 'the programme is full at capacity', '23514');
 reset role;
 select tests.authenticate_as('uniadmin@stdp.test');
 select tests.ok((select count(*) from public.enrolments) = 0, 'an administrator of another organisation sees no enrolments');

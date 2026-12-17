@@ -94,7 +94,7 @@ test.describe('@supabase journeys', () => {
 
 /**
  * The whole learning flow in the browser: an administrator sets up a course with a final exam, a person asks to enrol,
- * the administrator approves the enrolment, then the person opens the course (and only that course) in My learning,
+ * enrolment is active at once (no approval), then the person opens the course (and only that course) in My learning,
  * starts a mock test, passes the final exam and is shown the certificate that was issued automatically.
  * Setup and the administrator's decision use the same database functions the screens call.
  */
@@ -150,20 +150,14 @@ test.describe('@supabase full flow', () => {
     const card = page
       .locator('[class*="rounded"]')
       .filter({ hasText: name })
-      .filter({ has: page.getByRole('button', { name: 'Request enrolment' }) })
+      .filter({ has: page.getByRole('button', { name: 'Enrol now' }) })
       .last()
-    await card.getByRole('button', { name: 'Request enrolment' }).click()
-    await expect(page.getByText('Requested', { exact: true }).first()).toBeVisible()
-
-    // The administrator approves the enrolment.
-    const enrolment = await admin.from('enrolments').select('id').eq('programme_id', programmeId).single()
+    await card.getByRole('button', { name: 'Enrol now' }).click()
+    // No administrator approval: the enrolment is active at once.
+    await expect(page.getByText('Enrolled', { exact: true }).first()).toBeVisible()
+    const enrolment = await admin.from('enrolments').select('status').eq('programme_id', programmeId).single()
     expect(enrolment.error).toBeNull()
-    const decided = await admin.rpc('decide_enrolment', {
-      p_enrolment_id: enrolment.data!.id,
-      p_approve: true,
-      p_reason: '',
-    })
-    expect(decided.error).toBeNull()
+    expect(enrolment.data!.status).toBe('active')
 
     // My learning shows the course; its Study material link is limited to that course.
     await page.goto('/participant/learning')

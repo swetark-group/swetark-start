@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 68 (enrolment without approval)
+
+Migration 20270123 (apply to stdp-dev BEFORE merging; it replaces `request_enrolment` and activates any waiting enrolments, none existed). Enrolment is active at once; profile approval (PD-13.9) is unchanged; capacity is enforced at enrolment. Front end: AdminEnrolmentsPage lost Approve/Decline, CoursesPage button is "Enrol now". `decide_enrolment` kept but unused. Proposed PD-05.7, changing PD-05.2 on the Project Authority's request.
+
 ## 2.000000000000000000000000000000000 Phase 67 (exam instructions page)
 
 `ExamInstructionsPage.tsx` at `/participant/exams/:assessmentId/instructions`; My exams "Begin exam" goes there and the old confirm dialog was removed. `VITE_EXAM_READ_SECONDS` (default 300) is set to 3 in `playwright.config.ts` only. The five-minute wait is a screen rule: a determined student could still call `start_exam` directly; enforcing it in the database is possible if wanted. Proposed PD-08.8. The Project Authority asked for all suggested extra instructions (open book, answers saved automatically, navigation, marks and no negative marking, pass mark and certificate, retakes, do not leave the page, stable connection and one tab, warnings) plus an "I have read and understood" tick box, and said the screen-only five-minute rule should stay as it is (no database enforcement).
