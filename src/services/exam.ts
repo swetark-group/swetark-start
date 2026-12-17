@@ -38,6 +38,12 @@ export async function myExams() {
 }
 export type MyExam = Awaited<ReturnType<typeof myExams>>[number]
 
+export async function myExamLimits() {
+  const { data, error } = await requireSupabase().rpc('my_exam_limits')
+  if (error) throw error
+  return data
+}
+
 export async function startExam(assessmentId: string) {
   const { data, error } = await requireSupabase().rpc('start_exam', { p_assessment_id: assessmentId })
   if (error) throw error

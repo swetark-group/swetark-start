@@ -51,6 +51,9 @@ reset role;
 select tests.ok((select count(*) from public.certificates where programme_id = current_setting('test.prog')::uuid) = 0, 'failing the final exam issues no certificate');
 
 -- passing it issues the certificate at once, with no administrator step
+reset role;
+-- three days pass since the first attempt (the rule asks for a 2-day gap between attempts)
+update public.exam_attempts set started_at = started_at - interval '3 days', submitted_at = submitted_at - interval '3 days' where id = current_setting('test.att1')::uuid;
 select tests.authenticate_as('participant@stdp.test');
 select set_config('test.att2', (select id::text from public.start_exam(current_setting('test.a')::uuid)), false);
 reset role;

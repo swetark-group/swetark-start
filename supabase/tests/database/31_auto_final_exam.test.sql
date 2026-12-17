@@ -29,6 +29,10 @@ select tests.authenticate_as('participant@stdp.test');
 select set_config('test.att1', (select id::text from public.start_exam(current_setting('test.a')::uuid)), false);
 select tests.ok((select count(*) from public.exam_paper(current_setting('test.att1')::uuid) where option_sequence = 1) = 10, 'the first paper has 10 questions');
 select public.submit_exam(current_setting('test.att1')::uuid);
+reset role;
+-- three days pass since the first attempt (the rule asks for a 2-day gap between attempts)
+update public.exam_attempts set started_at = started_at - interval '3 days', submitted_at = submitted_at - interval '3 days' where id = current_setting('test.att1')::uuid;
+select tests.authenticate_as('participant@stdp.test');
 select set_config('test.att2', (select id::text from public.start_exam(current_setting('test.a')::uuid)), false);
 reset role;
 -- the bank has 13 questions: attempt 1 saw 10, so the 3 unseen ones must all be on attempt 2

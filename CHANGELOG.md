@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.35.0 — Phase 69: three exam attempts, two days apart (PD-08.9)
+
+- A final exam can be taken at most 3 times per person, with at least 2 days between attempts (from when the last attempt was submitted). After the third, or before the gap has passed, the database refuses a new attempt. Voided attempts do not count; enrolling again does not reset the count; a person who has passed still cannot retake. Mock tests stay unlimited.
+- The numbers are two columns on each exam (`max_attempts` 3, `attempt_gap_days` 2), applied to every existing final exam; there is no screen to change them yet. New `my_exam_limits()` function.
+- My exams shows "Attempts used: n of 3", when the next attempt opens, or that all attempts are used, and hides "Begin a new attempt" until it is allowed. The instructions page has one instruction for it, in the Project Authority's words (a student can take the final exam at most 3 times; at least 2 days must pass between attempts, counted from when the previous attempt was submitted), plus "attempt 2 of 3" (no "best score counts" wording; removed on request), and will not start an attempt that is not allowed.
+- Migration 20270124000100; DB test 51 added and 3 tests updated; unit tests added. Proposed design; replaces unlimited attempts in PD-08.4.
+
 ## 0.34.0 — Phase 68: enrolment without administrator approval (PD-05.7)
 
 - A person whose profile is approved (PD-13.9, unchanged) is enrolled as soon as they press **Enrol now** on the Courses page: the enrolment is active at once, recorded as automatic, and the draft invoice (PD-13.7) is still created. The programme capacity is now enforced at enrolment ("The programme is full"). Enrolling twice in the same programme is refused.

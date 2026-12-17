@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 69 (three exam attempts, two days apart)
+
+Migration 20270124 (apply to stdp-dev BEFORE merging; it replaces `start_exam` and adds `my_exam_limits()` and two columns, no drop). The limit is checked in `start_exam` per person and exam. In stdp-dev the test student kamlesh.wicasa@gmail.com already has 4 GC attempts (passed) and 5 gift city attempts (not passed), so that account is at the limit on gift city until the Project Authority decides what to do with those test attempts (voiding them is a data change that needs approval). Proposed PD-08.9, replacing unlimited attempts in PD-08.4.
+
 ## 2.000000000000000000000000000000000 Phase 68 (enrolment without approval)
 
 Migration 20270123 (apply to stdp-dev BEFORE merging; it replaces `request_enrolment` and activates any waiting enrolments, none existed). Enrolment is active at once; profile approval (PD-13.9) is unchanged; capacity is enforced at enrolment. Front end: AdminEnrolmentsPage lost Approve/Decline, CoursesPage button is "Enrol now". `decide_enrolment` kept but unused. Proposed PD-05.7, changing PD-05.2 on the Project Authority's request.
