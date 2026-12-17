@@ -152,12 +152,12 @@ export function ExamInstructionsPage() {
                   {Math.min(lim.attempts_used + 1, lim.max_attempts)} of {lim.max_attempts}
                 </strong>
                 . If you do not pass, you can begin a new attempt once the gap has passed. Each attempt gives
-                you a different set of questions, and your best score counts.
+                you a different set of questions.
               </li>
             ) : exam.is_drawn ? (
               <li>
                 If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
-                questions, and your best score counts.
+                questions.
               </li>
             ) : null}
             <li>

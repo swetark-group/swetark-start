@@ -99,8 +99,8 @@ export function ExamsPage() {
                     <p className="text-xs text-muted-foreground">
                       Each attempt draws a different set of questions from the question bank. Open book.{' '}
                       {lim
-                        ? `You can take this exam up to ${lim.max_attempts} times, with at least ${lim.gap_days} days between attempts; your best score counts. Attempts used: ${lim.attempts_used} of ${lim.max_attempts}.`
-                        : `Your best score counts. Attempts so far: ${x.attempts}.`}
+                        ? `You can take this exam up to ${lim.max_attempts} times, with at least ${lim.gap_days} days between attempts. Attempts used: ${lim.attempts_used} of ${lim.max_attempts}.`
+                        : `Attempts so far: ${x.attempts}.`}
                     </p>
                   )}
                   {x.is_drawn &&
