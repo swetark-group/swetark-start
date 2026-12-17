@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/dialog'
 import { ExamTimer } from '@/features/exam/ExamTimer'
 import { ChapterBreakdown } from '@/features/exam/ChapterBreakdown'
+import { questionMark } from '@/features/exam/question-mark'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -97,6 +98,7 @@ function ExamRunner({
   const total = paper.questions.length
   const q = paper.questions[index]
   const answered = paper.questions.filter((x) => answers.has(x.id)).length
+  const markedUnanswered = paper.questions.filter((x) => reviewMarks.has(x.id) && !answers.has(x.id)).length
 
   const finish = () => {
     void qc.invalidateQueries({ queryKey: ['exam'] })
@@ -190,8 +192,17 @@ function ExamRunner({
                 aria-pressed={reviewMarks.has(q.id)}
                 onClick={() => toggleReview(q.id)}
               >
-                {reviewMarks.has(q.id) ? 'Marked for review (click to clear)' : 'Mark for review'}
+                {reviewMarks.has(q.id)
+                  ? 'Marked for review (click to clear)'
+                  : answers.has(q.id)
+                    ? 'Mark for review'
+                    : 'Mark for review without answering'}
               </Button>
+              {!answers.has(q.id) && (
+                <span className="ml-3 text-xs text-muted-foreground">
+                  You can mark a question for review without answering it; its number turns red.
+                </span>
+              )}
             </div>
             <div className="mt-6 flex items-center justify-between">
               <Button variant="outline" disabled={index === 0} onClick={() => setIndex(index - 1)}>
@@ -216,7 +227,7 @@ function ExamRunner({
               current={index}
               markOf={(i) => {
                 const id = paper.questions[i]?.id ?? ''
-                return reviewMarks.has(id) ? 'review' : answers.has(id) ? 'answered' : 'none'
+                return questionMark(answers.has(id), reviewMarks.has(id))
               }}
               onSelect={setIndex}
             />
@@ -235,6 +246,8 @@ function ExamRunner({
               {answered === total
                 ? `You have answered all ${total} questions.`
                 : `You have answered ${answered} of ${total} questions; ${total - answered} will score zero.`}{' '}
+              {markedUnanswered > 0 &&
+                `${markedUnanswered} question${markedUnanswered === 1 ? ' is' : 's are'} marked for review and not answered (red). `}
               You cannot change your answers after submitting.
             </DialogDescription>
           </DialogHeader>

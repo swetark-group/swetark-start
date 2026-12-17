@@ -184,7 +184,7 @@ export const MODULES: readonly StdpModule[] = [
       'Final exam is created automatically from the uploaded bank (100 questions, pass mark 50 by default, adjustable); a repeat attempt avoids questions already seen and reshuffles (PD-08.5)',
       'Mock tests: participants build practice papers from one or more chapters; never recorded as results',
       'Countdown timer on timed exams (set per course) and optional timed mock tests (PD-08.6, proposed): fixed on screen, warnings at 10, 5 and 1 minutes, automatic submit at zero',
-      'Question navigator on exams and mock tests: green = answered, blue = marked for review, plain = skipped',
+      'Question navigator on exams and mock tests: green = answered, blue = answered and marked for review, red = marked for review without an answer (PD-08.7, proposed), plain = skipped',
       'Course builder (PD-08.5): one window to create a course with its chapters, chapter PDFs, MCQs (CSV, Excel, Word, text-based PDF or text files) and final exam, and to edit any of them later; participants open chapter PDFs from Study material while enrolled',
       'Not yet: built under proposed designs PD-08 / PD-08.2 / PD-08.3 / PD-08.4 / PD-08.5 / PD-08.6 (not approved numbered decisions); final exam pass mark and time limit are set per assessment and need your confirmation; negative marking, proctoring and non-MCQ question types are not built (not chosen)',
     ],
