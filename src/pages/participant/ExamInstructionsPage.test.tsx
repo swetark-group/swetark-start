@@ -5,8 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExamInstructionsPage } from './ExamInstructionsPage'
 
 vi.mock('@/features/exam/instructions-config', () => ({ examReadSeconds: () => 300 }))
+const limitsMock = vi.hoisted(() => vi.fn())
 vi.mock('@/services/exam', () => ({
   startExam: vi.fn(),
+  myExamLimits: limitsMock,
   myExams: vi.fn().mockResolvedValue([
     {
       assessment_id: 'a1',
@@ -50,6 +52,16 @@ function show(id: string) {
 
 describe('ExamInstructionsPage', () => {
   beforeEach(() => {
+    limitsMock.mockResolvedValue([
+      {
+        assessment_id: 'a1',
+        max_attempts: 3,
+        attempts_used: 1,
+        attempts_left: 2,
+        gap_days: 2,
+        next_attempt_at: '2020-01-01T00:00:00Z',
+      },
+    ])
     window.localStorage.clear()
     vi.useFakeTimers({ shouldAdvanceTime: true })
   })
@@ -92,6 +104,9 @@ describe('ExamInstructionsPage', () => {
     expect(screen.getByText(/different set of\s+questions/)).toBeTruthy()
     expect(screen.getByText(/does not stop the clock/)).toBeTruthy()
     expect(screen.getByText(/one tab only/)).toBeTruthy()
+    expect(screen.getByText(/up to/).textContent).toContain('3 times')
+    expect(screen.getByText(/up to/).textContent).toContain('2 days')
+    expect(screen.getByText(/up to/).textContent).toContain('attempt 2 of 3')
     expect(screen.getByText(/10, 5 and 1 minutes/)).toBeTruthy()
   })
 
@@ -109,5 +124,41 @@ describe('ExamInstructionsPage', () => {
     expect(screen.queryByText(/top right corner/)).toBeNull()
     expect(screen.queryByText(/does not stop the clock/)).toBeNull()
     expect(screen.queryByText(/different set of/)).toBeNull()
+  })
+
+  it('does not let the person start when all attempts are used', async () => {
+    limitsMock.mockResolvedValue([
+      {
+        assessment_id: 'a1',
+        max_attempts: 3,
+        attempts_used: 3,
+        attempts_left: 0,
+        gap_days: 2,
+        next_attempt_at: '2020-01-01T00:00:00Z',
+      },
+    ])
+    window.localStorage.setItem('stdp-exam-read-a1', String(Date.now() - 301_000))
+    show('a1')
+    expect(await screen.findByText(/used all 3 attempts/)).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/I have read and understood/))
+    expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(true)
+  })
+
+  it('does not let the person start before the gap has passed', async () => {
+    limitsMock.mockResolvedValue([
+      {
+        assessment_id: 'a1',
+        max_attempts: 3,
+        attempts_used: 1,
+        attempts_left: 2,
+        gap_days: 2,
+        next_attempt_at: '2999-01-01T00:00:00Z',
+      },
+    ])
+    window.localStorage.setItem('stdp-exam-read-a1', String(Date.now() - 301_000))
+    show('a1')
+    expect(await screen.findByText(/Your next attempt opens on/)).toBeTruthy()
+    fireEvent.click(screen.getByLabelText(/I have read and understood/))
+    expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(true)
   })
 })

@@ -61,7 +61,11 @@ select tests.ok((select count(*) from (select question_id from public.exam_attem
 select tests.authenticate_as('participant@stdp.test');
 select public.submit_exam(current_setting('test.att1')::uuid);
 select tests.ok((select outcome = 'fail' from public.my_exams() where is_drawn), 'an empty attempt fails');
-select tests.lives($$select public.start_exam(current_setting('test.a')::uuid)$$, 'a new attempt is allowed after a fail (no limit)');
+reset role;
+-- three days pass since the first attempt (the rule asks for a 2-day gap between attempts)
+update public.exam_attempts set started_at = started_at - interval '3 days', submitted_at = submitted_at - interval '3 days' where id = current_setting('test.att1')::uuid;
+select tests.authenticate_as('participant@stdp.test');
+select tests.lives($$select public.start_exam(current_setting('test.a')::uuid)$$, 'a new attempt is allowed after a fail and the gap');
 select set_config('test.att3', (select id::text from public.exam_attempts where participant_id = auth.uid() and status = 'in_progress'), false);
 -- answer every question correctly
 select public.save_exam_answer(current_setting('test.att3')::uuid, p.question_id, p.option_id)
@@ -79,6 +83,9 @@ select tests.ok((select count(*) from public.assessment_results where is_current
 select tests.authenticate_as('faculty@stdp.test');
 select public.submit_exam(current_setting('test.att2')::uuid);
 select tests.ok((select score = 0 and not (outcome = 'pass') from public.assessment_results where participant_id = auth.uid() and is_current), 'a failed attempt is the current result until a better one exists');
+reset role;
+update public.exam_attempts set started_at = started_at - interval '3 days', submitted_at = submitted_at - interval '3 days' where id = current_setting('test.att2')::uuid;
+select tests.authenticate_as('faculty@stdp.test');
 select set_config('test.att4', (select id::text from public.start_exam(current_setting('test.a')::uuid)), false);
 select public.save_exam_answer(current_setting('test.att4')::uuid, p.question_id, p.option_id) from public.exam_paper(current_setting('test.att4')::uuid) p where p.option_text = 'right' and p.question_position <= 20;
 select public.submit_exam(current_setting('test.att4')::uuid);

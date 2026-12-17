@@ -7,11 +7,12 @@ import { ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { attemptState, formatOpensAt } from '@/features/exam/attempt-limits'
 import { formatRemaining } from '@/features/exam/format-time'
 import { examReadSeconds } from '@/features/exam/instructions-config'
 import { clearReadingStart, useReadingCountdown } from '@/features/exam/use-reading-countdown'
 import { toUserMessage } from '@/lib/utils'
-import { myExams, startExam } from '@/services/exam'
+import { myExamLimits, myExams, startExam } from '@/services/exam'
 
 const SWATCH = 'mt-0.5 inline-block size-3.5 shrink-0 rounded-sm border'
 
@@ -24,6 +25,7 @@ export function ExamInstructionsPage() {
   const nav = useNavigate()
   const qc = useQueryClient()
   const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
+  const limits = useQuery({ queryKey: ['exam', 'limits'], queryFn: myExamLimits })
   const readKey = `stdp-exam-read-${assessmentId}`
   const left = useReadingCountdown(readKey, examReadSeconds())
   const [understood, setUnderstood] = useState(false)
@@ -38,12 +40,20 @@ export function ExamInstructionsPage() {
   })
 
   if (exams.isError) return <ErrorState error={exams.error} onRetry={() => exams.refetch()} />
-  if (exams.isPending) return <Skeleton className="h-64" />
+  if (exams.isPending || limits.isPending) return <Skeleton className="h-64" />
   const exam = exams.data.find((x) => x.assessment_id === assessmentId)
   if (!exam) return <ErrorState error={new Error('This exam is not available to you.')} />
   if (exam.attempt_status === 'in_progress' && exam.attempt_id) {
     return <Navigate to={`/participant/exams/${exam.attempt_id}`} replace />
   }
+  const lim = limits.data?.find((l) => l.assessment_id === assessmentId)
+  const state = lim ? attemptState(lim) : 'open'
+  const blockedMessage =
+    lim && state === 'used_up'
+      ? `You have used all ${lim.max_attempts} attempts for this exam.`
+      : lim && state === 'waiting' && lim.next_attempt_at
+        ? `Your next attempt opens on ${formatOpensAt(lim.next_attempt_at)}.`
+        : null
   const ready = left === 0
   const eachMark = exam.question_count > 0 ? exam.max_score / exam.question_count : 0
 
@@ -135,8 +145,22 @@ export function ExamInstructionsPage() {
             </li>
             {exam.is_drawn ? (
               <li>
-                If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
-                questions, and your best score counts.
+                {lim ? (
+                  <>
+                    You can take this exam up to <strong>{lim.max_attempts} times</strong>, with at least{' '}
+                    <strong>{lim.gap_days} days</strong> between attempts. This is attempt{' '}
+                    <strong>
+                      {Math.min(lim.attempts_used + 1, lim.max_attempts)} of {lim.max_attempts}
+                    </strong>
+                    . If you do not pass, you can begin a new attempt once the gap has passed. Each attempt
+                    gives you a different set of questions, and your best score counts.
+                  </>
+                ) : (
+                  <>
+                    If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
+                    questions, and your best score counts.
+                  </>
+                )}
               </li>
             ) : null}
             <li>
@@ -168,6 +192,11 @@ export function ExamInstructionsPage() {
               />
               I have read and understood these instructions.
             </label>
+            {blockedMessage && (
+              <p role="alert" className="text-sm font-medium">
+                {blockedMessage}
+              </p>
+            )}
             <p role="status" className="text-sm text-muted-foreground">
               {!ready
                 ? `You can start the exam in ${formatRemaining(left)}. Your exam clock has not started.`
@@ -176,7 +205,10 @@ export function ExamInstructionsPage() {
                   : 'Tick the box above to confirm you have read the instructions, then press Start exam.'}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button disabled={!ready || !understood || start.isPending} onClick={() => start.mutate()}>
+              <Button
+                disabled={!ready || !understood || !!blockedMessage || start.isPending}
+                onClick={() => start.mutate()}
+              >
                 Start exam
               </Button>
               <Button variant="outline" onClick={() => void nav('/participant/exams')}>

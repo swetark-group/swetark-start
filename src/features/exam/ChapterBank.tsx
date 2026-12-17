@@ -108,8 +108,9 @@ export function ChapterBank({
         <p className="text-sm text-muted-foreground">
           Upload questions chapter by chapter; uploads are added to the chapter (a question that is already
           there is skipped). A final exam with a draw size takes that many random questions from all chapters
-          of its programme, spread evenly, so every participant gets a different paper. Attempts are unlimited
-          until passed and the best score counts. Exams are open book. Use the same CSV format as above.
+          of its programme, spread evenly, so every participant gets a different paper. Each person has 3
+          attempts, at least 2 days apart, and the best score counts. Exams are open book. Use the same CSV
+          format as above.
         </p>
         <FormField label="Programme">
           <NativeSelect

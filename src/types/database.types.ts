@@ -350,11 +350,13 @@ export type Database = {
       }
       assessments: {
         Row: {
+          attempt_gap_days: number
           created_at: string
           created_by: string | null
           draw_count: number | null
           duration_minutes: number | null
           id: string
+          max_attempts: number
           max_score: number
           pass_mark: number
           programme_id: string
@@ -365,11 +367,13 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attempt_gap_days?: number
           created_at?: string
           created_by?: string | null
           draw_count?: number | null
           duration_minutes?: number | null
           id?: string
+          max_attempts?: number
           max_score?: number
           pass_mark?: number
           programme_id: string
@@ -379,11 +383,13 @@ export type Database = {
           updated_by?: string | null
         }
         Update: {
+          attempt_gap_days?: number
           created_at?: string
           created_by?: string | null
           draw_count?: number | null
           duration_minutes?: number | null
           id?: string
+          max_attempts?: number
           max_score?: number
           pass_mark?: number
           programme_id?: string
@@ -5973,6 +5979,18 @@ export type Database = {
           latest_assessment: string
           latest_outcome: string
           valid_certificates: number
+        }[]
+      }
+      my_exam_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessment_id: string
+          attempts_left: number
+          attempts_used: number
+          gap_days: number
+          last_attempt_at: string
+          max_attempts: number
+          next_attempt_at: string
         }[]
       }
       my_exams: {
