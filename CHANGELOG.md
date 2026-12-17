@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.30.1 — Phase 64: draft invoices count as fees not paid
+
+- A draft invoice with an amount above zero now also shows "Fees not paid" to staff, because the fee is due but not yet issued. The hover note says how many invoices are not yet issued. The amount is worked out as issuing would (lines, less discount, plus tax).
+- The person is only told about invoices already issued to them, because they cannot see drafts.
+- Migration `20270121000100_fees_not_paid_includes_drafts.sql` (drops and recreates `fees_not_paid()`, adds `private.invoice_amount_due`); DB test 48 now 10 assertions (1048 in all). Proposed design.
+
 ## 0.30.0 — Phase 63: "Fees not paid" against a person's name (PD-13.10)
 
 - A red "Fees not paid" tag now appears beside a person's name on People, Enrolments, Progress and Certification (admin) and as a notice on their own My learning page. Hovering shows the balance due and the earliest due date, to people who may see finance figures.

@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 64 (drafts count as fees not paid)
+
+Migration 20270121 (apply to stdp-dev BEFORE merging; it drops and recreates `fees_not_paid()`, so expect the Allow prompt). Staff see drafts with an amount as unpaid; the person does not. Replaces the Phase 63 note that drafts are not counted.
+
 ## 2.000000000000000000000000000000000 Phase 63 ("Fees not paid")
 
 Migration 20270120 (apply to stdp-dev BEFORE merging), DB test 48. `fees_not_paid()` RPC; `src/features/commercial/` (FeesNotPaidBadge, OwnFeesNotice, hook) used on four admin pages and My learning. Drafts are not counted as unpaid (they have not been issued to the person); change in the RPC if wanted. Proposed PD-13.10.
