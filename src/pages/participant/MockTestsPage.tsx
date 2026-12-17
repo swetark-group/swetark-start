@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
+import { ExamTimer } from '@/features/exam/ExamTimer'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
 import { shuffled } from '@/features/exam/shuffle'
@@ -22,6 +23,7 @@ import {
   mockReview,
   myMockTests,
   saveMockAnswer,
+  setMockTestTimer,
   startMockTest,
   startMockTestFromMistakes,
   submitMockTest,
@@ -35,13 +37,24 @@ export function MockTestsPage() {
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [count, setCount] = useState('100')
   const [mistakesOnly, setMistakesOnly] = useState(false)
+  const [timed, setTimed] = useState(false)
+  const [minutes, setMinutes] = useState('')
   const chapters = useQuery({ queryKey: ['mock', 'chapters'], queryFn: mockChapters })
   const tests = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests })
   const start = useMutation({
-    mutationFn: () =>
-      mistakesOnly
+    mutationFn: async () => {
+      const id = await (mistakesOnly
         ? startMockTestFromMistakes([...picked], Number(count))
-        : startMockTest([...picked], Number(count)),
+        : startMockTest([...picked], Number(count)))
+      if (timed) {
+        try {
+          await setMockTestTimer(id, Number(minutes || count))
+        } catch (e) {
+          toast.error(`The test started without a timer: ${toUserMessage(e)}`)
+        }
+      }
+      return id
+    },
     onSuccess: (id) => {
       void qc.invalidateQueries({ queryKey: ['mock'] })
       void nav(`/participant/mock-tests/${id}`)
@@ -127,6 +140,37 @@ export function MockTestsPage() {
                 />
               </FormField>
             </div>
+            <div className="grid gap-2">
+              <label className="flex items-start gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-1"
+                  checked={timed}
+                  onChange={(e) => setTimed(e.target.checked)}
+                />
+                <span>
+                  Timed
+                  <span className="block text-xs text-muted-foreground">
+                    A countdown runs from the moment you start; your saved answers are submitted automatically
+                    at zero. Proposed design PD-08.6.
+                  </span>
+                </span>
+              </label>
+              {timed && (
+                <div className="max-w-xs">
+                  <FormField label="Minutes allowed" description="Leave blank for one minute per question">
+                    <Input
+                      type="number"
+                      min={1}
+                      max={600}
+                      value={minutes}
+                      placeholder={count}
+                      onChange={(e) => setMinutes(e.target.value)}
+                    />
+                  </FormField>
+                </div>
+              )}
+            </div>
             <label className="flex items-start gap-2 text-sm">
               <input
                 type="checkbox"
@@ -199,6 +243,7 @@ export function MockTestRunPage() {
 
 function MockRunner({ mockId }: { mockId: string }) {
   const qc = useQueryClient()
+  const tests = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests })
   const paper = useQuery({
     queryKey: ['mock', 'paper', mockId],
     queryFn: () => mockPaper(mockId),
@@ -210,6 +255,7 @@ function MockRunner({ mockId }: { mockId: string }) {
     <MockQuestions
       mockId={mockId}
       paper={paper.data}
+      expiresAt={tests.data?.find((t) => t.id === mockId)?.expires_at ?? null}
       onDone={() => void qc.invalidateQueries({ queryKey: ['mock'] })}
     />
   )
@@ -218,10 +264,12 @@ function MockRunner({ mockId }: { mockId: string }) {
 function MockQuestions({
   mockId,
   paper,
+  expiresAt,
   onDone,
 }: {
   mockId: string
   paper: Awaited<ReturnType<typeof mockPaper>>
+  expiresAt: string | null
   onDone: () => void
 }) {
   const [index, setIndex] = useState(0)
@@ -243,6 +291,7 @@ function MockQuestions({
   const options = shuffled(q.options, `${mockId}:${q.id}`)
   return (
     <>
+      <ExamTimer expiresAt={expiresAt} onExpire={() => submit.mutate()} />
       <PageHeader
         title="Mock test"
         description={`Question ${index + 1} of ${paper.length} · ${answers.size} answered · open book, not recorded`}
