@@ -41,7 +41,6 @@ select tests.authenticate_as('participant@stdp.test');
 select tests.lives($$select public.request_enrolment(current_setting('test.prog')::uuid)$$, 'an approved profile can enrol');
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select public.decide_enrolment(id, true, null) from public.enrolments where programme_id = current_setting('test.prog')::uuid;
 reset role;
 
 -- a failed final exam issues nothing

@@ -34,7 +34,6 @@ select tests.authenticate_as('participant@stdp.test');
 select public.request_enrolment((select id from public.programmes where code = 'PRG-AI'));
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 reset role;
 insert into public.exam_attempts (assessment_id, enrolment_id, participant_id, organisation_id, status, expires_at)
 select a.id, e.id, e.participant_id, e.organisation_id, 'in_progress', now() + interval '30 minutes'

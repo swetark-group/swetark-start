@@ -19,7 +19,6 @@ select tests.authenticate_as('participant@stdp.test');
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.free')), 'enrolment in the free course');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.free')), 'approved');
 reset role;
 select tests.ok((select count(*) = 1 and bool_and(l.unit_amount = 1800) from public.invoices i join public.invoice_lines l on l.invoice_id = i.id where i.enrolment_id = (select id from public.enrolments where programme_id = current_setting('test.free')::uuid)), 'a non-student is invoiced the full fee');
 
@@ -62,7 +61,6 @@ select tests.authenticate_as('participant@stdp.test');
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.paid')), 'enrolment in the paid course');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.paid')), 'approved');
 reset role;
 select tests.ok((select count(*) = 1 and bool_and(l.unit_amount = 900) from public.invoices i join public.invoice_lines l on l.invoice_id = i.id where i.enrolment_id = (select id from public.enrolments where programme_id = current_setting('test.paid')::uuid)), 'a student pays the fee on a course not marked free');
 select set_config('test.free_enr', (select id::text from public.enrolments where programme_id = current_setting('test.free')::uuid), false);

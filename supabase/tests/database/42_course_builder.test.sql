@@ -38,11 +38,13 @@ select tests.throws(format($$select public.rename_exam_chapter('%s', 'x')$$, cur
 select tests.ok((select count(*) = 0 from storage.objects where bucket_id = 'course-materials'), 'a person who is not enrolled cannot read the PDF');
 select tests.ok((select count(*) = 0 from public.my_study_material()), 'and sees no study material');
 select tests.lives(format($$select public.request_enrolment('%s')$$, current_setting('test.prog')), 'the participant requests enrolment');
-select tests.ok((select count(*) = 0 from storage.objects where bucket_id = 'course-materials'), 'a requested (not approved) enrolment still cannot read the PDF');
 reset role;
-select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_enrolment((select id from public.enrolments where programme_id = '%s'), true, 'ok')$$, current_setting('test.prog')), 'the enrolment is approved');
+-- an enrolment that is not active (here put back to requested by the database owner) cannot read the PDF
+update public.enrolments set status = 'requested' where programme_id = current_setting('test.prog')::uuid;
+select tests.authenticate_as('participant@stdp.test');
+select tests.ok((select count(*) = 0 from storage.objects where bucket_id = 'course-materials'), 'a requested (not active) enrolment cannot read the PDF');
 reset role;
+update public.enrolments set status = 'active' where programme_id = current_setting('test.prog')::uuid;
 select tests.authenticate_as('participant@stdp.test');
 select tests.ok((select count(*) = 1 from storage.objects where bucket_id = 'course-materials'), 'an enrolled participant can read the current PDF');
 select tests.ok((select count(*) = 1 and bool_and(material_name = 'notes.pdf') from public.my_study_material()), 'and sees the chapter and file name');

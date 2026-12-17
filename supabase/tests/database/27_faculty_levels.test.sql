@@ -26,7 +26,6 @@ select tests.authenticate_as('faculty@stdp.test');
 select public.request_enrolment((select id from public.programmes where code = 'TTT'));
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments where programme_id = (select id from public.programmes where code = 'TTT')), true, null);
 reset role;
 insert into public.certificates (certificate_number, participant_id, enrolment_id, programme_id, organisation_id, issued_by)
 select 'STDP-2026-900002', e.participant_id, e.id, e.programme_id, e.organisation_id, '00000000-0000-4000-a000-000000000001'

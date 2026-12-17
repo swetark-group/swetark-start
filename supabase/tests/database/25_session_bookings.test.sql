@@ -12,11 +12,13 @@ select set_config('test.s2', (select id::text from public.course_sessions where 
 select tests.authenticate_as('participant@stdp.test');
 select tests.throws($$select public.book_session(current_setting('test.s1')::uuid)$$, 'no booking without an active enrolment', '42501');
 select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-S'))$$, 'the participant enrols');
+reset role;
+-- an enrolment that is not active (here put back to requested by the database owner) is not enough
+update public.enrolments set status = 'requested';
+select tests.authenticate_as('participant@stdp.test');
 select tests.throws($$select public.book_session(current_setting('test.s1')::uuid)$$, 'a requested (not active) enrolment is not enough', '42501');
 reset role;
-select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
-reset role;
+update public.enrolments set status = 'active';
 select tests.authenticate_as('participant@stdp.test');
 select tests.ok(public.book_session(current_setting('test.s1')::uuid) is not null, 'an enrolled participant books a session');
 select tests.throws($$select public.book_session(current_setting('test.s1')::uuid)$$, 'a session cannot be booked twice', '23505');
@@ -29,7 +31,6 @@ select tests.authenticate_as('unistudent@stdp.test');
 select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-S'))$$, 'a second person enrols');
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select tests.lives($$select public.decide_enrolment((select id from public.enrolments where status = 'requested' limit 1), true, null)$$, 'an administrator approves');
 reset role;
 select tests.authenticate_as('unistudent@stdp.test');
 select tests.throws($$select public.book_session(current_setting('test.s1')::uuid)$$, 'a full session refuses further bookings', '54000');

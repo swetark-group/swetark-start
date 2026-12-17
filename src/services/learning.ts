@@ -120,14 +120,6 @@ export async function requestEnrolment(programmeId: string) {
   const { error } = await requireSupabase().rpc('request_enrolment', { p_programme_id: programmeId })
   if (error) throw error
 }
-export async function decideEnrolment(id: string, approve: boolean, reason: string) {
-  const { error } = await requireSupabase().rpc('decide_enrolment', {
-    p_enrolment_id: id,
-    p_approve: approve,
-    p_reason: reason,
-  })
-  if (error) throw error
-}
 export async function withdrawEnrolment(id: string) {
   const { error } = await requireSupabase().rpc('withdraw_enrolment', { p_enrolment_id: id })
   if (error) throw error

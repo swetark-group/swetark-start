@@ -23,10 +23,9 @@ select tests.ok((select step_state from public.my_pathways() where step_no = 1) 
 select tests.throws($$insert into public.course_sessions (course_id, starts_at, ends_at) select id, now(), now() + interval '1 hour' from public.courses limit 1$$, 'a participant cannot schedule sessions', '42501');
 select tests.throws($$insert into public.learning_pathways (code, name) values ('PATH-X', 'Nope')$$, 'a participant cannot create pathways', '42501');
 select tests.lives($$select public.request_enrolment((select id from public.programmes where code = 'PRG-A'))$$, 'the participant enrols in step 1');
-select tests.ok((select step_state from public.my_pathways() where step_no = 1) = 'requested', 'step 1 shows as requested');
+select tests.ok((select step_state from public.my_pathways() where step_no = 1) = 'in_progress', 'step 1 shows as in progress');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 reset role;
 update public.enrolments set status = 'completed', completed_at = now();
 select tests.authenticate_as('participant@stdp.test');

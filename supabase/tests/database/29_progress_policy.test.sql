@@ -10,7 +10,6 @@ select tests.authenticate_as('participant@stdp.test');
 select public.request_enrolment(current_setting('test.pw')::uuid);
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 select tests.throws($$select public.set_progress_policy(current_setting('test.pw')::uuid, 50, 30, 20)$$, 'an organisation administrator cannot set a policy', '42501');
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');

@@ -164,7 +164,7 @@ function Details({
           />
           <span>
             Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone else
-            pays the fee. Applies to enrolments approved from now on.
+            pays the fee. Applies to enrolments made from now on.
           </span>
         </label>
         <div className="sm:col-span-2">

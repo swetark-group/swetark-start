@@ -129,7 +129,7 @@ export const MODULES: readonly StdpModule[] = [
       'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
     delivered: [
       'Programme catalogue with courses and skill outcomes',
-      'Enrolment request, decision (with capacity) and withdrawal; course progress recorded by an administrator',
+      'Enrolment with no approval step (PD-05.7, proposed: active at once, capacity enforced when enrolling) and withdrawal; course progress recorded by an administrator',
       'Programme suggestions from competency gaps',
       "Dated course sessions (online, in person or hybrid) with an active-faculty facilitator and cancel-with-reason; ordered learning pathways with each learner's place and next step (advisory, they do not block enrolment)",
       'Session booking with seat limits and an attendance register (marked by the facilitator or an enrolment manager)',

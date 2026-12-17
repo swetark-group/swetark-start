@@ -119,11 +119,6 @@ export function LearningPage() {
                           Withdraw
                         </Button>
                       )}
-                      {e.status === 'requested' && (
-                        <span className="block basis-full text-xs text-muted-foreground">
-                          Waiting for your administrator to approve this enrolment.
-                        </span>
-                      )}
                       {e.status !== 'requested' && (
                         <span className="flex basis-full flex-wrap gap-3 text-xs">
                           <Link

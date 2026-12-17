@@ -23,7 +23,6 @@ select tests.throws($$select public.set_final_exam_settings(current_setting('tes
 select public.request_enrolment(current_setting('test.prog')::uuid);
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select public.decide_enrolment(id, true, null) from public.enrolments where programme_id = current_setting('test.prog')::uuid;
 reset role;
 
 select tests.authenticate_as('participant@stdp.test');

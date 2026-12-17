@@ -31,7 +31,6 @@ select tests.authenticate_as('unistudent@stdp.test');
 select public.request_enrolment(current_setting('test.prog')::uuid);
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
-select public.decide_enrolment(id, true, null) from public.enrolments where status = 'requested';
 reset role;
 select tests.authenticate_as('participant@stdp.test');
 select public.book_session(current_setting('test.s')::uuid);

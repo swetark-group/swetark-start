@@ -20,7 +20,6 @@ select tests.lives($$select public.request_enrolment((select id from public.prog
 select tests.throws($$insert into public.programme_milestones (programme_id, title, kind) select id, 'X', 'manual' from public.programmes where code = 'PRG-PROG'$$, 'a participant cannot define milestones', '42501');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select public.decide_enrolment((select id from public.enrolments limit 1), true, null);
 select tests.ok((select count(*) from public.programme_progress((select id from public.programmes where code = 'PRG-PROG'))) = 1, 'the administrator sees the cohort progress');
 select tests.ok((select percent from public.programme_progress((select id from public.programmes where code = 'PRG-PROG'))) = 0, 'nothing recorded means zero progress');
 select tests.lives($$select public.record_course_progress((select id from public.enrolments limit 1), (select id from public.courses where title = 'Prog course 1'), 'completed', null)$$, 'course 1 is completed');
