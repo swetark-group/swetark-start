@@ -181,8 +181,13 @@ test.describe('@supabase full flow', () => {
 
     // Final exam: answer every question correctly and submit.
     await page.goto(`/participant/exams?course=${programmeId}`)
-    await page.getByRole('button', { name: 'Start exam' }).click()
     await page.getByRole('button', { name: 'Begin exam' }).click()
+    await expect(page.getByRole('heading', { name: 'Instructions' })).toBeVisible()
+    await expect(page.getByText('This test consists of')).toBeVisible()
+    // The Start exam button only works after the reading time (a few seconds in automated tests).
+    await page.getByLabel('I have read and understood these instructions.').check()
+    await expect(page.getByRole('button', { name: 'Start exam' })).toBeEnabled({ timeout: 20_000 })
+    await page.getByRole('button', { name: 'Start exam' }).click()
     await expect(page).toHaveURL(/\/participant\/exams\/[0-9a-f-]{36}$/)
     for (let i = 0; i < 5; i++) {
       await page.getByLabel(/Right answer/).check()

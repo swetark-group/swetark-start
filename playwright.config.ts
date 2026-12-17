@@ -38,6 +38,8 @@ export default defineConfig({
       VITE_SUPABASE_ANON_KEY: process.env.VITE_SUPABASE_ANON_KEY ?? 'e2e-placeholder-anon-key',
       VITE_APP_URL: `http://localhost:${port}`,
       VITE_APP_ENV: 'development',
+      // Real use is five minutes of reading time before an exam can start; browser tests do not wait that long.
+      VITE_EXAM_READ_SECONDS: '3',
     },
   },
 })
