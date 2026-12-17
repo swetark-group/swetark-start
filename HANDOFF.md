@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 65 (exam timer)
+
+Migration 20270122 (apply to stdp-dev BEFORE merging; it drops and recreates `my_mock_tests()`, expect the Allow prompt). `src/features/exam/ExamTimer.tsx` is shared by the final exam and mock tests. Final exam durations for GC and GIFT CITY set to 100 minutes directly in stdp-dev (data, not a migration); new courses still default to no limit unless set in the course builder. Phase 64 (drafts count as unpaid, PR #55) is a separate open PR.
+
 ## 2.000000000000000000000000000000000 Phase 63 ("Fees not paid")
 
 Migration 20270120 (apply to stdp-dev BEFORE merging), DB test 48. `fees_not_paid()` RPC; `src/features/commercial/` (FeesNotPaidBadge, OwnFeesNotice, hook) used on four admin pages and My learning. Drafts are not counted as unpaid (they have not been issued to the person); change in the RPC if wanted. Proposed PD-13.10.

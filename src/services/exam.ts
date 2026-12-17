@@ -233,6 +233,15 @@ export async function mockChapters() {
   if (error) throw error
   return data ?? []
 }
+export async function setMockTestTimer(mockId: string, minutes: number) {
+  const { data, error } = await requireSupabase().rpc('set_mock_test_timer', {
+    p_mock_id: mockId,
+    p_minutes: minutes,
+  })
+  if (error) throw error
+  return data
+}
+
 export async function startMockTestFromMistakes(chapterIds: string[], count: number) {
   const { data, error } = await requireSupabase().rpc('start_mock_test_from_mistakes', {
     p_chapter_ids: chapterIds,

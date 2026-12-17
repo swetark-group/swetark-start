@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { shufflePaper } from '@/features/exam/shuffle'
-import { CheckCircle2, Clock, XCircle } from 'lucide-react'
+import { CheckCircle2, XCircle } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
@@ -17,6 +17,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
+import { ExamTimer } from '@/features/exam/ExamTimer'
 import { ChapterBreakdown } from '@/features/exam/ChapterBreakdown'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
 import { useReviewMarks } from '@/features/exam/review-marks'
@@ -71,14 +72,6 @@ function ExamLoader(p: { attemptId: string; assessmentId: string; expiresAt: str
   return <ExamRunner {...p} paper={paper.data} initial={answers.data} />
 }
 
-function fmt(ms: number) {
-  const s = Math.max(0, Math.ceil(ms / 1000))
-  const h = Math.floor(s / 3600)
-  const m = Math.floor((s % 3600) / 60)
-  const ss = s % 60
-  return `${h > 0 ? `${h}:` : ''}${String(m).padStart(h > 0 ? 2 : 1, '0')}:${String(ss).padStart(2, '0')}`
-}
-
 function ExamRunner({
   attemptId,
   expiresAt,
@@ -100,13 +93,9 @@ function ExamRunner({
   const [answers, setAnswers] = useState<Map<string, string>>(initial)
   const [unsaved, setUnsaved] = useState<Set<string>>(new Set())
   const [confirm, setConfirm] = useState(false)
-  const [now, setNow] = useState(() => Date.now())
-  const autoSubmitted = useRef(false)
   const { marks: reviewMarks, toggle: toggleReview } = useReviewMarks(attemptId)
   const total = paper.questions.length
   const q = paper.questions[index]
-  const deadline = expiresAt ? new Date(expiresAt).getTime() : null
-  const remaining = deadline === null ? null : deadline - now
   const answered = paper.questions.filter((x) => answers.has(x.id)).length
 
   const finish = () => {
@@ -136,42 +125,14 @@ function ExamRunner({
     },
   })
 
-  useEffect(() => {
-    if (deadline === null) return
-    const t = setInterval(() => setNow(Date.now()), 1000)
-    return () => clearInterval(t)
-  }, [deadline])
-
-  useEffect(() => {
-    if (remaining !== null && remaining <= 0 && !autoSubmitted.current) {
-      autoSubmitted.current = true
-      submit.mutate()
-    }
-  }, [remaining, submit])
-
   if (!q) return <ErrorState error={new Error('This exam has no questions.')} />
-  const low = remaining !== null && remaining < 5 * 60 * 1000
 
   return (
     <>
+      <ExamTimer expiresAt={expiresAt} onExpire={() => submit.mutate()} />
       <PageHeader
         title={paper.assessment?.title ?? 'Exam'}
         description={`Question ${index + 1} of ${total} · ${answered} answered · open book`}
-        actions={
-          remaining !== null ? (
-            <div
-              role="timer"
-              aria-label="Time remaining"
-              className={cn(
-                'flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-lg tabular-nums',
-                low && 'border-destructive text-destructive',
-              )}
-            >
-              <Clock className="size-4" aria-hidden />
-              {fmt(remaining)}
-            </div>
-          ) : undefined
-        }
       />
       <div className="grid gap-6 lg:grid-cols-[1fr_16rem]">
         <Card>
