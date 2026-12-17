@@ -13,7 +13,11 @@ export function FeesNotPaidBadge({
   const owed = userId ? fees.data?.get(userId) : undefined
   if (!owed) return null
   const amount = owed.amounts.map((a) => `${a.currency} ${a.amount.toLocaleString('en-IN')}`).join(', ')
-  const detail = [amount && `Balance due ${amount}`, owed.oldestDueOn && `earliest due ${owed.oldestDueOn}`]
+  const detail = [
+    amount && `Balance due ${amount}`,
+    owed.oldestDueOn && `earliest due ${owed.oldestDueOn}`,
+    owed.unissued > 0 && `${owed.unissued} invoice${owed.unissued === 1 ? '' : 's'} not yet issued`,
+  ]
     .filter(Boolean)
     .join(' · ')
   return (

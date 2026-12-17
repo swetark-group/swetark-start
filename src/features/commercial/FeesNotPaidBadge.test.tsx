@@ -4,13 +4,19 @@ import { describe, expect, it, vi } from 'vitest'
 import { FeesNotPaidBadge } from './FeesNotPaidBadge'
 
 vi.mock('@/services/fees-not-paid', () => ({
-  listFeesNotPaid: vi
-    .fn()
-    .mockResolvedValue(
-      new Map([
-        ['owes', { invoices: 1, amounts: [{ currency: 'INR', amount: 600 }], oldestDueOn: '2027-01-15' }],
-      ]),
-    ),
+  listFeesNotPaid: vi.fn().mockResolvedValue(
+    new Map([
+      [
+        'owes',
+        {
+          invoices: 1,
+          unissued: 1,
+          amounts: [{ currency: 'INR', amount: 600 }],
+          oldestDueOn: '2027-01-15',
+        },
+      ],
+    ]),
+  ),
 }))
 
 function show(userId: string) {
@@ -27,6 +33,7 @@ describe('FeesNotPaidBadge', () => {
     show('owes')
     const tag = await screen.findByText('Fees not paid')
     expect(tag.getAttribute('title')).toContain('INR 600')
+    expect(tag.getAttribute('title')).toContain('1 invoice not yet issued')
   })
 
   it('shows nothing for someone who does not', async () => {

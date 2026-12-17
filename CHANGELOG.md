@@ -7,6 +7,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Final exams: the existing countdown is now a fixed clock at the top of the screen that turns red in the last five minutes, warns at 10, 5 and 1 minutes and submits automatically at zero. Time is set per course in the course builder (blank = no limit); GC and GIFT CITY are set to 100 minutes.
 - Mock tests: an optional "Timed" tick box with minutes (default one per question). The server keeps the clock and refuses answers once time is up; the screen submits automatically.
 - Migration `20270122000100_mock_test_timer.sql` (`set_mock_test_timer`, changed `save_mock_answer`, `my_mock_tests` now returns the timer); DB test 49 (11 assertions; 1058 in all); unit tests for the timer and time format. Proposed design.
+## 0.30.1 — Phase 64: draft invoices count as fees not paid
+
+- A draft invoice with an amount above zero now also shows "Fees not paid" to staff, because the fee is due but not yet issued. The hover note says how many invoices are not yet issued. The amount is worked out as issuing would (lines, less discount, plus tax).
+- The person is only told about invoices already issued to them, because they cannot see drafts.
+- Migration `20270121000100_fees_not_paid_includes_drafts.sql` (drops and recreates `fees_not_paid()`, adds `private.invoice_amount_due`); DB test 48 now 10 assertions (1048 in all). Proposed design.
 
 ## 0.30.0 — Phase 63: "Fees not paid" against a person's name (PD-13.10)
 
