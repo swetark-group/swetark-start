@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.31.0 — Phase 65: exam timer (PD-08.5)
+
+- Final exams: the existing countdown is now a fixed clock at the top of the screen that turns red in the last five minutes, warns at 10, 5 and 1 minutes and submits automatically at zero. Time is set per course in the course builder (blank = no limit); GC and GIFT CITY are set to 100 minutes.
+- Mock tests: an optional "Timed" tick box with minutes (default one per question). The server keeps the clock and refuses answers once time is up; the screen submits automatically.
+- Migration `20270122000100_mock_test_timer.sql` (`set_mock_test_timer`, changed `save_mock_answer`, `my_mock_tests` now returns the timer); DB test 49 (11 assertions; 1058 in all); unit tests for the timer and time format. Proposed design.
+
 ## 0.30.0 — Phase 63: "Fees not paid" against a person's name (PD-13.10)
 
 - A red "Fees not paid" tag now appears beside a person's name on People, Enrolments, Progress and Certification (admin) and as a notice on their own My learning page. Hovering shows the balance due and the earliest due date, to people who may see finance figures.

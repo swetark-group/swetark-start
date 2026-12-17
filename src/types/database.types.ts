@@ -2536,6 +2536,8 @@ export type Database = {
       mock_tests: {
         Row: {
           chapter_ids: string[]
+          duration_minutes: number | null
+          expires_at: string | null
           id: string
           participant_id: string
           programme_id: string
@@ -2549,6 +2551,8 @@ export type Database = {
         ComputedFields: never
         Insert: {
           chapter_ids: string[]
+          duration_minutes?: number | null
+          expires_at?: string | null
           id?: string
           participant_id: string
           programme_id: string
@@ -2561,6 +2565,8 @@ export type Database = {
         }
         Update: {
           chapter_ids?: string[]
+          duration_minutes?: number | null
+          expires_at?: string | null
           id?: string
           participant_id?: string
           programme_id?: string
@@ -6002,6 +6008,8 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: {
           chapter_titles: string[]
+          duration_minutes: number
+          expires_at: string
           id: string
           programme_name: string
           question_count: number
@@ -6747,6 +6755,10 @@ export type Database = {
           p_start: string
           p_target: number
         }
+        Returns: string
+      }
+      set_mock_test_timer: {
+        Args: { p_minutes: number; p_mock_id: string }
         Returns: string
       }
       set_my_availability: {
