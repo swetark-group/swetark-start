@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 67 (exam instructions page)
+
+`ExamInstructionsPage.tsx` at `/participant/exams/:assessmentId/instructions`; My exams "Begin exam" goes there and the old confirm dialog was removed. `VITE_EXAM_READ_SECONDS` (default 300) is set to 3 in `playwright.config.ts` only. The five-minute wait is a screen rule: a determined student could still call `start_exam` directly; enforcing it in the database is possible if wanted. Proposed PD-08.8.
+
 ## 2.000000000000000000000000000000000 Phase 66 (mark for review without answering)
 
 Front end only: `question-mark.ts`, `QuestionPalette.tsx` (red state), exam and mock pages. Review marks are still kept in the student's browser only (not in the database), so they do not follow a student to another device. Proposed PD-08.7.

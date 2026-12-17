@@ -1,32 +1,19 @@
-import { useState } from 'react'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
 import { listProgrammes } from '@/services/learning'
 import { Clock, FileQuestion } from 'lucide-react'
-import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { toUserMessage } from '@/lib/utils'
-import { myExams, startExam, type MyExam } from '@/services/exam'
+import { myExams, type MyExam } from '@/services/exam'
 
 export function ExamsPage() {
   const nav = useNavigate()
-  const qc = useQueryClient()
-  const [confirm, setConfirm] = useState<MyExam | null>(null)
   const course = useCourseFilter()
   const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
   const programmes = useQuery({
@@ -36,15 +23,7 @@ export function ExamsPage() {
   })
   const courseName = programmes.data?.find((p) => p.id === course)?.name
   const shown = (exams.data ?? []).filter((x) => !course || !courseName || x.programme_name === courseName)
-  const start = useMutation({
-    mutationFn: (id: string) => startExam(id),
-    onSuccess: (attempt) => {
-      setConfirm(null)
-      void qc.invalidateQueries({ queryKey: ['exam'] })
-      void nav(`/participant/exams/${attempt.id}`)
-    },
-    onError: (e) => toast.error(toUserMessage(e)),
-  })
+  const begin = (x: MyExam) => void nav(`/participant/exams/${x.assessment_id}/instructions`)
 
   if (exams.isError) return <ErrorState error={exams.error} onRetry={() => exams.refetch()} />
   return (
@@ -117,10 +96,10 @@ export function ExamsPage() {
                   </p>
                 )}
                 <div>
-                  {!x.attempt_id && <Button onClick={() => setConfirm(x)}>Start exam</Button>}
+                  {!x.attempt_id && <Button onClick={() => begin(x)}>Begin exam</Button>}
                   {x.is_drawn && x.attempt_status === 'submitted' && x.best_outcome !== 'pass' && (
-                    <Button className="mr-2" onClick={() => setConfirm(x)}>
-                      Start a new attempt
+                    <Button className="mr-2" onClick={() => begin(x)}>
+                      Begin a new attempt
                     </Button>
                   )}
                   {x.attempt_status === 'in_progress' && (
@@ -139,34 +118,6 @@ export function ExamsPage() {
           ))}
         </div>
       )}
-
-      <Dialog open={!!confirm} onOpenChange={(o) => !o && setConfirm(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Start “{confirm?.title}”?</DialogTitle>
-            <DialogDescription>
-              {confirm?.is_drawn
-                ? 'This is an open-book exam with questions drawn at random for you. You can try again if you do not pass.'
-                : 'You have one attempt.'}{' '}
-              {confirm?.duration_minutes
-                ? `The ${confirm.duration_minutes}-minute timer starts now and cannot be paused; when it ends your saved answers are submitted automatically.`
-                : 'There is no time limit.'}{' '}
-              You can move between questions and change answers until you submit.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirm(null)}>
-              Not yet
-            </Button>
-            <Button
-              disabled={start.isPending}
-              onClick={() => confirm && start.mutate(confirm.assessment_id!)}
-            >
-              Begin exam
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </>
   )
 }
