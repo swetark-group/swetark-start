@@ -5618,6 +5618,16 @@ export type Database = {
           question_sequence: number
         }[]
       }
+      fees_not_paid: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          currency: string
+          invoice_count: number
+          oldest_due_on: string
+          outstanding: number
+          participant_id: string
+        }[]
+      }
       find_master_data_duplicates: {
         Args: { p_name: string; p_type_code: string }
         Returns: {

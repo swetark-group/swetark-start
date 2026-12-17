@@ -1,3 +1,4 @@
+import { FeesNotPaidBadge } from '@/features/commercial/FeesNotPaidBadge'
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
@@ -98,7 +99,8 @@ export function AdminCertificationPage() {
                 <div key={e.id} className="grid gap-1 text-sm">
                   <div className="flex items-center justify-between gap-2">
                     <span>
-                      {who(e.participant_id)} — {pName.get(e.programme_id)}
+                      {who(e.participant_id)} <FeesNotPaidBadge userId={e.participant_id} className="mx-1" />—{' '}
+                      {pName.get(e.programme_id)}
                     </span>
                     <span className="flex gap-2">
                       <Button
@@ -151,7 +153,9 @@ export function AdminCertificationPage() {
                 {certs.data.map((c) => (
                   <TableRow key={c.id}>
                     <TableCell>{c.certificate_number}</TableCell>
-                    <TableCell>{who(c.participant_id)}</TableCell>
+                    <TableCell>
+                      {who(c.participant_id)} <FeesNotPaidBadge userId={c.participant_id} className="ml-1" />
+                    </TableCell>
                     <TableCell>{pName.get(c.programme_id)}</TableCell>
                     <TableCell>
                       <Badge variant={c.status === 'issued' ? 'success' : 'muted'}>{c.status}</Badge>

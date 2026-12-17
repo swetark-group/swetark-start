@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 63 ("Fees not paid")
+
+Migration 20270120 (apply to stdp-dev BEFORE merging), DB test 48. `fees_not_paid()` RPC; `src/features/commercial/` (FeesNotPaidBadge, OwnFeesNotice, hook) used on four admin pages and My learning. Drafts are not counted as unpaid (they have not been issued to the person); change in the RPC if wanted. Proposed PD-13.10.
+
 ## 2.000000000000000000000000000000000 Phase 62 (logo, simpler cursor)
 
 Logo in `src/assets/swetark-logo.png` used by `BrandMark`. Cursor reduced to one ring (`CursorEffects.tsx`, `.fx-ring` in globals.css). Favicon (`public/favicon.svg`) is still the old one; no official brand guide supplied.
