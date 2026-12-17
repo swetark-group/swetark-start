@@ -143,24 +143,21 @@ export function ExamInstructionsPage() {
               </strong>
               . If you pass the final exam, your certificate is issued automatically.
             </li>
-            {exam.is_drawn ? (
+            {exam.is_drawn && lim ? (
               <li>
-                {lim ? (
-                  <>
-                    You can take this exam up to <strong>{lim.max_attempts} times</strong>, with at least{' '}
-                    <strong>{lim.gap_days} days</strong> between attempts. This is attempt{' '}
-                    <strong>
-                      {Math.min(lim.attempts_used + 1, lim.max_attempts)} of {lim.max_attempts}
-                    </strong>
-                    . If you do not pass, you can begin a new attempt once the gap has passed. Each attempt
-                    gives you a different set of questions, and your best score counts.
-                  </>
-                ) : (
-                  <>
-                    If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
-                    questions, and your best score counts.
-                  </>
-                )}
+                A student can take the final exam at most <strong>{lim.max_attempts} times</strong>. At least{' '}
+                <strong>{lim.gap_days} days</strong> must pass between attempts, counted from when the
+                previous attempt was submitted. This is attempt{' '}
+                <strong>
+                  {Math.min(lim.attempts_used + 1, lim.max_attempts)} of {lim.max_attempts}
+                </strong>
+                . If you do not pass, you can begin a new attempt once the gap has passed. Each attempt gives
+                you a different set of questions, and your best score counts.
+              </li>
+            ) : exam.is_drawn ? (
+              <li>
+                If you do not pass, you can begin a new attempt. Each attempt gives you a different set of
+                questions, and your best score counts.
               </li>
             ) : null}
             <li>

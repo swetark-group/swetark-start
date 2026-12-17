@@ -104,9 +104,12 @@ describe('ExamInstructionsPage', () => {
     expect(screen.getByText(/different set of\s+questions/)).toBeTruthy()
     expect(screen.getByText(/does not stop the clock/)).toBeTruthy()
     expect(screen.getByText(/one tab only/)).toBeTruthy()
-    expect(screen.getByText(/up to/).textContent).toContain('3 times')
-    expect(screen.getByText(/up to/).textContent).toContain('2 days')
-    expect(screen.getByText(/up to/).textContent).toContain('attempt 2 of 3')
+    const attempts = screen.getByText(/can take the final exam at most/)
+    expect(attempts.textContent).toContain('A student can take the final exam at most 3 times.')
+    expect(attempts.textContent).toContain(
+      'At least 2 days must pass between attempts, counted from when the previous attempt was submitted.',
+    )
+    expect(attempts.textContent).toContain('attempt 2 of 3')
     expect(screen.getByText(/10, 5 and 1 minutes/)).toBeTruthy()
   })
 
