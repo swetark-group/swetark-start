@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.37.0 — Phase 71: free-form KPI formulas (PD-15.7)
+
+- On the KPI scorecard page, management users see a **Formula measures** section: each formula shows its working (first figure, second figure, result) for a period you choose (from the start of the year to today by default). Administrators with the KPI manage permission can **define a formula**: a first measure, one operation (÷, ×, +, −), a second measure or a number, and optionally × 100 as a percentage, for example exam results passed ÷ enrolments started × 100.
+- Safe by design: only the six counted measures and four operations can be chosen; nothing typed is run as code. A division by zero shows "Not defined" rather than a made-up figure. A formula is removed and created again, not edited. No target can be set on a formula yet.
+- Migration 20270126000100 (`kpi_formulas` table, `save_kpi_formula`, `retire_kpi_formula`, `kpi_formula_values`); DB test 53; unit tests. A consistency test proves the formula figures equal the scorecard figures. Proposed design.
+
 ## 0.35.0 — Phase 69: three exam attempts, two days apart (PD-08.9)
 
 - A final exam can be taken at most 3 times per person, with at least 2 days between attempts (from when the last attempt was submitted). After the third, or before the gap has passed, the database refuses a new attempt. Voided attempts do not count; enrolling again does not reset the count; a person who has passed still cannot retake. Mock tests stay unlimited.

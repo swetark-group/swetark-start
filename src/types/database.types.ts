@@ -1952,6 +1952,56 @@ export type Database = {
           },
         ]
       }
+      kpi_formulas: {
+        Row: {
+          as_percent: boolean
+          created_at: string
+          created_by: string | null
+          id: string
+          left_metric: string
+          name: string
+          operator: string
+          organisation_id: string
+          right_constant: number | null
+          right_metric: string | null
+          status: Database['public']['Enums']['record_status']
+        }
+        ComputedFields: never
+        Insert: {
+          as_percent?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          left_metric: string
+          name: string
+          operator: string
+          organisation_id: string
+          right_constant?: number | null
+          right_metric?: string | null
+          status?: Database['public']['Enums']['record_status']
+        }
+        Update: {
+          as_percent?: boolean
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          left_metric?: string
+          name?: string
+          operator?: string
+          organisation_id?: string
+          right_constant?: number | null
+          right_metric?: string | null
+          status?: Database['public']['Enums']['record_status']
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'kpi_formulas_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       kpi_targets: {
         Row: {
           created_at: string
@@ -5771,6 +5821,20 @@ export type Database = {
         }
       }
       join_waitlist: { Args: { p_session_id: string }; Returns: string }
+      kpi_formula_values: {
+        Args: { p_end: string; p_start: string }
+        Returns: {
+          as_percent: boolean
+          expression: string
+          formula_id: string
+          left_value: number
+          name: string
+          organisation_id: string
+          organisation_name: string
+          result: number
+          right_value: number
+        }[]
+      }
       kpi_progress: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6464,6 +6528,7 @@ export type Database = {
         Args: { p_chapter_id: string }
         Returns: undefined
       }
+      retire_kpi_formula: { Args: { p_formula_id: string }; Returns: undefined }
       retire_kpi_target: { Args: { p_target_id: string }; Returns: undefined }
       retire_programme_fee: { Args: { p_fee_id: string }; Returns: undefined }
       retire_tax_rate: { Args: { p_rate_id: string }; Returns: undefined }
@@ -6619,6 +6684,18 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      save_kpi_formula: {
+        Args: {
+          p_as_percent: boolean
+          p_left_metric: string
+          p_name: string
+          p_operator: string
+          p_org: string
+          p_right_constant: number
+          p_right_metric: string
+        }
+        Returns: string
       }
       save_mock_answer: {
         Args: { p_mock_id: string; p_option_id: string; p_question_id: string }

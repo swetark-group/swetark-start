@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 71 (free-form KPI formulas)
+
+Migration 20270126 (apply to stdp-dev BEFORE merging; new table and functions, nothing dropped; apply Phase 70's migration 20270125 first). `private.kpi_measure_value` repeats the counts of `kpi_progress` (a DB test proves they agree; if either changes, change both). UI in `src/features/management/KpiFormulas.tsx`, shown on the KPI scorecard page. Proposed PD-15.7. Not yet: targets on formulas, editing a formula, forecasting (Phase 72).
+
 ## 2.000000000000000000000000000000000 Phase 69 (three exam attempts, two days apart)
 
 Migration 20270124 (apply to stdp-dev BEFORE merging; it replaces `start_exam` and adds `my_exam_limits()` and two columns, no drop). The limit is checked in `start_exam` per person and exam. In stdp-dev the test student kamlesh.wicasa@gmail.com already has 4 GC attempts (passed) and 5 gift city attempts (not passed), so that account is at the limit on gift city until the Project Authority decides what to do with those test attempts (voiding them is a data change that needs approval). Proposed PD-08.9, replacing unlimited attempts in PD-08.4.

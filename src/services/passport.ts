@@ -330,3 +330,34 @@ export async function listManagementSnapshots() {
   if (error) throw error
   return data
 }
+
+// ---- free-form KPI formulas (proposed design PD-15.7)
+export async function kpiFormulaValues(start: string, end: string) {
+  const { data, error } = await requireSupabase().rpc('kpi_formula_values', { p_start: start, p_end: end })
+  if (error) throw error
+  return data ?? []
+}
+export async function saveKpiFormula(i: {
+  organisationId: string
+  name: string
+  leftMetric: string
+  operator: string
+  rightMetric: string | null
+  rightConstant: number | null
+  asPercent: boolean
+}) {
+  const { error } = await requireSupabase().rpc('save_kpi_formula', {
+    p_org: i.organisationId,
+    p_name: i.name,
+    p_left_metric: i.leftMetric,
+    p_operator: i.operator,
+    p_right_metric: i.rightMetric as string, // null means the second term is a number (the generated type does not allow null)
+    p_right_constant: i.rightConstant as number,
+    p_as_percent: i.asPercent,
+  })
+  if (error) throw error
+}
+export async function retireKpiFormula(id: string) {
+  const { error } = await requireSupabase().rpc('retire_kpi_formula', { p_formula_id: id })
+  if (error) throw error
+}
