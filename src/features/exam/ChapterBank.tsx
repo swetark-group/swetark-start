@@ -18,6 +18,7 @@ import {
   listChapters,
   retireBankQuestion,
   retireChapter,
+  setExamAttemptRules,
   setFinalExamSettings,
 } from '@/services/exam'
 
@@ -29,6 +30,8 @@ type A = {
   draw_count: number | null
   pass_mark: number
   duration_minutes: number | null
+  max_attempts: number
+  attempt_gap_days: number
 }
 
 /** Chapter question banks and drawn final exams (proposed design PD-08.4). */
@@ -48,6 +51,7 @@ export function ChapterBank({
   const [text, setText] = useState('')
   const [showKey, setShowKey] = useState(false)
   const [fin, setFin] = useState<{ n: string; mins: string; pass: string } | null>(null)
+  const [rules, setRules] = useState<{ max: string; gap: string } | null>(null)
   const chapters = useQuery({ queryKey: ['exam', 'chapters'], queryFn: listChapters })
   const counts = useQuery({ queryKey: ['exam', 'bank-counts'], queryFn: countBankQuestions })
   const key = useQuery({
@@ -94,6 +98,17 @@ export function ChapterBank({
     },
     onError: fail,
   })
+  const saveRules = useMutation({
+    mutationFn: (v: { max: number; gap: number }) =>
+      setExamAttemptRules({ programmeId: programme, maxAttempts: v.max, gapDays: v.gap }),
+    onSuccess: () => {
+      toast.success('Attempt rules saved')
+      setRules(null)
+      void qc.invalidateQueries({ queryKey: ['assessment'] })
+      void qc.invalidateQueries({ queryKey: ['exam'] })
+    },
+    onError: fail,
+  })
   const finalExam = assessments.find((a) => a.programme_id === programme && a.draw_count !== null)
 
   const grouped = new Map<string, NonNullable<typeof key.data>>()
@@ -108,8 +123,9 @@ export function ChapterBank({
         <p className="text-sm text-muted-foreground">
           Upload questions chapter by chapter; uploads are added to the chapter (a question that is already
           there is skipped). A final exam with a draw size takes that many random questions from all chapters
-          of its programme, spread evenly, so every participant gets a different paper. Each person has 3
-          attempts, at least 2 days apart. Exams are open book. Use the same CSV format as above.
+          of its programme, spread evenly, so every participant gets a different paper. The number of attempts
+          and the gap between them are set below (3 attempts, 2 days apart unless changed). Exams are open
+          book. Use the same CSV format as above.
         </p>
         <FormField label="Programme">
           <NativeSelect
@@ -342,6 +358,46 @@ export function ChapterBank({
                     }
                   >
                     Save
+                  </Button>
+                </div>
+                <div className="flex flex-wrap items-end gap-3">
+                  <FormField label="Attempts allowed per person">
+                    <Input
+                      className="w-28"
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={rules?.max ?? String(finalExam.max_attempts)}
+                      onChange={(e) =>
+                        setRules({
+                          max: e.target.value,
+                          gap: rules?.gap ?? String(finalExam.attempt_gap_days),
+                        })
+                      }
+                    />
+                  </FormField>
+                  <FormField label="Days between attempts">
+                    <Input
+                      className="w-28"
+                      type="number"
+                      min={0}
+                      max={365}
+                      value={rules?.gap ?? String(finalExam.attempt_gap_days)}
+                      onChange={(e) =>
+                        setRules({
+                          max: rules?.max ?? String(finalExam.max_attempts),
+                          gap: e.target.value,
+                        })
+                      }
+                    />
+                  </FormField>
+                  <Button
+                    disabled={!rules || saveRules.isPending}
+                    onClick={() =>
+                      rules && saveRules.mutate({ max: Number(rules.max), gap: Number(rules.gap) })
+                    }
+                  >
+                    Save attempt rules
                   </Button>
                 </div>
               </>
