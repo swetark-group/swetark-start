@@ -2,6 +2,14 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.43.0 — Phase 77: automatic draft invoices for subscriptions, as a background job (PD-13.14)
+
+- **Finance > Subscriptions**: **Make automatic** (days to pay, 0 to 120) and **Stop automatic** on each active subscription. Nothing is automatic by default.
+- New background job **Subscription draft invoices** (Admin > Background jobs; starts OFF). The daily 02:00 India time run drafts one invoice for each billing period that STARTS on or after the day the subscription was made automatic, once per period (the same guard as the manual button). **It only drafts: it never issues, sends or collects anything, and a person still has to issue each draft.** Earlier periods are never back-filled; raise those by hand. Due date = the later of the period start and the run day, plus the days to pay.
+- The draft is made as the person who made the subscription automatic, who must still have the finance permission for that organisation; if not, no draft is made and the subscription shows why. A cancelled subscription is skipped. At most 200 drafts a run.
+- The jobs page shows how many drafts the next run would make. Manual billing of periods is unchanged.
+- Migration 20270132000100 (new columns on `subscriptions`; functions `set_subscription_auto_invoice`, `subscription_invoices_due_count`, `subscription_invoices_run_due`, internal `private.subscription_pending_periods`); Edge Function `run-jobs` updated (needs redeploying); DB test 59.
+
 ## 0.42.0 — Phase 76: automatic session reminders as a background job (PD-05.8)
 
 - New background job **Session reminders** (Admin > Background jobs; starts OFF). The daily 02:00 India time run reminds everyone with a booked place the day before a scheduled session (the session's start falls on tomorrow's India date), once per session, in the app and with the same text as the manual reminder. Cancelled bookings and cancelled or past sessions get nothing. Nothing is sent by e-mail or SMS.

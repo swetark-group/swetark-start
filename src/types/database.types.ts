@@ -4980,6 +4980,12 @@ export type Database = {
       subscriptions: {
         Row: {
           amount: number
+          auto_by: string | null
+          auto_due_days: number | null
+          auto_from: string | null
+          auto_invoice: boolean
+          auto_last_message: string | null
+          auto_last_status: string | null
           cancel_reason: string | null
           cancelled_at: string | null
           cancelled_by: string | null
@@ -4998,6 +5004,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount: number
+          auto_by?: string | null
+          auto_due_days?: number | null
+          auto_from?: string | null
+          auto_invoice?: boolean
+          auto_last_message?: string | null
+          auto_last_status?: string | null
           cancel_reason?: string | null
           cancelled_at?: string | null
           cancelled_by?: string | null
@@ -5015,6 +5027,12 @@ export type Database = {
         }
         Update: {
           amount?: number
+          auto_by?: string | null
+          auto_due_days?: number | null
+          auto_from?: string | null
+          auto_invoice?: boolean
+          auto_last_message?: string | null
+          auto_last_status?: string | null
           cancel_reason?: string | null
           cancelled_at?: string | null
           cancelled_by?: string | null
@@ -5582,6 +5600,12 @@ export type Database = {
         Args: { p_reason: string; p_subscription: string }
         Returns: {
           amount: number
+          auto_by: string | null
+          auto_due_days: number | null
+          auto_from: string | null
+          auto_invoice: boolean
+          auto_last_message: string | null
+          auto_last_status: string | null
           cancel_reason: string | null
           cancelled_at: string | null
           cancelled_by: string | null
@@ -5866,6 +5890,12 @@ export type Database = {
         }
         Returns: {
           amount: number
+          auto_by: string | null
+          auto_due_days: number | null
+          auto_from: string | null
+          auto_invoice: boolean
+          auto_last_message: string | null
+          auto_last_status: string | null
           cancel_reason: string | null
           cancelled_at: string | null
           cancelled_by: string | null
@@ -7440,6 +7470,38 @@ export type Database = {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
       }
+      set_subscription_auto_invoice: {
+        Args: { p_due_days: number; p_enabled: boolean; p_subscription: string }
+        Returns: {
+          amount: number
+          auto_by: string | null
+          auto_due_days: number | null
+          auto_from: string | null
+          auto_invoice: boolean
+          auto_last_message: string | null
+          auto_last_status: string | null
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          participant_id: string | null
+          period_months: number
+          starts_on: string
+          status: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'subscriptions'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       set_tax_rate: {
         Args: { p_name: string; p_org: string; p_percent: number }
         Returns: string
@@ -7529,6 +7591,14 @@ export type Database = {
           raw_score: number
           total_marks: number
         }[]
+      }
+      subscription_invoices_due_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      subscription_invoices_run_due: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       subscription_periods: {
         Args: { p_subscription: string }

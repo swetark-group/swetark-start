@@ -14,6 +14,7 @@ import {
   JOB_LABEL,
   idCardsDueCount,
   sessionRemindersDueCount,
+  subscriptionInvoicesDueCount,
   listBackgroundJobs,
   listJobRuns,
   runJobNow,
@@ -28,6 +29,7 @@ export function AdminJobsPage() {
   const jobs = useQuery({ queryKey: ['jobs', 'list'], queryFn: listBackgroundJobs })
   const runs = useQuery({ queryKey: ['jobs', 'runs'], queryFn: listJobRuns })
   const due = useQuery({ queryKey: ['jobs', 'due'], queryFn: idCardsDueCount })
+  const invoicesDue = useQuery({ queryKey: ['jobs', 'invoices-due'], queryFn: subscriptionInvoicesDueCount })
   const remindersDue = useQuery({ queryKey: ['jobs', 'reminders-due'], queryFn: sessionRemindersDueCount })
   const refresh = () => qc.invalidateQueries({ queryKey: ['jobs'] })
   const toggle = useMutation({
@@ -84,6 +86,11 @@ export function AdminJobsPage() {
                       {j.job_key === 'student_id_card_cleanup' && (
                         <span className="block text-xs">
                           Waiting to be removed now: <strong>{due.data ?? '…'}</strong>
+                        </span>
+                      )}
+                      {j.job_key === 'subscription_invoices' && (
+                        <span className="block text-xs">
+                          Draft invoices waiting to be made now: <strong>{invoicesDue.data ?? '…'}</strong>
                         </span>
                       )}
                       {j.job_key === 'session_reminders' && (

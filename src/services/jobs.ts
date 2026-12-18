@@ -6,6 +6,7 @@ export const JOB_LABEL: Record<string, string> = {
   student_status_expiry_notice: 'Student status ending notices',
   scheduled_exports: 'Scheduled report exports',
   session_reminders: 'Session reminders',
+  subscription_invoices: 'Subscription draft invoices',
 }
 
 export async function listBackgroundJobs() {
@@ -32,6 +33,12 @@ export async function idCardsDueCount(): Promise<number> {
 
 export async function sessionRemindersDueCount(): Promise<number> {
   const { data, error } = await requireSupabase().rpc('session_reminders_due_count')
+  if (error) throw error
+  return Number(data ?? 0)
+}
+
+export async function subscriptionInvoicesDueCount(): Promise<number> {
+  const { data, error } = await requireSupabase().rpc('subscription_invoices_due_count')
   if (error) throw error
   return Number(data ?? 0)
 }
