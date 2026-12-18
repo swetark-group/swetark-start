@@ -13,6 +13,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - On the KPI scorecard page, management users see a **Formula measures** section: each formula shows its working (first figure, second figure, result) for a period you choose (from the start of the year to today by default). Administrators with the KPI manage permission can **define a formula**: a first measure, one operation (÷, ×, +, −), a second measure or a number, and optionally × 100 as a percentage, for example exam results passed ÷ enrolments started × 100.
 - Safe by design: only the six counted measures and four operations can be chosen; nothing typed is run as code. A division by zero shows "Not defined" rather than a made-up figure. A formula is removed and created again, not edited. No target can be set on a formula yet.
 - Migration 20270126000100 (`kpi_formulas` table, `save_kpi_formula`, `retire_kpi_formula`, `kpi_formula_values`); DB test 53; unit tests. A consistency test proves the formula figures equal the scorecard figures. Proposed design.
+## 0.36.0 — Phase 70: attempt settings screen and browser-tab icon (PD-08.9)
+
+- Programme administrators with the assess-manage permission can change the number of attempts (1 to 20) and the days between attempts (0 to 365) for a programme's final exam, in the final exam settings under Assessment and certification. New function `set_exam_attempt_rules`; the defaults stay 3 attempts and 2 days. Migration 20270125000100; DB test 52.
+- The browser-tab icon is now the orange S logo (PNG, 48 and 192 pixels) instead of the old blue square.
 
 ## 0.35.0 — Phase 69: three exam attempts, two days apart (PD-08.9)
 
