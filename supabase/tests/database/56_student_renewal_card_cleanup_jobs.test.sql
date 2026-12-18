@@ -91,7 +91,7 @@ reset role;
 
 -- switches and log
 select tests.authenticate_as('superadmin@stdp.test');
-select tests.ok((select count(*) = 2 and bool_and(not enabled) from public.background_jobs), 'both jobs start switched off');
+select tests.ok((select count(*) = 2 and bool_and(not enabled) from public.background_jobs where job_key in ('student_id_card_cleanup', 'student_status_expiry_notice')), 'both jobs start switched off');
 select tests.lives($$select public.set_background_job_enabled('student_id_card_cleanup', true)$$, 'a Super Administrator switches a job on');
 select tests.throws($$select public.set_background_job_enabled('nope', true)$$, 'an unknown job is refused', 'P0002');
 select tests.ok((select public.student_id_cards_due_count() >= 0), 'the waiting count can be read');

@@ -2,6 +2,14 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.41.0 — Phase 75: scheduled exports, saved inside the app (PD-16.2)
+
+- **Management > Scheduled exports**: a person with management access saves a schedule for the management overview, the KPI scorecard or the geography report, weekly (a weekday) or monthly (day 1 to 28), up to 10 active schedules. "Save a copy now" makes a copy straight away; Stop and Resume change a schedule.
+- A copy holds the exact figures the report showed that person when it was made (the same database functions, run as the owner, so nobody sees more than they may see). It is downloaded as CSV or PDF in the browser from the saved figures, the same layout as the manual downloads. Copies are never changed or removed. Only the owner sees their schedules and copies, not even a Super Administrator.
+- The daily background job `scheduled_exports` (Admin > Background jobs; starts OFF) makes the copies due that day in India time, once per schedule per day. If the owner no longer has management access that day, no copy is made and the schedule shows why. A day missed while the job is off is not made up later.
+- **Not built:** sending a copy by e-mail (needs the Resend setup), PDF/CSV files stored as files, copies of other reports (revenue recognition has no download yet).
+- Migration 20270130000100 (tables `scheduled_exports`, `scheduled_export_files`; functions `create_scheduled_export`, `set_scheduled_export_active`, `run_scheduled_export_now`, `scheduled_exports_job_on`, `scheduled_exports_run_due`; adds the job to `background_jobs`); Edge Function `run-jobs` updated; DB test 57; unit test.
+
 ## 0.40.0 — Phase 74: student status renewal, ID card clean-up and background jobs (PD-13.13, PD-16.1)
 
 - **Student status now lasts 12 months** (the 12 months is an assumption: the Project Authority asked for "status that has to be renewed" without a length). Approval sets an end date; the Student status page shows "valid until" and, in the last 30 days or after it ends, a renewal request with a new ID card. Students already approved are given 12 months from the migration. A student is told when their status is about to end.

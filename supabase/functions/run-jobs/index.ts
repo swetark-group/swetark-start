@@ -2,7 +2,8 @@
 // Two ways in:
 //   * the daily schedule (pg_cron -> pg_net) sends the header x-cron-secret, checked against the Vault secret `cron_secret`
 //   * a Super Administrator presses "Run now" in the app (a signed-in call; the database checks the permission)
-// Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice.
+// Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice,
+// scheduled_exports (saves the report copies people have scheduled; the database makes them, as each owner).
 // The service-role key is used only here, on the server; it is never sent to the browser. A scheduled run does a job only if
 // its switch is on. A manual run does the job asked for even if its switch is off, and is logged as manual.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -12,11 +13,14 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
-const JOBS = ['student_id_card_cleanup', 'student_status_expiry_notice'] as const
+const JOBS = ['student_id_card_cleanup', 'student_status_expiry_notice', 'scheduled_exports'] as const
 const BUCKET = 'student-ids'
 
 function json(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS, 'Content-Type': 'application/json' },
+  })
 }
 
 Deno.serve(async (req) => {
@@ -36,7 +40,9 @@ Deno.serve(async (req) => {
   } else {
     const auth = req.headers.get('Authorization')
     if (!auth) return json({ error: 'Sign in first' }, 401)
-    const asCaller = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } })
+    const asCaller = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      global: { headers: { Authorization: auth } },
+    })
     const { data: allowed } = await asCaller.rpc('background_jobs_can_run')
     if (allowed !== true) return json({ error: 'Only a Super Administrator can run jobs' }, 403)
     const { data: u } = await asCaller.auth.getUser()
@@ -70,7 +76,9 @@ Deno.serve(async (req) => {
         if (rows.length === 0) {
           message = 'No ID card photos were due.'
         } else {
-          const { data: removed, error: rmErr } = await admin.storage.from(BUCKET).remove(rows.map((r) => r.path))
+          const { data: removed, error: rmErr } = await admin.storage
+            .from(BUCKET)
+            .remove(rows.map((r) => r.path))
           if (rmErr) throw rmErr
           const gone = new Set((removed ?? []).map((f: { name: string }) => f.name))
           // a file that is already missing counts as removed; a file that failed to delete is left for the next run
@@ -80,6 +88,14 @@ Deno.serve(async (req) => {
           processed = Number(n ?? 0)
           message = `Removed ${processed} ID card photo${processed === 1 ? '' : 's'}.`
         }
+      } else if (job === 'scheduled_exports') {
+        const { data: r, error } = await admin.rpc('scheduled_exports_run_due')
+        if (error) throw error
+        const made = Number((r as { made?: number } | null)?.made ?? 0)
+        const failed = Number((r as { failed?: number } | null)?.failed ?? 0)
+        processed = made
+        if (failed > 0) status = 'error'
+        message = `Saved ${made} report cop${made === 1 ? 'y' : 'ies'}${failed > 0 ? `; ${failed} could not be made (see the schedule)` : ''}.`
       } else {
         const { data: n, error } = await admin.rpc('student_status_expiry_notices')
         if (error) throw error
@@ -91,7 +107,12 @@ Deno.serve(async (req) => {
       message = (e instanceof Error ? e.message : 'The job failed').slice(0, 300)
     }
     await admin.rpc('background_job_record', {
-      p_job: job, p_status: status, p_processed: processed, p_message: message, p_trigger: trigger, p_user: userId,
+      p_job: job,
+      p_status: status,
+      p_processed: processed,
+      p_message: message,
+      p_trigger: trigger,
+      p_user: userId,
     })
     results.push({ job, status, processed, message })
   }

@@ -76,7 +76,7 @@ Nothing here is hidden behind a screen; each item needs a decision or an outside
 | --- | --- | --- |
 | M01 / M16 | E-mail notifications | Provider not approved (Resend on hold) |
 | M13 | Payment gateway; automatic recurring invoices | Gateway on hold; automatic recurring invoices need background jobs (on hold). Subscriptions (by hand) and a revenue recognition report were built in Phase 73 under proposed designs PD-13.11 and PD-13.12 |
-| M14 | AI assistant live with a provider; SMS and WhatsApp; background jobs | Keys not added; providers not chosen. A background job framework (switch, Run now, log) with two jobs was built in Phase 74 under proposed design PD-16.1; other jobs not approved |
+| M14 | AI assistant live with a provider; SMS and WhatsApp; background jobs | Keys not added; providers not chosen. A background job framework (switch, Run now, log) with two jobs was built in Phase 74 under proposed design PD-16.1; scheduled exports saved inside the app followed in Phase 75 (PD-16.2); automatic recurring invoices and reminders as jobs are not approved |
 | M11 | Machine-learned recommendations, adaptive difficulty | Not chosen; the approved wording for 9E is not evidenced |
 | M10 | Forecasting | Forecasts would be estimates; not chosen |
 | M12 | Job-board syndication | Not chosen |

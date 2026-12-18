@@ -266,6 +266,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       { label: 'KPI scorecard', to: '/management/kpi', icon: BarChart3, permission: 'management.read' },
       { label: 'Trends', to: '/management/trends', icon: BarChart3, permission: 'management.read' },
       { label: 'Geography', to: '/management/geography', icon: BarChart3, permission: 'management.read' },
+      {
+        label: 'Scheduled exports',
+        to: '/management/exports',
+        icon: CalendarDays,
+        permission: 'management.read',
+      },
     ],
     plannedModules: [],
   },
