@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 70 (attempt settings screen and tab icon)
+
+Migration 20270125 (apply to stdp-dev BEFORE merging; adds `set_exam_attempt_rules`, nothing dropped). Settings sit with the other final exam settings in ChapterBank. Favicon replaced with the logo. This is the first of four phases the Project Authority asked for on 18 Dec 2026 (70 attempt settings and icon, 71 free-form KPI formulas, 72 forecasting, 73 subscriptions and revenue recognition, all manual: automatic recurring invoices need background jobs, which are on hold). Not requested: orange theme, Netlify replacement. Zero-amount invoices stay "issued" (decided).
+
 ## 2.000000000000000000000000000000000 Phase 69 (three exam attempts, two days apart)
 
 Migration 20270124 (apply to stdp-dev BEFORE merging; it replaces `start_exam` and adds `my_exam_limits()` and two columns, no drop). The limit is checked in `start_exam` per person and exam. In stdp-dev the test student kamlesh.wicasa@gmail.com already has 4 GC attempts (passed) and 5 gift city attempts (not passed), so that account is at the limit on gift city until the Project Authority decides what to do with those test attempts (voiding them is a data change that needs approval). Proposed PD-08.9, replacing unlimited attempts in PD-08.4.
@@ -40,7 +44,7 @@ Migration 20270120 (apply to stdp-dev BEFORE merging), DB test 48. `fees_not_pai
 
 ## 2.000000000000000000000000000000000 Phase 62 (logo, simpler cursor)
 
-Logo in `src/assets/swetark-logo.png` used by `BrandMark`. Cursor reduced to one ring (`CursorEffects.tsx`, `.fx-ring` in globals.css). Favicon (`public/favicon.svg`) is still the old one; no official brand guide supplied.
+Logo in `src/assets/swetark-logo.png` used by `BrandMark`. Cursor reduced to one ring (`CursorEffects.tsx`, `.fx-ring` in globals.css). Favicon is now the logo (Phase 70, `public/favicon-48.png` and `favicon-192.png`); before that it was the old one; no official brand guide supplied.
 
 ## 2.000000000000000000000000000000000 Phase 61 (new look and cursor effects)
 

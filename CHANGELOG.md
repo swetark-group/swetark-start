@@ -2,6 +2,11 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.36.0 — Phase 70: attempt settings screen and browser-tab icon (PD-08.9)
+
+- Programme administrators with the assess-manage permission can change the number of attempts (1 to 20) and the days between attempts (0 to 365) for a programme's final exam, in the final exam settings under Assessment and certification. New function `set_exam_attempt_rules`; the defaults stay 3 attempts and 2 days. Migration 20270125000100; DB test 52.
+- The browser-tab icon is now the orange S logo (PNG, 48 and 192 pixels) instead of the old blue square.
+
 ## 0.35.0 — Phase 69: three exam attempts, two days apart (PD-08.9)
 
 - A final exam can be taken at most 3 times per person, with at least 2 days between attempts (from when the last attempt was submitted). After the third, or before the gap has passed, the database refuses a new attempt. Voided attempts do not count; enrolling again does not reset the count; a person who has passed still cannot retake. Mock tests stay unlimited.

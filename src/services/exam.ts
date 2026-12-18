@@ -338,6 +338,16 @@ export async function setFinalExamSettings(i: {
   if (error) throw error
 }
 
+/** How many attempts a final exam allows and how many days must pass between them (proposed design PD-08.9). */
+export async function setExamAttemptRules(i: { programmeId: string; maxAttempts: number; gapDays: number }) {
+  const { error } = await requireSupabase().rpc('set_exam_attempt_rules', {
+    p_programme_id: i.programmeId,
+    p_max_attempts: i.maxAttempts,
+    p_gap_days: i.gapDays,
+  })
+  if (error) throw error
+}
+
 /** Adaptive learning (proposed design PD-11.1): chapters a person is weak in, from their own answers. */
 export async function myWeakChapters() {
   const { data, error } = await requireSupabase().rpc('my_weak_chapters')
