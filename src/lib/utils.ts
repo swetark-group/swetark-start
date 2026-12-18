@@ -33,6 +33,14 @@ export function formatDateTime(iso: string | null | undefined): string {
   return Number.isNaN(d.getTime()) ? '—' : dateTimeFormat.format(d)
 }
 
+const dateFormat = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+
+export function formatDate(iso: string | null | undefined): string {
+  if (!iso) return '—'
+  const d = new Date(iso)
+  return Number.isNaN(d.getTime()) ? '—' : dateFormat.format(d)
+}
+
 /** Initials for avatars: "Asha Rao" → "AR". */
 export function initials(name: string | null | undefined): string {
   if (!name) return '?'

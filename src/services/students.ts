@@ -49,7 +49,7 @@ export async function requestStudentStatus(i: { institution: string; course: str
 export async function myStudentRequests() {
   const { data, error } = await requireSupabase()
     .from('student_requests')
-    .select('id, institution, course, status, decision_note, created_at, decided_at')
+    .select('id, institution, course, status, decision_note, created_at, decided_at, id_card_removed_at')
     .order('created_at', { ascending: false })
   if (error) throw error
   return data
@@ -60,7 +60,7 @@ export async function listStudentRequests() {
   const { data, error } = await requireSupabase()
     .from('student_requests')
     .select(
-      'id, user_id, institution, course, id_card_path, id_card_name, status, decision_note, created_at, decided_at',
+      'id, user_id, institution, course, id_card_path, id_card_name, id_card_removed_at, status, decision_note, created_at, decided_at',
     )
     .order('created_at', { ascending: false })
   if (error) throw error
@@ -81,4 +81,16 @@ export async function reviewStudentRequest(id: string, approve: boolean, note: s
     p_note: note.trim() || undefined,
   })
   if (error) throw error
+}
+
+/** Whether the signed-in person is a student now, until when, and whether they may send a renewal (last 30 days or ended). */
+export async function myStudentStatus() {
+  const { data, error } = await requireSupabase().rpc('my_student_status')
+  if (error) throw error
+  const row = data?.[0]
+  return {
+    isStudent: row?.is_student ?? false,
+    validUntil: row?.valid_until ?? null,
+    canRenew: row?.can_renew ?? true,
+  }
 }

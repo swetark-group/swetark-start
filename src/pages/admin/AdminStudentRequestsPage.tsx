@@ -85,6 +85,11 @@ export function AdminStudentRequestsPage() {
                           View ID card
                         </Button>
                       )}
+                      {r.id_card_removed_at && (
+                        <span className="block text-xs text-muted-foreground">
+                          ID card photo removed on {formatDateTime(r.id_card_removed_at)}
+                        </span>
+                      )}
                       {r.decision_note && (
                         <span className="block text-xs text-muted-foreground">
                           Decision: {r.decision_note}

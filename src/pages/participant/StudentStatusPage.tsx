@@ -9,22 +9,22 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useAccess } from '@/features/access/AccessProvider'
-import { formatDateTime, toUserMessage } from '@/lib/utils'
-import { checkIdCard, myStudentRequests, requestStudentStatus } from '@/services/students'
+import { formatDate, formatDateTime, toUserMessage } from '@/lib/utils'
+import { checkIdCard, myStudentRequests, myStudentStatus, requestStudentStatus } from '@/services/students'
 
 const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' } as const
 
 /** Ask for student status. Courses marked "free for students" are free once an administrator approves (proposed design PD-13.8). */
 export function StudentStatusPage() {
-  const { context } = useAccess()
   const qc = useQueryClient()
   const requests = useQuery({ queryKey: ['student-requests', 'mine'], queryFn: myStudentRequests })
   const [institution, setInstitution] = useState('')
   const [course, setCourse] = useState('')
   const [idCard, setIdCard] = useState<File | null>(null)
   const [fileKey, setFileKey] = useState(0)
-  const isStudent = !!context?.memberships.some((m) => m.roles.some((r) => r.code === 'student'))
+  const status = useQuery({ queryKey: ['student-requests', 'status'], queryFn: myStudentStatus })
+  const isStudent = status.data?.isStudent ?? false
+  const canAsk = status.data ? !status.data.isStudent || status.data.canRenew : false
   const idProblem = idCard ? checkIdCard(idCard) : null
   const pending = (requests.data ?? []).some((r) => r.status === 'pending')
   const send = useMutation({
@@ -49,14 +49,16 @@ export function StudentStatusPage() {
         <Card className="mb-6">
           <CardContent className="pt-6 text-sm">
             <Badge variant="success">Student</Badge> You are approved as a student. Courses marked free for
-            students are free for you.
+            students are free for you
+            {status.data?.validUntil ? ` until ${formatDate(status.data.validUntil)}` : ''}. Student status
+            lasts 12 months. To keep it, send a new request with your current ID card during the last 30 days.
           </CardContent>
         </Card>
       )}
-      {!isStudent && !pending && (
+      {canAsk && !pending && (
         <Card className="mb-6">
           <CardHeader>
-            <CardTitle>Ask for student status</CardTitle>
+            <CardTitle>{isStudent ? 'Renew your student status' : 'Ask for student status'}</CardTitle>
           </CardHeader>
           <CardContent className="grid max-w-xl gap-3">
             <FormField label="School, college or university">
@@ -67,7 +69,7 @@ export function StudentStatusPage() {
             </FormField>
             <FormField
               label="ID card"
-              description="A clear photo or scan of your student ID card (JPG, PNG, WEBP or PDF, up to 5 MB). Only you and the administrators who review requests can see it."
+              description="A clear photo or scan of your student ID card (JPG, PNG, WEBP or PDF, up to 5 MB). Only you and the administrators who review requests can see it. The photo is deleted 6 months after your request is decided."
               error={idProblem ?? undefined}
             >
               <input
