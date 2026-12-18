@@ -1,6 +1,6 @@
 # STDP Development Handover
 
-**Updated:** 16 December 2026 — see the newest entries below (Phases 53–58). Older text: Phases 04–12 built on `feature/phases-04-12-modules` (proposed designs)
+**Updated:** 18 December 2026 — see the newest entries below (Phases 70–73 status first). Older text: Phases 04–12 built on `feature/phases-04-12-modules` (proposed designs)
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
@@ -9,6 +9,10 @@
 ## 1. Project goal
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
+
+## 2.000000000000000000000000000000000 Status of Phases 70 to 73 (18 December 2026)
+
+All four database changes are applied to stdp-dev, in order, with the Project Authority's go-ahead: 20270125 (attempt settings), 20270126 (KPI formulas), 20270127 (forecasting history), 20270128 (subscriptions and revenue recognition). `schema_migrations` carries the repository versions. Pull requests #61 to #64 are merged to `main` and the GitHub Pages site was published from the last merge. Checked on stdp-dev afterwards: all 12 new functions exist and the four new tables have row-level security on. NOT yet tried by a person in the live app. Still on hold: payment gateway, study assistant, SMS and messages, Resend e-mail, background jobs (which also block scheduled exports and automatic recurring invoices). Not built: job-board syndication, adaptive learning, decision 10.89, ID-card retention (needs the Project Authority's decision on how long cards are kept), leaked-password protection (a Supabase dashboard setting), authenticator-code sign-in screens never tried in a browser. The "apply BEFORE merging" lines in the Phase 70 to 73 entries below are now done.
 
 ## 2.000000000000000000000000000000000 Phase 73 (subscriptions and revenue recognition)
 
