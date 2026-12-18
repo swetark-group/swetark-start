@@ -404,6 +404,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'commercial.read',
       },
       { label: 'Subscriptions', to: '/finance/subscriptions', icon: FileText, permission: 'commercial.read' },
+      {
+        label: 'Online payments',
+        to: '/finance/online-payments',
+        icon: FileText,
+        permission: 'commercial.read',
+      },
       { label: 'Revenue recognition', to: '/finance/revenue', icon: FileText, permission: 'commercial.read' },
     ],
     plannedModules: ['M13'],

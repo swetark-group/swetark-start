@@ -33,7 +33,7 @@ export async function listPayments() {
   const { data, error } = await requireSupabase()
     .from('payments')
     .select(
-      'id, invoice_id, amount, method, reference, received_on, reversed_at, reverse_reason, reconciled_at',
+      'id, invoice_id, amount, method, provider, reference, received_on, reversed_at, reverse_reason, reconciled_at',
     )
     .order('recorded_at', { ascending: false })
     .limit(500)

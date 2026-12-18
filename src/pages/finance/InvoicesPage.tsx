@@ -164,7 +164,7 @@ export function InvoicesPage() {
     <>
       <PageHeader
         title="Invoices and receivables"
-        description="Invoices are drafted, then issued (number and total fixed). Payments are recorded by hand — there is no payment gateway — and must be reconciled by a second person. Proposed design PD-13."
+        description="Invoices are drafted, then issued (number and total fixed). Payments are recorded by hand, or arrive from online payment once it is set up (Online payments page), and must be reconciled by a second person. Proposed design PD-13."
       />
       <Alert className="mb-4">
         <AlertDescription>
@@ -484,7 +484,8 @@ export function InvoicesPage() {
             {invPayments.map((p) => (
               <div key={p.id} className="flex flex-wrap items-center gap-2">
                 <span>
-                  {money(p.amount, current.currency)} · {METHOD_LABEL[p.method]} · {p.received_on}
+                  {money(p.amount, current.currency)} ·{' '}
+                  {p.provider ? `Online (${p.provider})` : METHOD_LABEL[p.method]} · {p.received_on}
                   {p.reference ? ` · ${p.reference}` : ''}
                 </span>
                 {p.reversed_at ? (

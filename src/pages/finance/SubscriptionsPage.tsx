@@ -142,7 +142,7 @@ export function SubscriptionsPage() {
           a subscription to automatic: a daily background job then drafts the invoice for each new billing
           period that starts after you switch it on (never an issued invoice, and earlier periods are not
           back-filled). The job itself is switched on by a Super Administrator. Every amount is typed in by
-          you, and there is no payment gateway.
+          you.
         </AlertDescription>
       </Alert>
       {manage && (

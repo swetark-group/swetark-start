@@ -2,6 +2,14 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.44.0 — Phase 78: online payment of issued invoices, Razorpay first (PD-13.15)
+
+- **Participant > My invoices**: a **Pay now** button on an issued or part-paid INR invoice addressed to the person, when online payment is switched on. It opens Razorpay's payment window for the outstanding balance. The payment is recorded on the invoice by the system only after the provider confirms it (a signed confirmation checked against Razorpay, or Razorpay's signed webhook if the browser was closed). Nothing the browser says alone is trusted.
+- **Finance > Online payments**: whether the keys are on the server, a Super Administrator's switch (default OFF), the webhook address to add in Razorpay, and every attempt. A payment that arrives for an invoice that can no longer take it (paid by hand meanwhile, void) is kept and flagged for review; a payment above what was outstanding is recorded and flagged. A wrong amount is refused.
+- **Provider-neutral design**: records are generic (`online_payments`, provider and payment id on `payments`); only `supabase/functions/payments/razorpay.ts` knows Razorpay, so the provider can be changed later by writing a new adapter and adding its keys. Past payments keep their provider label.
+- **Not built / limits**: INR only; only the addressee pays their own invoice (not on behalf of an organisation); no automatic refunds (refund in the provider dashboard, then record it); course fees at enrolment are not paid online yet; not tested against Razorpay (needs the account and test keys).
+- Migration 20270133000100 (tables `online_payment_settings`, `online_payments`; `payments.provider` and `provider_payment_id`; functions `online_payments_enabled`, `set_online_payments_enabled`, `begin_online_payment`, `online_payment_set_order`, `online_payment_confirm`, `online_payment_failed`); new Edge Function `payments` (needs deploying, JWT check off for the webhook, does its own sign-in check); DB test 60; adapter unit tests.
+
 ## 0.43.0 — Phase 77: automatic draft invoices for subscriptions, as a background job (PD-13.14)
 
 - **Finance > Subscriptions**: **Make automatic** (days to pay, 0 to 120) and **Stop automatic** on each active subscription. Nothing is automatic by default.

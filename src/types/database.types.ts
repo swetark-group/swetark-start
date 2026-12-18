@@ -2764,6 +2764,105 @@ export type Database = {
           },
         ]
       }
+      online_payment_settings: {
+        Row: {
+          enabled: boolean
+          id: boolean
+          provider: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          enabled?: boolean
+          id?: boolean
+          provider?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          enabled?: boolean
+          id?: boolean
+          provider?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
+      online_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          failure_message: string | null
+          id: string
+          invoice_id: string
+          organisation_id: string
+          paid_at: string | null
+          payment_id: string | null
+          provider: string
+          provider_order_id: string | null
+          provider_payment_id: string | null
+          review_note: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          currency: string
+          failure_message?: string | null
+          id?: string
+          invoice_id: string
+          organisation_id: string
+          paid_at?: string | null
+          payment_id?: string | null
+          provider: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          review_note?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          failure_message?: string | null
+          id?: string
+          invoice_id?: string
+          organisation_id?: string
+          paid_at?: string | null
+          payment_id?: string | null
+          provider?: string
+          provider_order_id?: string | null
+          provider_payment_id?: string | null
+          review_note?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'online_payments_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'online_payments_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'online_payments_payment_id_fkey'
+            columns: ['payment_id']
+            referencedRelation: 'payments'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       opportunities: {
         Row: {
           closes_on: string | null
@@ -3586,6 +3685,8 @@ export type Database = {
           invoice_id: string
           method: Database['public']['Enums']['payment_method']
           organisation_id: string
+          provider: string | null
+          provider_payment_id: string | null
           received_on: string
           reconciled_at: string | null
           reconciled_by: string | null
@@ -3603,6 +3704,8 @@ export type Database = {
           invoice_id: string
           method: Database['public']['Enums']['payment_method']
           organisation_id: string
+          provider?: string | null
+          provider_payment_id?: string | null
           received_on: string
           reconciled_at?: string | null
           reconciled_by?: string | null
@@ -3619,6 +3722,8 @@ export type Database = {
           invoice_id?: string
           method?: Database['public']['Enums']['payment_method']
           organisation_id?: string
+          provider?: string | null
+          provider_payment_id?: string | null
           received_on?: string
           reconciled_at?: string | null
           reconciled_by?: string | null
@@ -5570,6 +5675,18 @@ export type Database = {
           question_sequence: number
         }[]
       }
+      begin_online_payment: {
+        Args: { p_invoice: string }
+        Returns: {
+          amount: number
+          amount_minor: number
+          currency: string
+          invoice_number: string
+          online_payment_id: string
+          provider: string
+          provider_order_id: string
+        }[]
+      }
       book_session: { Args: { p_session_id: string }; Returns: string }
       cancel_approval: {
         Args: { p_request_id: string }
@@ -6664,6 +6781,26 @@ export type Database = {
         }
         Returns: string
       }
+      online_payment_confirm: {
+        Args: {
+          p_amount_minor: number
+          p_order_id: string
+          p_provider_payment_id: string
+        }
+        Returns: Json
+      }
+      online_payment_failed: {
+        Args: { p_message: string; p_order_id: string }
+        Returns: undefined
+      }
+      online_payment_set_order: {
+        Args: { p_id: string; p_order_id: string }
+        Returns: undefined
+      }
+      online_payments_enabled: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       partner_nomination_outcomes: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -6873,6 +7010,8 @@ export type Database = {
           invoice_id: string
           method: Database['public']['Enums']['payment_method']
           organisation_id: string
+          provider: string | null
+          provider_payment_id: string | null
           received_on: string
           reconciled_at: string | null
           reconciled_by: string | null
@@ -7421,6 +7560,10 @@ export type Database = {
       set_my_email_copy: { Args: { p_enabled: boolean }; Returns: undefined }
       set_my_location: {
         Args: { p_country: string; p_region: string }
+        Returns: undefined
+      }
+      set_online_payments_enabled: {
+        Args: { p_enabled: boolean }
         Returns: undefined
       }
       set_programme_certificate_design: {

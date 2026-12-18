@@ -386,6 +386,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('Credit notes and refunds'),
                       },
                       {
+                        path: 'online-payments',
+                        lazy: page(() => import('@/pages/finance/OnlinePaymentsPage'), 'OnlinePaymentsPage'),
+                        handle: crumb('Online payments'),
+                      },
+                      {
                         path: 'subscriptions',
                         lazy: page(() => import('@/pages/finance/SubscriptionsPage'), 'SubscriptionsPage'),
                         handle: crumb('Subscriptions'),
