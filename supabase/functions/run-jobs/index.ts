@@ -3,7 +3,8 @@
 //   * the daily schedule (pg_cron -> pg_net) sends the header x-cron-secret, checked against the Vault secret `cron_secret`
 //   * a Super Administrator presses "Run now" in the app (a signed-in call; the database checks the permission)
 // Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice,
-// scheduled_exports (saves the report copies people have scheduled; the database makes them, as each owner).
+// scheduled_exports (saves the report copies people have scheduled; the database makes them, as each owner),
+// session_reminders (reminds everyone with a booked place the day before a scheduled session, India time).
 // The service-role key is used only here, on the server; it is never sent to the browser. A scheduled run does a job only if
 // its switch is on. A manual run does the job asked for even if its switch is off, and is logged as manual.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -13,7 +14,12 @@ const CORS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
-const JOBS = ['student_id_card_cleanup', 'student_status_expiry_notice', 'scheduled_exports'] as const
+const JOBS = [
+  'student_id_card_cleanup',
+  'student_status_expiry_notice',
+  'scheduled_exports',
+  'session_reminders',
+] as const
 const BUCKET = 'student-ids'
 
 function json(body: unknown, status = 200) {
@@ -96,6 +102,13 @@ Deno.serve(async (req) => {
         processed = made
         if (failed > 0) status = 'error'
         message = `Saved ${made} report cop${made === 1 ? 'y' : 'ies'}${failed > 0 ? `; ${failed} could not be made (see the schedule)` : ''}.`
+      } else if (job === 'session_reminders') {
+        const { data: r, error } = await admin.rpc('session_reminders_run_due')
+        if (error) throw error
+        const sessions = Number((r as { sessions?: number } | null)?.sessions ?? 0)
+        const people = Number((r as { people?: number } | null)?.people ?? 0)
+        processed = people
+        message = `Reminded ${people} ${people === 1 ? 'person' : 'people'} about ${sessions} session${sessions === 1 ? '' : 's'}.`
       } else {
         const { data: n, error } = await admin.rpc('student_status_expiry_notices')
         if (error) throw error

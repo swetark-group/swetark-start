@@ -13,6 +13,7 @@ import { formatDateTime, toUserMessage } from '@/lib/utils'
 import {
   JOB_LABEL,
   idCardsDueCount,
+  sessionRemindersDueCount,
   listBackgroundJobs,
   listJobRuns,
   runJobNow,
@@ -27,6 +28,7 @@ export function AdminJobsPage() {
   const jobs = useQuery({ queryKey: ['jobs', 'list'], queryFn: listBackgroundJobs })
   const runs = useQuery({ queryKey: ['jobs', 'runs'], queryFn: listJobRuns })
   const due = useQuery({ queryKey: ['jobs', 'due'], queryFn: idCardsDueCount })
+  const remindersDue = useQuery({ queryKey: ['jobs', 'reminders-due'], queryFn: sessionRemindersDueCount })
   const refresh = () => qc.invalidateQueries({ queryKey: ['jobs'] })
   const toggle = useMutation({
     mutationFn: (i: { job: string; enabled: boolean }) => setJobEnabled(i.job, i.enabled),
@@ -82,6 +84,12 @@ export function AdminJobsPage() {
                       {j.job_key === 'student_id_card_cleanup' && (
                         <span className="block text-xs">
                           Waiting to be removed now: <strong>{due.data ?? '…'}</strong>
+                        </span>
+                      )}
+                      {j.job_key === 'session_reminders' && (
+                        <span className="block text-xs">
+                          Sessions tomorrow still waiting for a reminder:{' '}
+                          <strong>{remindersDue.data ?? '…'}</strong>
                         </span>
                       )}
                     </TableCell>

@@ -5,6 +5,7 @@ export const JOB_LABEL: Record<string, string> = {
   student_id_card_cleanup: 'Remove ID card photos',
   student_status_expiry_notice: 'Student status ending notices',
   scheduled_exports: 'Scheduled report exports',
+  session_reminders: 'Session reminders',
 }
 
 export async function listBackgroundJobs() {
@@ -25,6 +26,12 @@ export async function listJobRuns() {
 
 export async function idCardsDueCount(): Promise<number> {
   const { data, error } = await requireSupabase().rpc('student_id_cards_due_count')
+  if (error) throw error
+  return Number(data ?? 0)
+}
+
+export async function sessionRemindersDueCount(): Promise<number> {
+  const { data, error } = await requireSupabase().rpc('session_reminders_due_count')
   if (error) throw error
   return Number(data ?? 0)
 }

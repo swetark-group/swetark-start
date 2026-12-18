@@ -4698,23 +4698,26 @@ export type Database = {
           id: string
           recipients: number
           sent_at: string
-          sent_by: string
+          sent_by: string | null
           session_id: string
+          source: string
         }
         ComputedFields: never
         Insert: {
           id?: string
           recipients: number
           sent_at?: string
-          sent_by: string
+          sent_by?: string | null
           session_id: string
+          source?: string
         }
         Update: {
           id?: string
           recipients?: number
           sent_at?: string
-          sent_by?: string
+          sent_by?: string | null
           session_id?: string
+          source?: string
         }
         Relationships: [
           {
@@ -7236,6 +7239,14 @@ export type Database = {
       send_session_reminders: {
         Args: { p_session_id: string }
         Returns: number
+      }
+      session_reminders_due_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      session_reminders_run_due: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       session_seats: {
         Args: Record<PropertyKey, never>
