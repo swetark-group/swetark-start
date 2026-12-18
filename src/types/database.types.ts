@@ -491,6 +491,81 @@ export type Database = {
           },
         ]
       }
+      background_job_runs: {
+        Row: {
+          id: string
+          job_key: string
+          message: string | null
+          processed: number
+          run_by: string | null
+          started_at: string
+          status: string
+          trigger: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          job_key: string
+          message?: string | null
+          processed?: number
+          run_by?: string | null
+          started_at?: string
+          status: string
+          trigger: string
+        }
+        Update: {
+          id?: string
+          job_key?: string
+          message?: string | null
+          processed?: number
+          run_by?: string | null
+          started_at?: string
+          status?: string
+          trigger?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'background_job_runs_job_key_fkey'
+            columns: ['job_key']
+            referencedRelation: 'background_jobs'
+            referencedColumns: ['job_key']
+          },
+        ]
+      }
+      background_jobs: {
+        Row: {
+          description: string
+          enabled: boolean
+          job_key: string
+          last_message: string | null
+          last_run_at: string | null
+          last_status: string | null
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          description: string
+          enabled?: boolean
+          job_key: string
+          last_message?: string | null
+          last_run_at?: string | null
+          last_status?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          description?: string
+          enabled?: boolean
+          job_key?: string
+          last_message?: string | null
+          last_run_at?: string | null
+          last_status?: string | null
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       certificate_designs: {
         Row: {
           created_at: string
@@ -4709,6 +4784,7 @@ export type Database = {
           id: string
           id_card_name: string | null
           id_card_path: string | null
+          id_card_removed_at: string | null
           id_card_size: number | null
           institution: string
           organisation_id: string
@@ -4729,6 +4805,7 @@ export type Database = {
           id?: string
           id_card_name?: string | null
           id_card_path?: string | null
+          id_card_removed_at?: string | null
           id_card_size?: number | null
           institution: string
           organisation_id: string
@@ -4748,6 +4825,7 @@ export type Database = {
           id?: string
           id_card_name?: string | null
           id_card_path?: string | null
+          id_card_removed_at?: string | null
           id_card_size?: number | null
           institution?: string
           organisation_id?: string
@@ -5350,6 +5428,23 @@ export type Database = {
           p_participant: string
         }
         Returns: string
+      }
+      background_cron_check: { Args: { p_secret: string }; Returns: boolean }
+      background_job_enabled: { Args: { p_job: string }; Returns: boolean }
+      background_job_record: {
+        Args: {
+          p_job: string
+          p_message: string
+          p_processed: number
+          p_status: string
+          p_trigger: string
+          p_user: string
+        }
+        Returns: undefined
+      }
+      background_jobs_can_run: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
       }
       bank_answer_key: {
         Args: { p_chapter_id: string }
@@ -6400,6 +6495,14 @@ export type Database = {
           taken_on: string
         }[]
       }
+      my_student_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          can_renew: boolean
+          is_student: boolean
+          valid_until: string
+        }[]
+      }
       my_study_material: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -7038,6 +7141,10 @@ export type Database = {
           session_id: string
         }[]
       }
+      set_background_job_enabled: {
+        Args: { p_enabled: boolean; p_job: string }
+        Returns: undefined
+      }
       set_chapter_material: {
         Args: {
           p_chapter_id: string
@@ -7252,6 +7359,25 @@ export type Database = {
       start_mock_test_from_mistakes: {
         Args: { p_chapter_ids: string[]; p_count: number }
         Returns: string
+      }
+      student_id_cards_due: {
+        Args: { p_limit?: number }
+        Returns: {
+          path: string
+          request_id: string
+        }[]
+      }
+      student_id_cards_due_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      student_id_cards_mark_removed: {
+        Args: { p_ids: string[] }
+        Returns: number
+      }
+      student_status_expiry_notices: {
+        Args: Record<PropertyKey, never>
+        Returns: number
       }
       submit_exam: {
         Args: { p_attempt_id: string }

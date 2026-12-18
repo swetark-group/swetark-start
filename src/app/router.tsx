@@ -270,6 +270,11 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/admin/AdminEmailPage'), 'AdminEmailPage'),
                         handle: crumb('E-mail'),
                       },
+                      {
+                        path: 'jobs',
+                        lazy: page(() => import('@/pages/admin/AdminJobsPage'), 'AdminJobsPage'),
+                        handle: crumb('Background jobs'),
+                      },
                     ],
                   },
                   {

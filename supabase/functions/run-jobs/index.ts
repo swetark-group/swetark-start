@@ -1,0 +1,99 @@
+// STDP background jobs (M16). Proposed design PD-16.1.
+// Two ways in:
+//   * the daily schedule (pg_cron -> pg_net) sends the header x-cron-secret, checked against the Vault secret `cron_secret`
+//   * a Super Administrator presses "Run now" in the app (a signed-in call; the database checks the permission)
+// Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice.
+// The service-role key is used only here, on the server; it is never sent to the browser. A scheduled run does a job only if
+// its switch is on. A manual run does the job asked for even if its switch is off, and is logged as manual.
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-cron-secret',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+const JOBS = ['student_id_card_cleanup', 'student_status_expiry_notice'] as const
+const BUCKET = 'student-ids'
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { ...CORS, 'Content-Type': 'application/json' } })
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS })
+  if (req.method !== 'POST') return json({ error: 'Use POST' }, 405)
+
+  const url = Deno.env.get('SUPABASE_URL')!
+  const admin = createClient(url, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+  let trigger: 'schedule' | 'manual'
+  let userId: string | null = null
+
+  const cron = req.headers.get('x-cron-secret')
+  if (cron) {
+    const { data } = await admin.rpc('background_cron_check', { p_secret: cron })
+    if (data !== true) return json({ error: 'Not authorised' }, 401)
+    trigger = 'schedule'
+  } else {
+    const auth = req.headers.get('Authorization')
+    if (!auth) return json({ error: 'Sign in first' }, 401)
+    const asCaller = createClient(url, Deno.env.get('SUPABASE_ANON_KEY')!, { global: { headers: { Authorization: auth } } })
+    const { data: allowed } = await asCaller.rpc('background_jobs_can_run')
+    if (allowed !== true) return json({ error: 'Only a Super Administrator can run jobs' }, 403)
+    const { data: u } = await asCaller.auth.getUser()
+    userId = u.user?.id ?? null
+    trigger = 'manual'
+  }
+
+  let wanted: string[] = [...JOBS]
+  if (trigger === 'manual') {
+    const body = await req.json().catch(() => ({}))
+    if (typeof body.job === 'string') {
+      if (!(JOBS as readonly string[]).includes(body.job)) return json({ error: 'Unknown job' }, 400)
+      wanted = [body.job]
+    }
+  }
+
+  const results: { job: string; status: string; processed: number; message: string }[] = []
+  for (const job of wanted) {
+    if (trigger === 'schedule') {
+      const { data: on } = await admin.rpc('background_job_enabled', { p_job: job })
+      if (on !== true) continue
+    }
+    let status: 'ok' | 'error' = 'ok'
+    let processed = 0
+    let message = ''
+    try {
+      if (job === 'student_id_card_cleanup') {
+        const { data: due, error } = await admin.rpc('student_id_cards_due', { p_limit: 100 })
+        if (error) throw error
+        const rows = (due ?? []) as { request_id: string; path: string }[]
+        if (rows.length === 0) {
+          message = 'No ID card photos were due.'
+        } else {
+          const { data: removed, error: rmErr } = await admin.storage.from(BUCKET).remove(rows.map((r) => r.path))
+          if (rmErr) throw rmErr
+          const gone = new Set((removed ?? []).map((f: { name: string }) => f.name))
+          // a file that is already missing counts as removed; a file that failed to delete is left for the next run
+          const ids = rows.filter((r) => gone.has(r.path)).map((r) => r.request_id)
+          const { data: n, error: markErr } = await admin.rpc('student_id_cards_mark_removed', { p_ids: ids })
+          if (markErr) throw markErr
+          processed = Number(n ?? 0)
+          message = `Removed ${processed} ID card photo${processed === 1 ? '' : 's'}.`
+        }
+      } else {
+        const { data: n, error } = await admin.rpc('student_status_expiry_notices')
+        if (error) throw error
+        processed = Number(n ?? 0)
+        message = `Told ${processed} student${processed === 1 ? '' : 's'} their status is ending soon.`
+      }
+    } catch (e) {
+      status = 'error'
+      message = (e instanceof Error ? e.message : 'The job failed').slice(0, 300)
+    }
+    await admin.rpc('background_job_record', {
+      p_job: job, p_status: status, p_processed: processed, p_message: message, p_trigger: trigger, p_user: userId,
+    })
+    results.push({ job, status, processed, message })
+  }
+  return json({ trigger, results })
+})

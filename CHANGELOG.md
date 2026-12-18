@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.40.0 — Phase 74: student status renewal, ID card clean-up and background jobs (PD-13.13, PD-16.1)
+
+- **Student status now lasts 12 months** (the 12 months is an assumption: the Project Authority asked for "status that has to be renewed" without a length). Approval sets an end date; the Student status page shows "valid until" and, in the last 30 days or after it ends, a renewal request with a new ID card. Students already approved are given 12 months from the migration. A student is told when their status is about to end.
+- **ID card photos are deleted 6 months after the request is decided** (approved or rejected). The decision stays; the admin list shows "ID card photo removed on <date>". Pending requests are never touched.
+- **Admin > Background jobs** (Super Administrator to switch on/off and run; anyone with automation access can read): two jobs, ID card clean-up and student status ending notices, each with an on/off switch (both start OFF), a "Run now" button, a count of cards waiting, and a run log. A daily schedule at 02:00 India time (pg_cron + pg_net, secret kept in Vault) is a separate one-off script, `supabase/ops/schedule_background_jobs.sql`, run on the database; it is not part of the migrations.
+- Edge Function `run-jobs` (needs deploying); migration 20270129000100; DB test 56. Scheduled exports, automatic recurring invoices and reminders are NOT jobs yet (not approved).
+
 ## 0.39.0 — Phase 73: subscriptions and revenue recognition, by hand (PD-13.11, PD-13.12)
 
 - **Finance > Subscriptions**: a finance user records a subscription (organisation, optional addressee, description, currency, amount each period, monthly / quarterly / half-yearly / yearly, start date, optional end date). Open **Periods** to see which billing periods have started and press **Create draft invoice** for each. A period can be invoiced once only; the draft is never issued automatically and still needs someone else to issue it. A subscription can be cancelled with a reason, which stops new periods; invoices already raised are untouched.
