@@ -344,6 +344,14 @@ export async function cancelSubscription(id: string, reason: string) {
   })
   if (error) throw error
 }
+export async function setSubscriptionAutoInvoice(id: string, enabled: boolean, dueDays: number | null) {
+  const { error } = await requireSupabase().rpc('set_subscription_auto_invoice', {
+    p_subscription: id,
+    p_enabled: enabled,
+    p_due_days: dueDays as number,
+  })
+  if (error) throw error
+}
 export async function subscriptionPeriods(id: string) {
   const { data, error } = await requireSupabase().rpc('subscription_periods', { p_subscription: id })
   if (error) throw error

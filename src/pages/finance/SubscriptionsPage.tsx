@@ -21,6 +21,7 @@ import {
   createSubscriptionInvoice,
   listMembers,
   listSubscriptions,
+  setSubscriptionAutoInvoice,
   subscriptionPeriods,
 } from '@/services/commercial'
 import { listPeopleNames } from '@/services/learning-people'
@@ -54,6 +55,7 @@ export function SubscriptionsPage() {
   const [open, setOpen] = useState<string | null>(null)
   const [due, setDue] = useState(() => inDays(14))
   const [cancelling, setCancelling] = useState<{ id: string; reason: string } | null>(null)
+  const [auto, setAuto] = useState<{ id: string; days: string } | null>(null)
   const subs = useQuery({ queryKey: ['commercial', 'subscriptions'], queryFn: listSubscriptions })
   const members = useQuery({
     queryKey: ['commercial', 'members', f.org],
@@ -105,6 +107,18 @@ export function SubscriptionsPage() {
     },
     onError: fail,
   })
+  const setAutomatic = useMutation({
+    mutationFn: (i: { id: string; enabled: boolean; days: number | null }) =>
+      setSubscriptionAutoInvoice(i.id, i.enabled, i.days),
+    onSuccess: (_d, i) => {
+      toast.success(
+        i.enabled ? 'Automatic draft invoices switched on' : 'Automatic draft invoices switched off',
+      )
+      setAuto(null)
+      void refresh()
+    },
+    onError: fail,
+  })
   const cancel = useMutation({
     mutationFn: () => cancelSubscription(cancelling!.id, cancelling!.reason),
     onSuccess: () => {
@@ -123,10 +137,12 @@ export function SubscriptionsPage() {
       />
       <Alert className="mb-4">
         <AlertDescription>
-          Nothing is invoiced automatically, because background jobs are not switched on. Open a subscription,
-          see which periods have started, and create a draft invoice for each. A period can be invoiced only
-          once, and the draft still has to be issued by someone else. Every amount is typed in by you, and
-          there is no payment gateway.
+          Open a subscription, see which periods have started, and create a draft invoice for each. A period
+          can be invoiced only once, and the draft still has to be issued by someone else. You can also switch
+          a subscription to automatic: a daily background job then drafts the invoice for each new billing
+          period that starts after you switch it on (never an issued invoice, and earlier periods are not
+          back-filled). The job itself is switched on by a Super Administrator. Every amount is typed in by
+          you, and there is no payment gateway.
         </AlertDescription>
       </Alert>
       {manage && (
@@ -251,6 +267,17 @@ export function SubscriptionsPage() {
                     </TableCell>
                     <TableCell>
                       <Badge variant={s.status === 'active' ? 'default' : 'secondary'}>{s.status}</Badge>
+                      {s.auto_invoice && (
+                        <span className="mt-1 block text-xs">
+                          Automatic drafts on, {s.auto_due_days} days to pay
+                          {s.auto_last_status && (
+                            <span className="block text-muted-foreground">
+                              {s.auto_last_status === 'ok' ? '' : 'Last run failed: '}
+                              {s.auto_last_message}
+                            </span>
+                          )}
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
@@ -262,6 +289,20 @@ export function SubscriptionsPage() {
                         >
                           Periods
                         </Button>
+                        {manage && s.status === 'active' && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={setAutomatic.isPending}
+                            onClick={() =>
+                              s.auto_invoice
+                                ? setAutomatic.mutate({ id: s.id, enabled: false, days: null })
+                                : setAuto({ id: s.id, days: '14' })
+                            }
+                          >
+                            {s.auto_invoice ? 'Stop automatic' : 'Make automatic'}
+                          </Button>
+                        )}
                         {manage && s.status === 'active' && (
                           <Button
                             size="sm"
@@ -336,6 +377,41 @@ export function SubscriptionsPage() {
                 </TableBody>
               </Table>
             )}
+          </CardContent>
+        </Card>
+      )}
+      {auto && (
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle>Make this subscription automatic</CardTitle>
+          </CardHeader>
+          <CardContent className="grid gap-3">
+            <p className="text-sm text-muted-foreground">
+              From now on the daily job drafts one invoice for each new billing period that starts after
+              today. It only makes drafts, as you, so you must keep the finance permission. Someone still has
+              to issue each draft.
+            </p>
+            <div className="flex flex-wrap items-end gap-3">
+              <FormField label="Days to pay (0 to 120)">
+                <Input
+                  className="w-32"
+                  type="number"
+                  min={0}
+                  max={120}
+                  value={auto.days}
+                  onChange={(e) => setAuto({ ...auto, days: e.target.value })}
+                />
+              </FormField>
+              <Button
+                disabled={setAutomatic.isPending || auto.days === ''}
+                onClick={() => setAutomatic.mutate({ id: auto.id, enabled: true, days: Number(auto.days) })}
+              >
+                Switch on
+              </Button>
+              <Button variant="ghost" onClick={() => setAuto(null)}>
+                Not now
+              </Button>
+            </div>
           </CardContent>
         </Card>
       )}

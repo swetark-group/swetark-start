@@ -4,7 +4,8 @@
 //   * a Super Administrator presses "Run now" in the app (a signed-in call; the database checks the permission)
 // Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice,
 // scheduled_exports (saves the report copies people have scheduled; the database makes them, as each owner),
-// session_reminders (reminds everyone with a booked place the day before a scheduled session, India time).
+// session_reminders (reminds everyone with a booked place the day before a scheduled session, India time),
+// subscription_invoices (drafts, never issues, the invoice for each new period of subscriptions switched to automatic).
 // The service-role key is used only here, on the server; it is never sent to the browser. A scheduled run does a job only if
 // its switch is on. A manual run does the job asked for even if its switch is off, and is logged as manual.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -19,6 +20,7 @@ const JOBS = [
   'student_status_expiry_notice',
   'scheduled_exports',
   'session_reminders',
+  'subscription_invoices',
 ] as const
 const BUCKET = 'student-ids'
 
@@ -102,6 +104,14 @@ Deno.serve(async (req) => {
         processed = made
         if (failed > 0) status = 'error'
         message = `Saved ${made} report cop${made === 1 ? 'y' : 'ies'}${failed > 0 ? `; ${failed} could not be made (see the schedule)` : ''}.`
+      } else if (job === 'subscription_invoices') {
+        const { data: r, error } = await admin.rpc('subscription_invoices_run_due')
+        if (error) throw error
+        const made = Number((r as { made?: number } | null)?.made ?? 0)
+        const failed = Number((r as { failed?: number } | null)?.failed ?? 0)
+        processed = made
+        if (failed > 0) status = 'error'
+        message = `Drafted ${made} invoice${made === 1 ? '' : 's'}${failed > 0 ? `; ${failed} subscription${failed === 1 ? '' : 's'} could not be invoiced (see the subscription)` : ''}.`
       } else if (job === 'session_reminders') {
         const { data: r, error } = await admin.rpc('session_reminders_run_due')
         if (error) throw error
