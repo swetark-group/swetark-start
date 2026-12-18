@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
+import { KpiFormulas } from '@/features/management/KpiFormulas'
 import { downloadCsv } from '@/lib/csv'
 import { downloadPdf } from '@/lib/pdf'
 import { toUserMessage } from '@/lib/utils'
@@ -232,6 +233,7 @@ export function KpiPage() {
           </CardContent>
         </Card>
       )}
+      <KpiFormulas manage={manage} orgs={orgs.data ?? []} />
     </>
   )
 }

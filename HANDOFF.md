@@ -10,6 +10,9 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 71 (free-form KPI formulas)
+
+Migration 20270126 (apply to stdp-dev BEFORE merging; new table and functions, nothing dropped; apply Phase 70's migration 20270125 first). `private.kpi_measure_value` repeats the counts of `kpi_progress` (a DB test proves they agree; if either changes, change both). UI in `src/features/management/KpiFormulas.tsx`, shown on the KPI scorecard page. Proposed PD-15.7. Not yet: targets on formulas, editing a formula, forecasting (Phase 72).
 ## 2.000000000000000000000000000000000 Phase 70 (attempt settings screen and tab icon)
 
 Migration 20270125 (apply to stdp-dev BEFORE merging; adds `set_exam_attempt_rules`, nothing dropped). Settings sit with the other final exam settings in ChapterBank. Favicon replaced with the logo. This is the first of four phases the Project Authority asked for on 18 Dec 2026 (70 attempt settings and icon, 71 free-form KPI formulas, 72 forecasting, 73 subscriptions and revenue recognition, all manual: automatic recurring invoices need background jobs, which are on hold). Not requested: orange theme, Netlify replacement. Zero-amount invoices stay "issued" (decided).
