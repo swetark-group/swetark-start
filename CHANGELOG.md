@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.42.0 — Phase 76: automatic session reminders as a background job (PD-05.8)
+
+- New background job **Session reminders** (Admin > Background jobs; starts OFF). The daily 02:00 India time run reminds everyone with a booked place the day before a scheduled session (the session's start falls on tomorrow's India date), once per session, in the app and with the same text as the manual reminder. Cancelled bookings and cancelled or past sessions get nothing. Nothing is sent by e-mail or SMS.
+- The jobs page shows how many sessions tomorrow are still waiting for a reminder, so you can see the effect before switching the job on. A session created or booked after the run for its day gets no automatic reminder; a day missed while the job is off is not made up.
+- The manual "send reminders" button is unchanged, except that only manual sends count toward its 12-hour limit, so an automatic reminder never blocks a manual one. The reminder log (`session_reminders`) now records the source (manual or automatic), and an automatic reminder has no sender.
+- Migration 20270131000100; Edge Function `run-jobs` updated (needs redeploying); DB test 58.
+
 ## 0.41.0 — Phase 75: scheduled exports, saved inside the app (PD-16.2)
 
 - **Management > Scheduled exports**: a person with management access saves a schedule for the management overview, the KPI scorecard or the geography report, weekly (a weekday) or monthly (day 1 to 28), up to 10 active schedules. "Save a copy now" makes a copy straight away; Stop and Resume change a schedule.
