@@ -305,3 +305,72 @@ export async function decideRefund(id: string, approve: boolean, note: string | 
   })
   if (error) throw error
 }
+
+// ---- subscriptions (manual billing) and revenue recognition (proposed designs PD-13.11, PD-13.12)
+export async function listSubscriptions() {
+  const { data, error } = await requireSupabase()
+    .from('subscriptions')
+    .select('*')
+    .order('created_at', { ascending: false })
+  if (error) throw error
+  return data ?? []
+}
+export async function createSubscription(i: {
+  organisationId: string
+  participantId: string | null
+  description: string
+  currency: string
+  amount: number
+  periodMonths: number
+  startsOn: string
+  endsOn: string | null
+}) {
+  const { error } = await requireSupabase().rpc('create_subscription', {
+    p_org: i.organisationId,
+    p_participant: i.participantId as string,
+    p_description: i.description,
+    p_currency: i.currency,
+    p_amount: i.amount,
+    p_period_months: i.periodMonths,
+    p_starts_on: i.startsOn,
+    p_ends_on: i.endsOn as string,
+  })
+  if (error) throw error
+}
+export async function cancelSubscription(id: string, reason: string) {
+  const { error } = await requireSupabase().rpc('cancel_subscription', {
+    p_subscription: id,
+    p_reason: reason,
+  })
+  if (error) throw error
+}
+export async function subscriptionPeriods(id: string) {
+  const { data, error } = await requireSupabase().rpc('subscription_periods', { p_subscription: id })
+  if (error) throw error
+  return data ?? []
+}
+export async function createSubscriptionInvoice(id: string, periodStart: string, dueOn: string) {
+  const { error } = await requireSupabase().rpc('create_subscription_invoice', {
+    p_subscription: id,
+    p_period_start: periodStart,
+    p_due_on: dueOn,
+  })
+  if (error) throw error
+}
+export async function setRevenueSchedule(invoiceId: string, start: string, end: string) {
+  const { error } = await requireSupabase().rpc('set_revenue_schedule', {
+    p_invoice: invoiceId,
+    p_start: start,
+    p_end: end,
+  })
+  if (error) throw error
+}
+export async function clearRevenueSchedule(invoiceId: string) {
+  const { error } = await requireSupabase().rpc('clear_revenue_schedule', { p_invoice: invoiceId })
+  if (error) throw error
+}
+export async function revenueRecognition(start: string, end: string) {
+  const { data, error } = await requireSupabase().rpc('revenue_recognition', { p_start: start, p_end: end })
+  if (error) throw error
+  return data ?? []
+}

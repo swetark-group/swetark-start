@@ -2,6 +2,13 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.39.0 — Phase 73: subscriptions and revenue recognition, by hand (PD-13.11, PD-13.12)
+
+- **Finance > Subscriptions**: a finance user records a subscription (organisation, optional addressee, description, currency, amount each period, monthly / quarterly / half-yearly / yearly, start date, optional end date). Open **Periods** to see which billing periods have started and press **Create draft invoice** for each. A period can be invoiced once only; the draft is never issued automatically and still needs someone else to issue it. A subscription can be cancelled with a reason, which stops new periods; invoices already raised are untouched.
+- **Finance > Revenue recognition**: for any period, shows per invoice and per currency how much counts as revenue before the period, in the period, and what is still deferred. The amount counted is the invoice before tax and after discount, reduced in proportion by approved credit notes. With a service period it is spread evenly day by day; without one it counts all on the issue date. Service periods can be set or cleared on any invoice (subscription invoices keep theirs). Draft and void invoices are left out; currencies are never mixed.
+- Nothing is automatic (background jobs stay on hold), no payment gateway, no amount is built in. The recognition method is a proposed policy that finance must confirm, and the page is a report, not accounting entries.
+- Migration 20270128000100 (tables `subscriptions`, `subscription_invoices`, `revenue_schedules`; functions `create_subscription`, `cancel_subscription`, `subscription_periods`, `create_subscription_invoice`, `set_revenue_schedule`, `clear_revenue_schedule`, `revenue_recognition`); DB test 55; unit tests.
+
 ## 0.38.0 — Phase 72: forecasting, labelled as an estimate (PD-15.8)
 
 - On the KPI scorecard page, management users see a **Forecast (estimate)** section. Choose an organisation, one of the six counted measures and how much history to use (6, 12 or 24 months). The table lists the actual figure for each complete month, then three estimated months in italics marked "Estimate" with a "≈" sign.

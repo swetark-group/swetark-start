@@ -4288,6 +4288,47 @@ export type Database = {
         }
         Relationships: []
       }
+      revenue_schedules: {
+        Row: {
+          invoice_id: string
+          organisation_id: string
+          service_end: string
+          service_start: string
+          set_at: string
+          set_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          invoice_id: string
+          organisation_id: string
+          service_end: string
+          service_start: string
+          set_at?: string
+          set_by?: string | null
+        }
+        Update: {
+          invoice_id?: string
+          organisation_id?: string
+          service_end?: string
+          service_start?: string
+          set_at?: string
+          set_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'revenue_schedules_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'revenue_schedules_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       role_permissions: {
         Row: {
           created_at: string
@@ -4720,6 +4761,115 @@ export type Database = {
             foreignKeyName: 'student_requests_organisation_id_fkey'
             columns: ['organisation_id']
             referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      subscription_invoices: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          invoice_id: string
+          period_end: string
+          period_start: string
+          subscription_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          invoice_id: string
+          period_end: string
+          period_start: string
+          subscription_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          invoice_id?: string
+          period_end?: string
+          period_start?: string
+          subscription_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'subscription_invoices_invoice_id_fkey'
+            columns: ['invoice_id']
+            referencedRelation: 'invoices'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'subscription_invoices_subscription_id_fkey'
+            columns: ['subscription_id']
+            referencedRelation: 'subscriptions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      subscriptions: {
+        Row: {
+          amount: number
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          participant_id: string | null
+          period_months: number
+          starts_on: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency: string
+          description: string
+          ends_on?: string | null
+          id?: string
+          organisation_id: string
+          participant_id?: string | null
+          period_months: number
+          starts_on: string
+          status?: string
+        }
+        Update: {
+          amount?: number
+          cancel_reason?: string | null
+          cancelled_at?: string | null
+          cancelled_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string
+          ends_on?: string | null
+          id?: string
+          organisation_id?: string
+          participant_id?: string | null
+          period_months?: number
+          starts_on?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'subscriptions_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'subscriptions_participant_id_fkey'
+            columns: ['participant_id']
+            referencedRelation: 'profiles'
             referencedColumns: ['id']
           },
         ]
@@ -5240,6 +5390,32 @@ export type Database = {
       }
       cancel_booking: { Args: { p_booking_id: string }; Returns: undefined }
       cancel_interview: { Args: { p_interview_id: string }; Returns: undefined }
+      cancel_subscription: {
+        Args: { p_reason: string; p_subscription: string }
+        Returns: {
+          amount: number
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          participant_id: string | null
+          period_months: number
+          starts_on: string
+          status: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'subscriptions'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       candidate_match_detail: {
         Args: { p_opportunity_id: string; p_participant_id: string }
         Returns: {
@@ -5303,6 +5479,10 @@ export type Database = {
       }
       clear_progress_policy: {
         Args: { p_programme_id: string }
+        Returns: undefined
+      }
+      clear_revenue_schedule: {
+        Args: { p_invoice: string }
         Returns: undefined
       }
       complete_remedial_plan: {
@@ -5477,6 +5657,81 @@ export type Database = {
         SetofOptions: {
           from: '*'
           to: 'quotations'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_subscription: {
+        Args: {
+          p_amount: number
+          p_currency: string
+          p_description: string
+          p_ends_on: string
+          p_org: string
+          p_participant: string
+          p_period_months: number
+          p_starts_on: string
+        }
+        Returns: {
+          amount: number
+          cancel_reason: string | null
+          cancelled_at: string | null
+          cancelled_by: string | null
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string
+          ends_on: string | null
+          id: string
+          organisation_id: string
+          participant_id: string | null
+          period_months: number
+          starts_on: string
+          status: string
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'subscriptions'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      create_subscription_invoice: {
+        Args: {
+          p_due_on: string
+          p_period_start: string
+          p_subscription: string
+        }
+        Returns: {
+          created_at: string
+          created_by: string | null
+          currency: string
+          discount_amount: number | null
+          discount_reason: string | null
+          discount_type: string | null
+          discount_value: number | null
+          due_on: string | null
+          enrolment_id: string | null
+          id: string
+          invoice_number: string | null
+          issued_at: string | null
+          issued_by: string | null
+          organisation_id: string
+          participant_id: string | null
+          status: Database['public']['Enums']['invoice_status']
+          subtotal: number | null
+          tax_amount: number | null
+          tax_name: string | null
+          tax_percent: number | null
+          tax_rate_id: string | null
+          total_amount: number | null
+          void_reason: string | null
+          voided_at: string | null
+          voided_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'invoices'
           isOneToOne: true
           isSetofReturn: false
         }
@@ -6539,6 +6794,24 @@ export type Database = {
       retire_kpi_target: { Args: { p_target_id: string }; Returns: undefined }
       retire_programme_fee: { Args: { p_fee_id: string }; Returns: undefined }
       retire_tax_rate: { Args: { p_rate_id: string }; Returns: undefined }
+      revenue_recognition: {
+        Args: { p_end: string; p_start: string }
+        Returns: {
+          basis: number
+          currency: string
+          deferred_at_end: number
+          invoice_id: string
+          invoice_number: string
+          invoice_status: Database['public']['Enums']['invoice_status']
+          method: string
+          organisation_id: string
+          organisation_name: string
+          recognised_before: number
+          recognised_in_period: number
+          service_end: string
+          service_start: string
+        }[]
+      }
       reverse_payment: {
         Args: { p_payment_id: string; p_reason: string }
         Returns: undefined
@@ -6913,6 +7186,23 @@ export type Database = {
         }
         Returns: undefined
       }
+      set_revenue_schedule: {
+        Args: { p_end: string; p_invoice: string; p_start: string }
+        Returns: {
+          invoice_id: string
+          organisation_id: string
+          service_end: string
+          service_start: string
+          set_at: string
+          set_by: string | null
+        }
+        SetofOptions: {
+          from: '*'
+          to: 'revenue_schedules'
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }
         Returns: undefined
@@ -6986,6 +7276,16 @@ export type Database = {
         Returns: {
           raw_score: number
           total_marks: number
+        }[]
+      }
+      subscription_periods: {
+        Args: { p_subscription: string }
+        Returns: {
+          invoice_id: string
+          invoice_number: string
+          invoice_status: Database['public']['Enums']['invoice_status']
+          period_end: string
+          period_start: string
         }[]
       }
       take_management_snapshot: {

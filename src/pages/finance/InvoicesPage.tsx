@@ -169,8 +169,9 @@ export function InvoicesPage() {
       <Alert className="mb-4">
         <AlertDescription>
           Amounts stay in their own currency; nothing is converted. Tax rates and fees are typed in under Fees
-          and tax. Credit notes and refunds need a Super Administrator to approve them. Revenue recognition
-          and recurring billing are not built.
+          and tax. Credit notes and refunds need a Super Administrator to approve them. Subscriptions are
+          billed by hand from the Subscriptions page, and the Revenue recognition page reports how invoices
+          count as revenue.
         </AlertDescription>
       </Alert>
       <Card className="mb-6">

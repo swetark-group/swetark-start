@@ -396,6 +396,8 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: FileText,
         permission: 'commercial.read',
       },
+      { label: 'Subscriptions', to: '/finance/subscriptions', icon: FileText, permission: 'commercial.read' },
+      { label: 'Revenue recognition', to: '/finance/revenue', icon: FileText, permission: 'commercial.read' },
     ],
     plannedModules: ['M13'],
   },

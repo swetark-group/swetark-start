@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 73 (subscriptions and revenue recognition)
+
+Migration 20270128 (apply to stdp-dev BEFORE merging; three new tables and seven functions, nothing dropped; it needs the commercial tables, which already exist). Manual only: `subscription_periods` lists the periods that have started; `create_subscription_invoice` drafts one invoice per period (once only, via `create_invoice`) and sets its service period. `revenue_recognition(start, end)` is a report: basis = subtotal minus discount, scaled down by approved credit notes / total; straight-line by day over the service period, or all on the issue date; draft and void excluded; zero-amount invoices left out. Needs finance to confirm the policy. Proposed designs PD-13.11 and PD-13.12, not approved. Not tried by a person in the live app. Automatic recurring invoices need background jobs (on hold).
+
 ## 2.000000000000000000000000000000000 Phase 72 (forecasting)
 
 Migration 20270127 (apply to stdp-dev BEFORE merging; one new read-only function, nothing dropped; apply 20270125 and 20270126 first because it calls `private.kpi_measure_value`). `kpi_monthly_history(org, measure, months)` returns the actual count for each complete calendar month (3 to 24), starting no earlier than the month the organisation was created. The straight-line estimate itself is worked out on screen in `features/management/forecast.ts` and is never stored. Needs at least 6 months of actual history; until then the screen says so. Proposed design PD-15.8, not an approved decision. Not tried by a person in the live app yet; the database is young so it will show "Not enough history" for now.
