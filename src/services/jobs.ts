@@ -4,6 +4,7 @@ import { requireSupabase } from '@/lib/supabase'
 export const JOB_LABEL: Record<string, string> = {
   student_id_card_cleanup: 'Remove ID card photos',
   student_status_expiry_notice: 'Student status ending notices',
+  scheduled_exports: 'Scheduled report exports',
 }
 
 export async function listBackgroundJobs() {

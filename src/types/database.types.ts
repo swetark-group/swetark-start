@@ -4535,6 +4535,96 @@ export type Database = {
           },
         ]
       }
+      scheduled_export_files: {
+        Row: {
+          columns: NonNullable<Json>
+          export_id: string
+          id: string
+          made_at: string
+          owner_id: string
+          report: string
+          row_count: number
+          rows: NonNullable<Json>
+          title: string
+          trigger: string
+        }
+        ComputedFields: never
+        Insert: {
+          columns: NonNullable<Json>
+          export_id: string
+          id?: string
+          made_at?: string
+          owner_id: string
+          report: string
+          row_count: number
+          rows: NonNullable<Json>
+          title: string
+          trigger: string
+        }
+        Update: {
+          columns?: NonNullable<Json>
+          export_id?: string
+          id?: string
+          made_at?: string
+          owner_id?: string
+          report?: string
+          row_count?: number
+          rows?: NonNullable<Json>
+          title?: string
+          trigger?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'scheduled_export_files_export_id_fkey'
+            columns: ['export_id']
+            referencedRelation: 'scheduled_exports'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      scheduled_exports: {
+        Row: {
+          created_at: string
+          frequency: string
+          id: string
+          last_message: string | null
+          last_run_on: string | null
+          last_status: string | null
+          owner_id: string
+          report: string
+          run_day: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          frequency: string
+          id?: string
+          last_message?: string | null
+          last_run_on?: string | null
+          last_status?: string | null
+          owner_id: string
+          report: string
+          run_day: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          frequency?: string
+          id?: string
+          last_message?: string | null
+          last_run_on?: string | null
+          last_status?: string | null
+          owner_id?: string
+          report?: string
+          run_day?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       session_bookings: {
         Row: {
           attendance: Database['public']['Enums']['attendance_status'] | null
@@ -5755,6 +5845,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      create_scheduled_export: {
+        Args: { p_frequency: string; p_report: string; p_run_day: number }
+        Returns: string
       }
       create_subscription: {
         Args: {
@@ -7006,6 +7100,7 @@ export type Database = {
           sent: number
         }[]
       }
+      run_scheduled_export_now: { Args: { p_id: string }; Returns: string }
       save_certificate_design: {
         Args: {
           p_description: string
@@ -7128,6 +7223,14 @@ export type Database = {
           p_starts_at: string
         }
         Returns: string
+      }
+      scheduled_exports_job_on: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      scheduled_exports_run_due: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       send_quotation: { Args: { p_quotation_id: string }; Returns: undefined }
       send_session_reminders: {
@@ -7317,6 +7420,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      set_scheduled_export_active: {
+        Args: { p_active: boolean; p_id: string }
+        Returns: undefined
       }
       set_skill_level: {
         Args: { p_level: number; p_skill_row_id: string }

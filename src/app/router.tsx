@@ -344,6 +344,14 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/management/GeographyPage'), 'GeographyPage'),
                         handle: crumb('Geography'),
                       },
+                      {
+                        path: 'exports',
+                        lazy: page(
+                          () => import('@/pages/management/ScheduledExportsPage'),
+                          'ScheduledExportsPage',
+                        ),
+                        handle: crumb('Scheduled exports'),
+                      },
                     ],
                   },
                 ],
