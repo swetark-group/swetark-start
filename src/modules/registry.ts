@@ -303,7 +303,7 @@ export const MODULES: readonly StdpModule[] = [
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
       'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',
       'Geography report (PD-03.9); CSV and PDF download of the overview, scorecard and geography report (PD-15.6); a "Needs attention" list with links',
-      'Not yet: built under proposed designs PD-15 / PD-15.3 (not approved numbered decisions); KPI measures are a fixed list with an optional programme filter (PD-15.5); formula measures combine them with one operation, never typed code (PD-15.7, proposed); no scheduled exports; trends come from snapshots you save yourself (PD-15.4), not automatically',
+      'Not yet: built under proposed designs PD-15 / PD-15.3 (not approved numbered decisions); KPI measures are a fixed list with an optional programme filter (PD-15.5); formula measures combine them with one operation, never typed code (PD-15.7, proposed); a forecast is a labelled straight-line estimate from actual monthly counts, shown only with at least 6 months of history (PD-15.8, proposed); no scheduled exports; trends come from snapshots you save yourself (PD-15.4), not automatically',
     ],
     decisionSources: ['Handover 01 §6 (management dashboard)', 'Proposed design PD-15'],
   },

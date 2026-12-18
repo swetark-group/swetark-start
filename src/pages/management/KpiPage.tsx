@@ -11,6 +11,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
 import { KpiFormulas } from '@/features/management/KpiFormulas'
+import { KpiForecast } from '@/features/management/KpiForecast'
 import { downloadCsv } from '@/lib/csv'
 import { downloadPdf } from '@/lib/pdf'
 import { toUserMessage } from '@/lib/utils'
@@ -234,6 +235,7 @@ export function KpiPage() {
         </Card>
       )}
       <KpiFormulas manage={manage} orgs={orgs.data ?? []} />
+      <KpiForecast orgs={orgs.data ?? []} />
     </>
   )
 }

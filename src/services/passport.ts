@@ -361,3 +361,14 @@ export async function retireKpiFormula(id: string) {
   const { error } = await requireSupabase().rpc('retire_kpi_formula', { p_formula_id: id })
   if (error) throw error
 }
+
+// ---- forecasting history (proposed design PD-15.8)
+export async function kpiMonthlyHistory(organisationId: string, metric: string, months: number) {
+  const { data, error } = await requireSupabase().rpc('kpi_monthly_history', {
+    p_org: organisationId,
+    p_metric: metric,
+    p_months: months,
+  })
+  if (error) throw error
+  return (data ?? []).map((r) => ({ monthStart: r.month_start, value: Number(r.value) }))
+}
