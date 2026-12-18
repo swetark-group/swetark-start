@@ -75,7 +75,7 @@ Nothing here is hidden behind a screen; each item needs a decision or an outside
 | Module | Gap | Why it is not built |
 | --- | --- | --- |
 | M01 / M16 | E-mail notifications | Provider not approved (Resend on hold) |
-| M13 | Payment gateway | Gateway on hold. Subscriptions (by hand) and a revenue recognition report were built in Phase 73 (PD-13.11, PD-13.12); automatic draft invoices for subscriptions, as a background job that starts switched off, in Phase 77 (PD-13.14) |
+| M13 | Payment gateway | Razorpay online payment of issued invoices built in Phase 78 (PD-13.15) but needs the Project Authority to create the account and add the keys; not yet tested against Razorpay. Provider not final. Subscriptions (by hand) and a revenue recognition report were built in Phase 73 (PD-13.11, PD-13.12); automatic draft invoices for subscriptions, as a background job that starts switched off, in Phase 77 (PD-13.14) |
 | M14 | AI assistant live with a provider; SMS and WhatsApp; background jobs | Keys not added; providers not chosen. A background job framework (switch, Run now, log) with two jobs was built in Phase 74 under proposed design PD-16.1; scheduled exports saved inside the app followed in Phase 75 (PD-16.2) and automatic in-app session reminders in Phase 76 (PD-05.8); automatic recurring invoices and reminders as jobs are not approved |
 | M11 | Machine-learned recommendations, adaptive difficulty | Not chosen; the approved wording for 9E is not evidenced |
 | M10 | Forecasting | Forecasts would be estimates; not chosen |

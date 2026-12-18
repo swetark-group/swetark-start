@@ -10,12 +10,26 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { toUserMessage } from '@/lib/utils'
 import { decideQuotation, listInvoices, listPayments, listQuotations } from '@/services/commercial'
+import { onlinePaymentsEnabled, payInvoiceOnline } from '@/services/payments'
+import { useMutation } from '@tanstack/react-query'
 
 export function MyInvoicesPage() {
   const invoices = useQuery({ queryKey: ['commercial', 'invoices'], queryFn: listInvoices })
   const payments = useQuery({ queryKey: ['commercial', 'payments'], queryFn: listPayments })
   const quotes = useQuery({ queryKey: ['commercial', 'quotations'], queryFn: listQuotations })
   const qc = useQueryClient()
+  const online = useQuery({ queryKey: ['payments', 'enabled'], queryFn: onlinePaymentsEnabled })
+  const pay = useMutation({
+    mutationFn: (invoiceId: string) => payInvoiceOnline(invoiceId),
+    onSuccess: (r) => {
+      if (r === 'paid') toast.success('Payment received. Thank you.')
+      void qc.invalidateQueries({ queryKey: ['commercial'] })
+    },
+    onError: (e: unknown) => {
+      toast.error(toUserMessage(e))
+      void qc.invalidateQueries({ queryKey: ['commercial'] })
+    },
+  })
   const answer = (id: string, accept: boolean) =>
     decideQuotation(id, accept).then(
       () => qc.invalidateQueries({ queryKey: ['commercial'] }),
@@ -28,7 +42,7 @@ export function MyInvoicesPage() {
     <>
       <PageHeader
         title="My invoices"
-        description="Invoices addressed to you and the payments recorded against them. Payments are recorded by Swetark staff; there is no online payment here. Proposed design PD-13."
+        description="Invoices addressed to you and the payments recorded against them. You can pay an issued invoice online when online payment is switched on, or pay another way and Swetark staff record it. Proposed design PD-13."
       />
       {(quotes.data ?? []).length > 0 && (
         <Card className="mb-6">
@@ -70,6 +84,7 @@ export function MyInvoicesPage() {
                   <TableHead>Paid</TableHead>
                   <TableHead>Due</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -92,6 +107,15 @@ export function MyInvoicesPage() {
                       <TableCell>{i.due_on ?? '—'}</TableCell>
                       <TableCell>
                         <Badge variant="outline">{i.status.replace('_', ' ')}</Badge>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {online.data === true &&
+                          (i.status === 'issued' || i.status === 'part_paid') &&
+                          i.currency === 'INR' && (
+                            <Button size="sm" disabled={pay.isPending} onClick={() => pay.mutate(i.id)}>
+                              Pay now
+                            </Button>
+                          )}
                       </TableCell>
                     </TableRow>
                   )
