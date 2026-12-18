@@ -2,6 +2,12 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+## 0.38.0 — Phase 72: forecasting, labelled as an estimate (PD-15.8)
+
+- On the KPI scorecard page, management users see a **Forecast (estimate)** section. Choose an organisation, one of the six counted measures and how much history to use (6, 12 or 24 months). The table lists the actual figure for each complete month, then three estimated months in italics marked "Estimate" with a "≈" sign.
+- The estimate is one straight line fitted through the actual monthly counts and extended forward. It is worded as an estimate, not a recorded figure and not a promise. With fewer than 6 complete months of history it shows "Not enough history yet" and no numbers. The current unfinished month is never counted, months before the organisation existed are not shown as zero, and an estimate never goes below zero.
+- Migration 20270127000100 (`kpi_monthly_history`, read-only); DB test 54 (including a check that each month equals the scorecard count); unit tests for the line fit.
+
 ## 0.37.0 — Phase 71: free-form KPI formulas (PD-15.7)
 
 - On the KPI scorecard page, management users see a **Formula measures** section: each formula shows its working (first figure, second figure, result) for a period you choose (from the start of the year to today by default). Administrators with the KPI manage permission can **define a formula**: a first measure, one operation (÷, ×, +, −), a second measure or a number, and optionally × 100 as a percentage, for example exam results passed ÷ enrolments started × 100.

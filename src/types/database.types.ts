@@ -5835,6 +5835,13 @@ export type Database = {
           right_value: number
         }[]
       }
+      kpi_monthly_history: {
+        Args: { p_metric: string; p_months: number; p_org: string }
+        Returns: {
+          month_start: string
+          value: number
+        }[]
+      }
       kpi_progress: {
         Args: Record<PropertyKey, never>
         Returns: {

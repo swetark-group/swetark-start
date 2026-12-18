@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.000000000000000000000000000000000 Phase 72 (forecasting)
+
+Migration 20270127 (apply to stdp-dev BEFORE merging; one new read-only function, nothing dropped; apply 20270125 and 20270126 first because it calls `private.kpi_measure_value`). `kpi_monthly_history(org, measure, months)` returns the actual count for each complete calendar month (3 to 24), starting no earlier than the month the organisation was created. The straight-line estimate itself is worked out on screen in `features/management/forecast.ts` and is never stored. Needs at least 6 months of actual history; until then the screen says so. Proposed design PD-15.8, not an approved decision. Not tried by a person in the live app yet; the database is young so it will show "Not enough history" for now.
+
 ## 2.000000000000000000000000000000000 Phase 71 (free-form KPI formulas)
 
 Migration 20270126 (apply to stdp-dev BEFORE merging; new table and functions, nothing dropped; apply Phase 70's migration 20270125 first). `private.kpi_measure_value` repeats the counts of `kpi_progress` (a DB test proves they agree; if either changes, change both). UI in `src/features/management/KpiFormulas.tsx`, shown on the KPI scorecard page. Proposed PD-15.7. Not yet: targets on formulas, editing a formula, forecasting (Phase 72).
