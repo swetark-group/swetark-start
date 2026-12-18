@@ -7051,6 +7051,14 @@ export type Database = {
         Args: { p_id: string }
         Returns: undefined
       }
+      set_exam_attempt_rules: {
+        Args: {
+          p_gap_days: number
+          p_max_attempts: number
+          p_programme_id: string
+        }
+        Returns: undefined
+      }
       set_faculty_academy: {
         Args: { p_flag: boolean; p_programme_id: string }
         Returns: undefined

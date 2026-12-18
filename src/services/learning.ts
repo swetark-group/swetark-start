@@ -161,7 +161,9 @@ export async function getSuggestions(frameworkId: string) {
 export async function listAssessments() {
   const { data, error } = await requireSupabase()
     .from('assessments')
-    .select('id, programme_id, title, max_score, pass_mark, status, duration_minutes, draw_count')
+    .select(
+      'id, programme_id, title, max_score, pass_mark, status, duration_minutes, draw_count, max_attempts, attempt_gap_days',
+    )
     .order('created_at', { ascending: false })
   if (error) throw error
   return data
