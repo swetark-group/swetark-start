@@ -22,6 +22,9 @@ env:
   VITE_APP_URL: https://swetark-group.github.io/swetark-talent-development-programme
   VITE_APP_ENV: development
   VITE_BASE: /swetark-talent-development-programme/
+  # UPI-TRIAL START (set to 'false' or delete this line to hide the UPI trial from the site)
+  VITE_UPI_TRIAL_ENABLED: 'true'
+  # UPI-TRIAL END
 
 jobs:
   build:
