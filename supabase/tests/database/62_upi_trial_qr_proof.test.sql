@@ -62,7 +62,7 @@ select tests.authenticate_as('superadmin@stdp.test');
 select tests.lives(format($$select public.upi_trial_approve('%s')$$, current_setting('t.o2')), 'approved');
 select set_config('t.enr', (public.upi_trial_get_order(current_setting('t.o2')::uuid) ->> 'enrolment_id'), false);
 select public.create_invoice(current_setting('t.org')::uuid, current_setting('t.pid')::uuid, current_setting('t.enr')::uuid, 'INR', current_date + 30, '[{"description":"Course fee","quantity":1,"unit_amount":500}]'::jsonb);
-select tests.ok((select count(*) = 0 from public.fees_not_paid() where participant_id = current_setting('t.pid')::uuid), 'a fee invoice of a course paid by an approved UPI order does not show as unpaid');
+select tests.ok((select count(*) = 0 from public.fees_not_paid() where participant_id = current_setting('t.pid')::uuid), 'an invoice linked to a course enrolment does not show as unpaid');
 select public.create_invoice(current_setting('t.org')::uuid, current_setting('t.pid')::uuid, null, 'INR', current_date + 30, '[{"description":"Other fee","quantity":1,"unit_amount":700}]'::jsonb);
 select tests.ok((select count(*) = 1 and bool_and(outstanding = 700) from public.fees_not_paid() where participant_id = current_setting('t.pid')::uuid), 'a different unpaid invoice still shows');
 reset role;

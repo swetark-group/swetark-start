@@ -4,7 +4,7 @@
 -- Afterwards: delete the marked UPI-TRIAL blocks from the code (see UPI_TRIAL_CHANGES.md), delete src/upi-payment/, and run npm run db:types.
 -- To keep the migration history consistent, also add a normal NEW migration that contains the same statements (never edit 20270134).
 
--- part 2 (20270135): put "fees not paid" back to its Phase 64 definition first (it looks at upi_trial_orders), then drop the new objects
+-- part 2 (20270135, 20270136): "fees not paid" keeps the 20270136 definition (it does not use any trial table); then drop the new objects
 create or replace function public.fees_not_paid()
 returns table (participant_id uuid, invoice_count integer, unissued_count integer, outstanding numeric, currency text, oldest_due_on date)
 language sql stable security definer set search_path = '' as $$
@@ -14,6 +14,7 @@ language sql stable security definer set search_path = '' as $$
      where (select auth.uid()) is not null
        and private.current_account_active()
        and i.participant_id is not null
+       and i.enrolment_id is null
        and i.status in ('draft', 'issued', 'part_paid')
        and (i.status <> 'draft' or i.participant_id <> (select auth.uid()))
        and (i.participant_id = (select auth.uid())
