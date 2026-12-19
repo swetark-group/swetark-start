@@ -166,10 +166,21 @@ export function ChapterBank({
                 Basic <strong>{levelTotal.basic}</strong> · Intermediate{' '}
                 <strong>{levelTotal.intermediate}</strong> · Hard <strong>{levelTotal.hard}</strong>. Mock
                 tests can use {levelTotal.basic + levelTotal.intermediate} (Basic and Intermediate only). The
-                final exam takes about 50% Hard, 40% Intermediate and 10% Basic; when a level runs short the
-                rest comes from the other levels.
+                final exam uses only Hard (60%) and Intermediate (40%), never Basic; if one of the two runs
+                short the other fills the gap.
               </p>
             )}
+            {canManage &&
+              levels.data &&
+              finalExam?.draw_count != null &&
+              levelTotal.hard + levelTotal.intermediate < finalExam.draw_count && (
+                <p className="text-sm font-medium text-destructive" role="alert">
+                  The final exam needs {finalExam.draw_count} questions but the bank has only{' '}
+                  {levelTotal.hard + levelTotal.intermediate} Hard and Intermediate ones. Students cannot
+                  start the final exam until more Hard or Intermediate questions are added (or the exam size
+                  is lowered). Basic questions are never used in the final exam.
+                </p>
+              )}
             {canManage && (
               <form
                 className="flex items-end gap-2"

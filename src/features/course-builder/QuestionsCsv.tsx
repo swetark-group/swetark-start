@@ -86,9 +86,9 @@ export function QuestionsCsv({
       </div>
       <p className="text-xs text-muted-foreground">
         Excel (.xlsx) and CSV use the template columns, including <strong>level</strong>: Basic, Intermediate
-        or Hard. Mock tests use only Basic and Intermediate questions; the final exam is mostly Hard and
-        Intermediate. A question with no level counts as Intermediate. Word (.docx), text-based PDF and .txt
-        use numbered questions, options A–D and an "Answer: B" line. Scanned PDFs cannot be read.
+        or Hard. Mock tests use only Basic and Intermediate questions; the final exam uses only Hard (60%) and
+        Intermediate (40%). A question with no level counts as Intermediate. Word (.docx), text-based PDF and
+        .txt use numbered questions, options A–D and an "Answer: B" line. Scanned PDFs cannot be read.
       </p>
       <details className="text-xs text-muted-foreground">
         <summary className="cursor-pointer font-medium text-foreground">

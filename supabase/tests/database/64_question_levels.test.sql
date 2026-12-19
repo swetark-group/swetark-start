@@ -45,10 +45,10 @@ select tests.ok((select n = 10 from public.bank_level_counts(current_setting('te
 select public.import_chapter_questions(current_setting('test.chh')::uuid,
   (select jsonb_agg(jsonb_build_object('prompt', 'H ' || n, 'level', 'hard', 'options', jsonb_build_array(jsonb_build_object('text', 'right', 'correct', true), jsonb_build_object('text', 'wrong')))) from generate_series(1, 5) n));
 
--- final exam: 20 questions from a bank of 20 Basic / 11 Intermediate / 15 Hard -> 10 Hard, 8 Intermediate, 2 Basic
+-- final exam: 20 questions from a bank of 20 Basic / 11 Intermediate / 15 Hard -> 12 Hard (60%), 8 Intermediate (40%), no Basic
 select public.set_final_exam_settings(current_setting('test.prog')::uuid, 20, null, 50);
 select set_config('test.a', (select id::text from public.assessments where programme_id = current_setting('test.prog')::uuid and draw_count is not null), false);
--- a short bank: 2 Hard, 3 Intermediate, 5 Basic, final exam of 6
+-- a short bank: 2 Hard, 3 Intermediate, 5 Basic. A final exam of 6 cannot be filled without Basic, so it is refused; of 5 it is 2 Hard + 3 Intermediate
 select public.import_chapter_questions(current_setting('test.ch2')::uuid,
   (select jsonb_agg(jsonb_build_object('prompt', 'S ' || n, 'level', case when n <= 2 then 'hard' when n <= 5 then 'intermediate' else 'basic' end,
      'options', jsonb_build_array(jsonb_build_object('text', 'right', 'correct', true), jsonb_build_object('text', 'wrong')))) from generate_series(1, 10) n));
@@ -73,16 +73,22 @@ select tests.ok((select count(*) = 0 from public.mock_test_questions m join publ
 select tests.authenticate_as('participant@stdp.test');
 select tests.throws(format($$select public.start_mock_test(array['%s']::uuid[], 5)$$, current_setting('test.chh')), 'a mock test of a Hard-only chapter is refused', '23514');
 select set_config('test.att', (select id::text from public.start_exam(current_setting('test.a')::uuid)), false);
+select tests.throws(format($$select public.start_exam('%s')$$, current_setting('test.a2')), 'a final exam that Hard and Intermediate cannot fill is refused, not padded with Basic', '23514');
+reset role;
+select tests.authenticate_as('superadmin@stdp.test');
+select public.set_final_exam_settings(current_setting('test.prog2')::uuid, 5, null, 50);
+reset role;
+select tests.authenticate_as('participant@stdp.test');
 select set_config('test.att2', (select id::text from public.start_exam(current_setting('test.a2')::uuid)), false);
 reset role;
 
 select tests.ok((select count(*) = 20 from public.exam_attempt_questions where attempt_id = current_setting('test.att')::uuid), 'the final exam has 20 questions');
-select tests.ok((select count(*) filter (where q.level = 'hard') = 10 and count(*) filter (where q.level = 'intermediate') = 8 and count(*) filter (where q.level = 'basic') = 2
+select tests.ok((select count(*) filter (where q.level = 'hard') = 12 and count(*) filter (where q.level = 'intermediate') = 8 and count(*) filter (where q.level = 'basic') = 0
                  from public.exam_attempt_questions s join public.assessment_questions q on q.id = s.question_id where s.attempt_id = current_setting('test.att')::uuid),
-  'the final exam is 10 Hard, 8 Intermediate and 2 Basic');
-select tests.ok((select count(*) = 6 and count(*) filter (where q.level = 'hard') = 2 and count(*) filter (where q.level = 'intermediate') = 3 and count(*) filter (where q.level = 'basic') = 1
+  'the final exam is 12 Hard (60%) and 8 Intermediate (40%), with no Basic');
+select tests.ok((select count(*) = 5 and count(*) filter (where q.level = 'hard') = 2 and count(*) filter (where q.level = 'intermediate') = 3 and count(*) filter (where q.level = 'basic') = 0
                  from public.exam_attempt_questions s join public.assessment_questions q on q.id = s.question_id where s.attempt_id = current_setting('test.att2')::uuid),
-  'when Hard is short, the paper is filled from Intermediate first and is still full size');
+  'when Hard is short, Intermediate fills the gap and still no Basic is used');
 select tests.ok((select pg_get_functiondef('public.start_mock_test_from_mistakes(uuid[], integer)'::regprocedure) ~ 'level <> ''hard'''), 'practising mistakes also leaves Hard questions out');
 
 rollback;

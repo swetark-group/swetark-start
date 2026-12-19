@@ -1,8 +1,9 @@
 -- Question levels (Basic, Intermediate, Hard). Requested by the Project Authority on 19 Dec 2026 (proposed design, not an approved numbered decision):
 --   * every bank question has a level; questions that already exist, and uploads with no level, are Intermediate;
 --   * a MOCK TEST draws only Basic and Intermediate questions (also "practice my mistakes");
---   * the FINAL EXAM draws mostly Hard and Intermediate: about 50% Hard, 40% Intermediate, 10% Basic. When the bank has too few of a
---     level, the gap is filled from the others in the order Hard, Intermediate, Basic, so the paper is always the full size;
+--   * the FINAL EXAM draws only Hard and Intermediate: 60% Hard, 40% Intermediate, never Basic (the Project Authority, 19 Dec 2026).
+--     When the bank has too few of one of the two, the other fills the gap. When Hard and Intermediate together are fewer than the
+--     paper size, the exam is not started (the existing "question bank has fewer than N questions" message), it is never padded with Basic;
 --   * uploading a file again does not duplicate questions, but a level given in the file is applied to the existing question.
 -- Students never see the level (the column is not readable by the browser; only the answer key RPC and the counts RPC return it).
 
@@ -57,34 +58,24 @@ end;
 $$;
 revoke execute on function private.draw_questions(uuid[], integer, uuid[], text[]) from public, anon, authenticated;
 
--- final exam paper: about 50% Hard, 40% Intermediate, 10% Basic, filled from the other levels when the bank is short of one
+-- final exam paper: 60% Hard and 40% Intermediate, never Basic; the other level fills the gap when one is short
 create or replace function private.draw_final_questions(p_chapter_ids uuid[], p_count integer, p_avoid uuid[] default '{}')
 returns uuid[]
 language plpgsql volatile security definer set search_path = '' as $$
 declare
-  v_av integer[];                     -- available: hard, intermediate, basic
-  v_h integer; v_n integer; v_b integer;
-  v_al integer[];                     -- allocated
-  v_t integer[];                      -- target
-  v_rem integer; v_give integer; v_i integer; v_out uuid[] := '{}'; v_names text[] := array['hard', 'intermediate', 'basic'];
+  v_ah integer; v_ai integer; v_h integer; v_i integer; v_rem integer; v_out uuid[] := '{}';
 begin
-  select count(*) filter (where q.level = 'hard')::integer, count(*) filter (where q.level = 'intermediate')::integer, count(*) filter (where q.level = 'basic')::integer
-    into v_h, v_n, v_b
+  select count(*) filter (where q.level = 'hard')::integer, count(*) filter (where q.level = 'intermediate')::integer
+    into v_ah, v_ai
     from public.assessment_questions q where q.chapter_id = any (p_chapter_ids) and q.status = 'active';
-  v_av := array[coalesce(v_h, 0), coalesce(v_n, 0), coalesce(v_b, 0)];
-  v_t := array[round(p_count * 0.5)::integer, round(p_count * 0.4)::integer, 0];
-  v_t[3] := greatest(p_count - v_t[1] - v_t[2], 0);
-  v_al := array[least(v_t[1], v_av[1]), least(v_t[2], v_av[2]), least(v_t[3], v_av[3])];
-  v_rem := p_count - v_al[1] - v_al[2] - v_al[3];
-  for v_i in 1..3 loop
-    v_give := least(v_rem, v_av[v_i] - v_al[v_i]);
-    if v_give > 0 then v_al[v_i] := v_al[v_i] + v_give; v_rem := v_rem - v_give; end if;
-  end loop;
-  for v_i in 1..3 loop
-    if v_al[v_i] > 0 then
-      v_out := v_out || private.draw_questions(p_chapter_ids, v_al[v_i], p_avoid, array[v_names[v_i]]);
-    end if;
-  end loop;
+  v_h := least(round(p_count * 0.6)::integer, coalesce(v_ah, 0));
+  v_i := least(p_count - round(p_count * 0.6)::integer, coalesce(v_ai, 0));
+  v_rem := p_count - v_h - v_i;
+  if v_rem > 0 then v_h := v_h + least(v_rem, coalesce(v_ah, 0) - v_h); end if;
+  v_rem := p_count - v_h - v_i;
+  if v_rem > 0 then v_i := v_i + least(v_rem, coalesce(v_ai, 0) - v_i); end if;
+  if v_h > 0 then v_out := v_out || private.draw_questions(p_chapter_ids, v_h, p_avoid, array['hard']); end if;
+  if v_i > 0 then v_out := v_out || private.draw_questions(p_chapter_ids, v_i, p_avoid, array['intermediate']); end if;
   select coalesce(array_agg(x order by random()), '{}') into v_out from unnest(v_out) x;
   return v_out;
 end;
