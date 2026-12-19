@@ -12,6 +12,9 @@ import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
 import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
 import { getMyApproval } from '@/services/profile-approval'
+// UPI-TRIAL START
+import { UpiGate } from '@/upi-payment/UpiGate'
+// UPI-TRIAL END
 
 /**
  * All published courses. Anyone can look; enrolling needs the administrator to have approved the person's profile.
@@ -116,7 +119,9 @@ export function CoursesPage() {
                         </Link>
                       </>
                     ) : (
-                      <>
+                      // UPI-TRIAL START
+                      <UpiGate programmeId={p.id} approved={approved}>
+                        {/* UPI-TRIAL END */}
                         <Button
                           size="sm"
                           disabled={!approved || enrol.isPending}
@@ -132,7 +137,9 @@ export function CoursesPage() {
                               : 'Available after your profile is approved.'}
                           </span>
                         )}
-                      </>
+                        {/* UPI-TRIAL START */}
+                      </UpiGate>
+                      // UPI-TRIAL END
                     )}
                   </div>
                 </CardContent>

@@ -16,6 +16,10 @@ import { VerifyMfaPage } from '@/pages/auth/VerifyMfaPage'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 import { PublicVerifyPage } from '@/pages/system/PublicVerifyPage'
 import { NotFoundPage } from '@/pages/system/NotFoundPage'
+// UPI-TRIAL START
+import { upiTrialEnabled } from '@/upi-payment/flag'
+import { upiTrialAdminRoutes, upiTrialParticipantRoutes } from '@/upi-payment/routes'
+// UPI-TRIAL END
 import { AppHome } from './AppHome'
 import { AuthenticatedShell } from './AuthenticatedShell'
 import { GenericWorkspaceRoute } from './GenericWorkspaceRoute'
@@ -76,6 +80,9 @@ export const routes: RouteObject[] = [
                     index: true,
                     lazy: page(() => import('@/pages/admin/AdminDashboardPage'), 'AdminDashboardPage'),
                   },
+                  // UPI-TRIAL START
+                  ...(upiTrialEnabled ? upiTrialAdminRoutes : []),
+                  // UPI-TRIAL END
                   {
                     element: <RequirePermission permission="admin.users.read" />,
                     children: [
@@ -472,6 +479,9 @@ export const routes: RouteObject[] = [
                 element: <RequireWorkspace workspace="participant" />,
                 handle: crumb('Participant'),
                 children: [
+                  // UPI-TRIAL START
+                  ...(upiTrialEnabled ? upiTrialParticipantRoutes : []),
+                  // UPI-TRIAL END
                   {
                     index: true,
                     lazy: page(
