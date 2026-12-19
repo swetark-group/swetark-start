@@ -6494,6 +6494,7 @@ export type Database = {
         Args: { p_approve: boolean; p_note: string; p_refund_id: string }
         Returns: undefined
       }
+      delete_programme: { Args: { p_programme: string }; Returns: undefined }
       delete_saved_search: { Args: { p_id: string }; Returns: undefined }
       draft_invoice_for_enrolment: {
         Args: { p_enrolment_id: string }

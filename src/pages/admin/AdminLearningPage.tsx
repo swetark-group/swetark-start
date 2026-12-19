@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
+import { DeleteProgrammeDialog } from './DeleteProgrammeDialog'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -19,6 +20,7 @@ import {
   addCourse,
   addProgrammeSkill,
   createProgramme,
+  deleteProgramme,
   listCourses,
   listProgrammeSkills,
   listProgrammes,
@@ -35,6 +37,7 @@ export function AdminLearningPage() {
   const canChapters = can('assessment.manage')
   const [chapterTitle, setChapterTitle] = useState('')
   const [selected, setSelected] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState(false)
   const [form, setForm] = useState({ code: '', name: '', description: '', capacity: '' })
   const [course, setCourse] = useState({ title: '', sequence: '1', hours: '', practical: false })
   const [skill, setSkill] = useState({ id: '', level: '3' })
@@ -242,6 +245,25 @@ export function AdminLearningPage() {
               >
                 Retire
               </Button>
+              {can('learning.manage') && (
+                <Button size="sm" variant="destructive" onClick={() => setDeleting(true)}>
+                  Delete course
+                </Button>
+              )}
+              {deleting && (
+                <DeleteProgrammeDialog
+                  open
+                  onOpenChange={setDeleting}
+                  code={current.code}
+                  name={current.name}
+                  onConfirm={async () => {
+                    await deleteProgramme(current.id)
+                    toast.success('Course deleted')
+                    setSelected(null)
+                    await refresh()
+                  }}
+                />
+              )}
             </CardContent>
           </Card>
 

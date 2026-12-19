@@ -3,6 +3,11 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+## 0.46.0 — Delete a course from Admin > Programmes
+
+- **Admin > Programmes**: a **Delete course** button (for people who can manage the catalogue) with a box where the course code must be typed. A course is deleted completely, with its modules, chapters and question banks, mock tests, assessments' questions, fees, skills and UPI price, **only when no student records depend on it**. If anyone is or was enrolled, or a certificate, assessment result, exam attempt, remedial plan, payment order, nomination, progress record, session, faculty allocation, schedule, pathway, partnership, milestone, policy or KPI target uses it, the delete is refused with the reasons, and the person is told to Retire it (which hides the course from students and keeps all records). The delete is in the audit trail.
+- Migration 20270138000100 (function `delete_programme`); DB test 63.
+
 ## 0.45.0 — Temporary UPI payment trial (branch `upi-trial`, not merged)
 
 - Optional, removable trial of paying for a programme by UPI with no payment gateway. A **Buy** button replaces the free Enrol button only for programmes that have a trial price; the student picks their state, pays the exact amount by QR or UPI link, enters the 12-digit UTR, and a Super Administrator approves or rejects it at **Admin > UPI payments (trial)**. Approval enrols the student at once and makes a GST invoice (CGST+SGST in the supplier's state, IGST otherwise; numbers INV/2026-27/0001 and so on). Unpaid orders expire after 24 hours.
