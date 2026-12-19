@@ -6,7 +6,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 ## 0.46.0 — Delete a course from Admin > Programmes
 
 - **Admin > Programmes**: a **Delete course** button (for people who can manage the catalogue) with a box where the course code must be typed. A course is deleted completely, with its modules, chapters and question banks, mock tests, assessments' questions, fees, skills and UPI price, **only when no student records depend on it**. If anyone is or was enrolled, or a certificate, assessment result, exam attempt, remedial plan, payment order, nomination, progress record, session, faculty allocation, schedule, pathway, partnership, milestone, policy or KPI target uses it, the delete is refused with the reasons, and the person is told to Retire it (which hides the course from students and keeps all records). The delete is in the audit trail.
-- Migration 20270138000100 (function `delete_programme`); DB test 63.
+- Migration 20270138000100 (function `delete_programme`); DB test 63. Migration 20270139000100 fixes the refusal message (it showed "malformed array literal" for courses with results, sessions, attempts or similar).
 
 ## 0.45.0 — Temporary UPI payment trial (branch `upi-trial`, not merged)
 
