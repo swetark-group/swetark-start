@@ -1,9 +1,9 @@
-// UPI-TRIAL. Menu items of the trial (kept apart from routes.tsx so the menu file stays light).
+// UPI payments: menu items (kept apart from routes.tsx so the menu file stays light).
 import { CreditCard } from 'lucide-react'
 import type { NavItem } from '@/features/access/workspaces'
 import { upiTrialEnabled } from './flag'
 
-/** Empty when the trial switch is off, so the menus look exactly as before. */
+/** Empty only when a build hides UPI payments. */
 export const upiTrialParticipantNav: NavItem[] = upiTrialEnabled
   ? [
       {
@@ -18,7 +18,7 @@ export const upiTrialParticipantNav: NavItem[] = upiTrialEnabled
 export const upiTrialAdminNav: NavItem[] = upiTrialEnabled
   ? [
       {
-        label: 'UPI payments (trial)',
+        label: 'UPI payments',
         to: '/admin/upi-orders',
         icon: CreditCard,
         permission: 'platform.administer',

@@ -22,7 +22,7 @@ export function UpiInvoicePage() {
     <>
       <PageHeader
         title="Tax invoice"
-        description="Temporary UPI trial. Please have your accountant confirm the invoice format before real use."
+        description="Paid by UPI and approved by the administrator."
         actions={
           <Button variant="outline" size="sm" onClick={() => window.print()}>
             Print

@@ -67,4 +67,15 @@ select public.create_invoice(current_setting('t.org')::uuid, current_setting('t.
 select tests.ok((select count(*) = 1 and bool_and(outstanding = 700) from public.fees_not_paid() where participant_id = current_setting('t.pid')::uuid), 'a different unpaid invoice still shows');
 reset role;
 
+-- ---- the hosted database refuses an UPDATE without WHERE; the local one does not, so check the source text
+reset role;
+select tests.ok(
+  (select bool_and(pg_get_functiondef(p.oid) ~* 'where id;')
+     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public' and p.proname in ('set_upi_trial_enabled', 'set_upi_trial_qr', 'clear_upi_trial_qr', 'set_online_payments_enabled')),
+  'the settings switch functions update their row with a WHERE clause');
+select tests.ok(
+  (select pg_get_functiondef('public.set_upi_trial_settings(text, text, text, text, text)'::regprocedure) ~* 'where id;'),
+  'saving the UPI settings uses a WHERE clause');
+
 rollback;
