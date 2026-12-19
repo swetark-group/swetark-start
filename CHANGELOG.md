@@ -9,6 +9,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Two switches, both OFF by default: build-time `VITE_UPI_TRIAL_ENABLED` and the database switch. With both off the site behaves exactly as before.
 - Everything is in `src/upi-payment/`, six new tables, one migration (20270134000100) and `supabase/ops/remove_upi_trial.sql`. Edits to existing files are marked `UPI-TRIAL START/END`. See `UPI_TRIAL_CHANGES.md`. DB test 61; unit tests for money and the UPI link. Not tested with real UPI money.
 - **Part 2**: the Super Administrator uploads (and can replace) the payment QR image in the admin panel; the student presses Enrol now, sees that QR, enters name, amount, UTR and a payment screenshot and presses Send for verification; approval opens the course. An invoice of a course paid by an approved UPI order no longer shows "Fees not paid". Migration 20270135000100; test 62.
+- **Fees not paid** (migration 20270136000100): invoices linked to a course enrolment no longer count as unpaid, because a course is paid before access. Invoices not linked to an enrolment still count. This is not trial-specific.
 <!-- UPI-TRIAL END -->
 
 ## 0.44.0 — Phase 78: online payment of issued invoices, Razorpay first (PD-13.15)

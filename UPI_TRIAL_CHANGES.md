@@ -34,7 +34,7 @@ Database and docs:
   New functions `set_upi_trial_qr`, `clear_upi_trial_qr`, `upi_trial_submit_payment`; `upi_trial_order_json` and `upi_trial_create_order` replaced.
 - The Super Administrator uploads and replaces the QR image at Admin > UPI payments (trial). The student enters name, amount, UTR and a screenshot, and presses
   Send for verification. The amount must equal the order amount.
-- **Existing function changed:** `public.fees_not_paid()` now skips an invoice of an enrolment that has an approved UPI order. `remove_upi_trial.sql` restores the Phase 64 definition.
+- **Existing function changed (20270136, 19 Dec 2026):** `public.fees_not_paid()` no longer counts invoices linked to a course enrolment (a course is paid before access, so the invoice auto-drafted at enrolment is not a debt). Invoices not linked to an enrolment still count. This is no longer specific to the trial and stays after removal.
 
 ## Existing files changed (every edit is wrapped in `UPI-TRIAL START` / `UPI-TRIAL END`)
 
