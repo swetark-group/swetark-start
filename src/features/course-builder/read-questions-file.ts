@@ -1,5 +1,7 @@
 import { parseFreeText, questionsToCsv, rowsToCsv } from '@/features/exam/free-text'
 
+/** The Excel template with the Basic / Intermediate / Hard drop-down (kept in public/templates). */
+export const EXCEL_TEMPLATE_URL = `${import.meta.env.BASE_URL}templates/stdp-mcq-template.xlsx`
 export const QUESTION_FILE_ACCEPT = '.csv,.tsv,.txt,.xlsx,.docx,.pdf'
 export const MAX_QUESTION_FILE_BYTES = 15 * 1024 * 1024
 
@@ -69,11 +71,17 @@ export async function readQuestionsFile(file: File): Promise<ReadResult> {
   if (ext === 'xlsx') {
     const { default: readExcelFile } = await import('read-excel-file/universal-single-thread')
     const sheets = await readExcelFile(file)
-    const sheet = sheets.find((s) => s.data.length > 1) ?? sheets[0]
+    const sheet =
+      sheets.find((s) => /^questions?$/i.test(s.sheet.trim()) && s.data.length > 1) ??
+      sheets.find((s) => s.data.length > 1) ??
+      sheets[0]
     if (!sheet || sheet.data.length < 2)
       throw new Error('The Excel file has no rows. Use a header row and one question per row.')
+    const filled = sheet.data
+      .slice(1)
+      .filter((r) => r.some((v) => v != null && String(v).trim() !== '')).length
     const notes = [
-      `Read sheet "${sheet.sheet}" (${sheet.data.length - 1} row(s)).` +
+      `Read sheet "${sheet.sheet}" (${filled} row(s)).` +
         (sheets.length > 1 ? ' Other sheets were ignored.' : ''),
     ]
     return { text: rowsToCsv(sheet.data as unknown[][]), notes }

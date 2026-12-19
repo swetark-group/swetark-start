@@ -1,9 +1,28 @@
 /** CSV → exam questions. No dependency: handles quotes, CRLF, BOM and comma / semicolon / tab delimiters. */
 
+export type QuestionLevel = 'basic' | 'intermediate' | 'hard'
+
+export const LEVEL_LABEL: Record<QuestionLevel, string> = {
+  basic: 'Basic',
+  intermediate: 'Intermediate',
+  hard: 'Hard',
+}
+
+/** Accepts Basic / Intermediate / Hard in any case, plus the common words Easy, Medium, Moderate and Difficult. Returns null when it is not a level. */
+export function parseLevel(raw: string): QuestionLevel | null {
+  const v = raw.trim().toLowerCase()
+  if (v === 'basic' || v === 'easy' || v === 'b') return 'basic'
+  if (v === 'intermediate' || v === 'medium' || v === 'moderate' || v === 'i') return 'intermediate'
+  if (v === 'hard' || v === 'difficult' || v === 'advanced' || v === 'h') return 'hard'
+  return null
+}
+
 export interface ImportQuestion {
   prompt: string
   marks: number
   explanation?: string
+  /** Basic, Intermediate or Hard. Left out when the file did not say: the database then makes it Intermediate. */
+  level?: QuestionLevel
   options: { text: string; correct: boolean }[]
 }
 
@@ -53,27 +72,36 @@ const optionIndex = (header: string): number | null => {
 }
 
 /**
- * Columns: question, option_1…option_6 (or option_a…option_f), correct (1-6 or A-F), marks (optional), explanation (optional).
- * Returns the questions that are valid plus a message for every row that is not.
+ * Columns: question, option_1…option_6 (or option_a…option_f), correct (1-6 or A-F), level (Basic, Intermediate or Hard),
+ * marks (optional), explanation (optional).
+ * Returns the questions that are valid plus a message for every row that is not. `warnings` are things that do not stop the import
+ * (for example questions with no level, which become Intermediate).
  */
-export function toQuestions(rows: string[][]): { questions: ImportQuestion[]; errors: string[] } {
+export function toQuestions(rows: string[][]): {
+  questions: ImportQuestion[]
+  errors: string[]
+  warnings: string[]
+} {
   const errors: string[] = []
+  const warnings: string[] = []
   const questions: ImportQuestion[] = []
   if (rows.length < 2)
-    return { questions, errors: ['The file needs a header row and at least one question.'] }
+    return { questions, errors: ['The file needs a header row and at least one question.'], warnings }
   const header = (rows[0] ?? []).map((h) => h.trim().toLowerCase())
   const qCol = header.findIndex((h) => h === 'question' || h === 'prompt')
   const correctCol = header.findIndex((h) => h === 'correct' || h === 'answer')
   const marksCol = header.findIndex((h) => h === 'marks' || h === 'mark')
   const expCol = header.findIndex((h) => h === 'explanation')
+  const levelCol = header.findIndex((h) => h === 'level' || h === 'difficulty')
   const optCols = header
     .map((h, c) => ({ c, idx: optionIndex(h) }))
     .filter((x): x is { c: number; idx: number } => x.idx !== null)
   if (qCol < 0) errors.push('Missing a "question" column.')
   if (correctCol < 0) errors.push('Missing a "correct" column.')
   if (optCols.length < 2) errors.push('Needs at least two option columns (option_1, option_2, …).')
-  if (errors.length > 0) return { questions, errors }
+  if (errors.length > 0) return { questions, errors, warnings }
 
+  let unrated = 0
   rows.slice(1).forEach((r, i) => {
     const line = i + 2
     const prompt = (r[qCol] ?? '').trim()
@@ -94,18 +122,32 @@ export function toQuestions(rows: string[][]): { questions: ImportQuestion[]; er
     if (!Number.isFinite(marks) || marks <= 0 || marks > 100)
       return void errors.push(`Row ${line}: marks must be between 0 and 100.`)
     const explanation = expCol >= 0 ? (r[expCol] ?? '').trim() : ''
+    const rawLevel = levelCol >= 0 ? (r[levelCol] ?? '').trim() : ''
+    const level = rawLevel ? parseLevel(rawLevel) : null
+    if (rawLevel && !level)
+      return void errors.push(
+        `Row ${line}: level "${rawLevel}" is not valid. Use Basic, Intermediate or Hard.`,
+      )
+    if (!level) unrated++
     questions.push({
       prompt,
       marks,
+      ...(level ? { level } : {}),
       ...(explanation ? { explanation } : {}),
       options: options.map((o, k) => ({ text: o.text, correct: k === at })),
     })
   })
-  return { questions, errors }
+  if (unrated > 0)
+    warnings.push(
+      levelCol < 0
+        ? `The file has no "level" column, so all ${unrated} question(s) will be Intermediate. Add a level column (Basic, Intermediate or Hard) to use levels.`
+        : `${unrated} question(s) have no level and will be Intermediate (a question that is already in the chapter keeps its level).`,
+    )
+  return { questions, errors, warnings }
 }
 
 export const SAMPLE_QUESTION = 'Sample question: which option is correct?'
 
 export const CSV_TEMPLATE =
-  'question,option_1,option_2,option_3,option_4,correct,marks,explanation\n' +
-  `"${SAMPLE_QUESTION}","First option","Second option","Third option","Fourth option",2,1,"Optional explanation shown after the exam"\n`
+  'question,option_1,option_2,option_3,option_4,correct,level,marks,explanation\n' +
+  `"${SAMPLE_QUESTION}","First option","Second option","Third option","Fourth option",2,Basic,1,"Optional explanation shown after the exam"\n`

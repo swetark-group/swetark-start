@@ -50,9 +50,53 @@ describe('toQuestions', () => {
 describe('template sample row', () => {
   it('is skipped, not imported as a question', async () => {
     const { CSV_TEMPLATE } = await import('@/features/exam/csv')
-    const csv = CSV_TEMPLATE + 'Real question?,Yes,No,,,1,1,\n'
+    const csv = CSV_TEMPLATE + 'Real question?,Yes,No,,,1,Hard,1,\n'
     const { questions, errors } = toQuestions(parseCsv(csv))
     expect(errors).toEqual([])
     expect(questions.map((q) => q.prompt)).toEqual(['Real question?'])
+  })
+})
+
+describe('question levels', () => {
+  const head = 'question,option_1,option_2,option_3,option_4,correct,level,marks,explanation'
+  it('reads Basic, Intermediate and Hard in any case, and the common alternatives', async () => {
+    const { parseLevel } = await import('@/features/exam/csv')
+    expect(['Basic', 'INTERMEDIATE', 'hard', ' Easy ', 'Medium', 'Difficult'].map(parseLevel)).toEqual([
+      'basic',
+      'intermediate',
+      'hard',
+      'basic',
+      'intermediate',
+      'hard',
+    ])
+    expect(parseLevel('expert')).toBeNull()
+  })
+  it('puts the level on each question', () => {
+    const { questions, errors, warnings } = toQuestions(
+      parseCsv(`${head}\nQ1,A,B,,,1,Basic,1,\nQ2,A,B,,,2,Hard,1,\nQ3,A,B,,,1,intermediate,1,`),
+    )
+    expect(errors).toEqual([])
+    expect(warnings).toEqual([])
+    expect(questions.map((q) => q.level)).toEqual(['basic', 'hard', 'intermediate'])
+  })
+  it('refuses a level that is not one of the three, naming the row', () => {
+    const { questions, errors } = toQuestions(parseCsv(`${head}\nQ1,A,B,,,1,Tough,1,\nQ2,A,B,,,1,Hard,1,`))
+    expect(questions).toHaveLength(1)
+    expect(errors).toHaveLength(1)
+    expect(errors[0]).toContain('Row 2')
+    expect(errors[0]).toContain('Basic, Intermediate or Hard')
+  })
+  it('warns, but still imports, when the level is blank or the column is missing', () => {
+    const blank = toQuestions(parseCsv(`${head}\nQ1,A,B,,,1,,1,\nQ2,A,B,,,1,Hard,1,`))
+    expect(blank.errors).toEqual([])
+    expect(blank.questions[0]?.level).toBeUndefined()
+    expect(blank.warnings[0]).toContain('1 question(s) have no level')
+    const none = toQuestions(parseCsv('question,option_1,option_2,correct\nQ1,A,B,1'))
+    expect(none.errors).toEqual([])
+    expect(none.warnings[0]).toContain('no "level" column')
+  })
+  it('the CSV template has a level column', async () => {
+    const { CSV_TEMPLATE } = await import('@/features/exam/csv')
+    expect(CSV_TEMPLATE.split('\n')[0]).toContain(',level,')
   })
 })

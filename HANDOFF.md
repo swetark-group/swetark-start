@@ -16,6 +16,8 @@ Branch `admin-delete-course`. Admin > Programmes has a **Delete course** button 
 
 **Update 19 Dec 2026 (branch `delete-course-with-records`)**: at the Project Authority's request, Delete course now erases the course AND its enrolments, certificates, results, attempts, sessions etc. (migration 20270140000100, test 63). Invoices, payments, UPI orders and the audit trail are kept (unlinked from the course). Super Administrator only. The dialog shows counts first. NOT yet applied to stdp-dev: needs the Project Authority's yes. Not tried by a person in the live app.
 
+**Question levels (19 Dec 2026, branch `question-difficulty-levels`)**: questions carry Basic / Intermediate / Hard. Mock tests use only Basic + Intermediate; the final exam is about 50% Hard / 40% Intermediate / 10% Basic (shortfalls filled Hard, then Intermediate, then Basic). New Excel template with a level drop-down in `public/templates/`. Migration 20270141000100, DB test 64. NOT yet applied to stdp-dev: needs the Project Authority's yes. The existing 400 questions on stdp-dev are all Intermediate until the file with levels is uploaded again. The 50/40/10 split is a constant in `private.draw_final_questions` (not yet a setting). Proposed design, not an approved numbered decision.
+
 <!-- UPI-TRIAL START -->
 ## 2.0000000000000000000000000000000000 UPI payments (began as a trial, made permanent 19 Dec 2026)
 

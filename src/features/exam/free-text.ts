@@ -6,17 +6,20 @@
  *   A. first option      (A–F, or 1–6, followed by "." or ")")
  *   B. second option
  *   Answer: B            ("Ans", "Correct answer" and "Key" also work; a letter or a number)
+ *   Level: Hard          (optional: Basic, Intermediate or Hard; no level means Intermediate)
  *   Explanation: …       (optional)
  * An "Answer key" list at the end of the file ("1-B  2-D  3-A …") is used for questions with no Answer line.
  * Nothing is guessed: a question without a recognisable answer is reported, not imported.
  */
 import { SAMPLE_QUESTION } from '@/features/exam/csv'
-import type { ImportQuestion } from '@/features/exam/csv'
+import { parseLevel } from '@/features/exam/csv'
+import type { ImportQuestion, QuestionLevel } from '@/features/exam/csv'
 
 const QUESTION_START = /^\s*(?:q(?:uestion)?\s*\.?\s*)?(\d{1,4})\s*[.):-]\s+(.*\S.*)$/i
 const OPTION_START = /^\s*\(?([A-Fa-f]|[1-6])\s*[.)]\s+(.*\S.*)$/
 const ANSWER_LINE = /^\s*(?:correct\s+)?(?:answer|ans|key)\s*(?:is)?\s*[:=-]?\s*\(?([A-Fa-f]|[1-6])\)?\b/i
 const EXPLANATION_LINE = /^\s*(?:explanation|solution|reason)\s*[:-]\s*(.*)$/i
+const LEVEL_LINE = /^\s*(?:level|difficulty)\s*[:=-]\s*([A-Za-z]+)\s*$/i
 const KEY_HEADING = /^\s*(?:answer\s*key|answers|key)\s*:?\s*$/i
 const KEY_ENTRY = /(\d{1,4})\s*[-.:)=]\s*\(?([A-Fa-f]|[1-6])\)?(?=\s|,|;|$)/g
 
@@ -28,6 +31,7 @@ interface Draft {
   options: string[]
   answer: number | null
   explanation: string
+  level: QuestionLevel | null
   style: 'letter' | 'digit' | null
 }
 
@@ -78,6 +82,12 @@ export function parseFreeText(input: string): { questions: ImportQuestion[]; err
       part = 'prompt'
       continue
     }
+    const lvl = current ? LEVEL_LINE.exec(line) : null
+    if (lvl && current) {
+      current.level = parseLevel(lvl[1] ?? '')
+      part = 'prompt'
+      continue
+    }
     const exp = current ? EXPLANATION_LINE.exec(line) : null
     if (exp && current) {
       current.explanation = (exp[1] ?? '').trim()
@@ -91,6 +101,7 @@ export function parseFreeText(input: string): { questions: ImportQuestion[]; err
         options: [],
         answer: null,
         explanation: '',
+        level: null,
         style: null,
       }
       drafts.push(current)
@@ -129,6 +140,7 @@ export function parseFreeText(input: string): { questions: ImportQuestion[]; err
     questions.push({
       prompt: d.prompt,
       marks: 1,
+      ...(d.level ? { level: d.level } : {}),
       ...(d.explanation ? { explanation: d.explanation } : {}),
       options: d.options.map((text, i) => ({ text, correct: i === answer })),
     })
@@ -140,12 +152,15 @@ const cell = (v: string) => `"${v.replace(/"/g, '""')}"`
 
 /** Questions → the CSV layout the importer and the editable text box use (up to 6 options). */
 export function questionsToCsv(questions: ImportQuestion[]): string {
-  const head = 'question,option_1,option_2,option_3,option_4,option_5,option_6,correct,marks,explanation'
+  const head =
+    'question,option_1,option_2,option_3,option_4,option_5,option_6,correct,level,marks,explanation'
   const rows = questions.map((q) => {
     const opts = q.options.slice(0, 6).map((o) => o.text)
     while (opts.length < 6) opts.push('')
     const correct = q.options.findIndex((o) => o.correct) + 1
-    return [q.prompt, ...opts, String(correct), String(q.marks), q.explanation ?? ''].map(cell).join(',')
+    return [q.prompt, ...opts, String(correct), q.level ?? '', String(q.marks), q.explanation ?? '']
+      .map(cell)
+      .join(',')
   })
   return [head, ...rows].join('\n') + '\n'
 }
@@ -173,6 +188,7 @@ B. Second option
 C. Third option
 D. Fourth option
 Answer: B
+Level: Basic
 Explanation: Optional explanation shown after the exam
 
 2. Write the next question here
@@ -181,4 +197,5 @@ B. Second option
 C. Third option
 D. Fourth option
 Answer: C
+Level: Hard
 `

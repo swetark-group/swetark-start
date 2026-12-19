@@ -5,12 +5,23 @@ import { TEXT_TEMPLATE } from '@/features/exam/free-text'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { QUESTION_FILE_ACCEPT, readQuestionsFile } from '@/features/course-builder/read-questions-file'
+import {
+  EXCEL_TEMPLATE_URL,
+  QUESTION_FILE_ACCEPT,
+  readQuestionsFile,
+} from '@/features/course-builder/read-questions-file'
 import {
   downloadCsvTemplate,
   downloadTextTemplate,
   parseQuestionText,
 } from '@/features/course-builder/question-text'
+
+/** " (3 Basic, 5 Intermediate, 2 Hard)" for the questions that carry a level; empty when none do. */
+function levelSummary(questions: { level?: 'basic' | 'intermediate' | 'hard' }[]): string {
+  const n = { basic: 0, intermediate: 0, hard: 0 }
+  for (const q of questions) n[q.level ?? 'intermediate']++
+  return ` (${n.basic} Basic, ${n.intermediate} Intermediate, ${n.hard} Hard)`
+}
 
 /**
  * Questions for one chapter: upload a CSV, Excel, Word, text or PDF file, or paste CSV text.
@@ -61,16 +72,23 @@ export function QuestionsCsv({
             }}
           />
         </FormField>
+        <Button type="button" variant="outline" size="sm" asChild>
+          <a href={EXCEL_TEMPLATE_URL} download="stdp-mcq-template.xlsx">
+            <Download className="size-4" aria-hidden /> Excel template (.xlsx)
+          </a>
+        </Button>
         <Button type="button" variant="outline" size="sm" onClick={downloadCsvTemplate}>
-          <Download className="size-4" aria-hidden /> CSV / Excel template
+          <Download className="size-4" aria-hidden /> CSV template
         </Button>
         <Button type="button" variant="outline" size="sm" onClick={downloadTextTemplate}>
           <Download className="size-4" aria-hidden /> Word / PDF template
         </Button>
       </div>
       <p className="text-xs text-muted-foreground">
-        Excel (.xlsx) and CSV use the template columns. Word (.docx), text-based PDF and .txt use numbered
-        questions, options A–D and an "Answer: B" line. Scanned PDFs cannot be read.
+        Excel (.xlsx) and CSV use the template columns, including <strong>level</strong>: Basic, Intermediate
+        or Hard. Mock tests use only Basic and Intermediate questions; the final exam is mostly Hard and
+        Intermediate. A question with no level counts as Intermediate. Word (.docx), text-based PDF and .txt
+        use numbered questions, options A–D and an "Answer: B" line. Scanned PDFs cannot be read.
       </p>
       <details className="text-xs text-muted-foreground">
         <summary className="cursor-pointer font-medium text-foreground">
@@ -121,9 +139,17 @@ export function QuestionsCsv({
         </Alert>
       )}
       {parsed && parsed.errors.length === 0 && (
-        <p className="text-sm">
-          Ready: <strong>{parsed.questions.length}</strong> questions.
-        </p>
+        <div className="grid gap-1 text-sm">
+          <p>
+            Ready: <strong>{parsed.questions.length}</strong> questions
+            {levelSummary(parsed.questions)}.
+          </p>
+          {parsed.warnings.map((m) => (
+            <p key={m} className="text-muted-foreground">
+              {m}
+            </p>
+          ))}
+        </div>
       )}
     </div>
   )

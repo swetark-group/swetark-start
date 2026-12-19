@@ -229,6 +229,7 @@ export type Database = {
           created_by: string | null
           explanation: string | null
           id: string
+          level: Database['public']['Enums']['question_level']
           marks: number
           prompt: string
           sequence: number
@@ -244,6 +245,7 @@ export type Database = {
           created_by?: string | null
           explanation?: string | null
           id?: string
+          level?: Database['public']['Enums']['question_level']
           marks?: number
           prompt: string
           sequence: number
@@ -258,6 +260,7 @@ export type Database = {
           created_by?: string | null
           explanation?: string | null
           id?: string
+          level?: Database['public']['Enums']['question_level']
           marks?: number
           prompt?: string
           sequence?: number
@@ -5965,12 +5968,21 @@ export type Database = {
         Returns: {
           explanation: string
           is_correct: boolean
+          level: string
           marks: number
           option_sequence: number
           option_text: string
           prompt: string
           question_id: string
           question_sequence: number
+        }[]
+      }
+      bank_level_counts: {
+        Args: { p_programme: string }
+        Returns: {
+          chapter_id: string
+          level: string
+          n: number
         }[]
       }
       begin_online_payment: {
@@ -6619,6 +6631,7 @@ export type Database = {
         Returns: {
           added: number
           skipped: number
+          updated: number
         }[]
       }
       import_exam_questions: {
@@ -8230,6 +8243,7 @@ export type Database = {
       passport_record_status: 'current' | 'superseded' | 'withdrawn'
       payment_method: 'bank_transfer' | 'cash' | 'cheque' | 'other'
       programme_status: 'draft' | 'published' | 'retired'
+      question_level: 'basic' | 'intermediate' | 'hard'
       record_status: 'active' | 'inactive' | 'archived'
       role_scope: 'platform' | 'organisation'
       session_mode: 'online' | 'in_person' | 'hybrid'
@@ -8424,6 +8438,7 @@ export const Constants = {
       passport_record_status: ['current', 'superseded', 'withdrawn'],
       payment_method: ['bank_transfer', 'cash', 'cheque', 'other'],
       programme_status: ['draft', 'published', 'retired'],
+      question_level: ['basic', 'intermediate', 'hard'],
       record_status: ['active', 'inactive', 'archived'],
       role_scope: ['platform', 'organisation'],
       session_mode: ['online', 'in_person', 'hybrid'],
