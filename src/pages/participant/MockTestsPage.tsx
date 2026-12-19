@@ -80,7 +80,7 @@ export function MockTestsPage() {
     <>
       <PageHeader
         title="Mock tests"
-        description="Practise with questions from one or more chapters. Mock tests are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
+        description="Practise with questions from one or more chapters. Mock tests use Basic and Intermediate questions only (the final exam also has harder ones), are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
       />
       {course && shown[0] && (
         <CourseFilterNote name={shown[0].programme_name} path="/participant/mock-tests" />

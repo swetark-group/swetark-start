@@ -291,7 +291,9 @@ function ChapterCard({
   const add = useMutation({
     mutationFn: () => importChapterQuestions(chapter.id, parsed!.questions),
     onSuccess: (r) => {
-      toast.success(`${r.added} added${r.skipped ? `, ${r.skipped} already there (skipped)` : ''}`)
+      toast.success(
+        `${r.added} added${r.updated ? `, ${r.updated} already there (level updated)` : ''}${r.skipped ? `, ${r.skipped} already there (unchanged)` : ''}`,
+      )
       setCsv('')
       onChanged()
     },

@@ -35,4 +35,31 @@ describe('readQuestionsFile (synthetic sample files)', () => {
     await expect(readQuestionsFile(new File(['x'], 'a.xls'))).rejects.toThrow(/\.xlsx/)
     await expect(readQuestionsFile(new File(['x'], 'a.png'))).rejects.toThrow(/Use a/)
   })
+
+  it('reads the Excel template in public/templates: levels come from the Level column and the sample row is skipped', async () => {
+    const file = new File(
+      [readFileSync(`${process.cwd()}/public/templates/stdp-mcq-template.xlsx`)],
+      'stdp-mcq-template.xlsx',
+    )
+    const { text, notes } = await readQuestionsFile(file)
+    const { questions, errors } = toQuestions(parseCsv(text))
+    expect(errors).toEqual([])
+    expect(questions).toEqual([])
+    expect(notes[0]).toContain('Questions')
+    expect(text.split('\n')[0]).toContain('level')
+  })
+
+  it('reads an Excel file filled in from the template, with levels, skipping the sample row', async () => {
+    const { text, notes } = await readQuestionsFile(open('sample-mcq-levels.xlsx'))
+    const { questions, errors, warnings } = toQuestions(parseCsv(text))
+    expect(errors).toEqual([])
+    expect(warnings).toEqual([])
+    expect(notes[0]).toContain('4 row(s)')
+    expect(questions.map((q) => [q.prompt, q.level, q.marks])).toEqual([
+      ['What is 2 + 2?', 'basic', 1],
+      ['Which is a prime number?', 'intermediate', 1],
+      ['What is the derivative of x squared?', 'hard', 2],
+    ])
+    expect(questions[1]?.options.findIndex((o) => o.correct)).toBe(2)
+  })
 })

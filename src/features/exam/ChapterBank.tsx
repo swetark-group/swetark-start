@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
-import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
-import { Textarea } from '@/components/ui/textarea'
-import { parseCsv, toQuestions } from '@/features/exam/csv'
+import { LEVEL_LABEL, parseCsv, toQuestions, type QuestionLevel } from '@/features/exam/csv'
+import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
 import { toUserMessage } from '@/lib/utils'
 import {
   countBankQuestions,
   createChapter,
   getBankKey,
+  bankLevelCounts,
   importChapterQuestions,
   listChapters,
   retireBankQuestion,
@@ -62,6 +62,14 @@ export function ChapterBank({
   const mine = (chapters.data ?? []).filter((c) => c.programme_id === programme)
   const totalInBank = mine.reduce((s, c) => s + (counts.data?.get(c.id) ?? 0), 0)
   const parsed = text.trim() ? toQuestions(parseCsv(text)) : null
+  const levels = useQuery({
+    queryKey: ['exam', 'bank-levels', programme],
+    queryFn: () => bankLevelCounts(programme),
+    enabled: !!programme && canManage,
+  })
+  const levelTotal = { basic: 0, intermediate: 0, hard: 0 }
+  for (const r of levels.data ?? [])
+    if (r.level in levelTotal) levelTotal[r.level as keyof typeof levelTotal] += r.n
   const refresh = () => qc.invalidateQueries({ queryKey: ['exam'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
 
@@ -76,7 +84,9 @@ export function ChapterBank({
   const doImport = useMutation({
     mutationFn: () => importChapterQuestions(chapter, parsed!.questions),
     onSuccess: (r) => {
-      toast.success(`${r.added} added${r.skipped ? `, ${r.skipped} already in the chapter (skipped)` : ''}`)
+      toast.success(
+        `${r.added} added${r.updated ? `, ${r.updated} already there (level updated)` : ''}${r.skipped ? `, ${r.skipped} already there (unchanged)` : ''}`,
+      )
       setText('')
       void refresh()
     },
@@ -125,7 +135,8 @@ export function ChapterBank({
           there is skipped). A final exam with a draw size takes that many random questions from all chapters
           of its programme, spread evenly, so every participant gets a different paper. The number of attempts
           and the gap between them are set below (3 attempts, 2 days apart unless changed). Exams are open
-          book. Use the same CSV format as above.
+          book. Upload Excel (.xlsx), CSV, Word or PDF; every question has a level (Basic, Intermediate or
+          Hard).
         </p>
         <FormField label="Programme">
           <NativeSelect
@@ -150,6 +161,26 @@ export function ChapterBank({
               {mine.length} chapter{mine.length === 1 ? '' : 's'}, <strong>{totalInBank}</strong> questions in
               the bank.
             </p>
+            {canManage && levels.data && totalInBank > 0 && (
+              <p className="text-sm text-muted-foreground">
+                Basic <strong>{levelTotal.basic}</strong> · Intermediate{' '}
+                <strong>{levelTotal.intermediate}</strong> · Hard <strong>{levelTotal.hard}</strong>. Mock
+                tests can use {levelTotal.basic + levelTotal.intermediate} (Basic and Intermediate only). The
+                final exam uses only Hard (60%) and Intermediate (40%), never Basic; if one of the two runs
+                short the other fills the gap.
+              </p>
+            )}
+            {canManage &&
+              levels.data &&
+              finalExam?.draw_count != null &&
+              levelTotal.hard + levelTotal.intermediate < finalExam.draw_count && (
+                <p className="text-sm font-medium text-destructive" role="alert">
+                  The final exam needs {finalExam.draw_count} questions but the bank has only{' '}
+                  {levelTotal.hard + levelTotal.intermediate} Hard and Intermediate ones. Students cannot
+                  start the final exam until more Hard or Intermediate questions are added (or the exam size
+                  is lowered). Basic questions are never used in the final exam.
+                </p>
+              )}
             {canManage && (
               <form
                 className="flex items-end gap-2"
@@ -186,36 +217,7 @@ export function ChapterBank({
         )}
         {canManage && chapter && (
           <>
-            <FormField label="CSV file">
-              <input
-                type="file"
-                accept=".csv,text/csv,text/plain"
-                className="text-sm"
-                onChange={(e) => {
-                  const f = e.target.files?.[0]
-                  if (f) void f.text().then(setText)
-                }}
-              />
-            </FormField>
-            <FormField label="…or paste CSV text">
-              <Textarea rows={5} value={text} onChange={(e) => setText(e.target.value)} />
-            </FormField>
-            {parsed && parsed.errors.length > 0 && (
-              <Alert variant="destructive">
-                <AlertDescription>
-                  <ul className="list-disc pl-5">
-                    {parsed.errors.slice(0, 12).map((m) => (
-                      <li key={m}>{m}</li>
-                    ))}
-                  </ul>
-                </AlertDescription>
-              </Alert>
-            )}
-            {parsed && parsed.errors.length === 0 && (
-              <p className="text-sm">
-                Ready to add <strong>{parsed.questions.length}</strong> questions to this chapter.
-              </p>
-            )}
+            <QuestionsCsv text={text} onText={setText} />
             <div className="flex flex-wrap gap-2">
               <Button
                 disabled={!parsed || parsed.errors.length > 0 || doImport.isPending}
@@ -247,6 +249,9 @@ export function ChapterBank({
                   return (
                     <li key={first.question_id}>
                       <span className="mr-1 font-semibold">{first.question_sequence}.</span>
+                      <span className="mr-2 rounded border px-1.5 py-0.5 text-xs font-medium">
+                        {LEVEL_LABEL[first.level as QuestionLevel] ?? first.level}
+                      </span>
                       {first.prompt}
                       <ul className="ml-5 list-disc">
                         {rows.map((o) => (

@@ -3,6 +3,16 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+## 0.48.0 — Question levels: Basic, Intermediate, Hard
+
+- Every bank question now has a **level** (Basic, Intermediate or Hard). Existing questions, and questions uploaded without a level, are Intermediate.
+- **Mock tests** (and "practise my mistakes") use **only Basic and Intermediate** questions. Hard questions never appear in a mock test; the student's "questions available" count leaves them out.
+- The **final exam** draws only **Hard (60%) and Intermediate (40%)**, never Basic (a 100-question paper: 60 / 40). If the bank is short of one of the two, the other fills the gap; if Hard and Intermediate together are fewer than the exam size, the exam cannot be started (it is never padded with Basic) and the admin question bank shows a warning. Repeat attempts still avoid questions already seen.
+- **New Excel template** (`public/templates/stdp-mcq-template.xlsx`, button "Excel template (.xlsx)") with a **level** column and a drop-down; CSV template and Word/PDF layout ("Level: Hard" line) have it too. A wrong level name stops the upload with the row number; a blank level becomes Intermediate with a notice.
+- **Uploading again** does not duplicate questions, but a level given in the file is now applied to the question already in the chapter ("N already there (level updated)"). This is how the existing 400 questions can be given levels.
+- Admin question bank shows the Basic / Intermediate / Hard counts and each question's level in the answer key; it now uploads Excel, Word and PDF as well as CSV. Students never see the level.
+- Migration 20270141000100 (`question_level`, `draw_questions` with levels, `draw_final_questions`, `bank_level_counts`; replaces `start_mock_test`, `start_mock_test_from_mistakes`, `start_exam`, `import_chapter_questions`, `bank_answer_key`, `mock_chapters`); DB test 64; unit tests for levels and for the Excel template.
+
 ## 0.47.0 — Delete a course now erases its student records too
 
 - **Delete course** (Super Administrator only) now deletes the course **together with** its enrolments, issued certificates, assessment results, exam attempts and answers, progress and snapshots, milestones, sessions with bookings and waitlist, faculty allocations, chapters, question banks, mock tests, assessments, fees, skills, pathway steps, nominations, partnership links, policies, KPI targets and UPI price. It no longer refuses because students depend on it.

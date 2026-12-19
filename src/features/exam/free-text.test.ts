@@ -93,3 +93,15 @@ describe('Word / PDF template', () => {
     expect(questions[0]?.options.findIndex((o) => o.correct)).toBe(2)
   })
 })
+
+describe('level lines', () => {
+  it('reads a "Level:" line and writes it to the CSV', () => {
+    const { questions, errors } = parseFreeText(
+      '1. First question\nA. One\nB. Two\nAnswer: B\nLevel: Hard\n\n2. Second question\nA. One\nB. Two\nAnswer: A\n',
+    )
+    expect(errors).toEqual([])
+    expect(questions.map((q) => q.level)).toEqual(['hard', undefined])
+    expect(questionsToCsv(questions).split('\n')[0]).toContain(',level,')
+    expect(questionsToCsv(questions)).toContain('"hard"')
+  })
+})

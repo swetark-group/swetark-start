@@ -204,7 +204,7 @@ export async function importChapterQuestions(chapterId: string, questions: Impor
     p_questions: questions as unknown as Json,
   })
   if (error) throw error
-  return data?.[0] ?? { added: 0, skipped: 0 }
+  return data?.[0] ?? { added: 0, skipped: 0, updated: 0 }
 }
 export async function countBankQuestions(): Promise<Map<string, number>> {
   const { data, error } = await requireSupabase()
@@ -216,6 +216,12 @@ export async function countBankQuestions(): Promise<Map<string, number>> {
   const m = new Map<string, number>()
   for (const r of data) if (r.chapter_id) m.set(r.chapter_id, (m.get(r.chapter_id) ?? 0) + 1)
   return m
+}
+/** How many Basic, Intermediate and Hard questions each chapter of a programme has. */
+export async function bankLevelCounts(programmeId: string) {
+  const { data, error } = await requireSupabase().rpc('bank_level_counts', { p_programme: programmeId })
+  if (error) throw error
+  return data ?? []
 }
 export async function getBankKey(chapterId: string) {
   const { data, error } = await requireSupabase().rpc('bank_answer_key', { p_chapter_id: chapterId })
