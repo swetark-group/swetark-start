@@ -30,11 +30,7 @@ export async function buildPdf(
   doc
     .setFont('helvetica', 'normal')
     .setFontSize(8)
-    .text(
-      `Swetark Talent Development Programme · made ${madeOn.toISOString().slice(0, 10)} from recorded data`,
-      MARGIN,
-      y,
-    )
+    .text(`SWETARK START · made ${madeOn.toISOString().slice(0, 10)} from recorded data`, MARGIN, y)
   y += 18
 
   const drawRow = (cells: Cell[], bold: boolean) => {

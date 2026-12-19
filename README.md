@@ -1,4 +1,6 @@
-# Swetark Talent Development Programme (STDP)
+# SWETARK START — Swetark Talent Advancement, Recruitment & Transformation
+
+*From Potential to Global Professional Excellence.* Renamed on 19 Dec 2026 from "Swetark Talent Development Programme (STDP)". Internal names (database `stdp-dev`, `stdp_id` columns, `STDP-…` identifiers and certificate numbers) are unchanged.
 
 A unified, enterprise talent-development platform for **Swetark Group**: professional identity and Digital Skill Passport, verification, competency intelligence, learning, assessment, certification, employment opportunities, faculty and institutional partnerships, commercial operations and management intelligence — delivered as **one web application at one URL** (proposed `https://stdp.swetark.com`).
 

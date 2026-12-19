@@ -70,7 +70,7 @@ export function toUserMessage(error: unknown, fallback = 'Something went wrong. 
       return 'You are not authorised to perform this action.'
     }
     if (/Failed to fetch|NetworkError/i.test(msg)) {
-      return 'Unable to reach the STDP service. Check your connection and try again.'
+      return 'Unable to reach the SWETARK START service. Check your connection and try again.'
     }
     return msg
   }

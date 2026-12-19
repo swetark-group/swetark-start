@@ -32,7 +32,7 @@ export function ParticipantDashboardPage() {
     <>
       <PageHeader
         title={`Welcome, ${firstName}`}
-        description="Your STDP participant workspace. Features appear here as each programme phase is delivered."
+        description="Your SWETARK START participant workspace. Features appear here as each programme phase is delivered."
       />
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -42,13 +42,13 @@ export function ParticipantDashboardPage() {
               <IdCard className="size-4 text-muted-foreground" aria-hidden /> Professional identity
             </CardTitle>
             <CardDescription>
-              Your permanent STDP identifier stays with you across every programme and organisation.
+              Your permanent participant identifier stays with you across every programme and organisation.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <dl className="grid gap-4 sm:grid-cols-2">
               <div>
-                <dt className="text-xs text-muted-foreground">STDP ID</dt>
+                <dt className="text-xs text-muted-foreground">Participant ID</dt>
                 <dd className="font-mono text-lg font-semibold tracking-wide">{profile.stdp_id}</dd>
               </div>
               <div>

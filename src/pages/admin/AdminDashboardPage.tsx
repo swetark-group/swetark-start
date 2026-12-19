@@ -75,7 +75,7 @@ export function AdminDashboardPage() {
         description={
           <>
             Live figures for <strong className="text-foreground">{org.name}</strong> drawn directly from the
-            STDP database. No sample or estimated data is shown.
+            SWETARK START database. No sample or estimated data is shown.
           </>
         }
       />

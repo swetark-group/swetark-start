@@ -3,6 +3,12 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+## 0.49.0 — Renamed SWETARK START
+
+- The product is now **SWETARK START** — Swetark Talent Advancement, Recruitment & Transformation — "From Potential to Global Professional Excellence" (was Swetark Talent Development Programme / STDP). Changed in the browser tab title, sidebar, sign-in and sign-up screens, certificates (heading), PDF footers, messages, the payment page name, the study-assistant prompt and the e-mail footer text. The brand text is in `src/lib/brand.ts`.
+- Not changed on purpose: database and code names (`stdp-dev`, `stdp_id`), already issued identifiers and certificate numbers (`STDP-…`), calendar event IDs, the older handover and decision documents. The on-screen label "STDP ID" is now "Participant ID".
+- Web address: the site is published from the GitHub repository name, so the address changes when the repository is renamed to `swetark-start` (new address https://swetark-group.github.io/swetark-start/). The Pages workflow now builds for that address.
+
 ## 0.48.0 — Question levels: Basic, Intermediate, Hard
 
 - Every bank question now has a **level** (Basic, Intermediate or Hard). Existing questions, and questions uploaded without a level, are Intermediate.
