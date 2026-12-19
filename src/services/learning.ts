@@ -46,6 +46,12 @@ export async function updateProgramme(
   if (error) throw error
 }
 
+/** Deletes a course completely. The database refuses it when students, certificates, results or payments depend on it. */
+export async function deleteProgramme(id: string) {
+  const { error } = await requireSupabase().rpc('delete_programme', { p_programme: id })
+  if (error) throw error
+}
+
 export async function listCourses(programmeId: string) {
   const { data, error } = await requireSupabase()
     .from('courses')

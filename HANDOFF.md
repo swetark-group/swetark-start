@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.00000000000000000000000000000000000 Delete course (19 Dec 2026)
+
+Branch `admin-delete-course`. Admin > Programmes has a **Delete course** button (type the code to confirm). `delete_programme` (migration 20270138) deletes a course and its own content only when no student records depend on it; otherwise it refuses and says to Retire. Not applied to stdp-dev until the Project Authority says yes. Both courses now on stdp-dev (MS, SCS) have enrolments, so they cannot be deleted; use Retire. Not tried by a person in the live app.
+
 <!-- UPI-TRIAL START -->
 ## 2.0000000000000000000000000000000000 UPI payments (began as a trial, made permanent 19 Dec 2026)
 
