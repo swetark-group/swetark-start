@@ -60,7 +60,7 @@ export function LoginPage() {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-      <p className="mt-1 text-sm text-muted-foreground">Access your SWETARK START workspace.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Access your START workspace.</p>
 
       {params.get('verified') === '1' && (
         <Alert variant="success" className="mt-6">
@@ -113,7 +113,7 @@ export function LoginPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        New to SWETARK START?{' '}
+        New to START?{' '}
         <Link to="/register" className="font-medium text-primary hover:underline">
           Create an account
         </Link>

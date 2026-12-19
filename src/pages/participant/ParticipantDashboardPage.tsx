@@ -32,7 +32,7 @@ export function ParticipantDashboardPage() {
     <>
       <PageHeader
         title={`Welcome, ${firstName}`}
-        description="Your SWETARK START participant workspace. Features appear here as each programme phase is delivered."
+        description="Your START participant workspace. Features appear here as each programme phase is delivered."
       />
 
       <div className="grid gap-6 lg:grid-cols-3">

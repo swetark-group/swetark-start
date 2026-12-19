@@ -3,6 +3,13 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+
+## 0.50.0 — Name is now START; Sanskrit line on the sign-in screens
+
+- The word "Swetark" is removed from the product name everywhere on screen. The name is **START**, with its full form "Talent Advancement, Recruitment & Transformation" shown beside it in large letters (sign-in, sign-up and password screens, sidebar, certificate heading, browser tab title, messages, PDF footers). The company still appears as "© Swetark Group" in the footer and "Swetark-certified / Swetark-verified" remain as the names of verification levels. Brand text is in `src/lib/brand.ts`.
+- Bottom right of the sign-in screens: the Sanskrit line "कृत्स्नं विश्वं व्याप्नुहि", written as text (not a picture) in the Amita font (self-hosted via `@fontsource/amita`, Devanagari only) and coloured with the theme gradient.
+- On narrow phones the Development badge now wraps below the brand instead of squeezing the full form.
+
 ## 0.49.1 — Bigger logo and name on the sign-in screens
 
 - The logo and the SWETARK START name at the top left of the sign-in, sign-up and password screens are larger (logo about 2× taller, name about 2× bigger). The sidebar inside the app keeps its size.
@@ -43,6 +50,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - **Part 2**: the Super Administrator uploads (and can replace) the payment QR image in the admin panel; the student presses Enrol now, sees that QR, enters name, amount, UTR and a payment screenshot and presses Send for verification; approval opens the course. An invoice of a course paid by an approved UPI order no longer shows "Fees not paid". Migration 20270135000100; test 62.
 - **Fees not paid** (migration 20270136000100): invoices linked to a course enrolment no longer count as unpaid, because a course is paid before access. Invoices not linked to an enrolment still count. This is not trial-specific.
 - **Made permanent (19 Dec 2026)**: UPI payments are now part of the product, on by default in the build (the database switch still decides whether students can start an order). Labels no longer say trial; `UPI_TRIAL_CHANGES.md` is now `UPI_PAYMENTS.md`. Migration 20270137000100 fixes "UPDATE requires a WHERE clause" in five settings/switch functions (UPI settings, QR, switch, and the online-payments switch).
+
 <!-- UPI-TRIAL END -->
 
 ## 0.44.0 — Phase 78: online payment of issued invoices, Razorpay first (PD-13.15)
@@ -101,6 +109,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - On the KPI scorecard page, management users see a **Formula measures** section: each formula shows its working (first figure, second figure, result) for a period you choose (from the start of the year to today by default). Administrators with the KPI manage permission can **define a formula**: a first measure, one operation (÷, ×, +, −), a second measure or a number, and optionally × 100 as a percentage, for example exam results passed ÷ enrolments started × 100.
 - Safe by design: only the six counted measures and four operations can be chosen; nothing typed is run as code. A division by zero shows "Not defined" rather than a made-up figure. A formula is removed and created again, not edited. No target can be set on a formula yet.
 - Migration 20270126000100 (`kpi_formulas` table, `save_kpi_formula`, `retire_kpi_formula`, `kpi_formula_values`); DB test 53; unit tests. A consistency test proves the formula figures equal the scorecard figures. Proposed design.
+
 ## 0.36.0 — Phase 70: attempt settings screen and browser-tab icon (PD-08.9)
 
 - Programme administrators with the assess-manage permission can change the number of attempts (1 to 20) and the days between attempts (0 to 365) for a programme's final exam, in the final exam settings under Assessment and certification. New function `set_exam_attempt_rules`; the defaults stay 3 attempts and 2 days. Migration 20270125000100; DB test 52.
@@ -136,6 +145,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Final exams: the existing countdown is now a fixed clock at the top of the screen that turns red in the last five minutes, warns at 10, 5 and 1 minutes and submits automatically at zero. Time is set per course in the course builder (blank = no limit); GC and GIFT CITY are set to 100 minutes.
 - Mock tests: an optional "Timed" tick box with minutes (default one per question). The server keeps the clock and refuses answers once time is up; the screen submits automatically.
 - Migration `20270122000100_mock_test_timer.sql` (`set_mock_test_timer`, changed `save_mock_answer`, `my_mock_tests` now returns the timer); DB test 49 (11 assertions; 1058 in all); unit tests for the timer and time format. Proposed design.
+
 ## 0.30.1 — Phase 64: draft invoices count as fees not paid
 
 - A draft invoice with an amount above zero now also shows "Fees not paid" to staff, because the fee is due but not yet issued. The hover note says how many invoices are not yet issued. The amount is worked out as issuing would (lines, less discount, plus tax).
@@ -210,6 +220,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Owner request: a certificate is issued **automatically** when the final exam is passed, with no administrator approval. The enrolment becomes completed and the participant is notified. The certificate design is still to be supplied; the plain placeholder layout stays and only the participant name, course name and date change.
 - Migration `20270116000100_profile_approval_auto_certificate.sql`; DB test 44 (15 assertions); test 30 adjusted (after passing, no further attempt because the enrolment is completed); seed marks synthetic accounts approved. Unit 142 tests, e2e 114.
 - Not tried against the live site yet: the whole flow with real people and real course papers.
+
 ## 0.24.2 — Phase 52: visible file boxes and a Word/PDF question template
 
 - Owner request: every upload field ("Choose file / No file chosen") now has a visible dashed border, a filled "Choose file" button and a clear focus state (one global style in `globals.css`, so every present and future upload field gets it).

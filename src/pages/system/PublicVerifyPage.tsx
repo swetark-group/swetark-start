@@ -28,7 +28,7 @@ export function PublicVerifyPage() {
         <ShieldX className="mx-auto size-10 text-destructive" aria-hidden />
         <h1 className="mt-3 text-2xl font-semibold tracking-tight">Certificate not found</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          This code does not match any certificate issued by SWETARK START.
+          This code does not match any certificate issued by START.
         </p>
       </div>
     )

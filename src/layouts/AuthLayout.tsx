@@ -2,7 +2,7 @@ import { Outlet } from 'react-router'
 import { BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
-import { BRAND_FULL_NAME, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand'
+import { BRAND_SANSKRIT, BRAND_TAGLINE } from '@/lib/brand'
 
 const points = [
   { icon: BadgeCheck, text: 'One permanent professional identity and Digital Skill Passport' },
@@ -34,9 +34,6 @@ export function AuthLayout() {
           <h2 className="text-3xl leading-tight font-semibold tracking-tight text-sidebar-accent-foreground">
             {BRAND_TAGLINE}
           </h2>
-          <p className="mt-3 text-sm text-sidebar-muted">
-            {BRAND_NAME} · {BRAND_FULL_NAME}
-          </p>
           <ul className="mt-8 space-y-4">
             {points.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3 text-sm">
@@ -48,14 +45,27 @@ export function AuthLayout() {
         </div>
         <p className="relative mt-10 text-xs text-sidebar-muted">© {YEAR} Swetark Group</p>
       </aside>
-      <main className="flex flex-col px-5 py-8 sm:px-10">
-        <div className="flex items-center justify-between lg:justify-end">
+      <main className="relative flex flex-col px-5 pt-8 pb-20 sm:px-10">
+        <div className="flex flex-wrap items-start justify-between gap-3 lg:justify-end">
           <BrandMark className="lg:hidden" large />
           <EnvironmentBadge />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <Outlet />
         </div>
+        <p
+          lang="sa"
+          title="Krutsnam vishwam vyapnuhi"
+          className="pointer-events-none absolute right-6 bottom-5 text-3xl leading-tight font-bold text-transparent select-none sm:right-10 sm:bottom-7 sm:text-4xl"
+          style={{
+            fontFamily: "'Amita', serif",
+            backgroundImage: 'var(--gradient-brand)',
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+          }}
+        >
+          {BRAND_SANSKRIT}
+        </p>
       </main>
     </div>
   )

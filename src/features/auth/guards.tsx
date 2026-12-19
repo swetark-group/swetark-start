@@ -55,7 +55,7 @@ export function RequireActiveAccount({ children }: { children?: ReactNode }) {
   if (!context?.profile) {
     return (
       <div className="p-6">
-        <ErrorState error="Your SWETARK START profile could not be found. Please contact support." />
+        <ErrorState error="Your START profile could not be found. Please contact support." />
       </div>
     )
   }

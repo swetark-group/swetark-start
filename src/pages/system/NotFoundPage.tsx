@@ -7,11 +7,9 @@ export function NotFoundPage() {
       <div className="text-center">
         <p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">404</p>
         <h1 className="mt-1 text-2xl font-semibold">Page not found</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you requested does not exist in SWETARK START.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">The page you requested does not exist in START.</p>
         <Button asChild className="mt-6">
-          <Link to="/">Return to SWETARK START</Link>
+          <Link to="/">Return to START</Link>
         </Button>
       </div>
     </div>

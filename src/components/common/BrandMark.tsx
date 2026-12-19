@@ -1,5 +1,5 @@
 import logo from '@/assets/swetark-logo.png'
-import { BRAND_NAME } from '@/lib/brand'
+import { BRAND_FULL_NAME, BRAND_NAME } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 
 /** Swetark logo (supplied by the Project Authority) with the product name. */
@@ -21,14 +21,14 @@ export function BrandMark({
         src={logo}
         alt=""
         aria-hidden
-        className={cn('w-auto shrink-0 object-contain', large ? 'h-16 sm:h-20' : 'h-10')}
+        className={cn('w-auto shrink-0 object-contain', large ? 'h-20 sm:h-24' : 'h-10')}
       />
       {!compact && (
         <span className="flex flex-col leading-tight">
           <span
             className={cn(
-              'font-semibold tracking-tight',
-              large ? 'text-2xl sm:text-3xl' : 'text-sm',
+              'tracking-tight',
+              large ? 'text-5xl font-bold tracking-wide sm:text-6xl' : 'text-lg font-bold tracking-wide',
               inverted ? 'text-sidebar-accent-foreground' : 'text-foreground',
             )}
           >
@@ -37,11 +37,11 @@ export function BrandMark({
           <span
             className={cn(
               'leading-snug font-medium',
-              large ? 'mt-1 max-w-[18rem] text-sm sm:text-base' : 'max-w-[10.5rem] text-[10px]',
+              large ? 'mt-2 max-w-[26rem] text-xl sm:text-2xl' : 'max-w-[10.5rem] text-[10px]',
               inverted ? 'text-sidebar-muted' : 'text-muted-foreground',
             )}
           >
-            Talent Advancement, Recruitment & Transformation
+            {BRAND_FULL_NAME}
           </span>
         </span>
       )}
