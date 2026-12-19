@@ -5393,7 +5393,7 @@ export type Database = {
           order_ref: string
           paid_amount_paise: number | null
           paid_name: string | null
-          programme_id: string
+          programme_id: string | null
           programme_name: string
           proof_name: string | null
           proof_path: string | null
@@ -5419,7 +5419,7 @@ export type Database = {
           order_ref?: string
           paid_amount_paise?: number | null
           paid_name?: string | null
-          programme_id: string
+          programme_id?: string | null
           programme_name: string
           proof_name?: string | null
           proof_path?: string | null
@@ -5444,7 +5444,7 @@ export type Database = {
           order_ref?: string
           paid_amount_paise?: number | null
           paid_name?: string | null
-          programme_id?: string
+          programme_id?: string | null
           programme_name?: string
           proof_name?: string | null
           proof_path?: string | null
@@ -7138,6 +7138,7 @@ export type Database = {
           recipients: number
         }[]
       }
+      programme_delete_impact: { Args: { p_programme: string }; Returns: Json }
       programme_exceptions: {
         Args: { p_programme_id: string }
         Returns: {

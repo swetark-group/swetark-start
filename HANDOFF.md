@@ -14,6 +14,8 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 
 Branch `admin-delete-course`. Admin > Programmes has a **Delete course** button (type the code to confirm). `delete_programme` (migration 20270138) deletes a course and its own content only when no student records depend on it; otherwise it refuses and says to Retire. APPLIED to stdp-dev on 19 Dec 2026 with the Project Authority's yes (`schema_migrations` version fixed). Migration 20270139 (fix of the refusal message, an array-append bug) is APPLIED to stdp-dev (19 Dec 2026, with the Project Authority's yes). Both courses now on stdp-dev (MS, SCS) have enrolments, so they cannot be deleted; use Retire. Not tried by a person in the live app.
 
+**Update 19 Dec 2026 (branch `delete-course-with-records`)**: at the Project Authority's request, Delete course now erases the course AND its enrolments, certificates, results, attempts, sessions etc. (migration 20270140000100, test 63). Invoices, payments, UPI orders and the audit trail are kept (unlinked from the course). Super Administrator only. The dialog shows counts first. NOT yet applied to stdp-dev: needs the Project Authority's yes. Not tried by a person in the live app.
+
 <!-- UPI-TRIAL START -->
 ## 2.0000000000000000000000000000000000 UPI payments (began as a trial, made permanent 19 Dec 2026)
 

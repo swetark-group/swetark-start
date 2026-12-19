@@ -46,7 +46,29 @@ export async function updateProgramme(
   if (error) throw error
 }
 
-/** Deletes a course completely. The database refuses it when students, certificates, results or payments depend on it. */
+export type ProgrammeDeleteImpact = {
+  enrolments: number
+  certificates: number
+  assessment_results: number
+  exam_attempts: number
+  sessions: number
+  chapters: number
+  questions: number
+  mock_tests: number
+  modules: number
+  draft_invoices_deleted: number
+  invoices_kept: number
+  upi_orders_kept?: number
+}
+
+/** How many records deleting a course would erase or keep. Super Administrator only. */
+export async function getProgrammeDeleteImpact(id: string): Promise<ProgrammeDeleteImpact> {
+  const { data, error } = await requireSupabase().rpc('programme_delete_impact', { p_programme: id })
+  if (error) throw error
+  return data as unknown as ProgrammeDeleteImpact
+}
+
+/** Deletes a course together with its enrolments, certificates, results and other records. Invoices and payments are kept. Super Administrator only. */
 export async function deleteProgramme(id: string) {
   const { error } = await requireSupabase().rpc('delete_programme', { p_programme: id })
   if (error) throw error
