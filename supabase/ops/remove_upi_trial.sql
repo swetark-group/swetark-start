@@ -1,7 +1,7 @@
 -- UPI-TRIAL REMOVAL SCRIPT. NOT a migration and never run automatically.
 -- Run it only when the Project Authority says the UPI trial is finished. It DELETES the trial data (orders, UTR attempts, invoices,
 -- prices, settings). Enrolments created by approved orders are normal records and stay (enrolments are never hard-deleted).
--- Afterwards: delete the marked UPI-TRIAL blocks from the code (see UPI_TRIAL_CHANGES.md), delete src/upi-payment/, and run npm run db:types.
+-- Afterwards: delete the marked UPI-TRIAL blocks from the code (see UPI_PAYMENTS.md), delete src/upi-payment/, and run npm run db:types.
 -- To keep the migration history consistent, also add a normal NEW migration that contains the same statements (never edit 20270134).
 
 -- part 2 (20270135, 20270136): "fees not paid" keeps the 20270136 definition (it does not use any trial table); then drop the new objects

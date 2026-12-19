@@ -1,4 +1,4 @@
-// UPI-TRIAL (temporary, removable). Routes of the trial. They are added to the app only when upiTrialEnabled is true
+// UPI payments. Routes of UPI payments. They are added to the app only when upiTrialEnabled is true
 // (see the UPI-TRIAL block in src/app/router.tsx).
 import type { RouteObject } from 'react-router'
 import { RequirePermission } from '@/features/auth/guards'
@@ -39,7 +39,7 @@ export const upiTrialAdminRoutes: RouteObject[] = [
       {
         path: 'upi-orders',
         lazy: load(() => import('./AdminUpiOrdersPage'), 'AdminUpiOrdersPage'),
-        handle: { crumb: 'UPI payments (trial)' },
+        handle: { crumb: 'UPI payments' },
       },
       {
         path: 'upi-orders/:orderId/invoice',

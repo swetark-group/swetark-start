@@ -1,17 +1,14 @@
-# UPI payment trial: what was added and how to remove it
+# UPI payments: what was added and how it works
 
-This is a **temporary trial** of paying for a programme directly by UPI, with no payment gateway. It lives on branch `upi-trial`.
-It was made so it can be switched off in one place, and removed completely. The backup point is the commit
-`251d1ca90bf5cd7a9b10a3ad0b249e034b116da3` on `main` (the branch `upi-trial` started there).
+UPI payments are part of the product (made permanent on 19 Dec 2026; they began as a trial). Students pay a programme by UPI; the Super Administrator approves; the course opens and a GST invoice is made. Database objects keep the `upi_trial_` names. `supabase/ops/remove_upi_trial.sql` can still remove the feature if ever needed.
 
-## The switches (both OFF by default)
+## The switches
 
-1. **Build switch** `VITE_UPI_TRIAL_ENABLED` (`true` to turn on). When it is not `true`, the trial pages, routes and menu items are not added
-   and the Courses page shows the normal Enrol button.
+1. **Build switch** `VITE_UPI_TRIAL_ENABLED`: ON unless it is set to `false` (then the pages, routes and menu items are not added and the Courses page shows the normal Enrol button).
 2. **Database switch** `upi_trial_settings.enabled`, changed at **Admin > UPI payments (trial)** by a Super Administrator. When off, the
    database refuses to create orders.
 
-With both off the site behaves exactly as it does today.
+With either off, students see the normal Enrol button.
 
 ## Files created
 
@@ -25,7 +22,7 @@ Database and docs:
 - `supabase/migrations/20270134000100_upi_trial.sql` (the only migration)
 - `supabase/ops/remove_upi_trial.sql` (removal script; deletes data; never run automatically)
 - `supabase/tests/database/61_upi_trial.test.sql`
-- `UPI_TRIAL_CHANGES.md` (this file)
+- `UPI_PAYMENTS.md` (this file)
 
 ## Part 2 (20 Dec 2026): QR upload, payment proof, fees not paid
 
@@ -38,15 +35,15 @@ Database and docs:
 
 ## Existing files changed (every edit is wrapped in `UPI-TRIAL START` / `UPI-TRIAL END`)
 
-| File                                    | What changed                                                                                                                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `src/app/router.tsx`                    | Two import lines, and two lines that add the trial routes (admin and participant) only when the build switch is on.                                                                  |
-| `src/pages/participant/CoursesPage.tsx` | One import, and the existing "Enrol now" block is wrapped in `<UpiGate>`. With the switch off, `UpiGate` returns the block unchanged.                                                |
-| `src/features/access/workspaces.ts`     | One import, and two spread lines adding the menu items (empty lists when the switch is off).                                                                                         |
-| `.github/workflows/pages.yml`           | Sets `VITE_UPI_TRIAL_ENABLED: 'true'` for the published site (added 19 Dec 2026 so the trial can be tested). Set it to `'false'` or delete the marked lines to hide the trial again. |
-| `.env.example`                          | `VITE_UPI_TRIAL_ENABLED=false`.                                                                                                                                                      |
-| `HANDOFF.md`, `CHANGELOG.md`            | One marked entry each.                                                                                                                                                               |
-| `src/types/database.types.ts`           | Regenerated; it now includes the `upi_trial_*` tables and functions. Regenerate again after removal (`npm run db:types`).                                                            |
+| File                                    | What changed                                                                                                                          |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/app/router.tsx`                    | Two import lines, and two lines that add the trial routes (admin and participant) only when the build switch is on.                   |
+| `src/pages/participant/CoursesPage.tsx` | One import, and the existing "Enrol now" block is wrapped in `<UpiGate>`. With the switch off, `UpiGate` returns the block unchanged. |
+| `src/features/access/workspaces.ts`     | One import, and two spread lines adding the menu items (empty lists when the switch is off).                                          |
+| `.github/workflows/pages.yml`           | No longer sets the build switch (UPI payments are on by default).                                                                     |
+| `.env.example`                          | `VITE_UPI_TRIAL_ENABLED=false`.                                                                                                       |
+| `HANDOFF.md`, `CHANGELOG.md`            | One marked entry each.                                                                                                                |
+| `src/types/database.types.ts`           | Regenerated; it now includes the `upi_trial_*` tables and functions. Regenerate again after removal (`npm run db:types`).             |
 
 ## Database
 

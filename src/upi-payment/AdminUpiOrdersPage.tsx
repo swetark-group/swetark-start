@@ -55,8 +55,8 @@ export function AdminUpiOrdersPage() {
   return (
     <>
       <PageHeader
-        title="UPI payments (trial)"
-        description="Check each UTR in your bank app before you approve. Approving enrols the student in the course at once and creates the GST invoice. Temporary trial; see UPI_TRIAL_CHANGES.md to remove it."
+        title="UPI payments"
+        description="Check each UTR in your bank app before you approve. Approving enrols the student in the course at once and creates the GST invoice. See UPI_PAYMENTS.md for how it works."
       />
       <QrPanel />
       <SettingsPanel />

@@ -16,7 +16,7 @@ export function UpiOrdersPage() {
     <>
       <PageHeader
         title="My UPI orders"
-        description="Courses you bought by UPI, and what happened to each payment. (Temporary trial.)"
+        description="Courses you bought by UPI, and what happened to each payment."
       />
       {orders.isError ? (
         <ErrorState error={orders.error} onRetry={() => orders.refetch()} />
