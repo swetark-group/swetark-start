@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.50.1 — Sign-in screen: full form, highlighted letters, tagline on top
+
+- The full form again reads "Swetark Talent Advancement, Recruitment & Transformation" (the name stays START). The first letters S-T-A-R-T are highlighted (amber on the dark panel and sidebar, violet on light).
+- On the sign-in, sign-up and password screens the START name and its full form (one line on screens 640 px and wider; it wraps on narrow phones) sit inside the height of the logo, and the tagline "From Potential to Global Professional Excellence" now sits directly below them at the top.
+- The Sanskrit line at the bottom right is a solid logo orange and no longer cut off (the gradient text clip was removed and the line height increased).
+- The certificate heading and browser tab title use the same full form.
+
 ## 0.50.0 — Name is now START; Sanskrit line on the sign-in screens
 
 - The word "Swetark" is removed from the product name everywhere on screen. The name is **START**, with its full form "Talent Advancement, Recruitment & Transformation" shown beside it in large letters (sign-in, sign-up and password screens, sidebar, certificate heading, browser tab title, messages, PDF footers). The company still appears as "© Swetark Group" in the footer and "Swetark-certified / Swetark-verified" remain as the names of verification levels. Brand text is in `src/lib/brand.ts`.

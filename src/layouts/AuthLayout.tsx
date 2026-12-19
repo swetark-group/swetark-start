@@ -2,7 +2,7 @@ import { Outlet } from 'react-router'
 import { BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
-import { BRAND_SANSKRIT, BRAND_TAGLINE } from '@/lib/brand'
+import { BRAND_SANSKRIT } from '@/lib/brand'
 
 const points = [
   { icon: BadgeCheck, text: 'One permanent professional identity and Digital Skill Passport' },
@@ -31,10 +31,7 @@ export function AuthLayout() {
         />
         <BrandMark inverted large />
         <div className="relative mt-auto max-w-md">
-          <h2 className="text-3xl leading-tight font-semibold tracking-tight text-sidebar-accent-foreground">
-            {BRAND_TAGLINE}
-          </h2>
-          <ul className="mt-8 space-y-4">
+          <ul className="space-y-4">
             {points.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3 text-sm">
                 <Icon className="mt-0.5 size-4 shrink-0 text-sidebar-highlight" aria-hidden />
@@ -47,7 +44,7 @@ export function AuthLayout() {
       </aside>
       <main className="relative flex flex-col px-5 pt-8 pb-20 sm:px-10">
         <div className="flex flex-wrap items-start justify-between gap-3 lg:justify-end">
-          <BrandMark className="lg:hidden" large />
+          <BrandMark className="w-full lg:hidden" large />
           <EnvironmentBadge />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
@@ -56,13 +53,8 @@ export function AuthLayout() {
         <p
           lang="sa"
           title="Krutsnam vishwam vyapnuhi"
-          className="pointer-events-none absolute right-6 bottom-5 text-3xl leading-tight font-bold text-transparent select-none sm:right-10 sm:bottom-7 sm:text-4xl"
-          style={{
-            fontFamily: "'Amita', serif",
-            backgroundImage: 'var(--gradient-brand)',
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-          }}
+          className="pointer-events-none absolute right-6 bottom-4 py-2 text-3xl leading-[1.9] font-bold text-[oklch(0.6_0.19_45)] select-none sm:right-10 sm:bottom-6 sm:text-4xl"
+          style={{ fontFamily: "'Amita', serif" }}
         >
           {BRAND_SANSKRIT}
         </p>
