@@ -3,6 +3,13 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+## 0.47.0 — Delete a course now erases its student records too
+
+- **Delete course** (Super Administrator only) now deletes the course **together with** its enrolments, issued certificates, assessment results, exam attempts and answers, progress and snapshots, milestones, sessions with bookings and waitlist, faculty allocations, chapters, question banks, mock tests, assessments, fees, skills, pathway steps, nominations, partnership links, policies, KPI targets and UPI price. It no longer refuses because students depend on it.
+- **Kept on purpose**: the audit trail (every deleted row is logged with its old data), and all issued, part-paid, paid or void invoices and UPI payment orders with GST invoices. They only lose the link to the deleted course/enrolment (the course name stays on the UPI order). Draft invoices are deleted. UPI orders still waiting for payment expire; ones waiting for review are rejected with "The course was deleted".
+- The dialog first shows how many records will be erased (`programme_delete_impact`), warns that issued certificates stop verifying, and still needs the course code typed.
+- Migration 20270140000100 (replaces `delete_programme`, adds `programme_delete_impact`, `upi_trial_orders.programme_id` now nullable); DB test 63 rewritten. Needs `platform.administer` (was `learning.manage`).
+
 ## 0.46.0 — Delete a course from Admin > Programmes
 
 - **Admin > Programmes**: a **Delete course** button (for people who can manage the catalogue) with a box where the course code must be typed. A course is deleted completely, with its modules, chapters and question banks, mock tests, assessments' questions, fees, skills and UPI price, **only when no student records depend on it**. If anyone is or was enrolled, or a certificate, assessment result, exam attempt, remedial plan, payment order, nomination, progress record, session, faculty allocation, schedule, pathway, partnership, milestone, policy or KPI target uses it, the delete is refused with the reasons, and the person is told to Retire it (which hides the course from students and keeps all records). The delete is in the audit trail.

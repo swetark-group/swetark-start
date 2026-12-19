@@ -245,7 +245,7 @@ export function AdminLearningPage() {
               >
                 Retire
               </Button>
-              {can('learning.manage') && (
+              {can('platform.administer') && (
                 <Button size="sm" variant="destructive" onClick={() => setDeleting(true)}>
                   Delete course
                 </Button>
@@ -254,6 +254,7 @@ export function AdminLearningPage() {
                 <DeleteProgrammeDialog
                   open
                   onOpenChange={setDeleting}
+                  programmeId={current.id}
                   code={current.code}
                   name={current.name}
                   onConfirm={async () => {
