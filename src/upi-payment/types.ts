@@ -21,14 +21,26 @@ export type UpiOrder = {
   decided_at: string | null
   enrolment_id: string | null
   invoice_id: string | null
-  pay: { pa: string | null; pn: string | null } | null
+  paid_name: string | null
+  paid_amount_paise: number | null
+  proof_path: string | null
+  proof_name: string | null
+  pay: { pa: string | null; pn: string | null; qr_path: string | null } | null
 }
 
 export type UpiSubmitResult =
   | { ok: true; attempts_left: number }
   | {
       ok: false
-      reason: 'bad_format' | 'duplicate' | 'too_many_attempts' | 'expired' | 'not_awaiting'
+      reason:
+        | 'bad_format'
+        | 'bad_name'
+        | 'wrong_amount'
+        | 'no_proof'
+        | 'duplicate'
+        | 'too_many_attempts'
+        | 'expired'
+        | 'not_awaiting'
       attempts_left: number
     }
 
@@ -60,4 +72,6 @@ export type UpiSettings = {
   gstin: string | null
   supplier_address: string | null
   supplier_state_code: string | null
+  qr_path: string | null
+  qr_name: string | null
 }

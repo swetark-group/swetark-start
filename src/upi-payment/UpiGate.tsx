@@ -1,6 +1,6 @@
 // UPI-TRIAL. Wraps the normal "Enrol now" block on the Courses page.
 // Trial off  -> shows exactly the normal block (children).
-// Trial on, programme has a UPI price -> shows a Buy button (or the order's status) INSTEAD of the free Enrol button.
+// Trial on, programme has a UPI price -> shows an Enrol-now button that opens the payment window (or the order's status) INSTEAD of the free Enrol button.
 // Trial on, programme has no UPI price -> the normal block.
 import { useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
@@ -95,17 +95,17 @@ function GateInner({
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button size="sm" disabled={!approved} onClick={() => setOpen(true)}>
-        Buy for {formatRupees(price)}
+        Enrol now · {formatRupees(price)}
       </Button>
       <span className="text-muted-foreground">
         {approved
-          ? 'Pay with any UPI app. Access starts after the payment is approved.'
+          ? 'Pay by UPI. The course opens after the payment is approved.'
           : 'Available after your profile is approved.'}
       </span>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Buy this course</DialogTitle>
+            <DialogTitle>Enrol in this course</DialogTitle>
             <DialogDescription>
               The price is {formatRupees(price)} including 18% GST. Choose your state; it decides how GST is
               shown on your invoice.
