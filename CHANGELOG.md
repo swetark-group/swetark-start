@@ -2,6 +2,14 @@
 
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
+<!-- UPI-TRIAL START -->
+## 0.45.0 — Temporary UPI payment trial (branch `upi-trial`, not merged)
+
+- Optional, removable trial of paying for a programme by UPI with no payment gateway. A **Buy** button replaces the free Enrol button only for programmes that have a trial price; the student picks their state, pays the exact amount by QR or UPI link, enters the 12-digit UTR, and a Super Administrator approves or rejects it at **Admin > UPI payments (trial)**. Approval enrols the student at once and makes a GST invoice (CGST+SGST in the supplier's state, IGST otherwise; numbers INV/2026-27/0001 and so on). Unpaid orders expire after 24 hours.
+- Two switches, both OFF by default: build-time `VITE_UPI_TRIAL_ENABLED` and the database switch. With both off the site behaves exactly as before.
+- Everything is in `src/upi-payment/`, six new tables, one migration (20270134000100) and `supabase/ops/remove_upi_trial.sql`. Edits to existing files are marked `UPI-TRIAL START/END`. See `UPI_TRIAL_CHANGES.md`. DB test 61; unit tests for money and the UPI link. Not tested with real UPI money.
+<!-- UPI-TRIAL END -->
+
 ## 0.44.0 — Phase 78: online payment of issued invoices, Razorpay first (PD-13.15)
 
 - **Participant > My invoices**: a **Pay now** button on an issued or part-paid INR invoice addressed to the person, when online payment is switched on. It opens Razorpay's payment window for the outstanding balance. The payment is recorded on the invoice by the system only after the provider confirms it (a signed confirmation checked against Razorpay, or Razorpay's signed webhook if the browser was closed). Nothing the browser says alone is trusted.

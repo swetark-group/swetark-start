@@ -30,6 +30,9 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { ModuleCode } from '@/modules/registry'
+// UPI-TRIAL START
+import { upiTrialAdminNav, upiTrialParticipantNav } from '@/upi-payment/nav'
+// UPI-TRIAL END
 
 export type WorkspaceKey =
   | 'admin'
@@ -85,6 +88,9 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     nav: [
       { label: 'Dashboard', to: '/admin', icon: LayoutDashboard, end: true },
       { label: 'People & roles', to: '/admin/people', icon: Users, permission: 'admin.users.read' },
+      // UPI-TRIAL START
+      ...upiTrialAdminNav,
+      // UPI-TRIAL END
       {
         label: 'Organisations',
         to: '/admin/organisations',
@@ -212,6 +218,9 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: GraduationCap,
         permission: 'learning.enrol',
       },
+      // UPI-TRIAL START
+      ...upiTrialParticipantNav,
+      // UPI-TRIAL END
       {
         label: 'Student status',
         to: '/participant/student-status',

@@ -5287,6 +5287,286 @@ export type Database = {
           },
         ]
       }
+      upi_trial_invoice_counters: {
+        Row: {
+          fy: string
+          last_seq: number
+        }
+        ComputedFields: never
+        Insert: {
+          fy: string
+          last_seq?: number
+        }
+        Update: {
+          fy?: string
+          last_seq?: number
+        }
+        Relationships: []
+      }
+      upi_trial_invoices: {
+        Row: {
+          buyer_email: string | null
+          buyer_name: string
+          buyer_state_code: string
+          cgst_paise: number
+          description: string
+          fy: string
+          id: string
+          igst_paise: number
+          invoice_number: string
+          issued_at: string
+          order_id: string
+          sac: string
+          seq: number
+          sgst_paise: number
+          supplier_address: string
+          supplier_gstin: string
+          supplier_name: string
+          supplier_state_code: string
+          taxable_paise: number
+          total_paise: number
+        }
+        ComputedFields: never
+        Insert: {
+          buyer_email?: string | null
+          buyer_name: string
+          buyer_state_code: string
+          cgst_paise?: number
+          description: string
+          fy: string
+          id?: string
+          igst_paise?: number
+          invoice_number: string
+          issued_at?: string
+          order_id: string
+          sac?: string
+          seq: number
+          sgst_paise?: number
+          supplier_address: string
+          supplier_gstin: string
+          supplier_name: string
+          supplier_state_code: string
+          taxable_paise: number
+          total_paise: number
+        }
+        Update: {
+          buyer_email?: string | null
+          buyer_name?: string
+          buyer_state_code?: string
+          cgst_paise?: number
+          description?: string
+          fy?: string
+          id?: string
+          igst_paise?: number
+          invoice_number?: string
+          issued_at?: string
+          order_id?: string
+          sac?: string
+          seq?: number
+          sgst_paise?: number
+          supplier_address?: string
+          supplier_gstin?: string
+          supplier_name?: string
+          supplier_state_code?: string
+          taxable_paise?: number
+          total_paise?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'upi_trial_invoices_order_id_fkey'
+            columns: ['order_id']
+            referencedRelation: 'upi_trial_orders'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      upi_trial_orders: {
+        Row: {
+          amount_paise: number
+          attempts: number
+          created_at: string
+          decided_at: string | null
+          decided_by: string | null
+          enrolment_id: string | null
+          expires_at: string
+          id: string
+          order_ref: string
+          programme_id: string
+          programme_name: string
+          reject_reason: string | null
+          state_code: string
+          status: string
+          student_email: string | null
+          student_id: string
+          student_name: string
+          submitted_at: string | null
+          utr: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_paise: number
+          attempts?: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          enrolment_id?: string | null
+          expires_at?: string
+          id?: string
+          order_ref?: string
+          programme_id: string
+          programme_name: string
+          reject_reason?: string | null
+          state_code: string
+          status?: string
+          student_email?: string | null
+          student_id: string
+          student_name: string
+          submitted_at?: string | null
+          utr?: string | null
+        }
+        Update: {
+          amount_paise?: number
+          attempts?: number
+          created_at?: string
+          decided_at?: string | null
+          decided_by?: string | null
+          enrolment_id?: string | null
+          expires_at?: string
+          id?: string
+          order_ref?: string
+          programme_id?: string
+          programme_name?: string
+          reject_reason?: string | null
+          state_code?: string
+          status?: string
+          student_email?: string | null
+          student_id?: string
+          student_name?: string
+          submitted_at?: string | null
+          utr?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'upi_trial_orders_enrolment_id_fkey'
+            columns: ['enrolment_id']
+            referencedRelation: 'enrolments'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'upi_trial_orders_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'upi_trial_orders_student_id_fkey'
+            columns: ['student_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      upi_trial_prices: {
+        Row: {
+          active: boolean
+          price_paise: number
+          programme_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          price_paise: number
+          programme_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          active?: boolean
+          price_paise?: number
+          programme_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'upi_trial_prices_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      upi_trial_settings: {
+        Row: {
+          business_name: string | null
+          enabled: boolean
+          gstin: string | null
+          id: boolean
+          supplier_address: string | null
+          supplier_state_code: string | null
+          updated_at: string
+          updated_by: string | null
+          upi_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          business_name?: string | null
+          enabled?: boolean
+          gstin?: string | null
+          id?: boolean
+          supplier_address?: string | null
+          supplier_state_code?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          upi_id?: string | null
+        }
+        Update: {
+          business_name?: string | null
+          enabled?: boolean
+          gstin?: string | null
+          id?: boolean
+          supplier_address?: string | null
+          supplier_state_code?: string | null
+          updated_at?: string
+          updated_by?: string | null
+          upi_id?: string | null
+        }
+        Relationships: []
+      }
+      upi_trial_utr_attempts: {
+        Row: {
+          created_at: string
+          id: string
+          order_id: string
+          result: string
+          utr_entered: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          order_id: string
+          result: string
+          utr_entered: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          order_id?: string
+          result?: string
+          utr_entered?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'upi_trial_utr_attempts_order_id_fkey'
+            columns: ['order_id']
+            referencedRelation: 'upi_trial_orders'
+            referencedColumns: ['id']
+          },
+        ]
+      }
     }
     Views: {
       participant_availability_status: {
@@ -7649,6 +7929,24 @@ export type Database = {
         Args: { p_name: string; p_org: string; p_percent: number }
         Returns: string
       }
+      set_upi_trial_enabled: {
+        Args: { p_enabled: boolean }
+        Returns: undefined
+      }
+      set_upi_trial_price: {
+        Args: { p_active: boolean; p_paise: number; p_programme: string }
+        Returns: undefined
+      }
+      set_upi_trial_settings: {
+        Args: {
+          p_address: string
+          p_business_name: string
+          p_gstin: string
+          p_state_code: string
+          p_upi_id: string
+        }
+        Returns: undefined
+      }
       start_exam: {
         Args: { p_assessment_id: string }
         Returns: {
@@ -7773,6 +8071,24 @@ export type Database = {
           skills_required: number
           skills_verified: number
         }[]
+      }
+      upi_trial_admin_orders: { Args: { p_status?: string }; Returns: Json }
+      upi_trial_approve: { Args: { p_order: string }; Returns: Json }
+      upi_trial_create_order: {
+        Args: { p_programme: string; p_state_code: string }
+        Returns: Json
+      }
+      upi_trial_enabled: { Args: Record<PropertyKey, never>; Returns: boolean }
+      upi_trial_get_invoice: { Args: { p_order: string }; Returns: Json }
+      upi_trial_get_order: { Args: { p_order: string }; Returns: Json }
+      upi_trial_my_orders: { Args: Record<PropertyKey, never>; Returns: Json }
+      upi_trial_reject: {
+        Args: { p_order: string; p_reason: string }
+        Returns: Json
+      }
+      upi_trial_submit_utr: {
+        Args: { p_order: string; p_utr: string }
+        Returns: Json
       }
       verify_certificate: {
         Args: { p_number: string }
