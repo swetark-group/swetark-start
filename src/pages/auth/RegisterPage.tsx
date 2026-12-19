@@ -54,7 +54,7 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">
-        {student ? 'Student sign up' : 'Create your SWETARK START account'}
+        {student ? 'Student sign up' : 'Create your START account'}
       </h1>
       {student && (
         <p className="mt-1 text-sm text-muted-foreground">

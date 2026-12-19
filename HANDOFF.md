@@ -460,3 +460,10 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - Public verify page: `/verify/:code`; the sequential certificate number never verifies publicly.
 - Not built: negative marking, attempt limits, short-answer questions (not chosen); forecasting, streaks, learner-validated progress; a separate Faculty Academy portal.
 - Not verified: nothing in phases 21–25 has been run in a browser against `stdp-dev`.
+
+
+## START name and Sanskrit line (0.50.0)
+
+- Product name on screen is now **START** (no "Swetark" in the name); full form "Talent Advancement, Recruitment & Transformation". Constants in `src/lib/brand.ts` (`BRAND_NAME`, `BRAND_FULL_NAME`, `BRAND_TAGLINE`, `BRAND_SANSKRIT`).
+- Sanskrit line bottom right of `AuthLayout`, text in Amita (`@fontsource/amita/devanagari-700.css`, imported in `src/main.tsx`), gradient fill from `--gradient-brand`.
+- Unchanged: issued identifiers (`STDP-…`), DB/code names, edge functions `ai-assistant` / `send-emails` (repo text updated earlier, not redeployed).

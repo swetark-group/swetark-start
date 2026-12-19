@@ -22,6 +22,7 @@
     "verify": "npm run lint && npm run typecheck && npm test && npm run build && npm run secrets:check"
   },
   "dependencies": {
+    "@fontsource/amita": "^5.3.1",
     "@hookform/resolvers": "^7.0.13",
     "@supabase/supabase-js": "^2.120.0",
     "@tanstack/react-query": "^5.108.7",

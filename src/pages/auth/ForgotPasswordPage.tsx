@@ -42,8 +42,8 @@ export function ForgotPasswordPage() {
         </div>
         <h1 className="text-2xl font-semibold tracking-tight">Check your e-mail</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          If a SWETARK START account exists for that address, a password reset link is on its way. The link
-          expires after a short time.
+          If a START account exists for that address, a password reset link is on its way. The link expires
+          after a short time.
         </p>
         <Button asChild variant="outline" className="mt-6">
           <Link to="/login">Back to sign in</Link>

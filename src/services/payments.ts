@@ -90,7 +90,7 @@ export async function payInvoiceOnline(invoiceId: string): Promise<'paid' | 'clo
       order_id: begin.order_id,
       amount: begin.amount_minor,
       currency: begin.currency,
-      name: 'SWETARK START',
+      name: 'START',
       description: begin.invoice_number ? `Invoice ${begin.invoice_number}` : 'Invoice payment',
       handler: (r: CheckoutResponse) => {
         call({
