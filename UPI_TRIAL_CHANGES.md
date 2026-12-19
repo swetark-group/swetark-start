@@ -29,14 +29,15 @@ Database and docs:
 
 ## Existing files changed (every edit is wrapped in `UPI-TRIAL START` / `UPI-TRIAL END`)
 
-| File                                    | What changed                                                                                                                          |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/app/router.tsx`                    | Two import lines, and two lines that add the trial routes (admin and participant) only when the build switch is on.                   |
-| `src/pages/participant/CoursesPage.tsx` | One import, and the existing "Enrol now" block is wrapped in `<UpiGate>`. With the switch off, `UpiGate` returns the block unchanged. |
-| `src/features/access/workspaces.ts`     | One import, and two spread lines adding the menu items (empty lists when the switch is off).                                          |
-| `.env.example`                          | `VITE_UPI_TRIAL_ENABLED=false`.                                                                                                       |
-| `HANDOFF.md`, `CHANGELOG.md`            | One marked entry each.                                                                                                                |
-| `src/types/database.types.ts`           | Regenerated; it now includes the `upi_trial_*` tables and functions. Regenerate again after removal (`npm run db:types`).             |
+| File                                    | What changed                                                                                                                                                                         |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/router.tsx`                    | Two import lines, and two lines that add the trial routes (admin and participant) only when the build switch is on.                                                                  |
+| `src/pages/participant/CoursesPage.tsx` | One import, and the existing "Enrol now" block is wrapped in `<UpiGate>`. With the switch off, `UpiGate` returns the block unchanged.                                                |
+| `src/features/access/workspaces.ts`     | One import, and two spread lines adding the menu items (empty lists when the switch is off).                                                                                         |
+| `.github/workflows/pages.yml`           | Sets `VITE_UPI_TRIAL_ENABLED: 'true'` for the published site (added 19 Dec 2026 so the trial can be tested). Set it to `'false'` or delete the marked lines to hide the trial again. |
+| `.env.example`                          | `VITE_UPI_TRIAL_ENABLED=false`.                                                                                                                                                      |
+| `HANDOFF.md`, `CHANGELOG.md`            | One marked entry each.                                                                                                                                                               |
+| `src/types/database.types.ts`           | Regenerated; it now includes the `upi_trial_*` tables and functions. Regenerate again after removal (`npm run db:types`).                                                            |
 
 ## Database
 
