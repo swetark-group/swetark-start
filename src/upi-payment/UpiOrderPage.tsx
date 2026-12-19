@@ -14,18 +14,21 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDateTime, toUserMessage } from '@/lib/utils'
-import { formatRupees } from './money'
-import { getUpiOrder, submitUtr } from './service'
+import { formatRupees, paiseToPlain, rupeesToPaise } from './money'
+import { checkUpiFile, getUpiOrder, submitPayment, upiFileUrl } from './service'
 import { stateName } from './states'
 import { UpiStatusBadge } from './StatusBadge'
 import { buildUpiLink, isValidUtr } from './upiLink'
 
 const REASON_TEXT: Record<string, string> = {
   bad_format: 'A UTR is exactly 12 digits, with no letters or spaces.',
+  bad_name: 'Enter your full name (2 to 100 letters).',
+  wrong_amount: 'The amount must be exactly the amount of this order.',
+  no_proof: 'The screenshot was not received. Choose it again.',
   duplicate: 'This UTR has already been used on another order. Check it in your UPI app.',
   too_many_attempts: 'You have used all 5 attempts for this order. Please contact the administrator.',
   expired: 'This order has expired. Please start a new order from the Courses page.',
-  not_awaiting: 'This order is no longer waiting for a payment reference.',
+  not_awaiting: 'This order is no longer waiting for a payment.',
 }
 
 export function UpiOrderPage() {
@@ -37,40 +40,83 @@ export function UpiOrderPage() {
     refetchInterval: (q) => (q.state.data?.status === 'pending_review' ? 20_000 : false),
   })
   const [utr, setUtr] = useState('')
-  const [formError, setFormError] = useState<string | null>(null)
+  const [name, setName] = useState<string | null>(null)
+  const [amount, setAmount] = useState('')
+  const [file, setFile] = useState<File | null>(null)
+  const [errors, setErrors] = useState<{
+    utr?: string
+    name?: string
+    amount?: string
+    file?: string
+    form?: string
+  }>({})
   const [qrFor, setQrFor] = useState<{ link: string; url: string } | null>(null)
 
   const o = order.data
+  const qrPath = o?.pay?.qr_path ?? null
+  const uploadedQr = useQuery({
+    queryKey: ['upi-trial', 'qr-image', qrPath],
+    queryFn: () => upiFileUrl(qrPath!),
+    enabled: qrPath !== null,
+    staleTime: 4 * 60_000,
+  })
   const link =
     o?.pay?.pa && o.pay.pn
       ? buildUpiLink({ pa: o.pay.pa, pn: o.pay.pn, amountPaise: o.amount_paise, orderRef: o.order_ref })
       : null
   useEffect(() => {
     let live = true
-    if (link)
+    if (link && !qrPath)
       void QRCode.toDataURL(link, { margin: 1, width: 240 }).then((url) => live && setQrFor({ link, url }))
     return () => {
       live = false
     }
-  }, [link])
-  const qr = link && qrFor?.link === link ? qrFor.url : null
+  }, [link, qrPath])
+  const qr = qrPath ? (uploadedQr.data ?? null) : link && qrFor?.link === link ? qrFor.url : null
 
   const submit = useMutation({
-    mutationFn: () => submitUtr(orderId, utr),
+    mutationFn: (v: { amountPaise: number; file: File }) =>
+      submitPayment(orderId, {
+        utr,
+        name: (name ?? o?.student_name ?? '').trim(),
+        amountPaise: v.amountPaise,
+        file: v.file,
+      }),
     onSuccess: (r) => {
       if (r.ok) {
-        toast.success('Thank you. Your payment is now under review.')
+        toast.success('Sent for verification. We will tell you when it is approved.')
         setUtr('')
-        setFormError(null)
+        setFile(null)
+        setErrors({})
       } else {
-        setFormError(
-          `${REASON_TEXT[r.reason] ?? 'The UTR was not accepted.'} Attempts left: ${r.attempts_left}.`,
-        )
+        setErrors({
+          form: `${REASON_TEXT[r.reason] ?? 'The payment was not accepted.'} Attempts left: ${r.attempts_left}.`,
+        })
       }
       void qc.invalidateQueries({ queryKey: ['upi-trial'] })
     },
     onError: (e) => toast.error(toUserMessage(e)),
   })
+
+  function send() {
+    if (!o) return
+    const e: typeof errors = {}
+    const fullName = (name ?? o.student_name).trim()
+    if (fullName.length < 2 || fullName.length > 100) e.name = 'Enter your full name.'
+    const paise = rupeesToPaise(amount)
+    if (paise === null) e.amount = 'Enter the amount you paid, for example 1180 or 1180.00.'
+    else if (paise !== o.amount_paise)
+      e.amount = `The amount must be exactly ${formatRupees(o.amount_paise)}.`
+    if (!isValidUtr(utr)) e.utr = 'A UTR is exactly 12 digits, with no letters or spaces.'
+    if (!file) e.file = 'Choose the screenshot of your payment.'
+    else {
+      const problem = checkUpiFile(file)
+      if (problem) e.file = problem
+    }
+    setErrors(e)
+    if (Object.keys(e).length > 0 || paise === null || !file) return
+    submit.mutate({ amountPaise: paise, file })
+  }
 
   if (order.isError) return <ErrorState error={order.error} onRetry={() => order.refetch()} />
   if (!o) return <Skeleton className="h-64" />
@@ -99,57 +145,65 @@ export function UpiOrderPage() {
             </CardHeader>
             <CardContent className="grid gap-3 text-sm">
               <p>
-                Pay exactly <strong>{formatRupees(o.amount_paise)}</strong> and write the order ID{' '}
-                <strong>{o.order_ref}</strong> in the note if your app asks for one. A different amount will
-                not be accepted.
+                Scan this QR code with any UPI app and pay exactly{' '}
+                <strong>{formatRupees(o.amount_paise)}</strong>. Write <strong>{o.order_ref}</strong> in the
+                note if your app asks for one.
               </p>
               {qr ? (
                 <img
                   src={qr}
                   alt={`UPI QR code to pay ${formatRupees(o.amount_paise)}`}
-                  width={240}
-                  height={240}
+                  className="max-h-80 w-auto max-w-full rounded border bg-white object-contain p-2"
                 />
-              ) : (
+              ) : qrPath || link ? (
                 <Skeleton className="size-60" />
+              ) : (
+                <Alert variant="destructive">
+                  <AlertDescription>
+                    The payment QR is not set up yet. Please contact the administrator.
+                  </AlertDescription>
+                </Alert>
               )}
               {link && (
-                <Button asChild className="w-fit">
-                  <a href={link}>Pay with UPI app</a>
+                <Button asChild variant="outline" className="w-fit">
+                  <a href={link}>Pay with UPI app (on a phone)</a>
                 </Button>
               )}
-              <p className="text-muted-foreground">
-                On a phone, press the button. On a computer, scan the QR code with any UPI app. This order
-                expires on {formatDateTime(o.expires_at)}.
-              </p>
+              <p className="text-muted-foreground">This order expires on {formatDateTime(o.expires_at)}.</p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader>
-              <CardTitle>Step 2: enter your UPI transaction ID</CardTitle>
+              <CardTitle>Step 2: send your payment for verification</CardTitle>
             </CardHeader>
             <CardContent className="grid gap-3 text-sm">
-              <p>
-                After paying, find the 12-digit UTR (also called UPI reference number) in your UPI app and
-                enter it here.
-              </p>
               <form
                 className="grid gap-3"
                 onSubmit={(e) => {
                   e.preventDefault()
-                  if (!isValidUtr(utr)) {
-                    setFormError('A UTR is exactly 12 digits, with no letters or spaces.')
-                    return
-                  }
-                  setFormError(null)
-                  submit.mutate()
+                  send()
                 }}
               >
+                <FormField label="Your name" error={errors.name}>
+                  <Input
+                    value={name ?? o.student_name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                  />
+                </FormField>
                 <FormField
-                  label="UTR (12 digits)"
-                  error={formError ?? undefined}
-                  description={`Attempts left: ${o.attempts_left} of 5`}
+                  label="Amount paid (rupees)"
+                  error={errors.amount}
+                  description={`This order is ${paiseToPlain(o.amount_paise)}`}
                 >
+                  <Input
+                    inputMode="decimal"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    placeholder={paiseToPlain(o.amount_paise)}
+                  />
+                </FormField>
+                <FormField label="UTR / transaction ID (12 digits)" error={errors.utr}>
                   <Input
                     inputMode="numeric"
                     autoComplete="off"
@@ -159,9 +213,26 @@ export function UpiOrderPage() {
                     placeholder="123456789012"
                   />
                 </FormField>
+                <FormField
+                  label="Screenshot of the payment"
+                  error={errors.file}
+                  description="A photo (JPG, PNG, WebP) or PDF, up to 5 MB"
+                >
+                  <Input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,application/pdf"
+                    onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                  />
+                </FormField>
+                {errors.form && (
+                  <Alert variant="destructive" role="alert">
+                    <AlertDescription>{errors.form}</AlertDescription>
+                  </Alert>
+                )}
+                <p className="text-muted-foreground">Attempts left: {o.attempts_left} of 5</p>
                 <Button type="submit" disabled={submit.isPending || o.attempts_left === 0} className="w-fit">
                   {submit.isPending && <Loader2 className="animate-spin" aria-hidden />}
-                  Submit for review
+                  Send for verification
                 </Button>
               </form>
             </CardContent>
@@ -173,7 +244,7 @@ export function UpiOrderPage() {
         <Alert role="status">
           <AlertTitle>Your payment is under review</AlertTitle>
           <AlertDescription>
-            We received your UTR <strong>{o.utr}</strong> on {formatDateTime(o.submitted_at)}. An
+            We received your payment (UTR <strong>{o.utr}</strong>) on {formatDateTime(o.submitted_at)}. An
             administrator checks it against the bank statement. You will get a notification when it is
             decided. This page updates by itself.
           </AlertDescription>

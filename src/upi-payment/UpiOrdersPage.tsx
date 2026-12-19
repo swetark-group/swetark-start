@@ -23,7 +23,7 @@ export function UpiOrdersPage() {
       ) : orders.isPending ? (
         <Skeleton className="h-32" />
       ) : (orders.data ?? []).length === 0 ? (
-        <EmptyState title="No orders yet" description="Use Buy on the Courses page." />
+        <EmptyState title="No orders yet" description="Use Enrol now on the Courses page." />
       ) : (
         <Table>
           <TableHeader>

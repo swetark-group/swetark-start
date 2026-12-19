@@ -4,6 +4,42 @@
 -- Afterwards: delete the marked UPI-TRIAL blocks from the code (see UPI_TRIAL_CHANGES.md), delete src/upi-payment/, and run npm run db:types.
 -- To keep the migration history consistent, also add a normal NEW migration that contains the same statements (never edit 20270134).
 
+-- part 2 (20270135): put "fees not paid" back to its Phase 64 definition first (it looks at upi_trial_orders), then drop the new objects
+create or replace function public.fees_not_paid()
+returns table (participant_id uuid, invoice_count integer, unissued_count integer, outstanding numeric, currency text, oldest_due_on date)
+language sql stable security definer set search_path = '' as $$
+  with due as (
+    select i.*, private.invoice_amount_due(i.id) as amount_due
+      from public.invoices i
+     where (select auth.uid()) is not null
+       and private.current_account_active()
+       and i.participant_id is not null
+       and i.status in ('draft', 'issued', 'part_paid')
+       and (i.status <> 'draft' or i.participant_id <> (select auth.uid()))
+       and (i.participant_id = (select auth.uid())
+            or coalesce(private.has_permission('commercial.read', i.organisation_id), false)
+            or coalesce(private.has_permission('learning.enrolments.manage', i.organisation_id), false)
+            or coalesce(private.has_permission('admin.users.read', i.organisation_id), false))
+  )
+  select d.participant_id,
+         count(*)::integer,
+         (count(*) filter (where d.status = 'draft'))::integer,
+         sum(case when d.participant_id = (select auth.uid()) or coalesce(private.has_permission('commercial.read', d.organisation_id), false)
+                  then d.amount_due end),
+         d.currency,
+         min(d.due_on)
+    from due d
+   where d.amount_due > 0
+   group by d.participant_id, d.currency;
+$$;
+drop function if exists public.upi_trial_submit_payment(uuid, text, text, integer, text, text);
+drop function if exists public.clear_upi_trial_qr();
+drop function if exists public.set_upi_trial_qr(text, text);
+drop policy if exists stdp_upi_trial_insert on storage.objects;
+drop policy if exists stdp_upi_trial_select on storage.objects;
+drop function if exists private.upi_trial_can_read_file(text);
+drop function if exists private.upi_trial_can_write_file(text);
+-- the bucket 'upi-trial' (QR image, payment screenshots) is NOT dropped here: empty or download it in the Supabase dashboard first
 drop function if exists public.upi_trial_get_invoice(uuid);
 drop function if exists public.upi_trial_reject(uuid, text);
 drop function if exists public.upi_trial_approve(uuid);

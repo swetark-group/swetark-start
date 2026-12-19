@@ -20,11 +20,14 @@ import { listProgrammes } from '@/services/learning'
 import { formatRupees, paiseToPlain, rupeesToPaise } from './money'
 import {
   approveUpiOrder,
+  clearUpiQr,
   getUpiSettings,
   listUpiOrdersForReview,
   listUpiPrices,
   rejectUpiOrder,
   saveUpiSettings,
+  uploadUpiQr,
+  upiFileUrl,
   setUpiPrice,
   setUpiTrialOn,
 } from './service'
@@ -55,6 +58,7 @@ export function AdminUpiOrdersPage() {
         title="UPI payments (trial)"
         description="Check each UTR in your bank app before you approve. Approving enrols the student in the course at once and creates the GST invoice. Temporary trial; see UPI_TRIAL_CHANGES.md to remove it."
       />
+      <QrPanel />
       <SettingsPanel />
       <PricesPanel />
       <Card className="mb-6">
@@ -104,6 +108,12 @@ export function AdminUpiOrdersPage() {
                       <span className="text-xs text-muted-foreground">
                         {o.student_email ?? '—'} · {stateName(o.state_code)}
                       </span>
+                      {o.paid_name && (
+                        <span className="block text-xs">
+                          Paid as: {o.paid_name} · {formatRupees(o.paid_amount_paise ?? 0)}
+                        </span>
+                      )}
+                      {o.proof_path && <ProofLink path={o.proof_path} />}
                     </TableCell>
                     <TableCell>{o.programme_name}</TableCell>
                     <TableCell>{formatRupees(o.amount_paise)}</TableCell>
@@ -124,7 +134,7 @@ export function AdminUpiOrdersPage() {
                             onClick={() => {
                               if (
                                 window.confirm(
-                                  `Approve ${o.order_ref}: ${formatRupees(o.amount_paise)} from ${o.student_name}, UTR ${o.utr}? Have you checked it in your bank app?`,
+                                  `Approve ${o.order_ref}: ${formatRupees(o.amount_paise)} from ${o.paid_name ?? o.student_name}, UTR ${o.utr}? Have you checked it in your bank app?`,
                                 )
                               )
                                 approve.mutate(o.id)
@@ -299,7 +309,7 @@ function PricesPanel() {
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
           Only programmes with a price here can be bought with UPI. For these programmes the free Enrol button
-          is replaced by Buy. To test, set a price of 1 rupee.
+          is replaced by Enrol now, which opens the payment window. To test, set a price of 1 rupee.
         </p>
         <form
           className="grid items-end gap-3 sm:grid-cols-[2fr_1fr_auto]"
@@ -368,6 +378,105 @@ function PricesPanel() {
             </TableBody>
           </Table>
         )}
+      </CardContent>
+    </Card>
+  )
+}
+
+function ProofLink({ path }: { path: string }) {
+  const [busy, setBusy] = useState(false)
+  return (
+    <button
+      type="button"
+      className="block text-xs underline disabled:opacity-60"
+      disabled={busy}
+      onClick={async () => {
+        const w = window.open('', '_blank')
+        if (w) w.opener = null
+        setBusy(true)
+        try {
+          const url = await upiFileUrl(path)
+          if (w) w.location.href = url
+          else window.location.href = url
+        } catch (e) {
+          w?.close()
+          toast.error(toUserMessage(e))
+        } finally {
+          setBusy(false)
+        }
+      }}
+    >
+      View screenshot
+    </button>
+  )
+}
+
+function QrPanel() {
+  const qc = useQueryClient()
+  const settings = useQuery({ queryKey: ['upi-trial', 'settings'], queryFn: getUpiSettings })
+  const qrPath = settings.data?.qr_path ?? null
+  const image = useQuery({
+    queryKey: ['upi-trial', 'qr-image', qrPath],
+    queryFn: () => upiFileUrl(qrPath!),
+    enabled: qrPath !== null,
+    staleTime: 4 * 60_000,
+  })
+  const [file, setFile] = useState<File | null>(null)
+  const upload = useMutation({
+    mutationFn: (f: File) => uploadUpiQr(f),
+    onSuccess: () => {
+      toast.success('The payment QR is saved. Students see it from now on.')
+      setFile(null)
+      void qc.invalidateQueries({ queryKey: ['upi-trial'] })
+    },
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  const clear = useMutation({
+    mutationFn: clearUpiQr,
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ['upi-trial'] }),
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
+  return (
+    <Card className="mb-6">
+      <CardHeader>
+        <CardTitle>Payment QR code</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-4 text-sm">
+        <p className="text-muted-foreground">
+          This is the QR image students scan to pay. Upload a new image at any time to replace it; orders
+          already started use the new image straight away.
+        </p>
+        {qrPath ? (
+          image.data ? (
+            <img
+              src={image.data}
+              alt="Current payment QR"
+              className="max-h-64 w-auto max-w-full rounded border bg-white object-contain p-2"
+            />
+          ) : (
+            <Skeleton className="size-40" />
+          )
+        ) : (
+          <p>No QR uploaded yet.</p>
+        )}
+        <FormField label="Upload a QR image (JPG, PNG or WebP, up to 5 MB)">
+          <Input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+          />
+        </FormField>
+        <div className="flex flex-wrap gap-2">
+          <Button disabled={!file || upload.isPending} onClick={() => file && upload.mutate(file)}>
+            {upload.isPending && <Loader2 className="animate-spin" aria-hidden />}
+            {qrPath ? 'Replace QR' : 'Save QR'}
+          </Button>
+          {qrPath && (
+            <Button variant="outline" disabled={clear.isPending} onClick={() => clear.mutate()}>
+              Remove QR
+            </Button>
+          )}
+        </div>
       </CardContent>
     </Card>
   )

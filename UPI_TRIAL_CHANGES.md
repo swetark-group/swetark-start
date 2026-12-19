@@ -27,6 +27,15 @@ Database and docs:
 - `supabase/tests/database/61_upi_trial.test.sql`
 - `UPI_TRIAL_CHANGES.md` (this file)
 
+## Part 2 (20 Dec 2026): QR upload, payment proof, fees not paid
+
+- Migration `20270135000100_upi_trial_qr_and_proof.sql`, test 62. New columns: `upi_trial_settings.qr_path`, `qr_name`; `upi_trial_orders.paid_name`,
+  `paid_amount_paise`, `proof_path`, `proof_name`. New private storage bucket `upi-trial` (QR image under `qr/`, screenshots under the student's own folder).
+  New functions `set_upi_trial_qr`, `clear_upi_trial_qr`, `upi_trial_submit_payment`; `upi_trial_order_json` and `upi_trial_create_order` replaced.
+- The Super Administrator uploads and replaces the QR image at Admin > UPI payments (trial). The student enters name, amount, UTR and a screenshot, and presses
+  Send for verification. The amount must equal the order amount.
+- **Existing function changed:** `public.fees_not_paid()` now skips an invoice of an enrolment that has an approved UPI order. `remove_upi_trial.sql` restores the Phase 64 definition.
+
 ## Existing files changed (every edit is wrapped in `UPI-TRIAL START` / `UPI-TRIAL END`)
 
 | File                                    | What changed                                                                                                                                                                         |

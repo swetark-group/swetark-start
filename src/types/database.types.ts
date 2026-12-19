@@ -5391,8 +5391,12 @@ export type Database = {
           expires_at: string
           id: string
           order_ref: string
+          paid_amount_paise: number | null
+          paid_name: string | null
           programme_id: string
           programme_name: string
+          proof_name: string | null
+          proof_path: string | null
           reject_reason: string | null
           state_code: string
           status: string
@@ -5413,8 +5417,12 @@ export type Database = {
           expires_at?: string
           id?: string
           order_ref?: string
+          paid_amount_paise?: number | null
+          paid_name?: string | null
           programme_id: string
           programme_name: string
+          proof_name?: string | null
+          proof_path?: string | null
           reject_reason?: string | null
           state_code: string
           status?: string
@@ -5434,8 +5442,12 @@ export type Database = {
           expires_at?: string
           id?: string
           order_ref?: string
+          paid_amount_paise?: number | null
+          paid_name?: string | null
           programme_id?: string
           programme_name?: string
+          proof_name?: string | null
+          proof_path?: string | null
           reject_reason?: string | null
           state_code?: string
           status?: string
@@ -5504,6 +5516,8 @@ export type Database = {
           enabled: boolean
           gstin: string | null
           id: boolean
+          qr_name: string | null
+          qr_path: string | null
           supplier_address: string | null
           supplier_state_code: string | null
           updated_at: string
@@ -5516,6 +5530,8 @@ export type Database = {
           enabled?: boolean
           gstin?: string | null
           id?: boolean
+          qr_name?: string | null
+          qr_path?: string | null
           supplier_address?: string | null
           supplier_state_code?: string | null
           updated_at?: string
@@ -5527,6 +5543,8 @@ export type Database = {
           enabled?: boolean
           gstin?: string | null
           id?: boolean
+          qr_name?: string | null
+          qr_path?: string | null
           supplier_address?: string | null
           supplier_state_code?: string | null
           updated_at?: string
@@ -6092,6 +6110,10 @@ export type Database = {
       }
       clear_revenue_schedule: {
         Args: { p_invoice: string }
+        Returns: undefined
+      }
+      clear_upi_trial_qr: {
+        Args: Record<PropertyKey, never>
         Returns: undefined
       }
       complete_remedial_plan: {
@@ -7937,6 +7959,10 @@ export type Database = {
         Args: { p_active: boolean; p_paise: number; p_programme: string }
         Returns: undefined
       }
+      set_upi_trial_qr: {
+        Args: { p_name: string; p_path: string }
+        Returns: undefined
+      }
       set_upi_trial_settings: {
         Args: {
           p_address: string
@@ -8084,6 +8110,17 @@ export type Database = {
       upi_trial_my_orders: { Args: Record<PropertyKey, never>; Returns: Json }
       upi_trial_reject: {
         Args: { p_order: string; p_reason: string }
+        Returns: Json
+      }
+      upi_trial_submit_payment: {
+        Args: {
+          p_amount_paise: number
+          p_name: string
+          p_order: string
+          p_proof_name: string
+          p_proof_path: string
+          p_utr: string
+        }
         Returns: Json
       }
       upi_trial_submit_utr: {
