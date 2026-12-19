@@ -90,7 +90,7 @@ export function ProfilePage() {
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <div>
-              <p className="text-xs text-muted-foreground">STDP ID</p>
+              <p className="text-xs text-muted-foreground">Participant ID</p>
               <p className="font-mono font-semibold">{profile.stdp_id}</p>
             </div>
             <div>

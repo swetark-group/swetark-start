@@ -1,6 +1,6 @@
 # CLAUDE.md — Permanent instructions for every STDP development session
 
-Swetark Talent Development Programme (STDP) — Swetark Group. Project Authority: Swetang Pandya, Chairman and Group CEO.
+SWETARK START — Swetark Talent Advancement, Recruitment & Transformation (formerly Swetark Talent Development Programme, STDP; renamed 19 Dec 2026 by the Project Authority; internal codename STDP is kept in the database and code) — Swetark Group. Project Authority: Swetang Pandya, Chairman and Group CEO.
 One unified web application, one permanent URL (proposed `https://stdp.swetark.com`), one Supabase backend per environment, one auth system, one repository.
 
 ## Start of every session

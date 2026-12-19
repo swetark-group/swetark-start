@@ -68,9 +68,7 @@ export function CertificateView(p: CertificateViewProps) {
       aria-label={`Certificate ${p.number}`}
       className="mx-auto aspect-[1.414/1] w-full max-w-4xl border-8 border-double border-slate-700 bg-white p-8 text-center text-slate-900"
     >
-      <p className="text-sm tracking-[0.3em] text-slate-500 uppercase">
-        Swetark Talent Development Programme
-      </p>
+      <p className="text-sm tracking-[0.3em] text-slate-500 uppercase">SWETARK START</p>
       <h2 className="mt-6 text-3xl font-semibold">Certificate of Completion</h2>
       <p className="mt-8 text-sm text-slate-600">This certifies that</p>
       <p className="mt-2 text-4xl font-semibold">{p.holderName}</p>

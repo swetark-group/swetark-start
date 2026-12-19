@@ -10,7 +10,7 @@ export function ModuleRegisterPage() {
     <>
       <PageHeader
         title="Module register"
-        description="The STDP software module structure and honest implementation status. A module is never marked complete because a screen or menu item exists."
+        description="The SWETARK START software module structure and honest implementation status. A module is never marked complete because a screen or menu item exists."
       />
       <Card className="py-0">
         <CardContent className="px-0">

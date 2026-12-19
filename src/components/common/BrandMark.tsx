@@ -1,7 +1,8 @@
 import logo from '@/assets/swetark-logo.png'
+import { BRAND_NAME } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 
-/** Swetark logo (supplied by the Project Authority) with the programme name. */
+/** Swetark logo (supplied by the Project Authority) with the product name. */
 export function BrandMark({
   className,
   inverted = false,
@@ -22,15 +23,15 @@ export function BrandMark({
               inverted ? 'text-sidebar-accent-foreground' : 'text-foreground',
             )}
           >
-            Swetark
+            {BRAND_NAME}
           </span>
           <span
             className={cn(
-              'text-[11px] font-medium whitespace-nowrap',
+              'max-w-[10.5rem] text-[10px] leading-snug font-medium',
               inverted ? 'text-sidebar-muted' : 'text-muted-foreground',
             )}
           >
-            Talent Development Programme
+            Talent Advancement, Recruitment & Transformation
           </span>
         </span>
       )}

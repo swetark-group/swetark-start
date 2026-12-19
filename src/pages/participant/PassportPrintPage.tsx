@@ -60,7 +60,7 @@ export function PassportPrintPage() {
         <p className="mt-1">
           {identity.data?.full_name ?? 'Participant'} · {identity.data?.stdp_id}
         </p>
-        <p className="text-xs text-slate-500">Generated {generatedOn()} from the STDP platform.</p>
+        <p className="text-xs text-slate-500">Generated {generatedOn()} from the SWETARK START platform.</p>
         {ENTRY_KINDS.map((k) => {
           const list = current.filter((e) => e.kind === k.value)
           if (list.length === 0) return null

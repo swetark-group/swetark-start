@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
     const text =
       `${n.title}\n\n${n.body ?? ''}\n\n` +
       (n.link ? `Open: ${appUrl}${n.link}\n\n` : '') +
-      'You receive this e-mail because of your STDP notification settings. You can turn e-mail copies off on the Notifications page.'
+      'You receive this e-mail because of your SWETARK START notification settings. You can turn e-mail copies off on the Notifications page.'
     try {
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',

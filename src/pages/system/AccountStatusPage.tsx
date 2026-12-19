@@ -7,7 +7,10 @@ const copy: Record<string, { title: string; body: string }> = {
     title: 'Account awaiting activation',
     body: 'Your account has been created but is not yet active.',
   },
-  suspended: { title: 'Account suspended', body: 'Access to STDP has been suspended for this account.' },
+  suspended: {
+    title: 'Account suspended',
+    body: 'Access to SWETARK START has been suspended for this account.',
+  },
   deactivated: { title: 'Account deactivated', body: 'This account has been deactivated.' },
 }
 

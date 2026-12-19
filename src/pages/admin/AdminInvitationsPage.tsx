@@ -64,7 +64,7 @@ export function AdminInvitationsPage() {
     <>
       <PageHeader
         title="Invitations"
-        description="Add people to an organisation by e-mail. Someone who already has an account is added straight away; otherwise the role is applied once their e-mail address is confirmed. No e-mail is sent by STDP itself: tell the person to register with that address."
+        description="Add people to an organisation by e-mail. Someone who already has an account is added straight away; otherwise the role is applied once their e-mail address is confirmed. No e-mail is sent by SWETARK START itself: tell the person to register with that address."
         actions={
           <Button onClick={() => setInviting(true)} disabled={invitable.length === 0}>
             <MailPlus aria-hidden /> Invite person

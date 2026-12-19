@@ -13,7 +13,7 @@ const esc = (s: string) =>
 
 /** A calendar file (RFC 5545) the participant can open in any calendar app. Times are written in UTC. */
 export function toIcs(events: IcsEvent[], now: string): string {
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Swetark//STDP//EN', 'CALSCALE:GREGORIAN']
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Swetark//START//EN', 'CALSCALE:GREGORIAN']
   for (const e of events) {
     lines.push(
       'BEGIN:VEVENT',

@@ -18,6 +18,8 @@ Branch `admin-delete-course`. Admin > Programmes has a **Delete course** button 
 
 **Question levels (19 Dec 2026, branch `question-difficulty-levels`)**: questions carry Basic / Intermediate / Hard. Mock tests use only Basic + Intermediate; the final exam is 60% Hard / 40% Intermediate, never Basic (the Project Authority's decision of 19 Dec 2026). New Excel template with a level drop-down in `public/templates/`. Migration 20270141000100, DB test 64. NOT yet applied to stdp-dev: needs the Project Authority's yes. The existing 400 questions on stdp-dev are all Intermediate until the file with levels is uploaded again. The 60/40 split is a constant in `private.draw_final_questions` (not yet a setting). Proposed design, not an approved numbered decision.
 
+**Renamed SWETARK START (19 Dec 2026, branch `rename-swetark-start`)**: on-screen name, full title and tagline changed (`src/lib/brand.ts`). The Pages workflow now uses base `/swetark-start/`: it only works AFTER the GitHub repository is renamed to `swetark-start`. After the rename: update Supabase Auth > URL Configuration (Site URL and Redirect URLs) to https://swetark-group.github.io/swetark-start/, check Google sign-in, and update any bookmarks. Internal names (stdp-dev, stdp_id, STDP-… identifiers) are unchanged.
+
 <!-- UPI-TRIAL START -->
 ## 2.0000000000000000000000000000000000 UPI payments (began as a trial, made permanent 19 Dec 2026)
 

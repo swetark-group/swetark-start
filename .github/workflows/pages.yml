@@ -19,9 +19,9 @@ env:
   # No secret or service-role key belongs here.
   VITE_SUPABASE_URL: https://takvhbvanafujrpzjxep.supabase.co
   VITE_SUPABASE_ANON_KEY: sb_publishable_UdOEDhiAFILXry3Txz4_kw_7lifw9Ag
-  VITE_APP_URL: https://swetark-group.github.io/swetark-talent-development-programme
+  VITE_APP_URL: https://swetark-group.github.io/swetark-start
   VITE_APP_ENV: development
-  VITE_BASE: /swetark-talent-development-programme/
+  VITE_BASE: /swetark-start/
 
 jobs:
   build:

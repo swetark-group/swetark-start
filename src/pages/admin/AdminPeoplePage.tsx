@@ -109,7 +109,7 @@ export function AdminPeoplePage() {
           />
           <Input
             aria-label="Search people"
-            placeholder="Search by name, e-mail or STDP ID"
+            placeholder="Search by name, e-mail or participant ID"
             className="pl-9"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
