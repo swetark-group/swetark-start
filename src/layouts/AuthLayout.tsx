@@ -29,7 +29,7 @@ export function AuthLayout() {
           aria-hidden
           className="fx-float pointer-events-none absolute top-1/3 left-1/2 size-48 rounded-full bg-amber/20 blur-3xl [animation-delay:-5s] [animation-duration:11s]"
         />
-        <BrandMark inverted />
+        <BrandMark inverted large />
         <div className="relative mt-auto max-w-md">
           <h2 className="text-3xl leading-tight font-semibold tracking-tight text-sidebar-accent-foreground">
             {BRAND_TAGLINE}
@@ -50,7 +50,7 @@ export function AuthLayout() {
       </aside>
       <main className="flex flex-col px-5 py-8 sm:px-10">
         <div className="flex items-center justify-between lg:justify-end">
-          <BrandMark className="lg:hidden" />
+          <BrandMark className="lg:hidden" large />
           <EnvironmentBadge />
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">

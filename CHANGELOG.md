@@ -3,6 +3,10 @@
 All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.com/); versions follow SemVer while pre-1.0.
 
 <!-- UPI-TRIAL START -->
+## 0.49.1 — Bigger logo and name on the sign-in screens
+
+- The logo and the SWETARK START name at the top left of the sign-in, sign-up and password screens are larger (logo about 2× taller, name about 2× bigger). The sidebar inside the app keeps its size.
+
 ## 0.49.0 — Renamed SWETARK START
 
 - The product is now **SWETARK START** — Swetark Talent Advancement, Recruitment & Transformation — "From Potential to Global Professional Excellence" (was Swetark Talent Development Programme / STDP). Changed in the browser tab title, sidebar, sign-in and sign-up screens, certificates (heading), PDF footers, messages, the payment page name, the study-assistant prompt and the e-mail footer text. The brand text is in `src/lib/brand.ts`.
