@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.54.2 — Swetark START logo on the sign-in and sign-up screens
+
+- The sign-in and sign-up screens show the same logo lockup as the sidebar (logo, full name, gold line, tagline), with no background box: light letters on the dark left panel, the original dark-blue letters on the light page (phones). Presentation only.
+
 ## 0.54.1 — Swetark START logo in the sidebar (trial)
 
 - The top-left of the sidebar shows the supplied Swetark START logo with the full name and the tagline under it, with **no background box**. On the dark sidebar the dark-blue letters of the logo are drawn light (star and swoosh keep their colours) and the text uses the sidebar colours. When the sidebar is collapsed, a small logo is shown.

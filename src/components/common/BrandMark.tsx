@@ -87,27 +87,27 @@ export function BrandMark({
   }
 
   if (large) {
+    // The sign-in and sign-up screens: the same lockup as the sidebar, bigger, coloured for the surface.
+    const mark = inverted ? startMarkLight : startMark
     return (
-      <div className={cn('flex flex-col gap-5', className)}>
-        {/* The name and its full form sit inside the height of the logo. */}
-        <div className="flex items-stretch gap-4">
-          {logoImg}
-          <div className="flex min-w-0 flex-1 flex-col justify-center [container-type:inline-size]">
-            <span className={cn('text-4xl leading-none font-bold tracking-wide sm:text-6xl', nameColour)}>
-              {BRAND_NAME}
-            </span>
-            <span
-              className={cn(
-                'mt-1.5 text-sm leading-snug font-medium sm:whitespace-nowrap sm:text-[length:clamp(0.6875rem,calc(100cqw_/_31),1.5rem)]',
-                mutedColour,
-              )}
-            >
-              <FullForm inverted={inverted} />
-            </span>
-          </div>
-        </div>
-        <p className={cn('text-2xl leading-tight font-semibold tracking-tight sm:text-3xl', nameColour)}>
-          {BRAND_TAGLINE}
+      <div className={cn('w-full max-w-lg text-center', className)}>
+        <img src={mark} alt="Swetark START" className="mx-auto h-auto w-72 sm:w-96" />
+        <p
+          className={cn(
+            'mt-3 text-sm leading-snug font-bold text-balance sm:text-base',
+            inverted ? 'text-sidebar-accent-foreground' : 'text-[#001a46]',
+          )}
+        >
+          {BRAND_FULL_NAME}
+        </p>
+        <div className="mx-auto mt-2.5 h-px w-full bg-[#ecaa00]" aria-hidden />
+        <p
+          className={cn(
+            'mt-2 text-sm leading-snug font-semibold text-balance italic sm:text-base',
+            inverted ? 'text-[#5fd6a8]' : 'text-[#0a6b4d]',
+          )}
+        >
+          {BRAND_TAGLINE}.
         </p>
       </div>
     )
