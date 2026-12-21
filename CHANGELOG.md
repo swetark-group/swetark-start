@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.53.0 — Documents and Skill Passport linked; six document categories; skills by field
+
+- **One Documents section, two places.** My documents and My Skill Passport now show the same Documents section (one shared component reading the same records), so a file uploaded in one place is in the other.
+- **Six categories**, in this order, each with examples of its own: Educational / qualification (MBA, BBA, B.Tech, marksheets …), Experience certificate (experience and relieving letters, internship, salary slips …), Professional document (membership and licences, portfolio, reference letter …), CV / Resume, Identity document, Other certifications (Tally, Excel, NSDC, IELTS …). Examples can be picked to fill the title. Older uploads in the `other` category show under Other certifications. No database change (the existing category values are used).
+- **Linked to the passport.** A document in Educational, Experience, Professional or Other certifications has **Add to passport** (opens the passport entry form with the title and the file filled in); a passport entry shows its document with a Download button; a document shows "In your passport". The printable passport lists documents by category.
+- **Skills by field.** In the passport, choose a field first (Communication and language, Computer and office tools, Finance and accounting, Data, IT, Sales and marketing, Management, HR, Operations, Customer service, Engineering, Healthcare, Education, Creative, Legal, Hospitality, Personal effectiveness), then the skill in it (for example Microsoft Excel, Microsoft PowerPoint). Skills show their field.
+- **Starter skill catalogue** `supabase/ops/starter_skill_catalogue.sql` (17 fields, 144 skills; run once, safe to repeat). Not a migration, because master data is not pre-loaded (decision 10.85); it goes through the real lifecycle (proposed → under review → approved → active) with the Super Administrator as approver.
+- Unit tests for the categories and the skill grouping.
+
 ## 0.52.0 — Course fee without tax, a tax field, and a total that goes to UPI
 
 - Finance → Fees and tax, the UPI Prices tab and the course create/edit forms now show the same three fields: **Fee in rupees (without tax)**, **Tax** (a drop-down of the saved tax rates, or "No tax") and a read-only **Total**. The total (fee plus tax, to the paisa) is the UPI price the student pays.

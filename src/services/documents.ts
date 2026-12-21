@@ -7,14 +7,14 @@ export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024
 export const ALLOWED_DOCUMENT_TYPES = ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'] as const
 
 export type DocumentCategory = Database['public']['Enums']['document_category']
+/** The six categories people can upload to (names as the Project Authority asked); older `other` uploads are still shown. */
 export const DOCUMENT_CATEGORIES: { value: DocumentCategory; label: string }[] = [
-  { value: 'education', label: 'Education / qualification' },
+  { value: 'education', label: 'Educational / qualification' },
   { value: 'experience', label: 'Experience certificate' },
   { value: 'professional', label: 'Professional document' },
-  { value: 'certification', label: 'Certification' },
-  { value: 'resume', label: 'Résumé / CV' },
+  { value: 'resume', label: 'CV / Resume' },
   { value: 'identity', label: 'Identity document' },
-  { value: 'other', label: 'Other' },
+  { value: 'certification', label: 'Other certifications' },
 ]
 
 /** Client-side pre-check (the bucket enforces size and MIME limits server-side). */
