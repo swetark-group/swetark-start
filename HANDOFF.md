@@ -497,3 +497,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - The fee is entered without tax; the tax is one of the saved rates (Finance → Fees and tax, add a GST rate first; the rate list is empty after the clean-up); the total (fee plus tax) is the UPI price. Same three fields in Finance, the UPI Prices tab and the course forms (`src/features/course-builder/FeeFields.tsx`; arithmetic in `src/upi-payment/money.ts` mirrors the database).
 - Migration `20270144000100_fee_excl_tax_total.sql`. Rounding note: a fee saved from the older "UPI price in paise" path stores the exact total, so a fee of 211.86 shown with 18% (249.99 on recomputing) keeps total 250.00 until it is saved again from the form.
 - Status: built and tested locally; applied to stdp-dev only after the Project Authority's yes (see the latest PR).
+
+## Documents and Skill Passport linked (0.53.0)
+
+- `src/features/documents/` (categories + shared `DocumentsPanel`) is used by `/participant/documents` and by My Skill Passport. Six categories with their own examples; `other` (older uploads) shows under Other certifications. No schema change.
+- Skills: `src/features/passport/skills.ts` groups the approved skill catalogue by field (a record with children is a field; only skills can be claimed). Starter catalogue: `supabase/ops/starter_skill_catalogue.sql` (17 fields, 144 skills), to be run once on each Supabase project after the Project Authority's yes; until it is run the skill list is empty (as before).
+- Not built: students proposing a skill that is not in the list; document type master data (10.85 `document_type`) is not used for the categories.

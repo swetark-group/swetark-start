@@ -90,7 +90,7 @@ export async function listApprovedRecords(typeCode: 'skill' | 'industry' | 'job_
   if (typeError) throw typeError
   const { data, error } = await supabase
     .from('master_data_records')
-    .select('id, identifier, name')
+    .select('id, identifier, name, parent_id')
     .eq('type_id', type.id)
     .in('status', ['approved', 'active'])
     .order('name')

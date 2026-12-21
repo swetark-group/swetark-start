@@ -6,7 +6,10 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
 import { ENTRY_KINDS, fieldBadge, formatDateRange, type VerificationLike } from '@/features/passport/labels'
+import { DOCUMENT_GROUPS, groupOf } from '@/features/documents/categories'
+import { fieldOfSkill } from '@/features/passport/skills'
 import { generatedOn, groupSkillsByProvenance } from '@/features/passport/print-utils'
+import { listMyDocuments } from '@/services/documents'
 import {
   getMyIdentity,
   listApprovedRecords,
@@ -29,6 +32,7 @@ export function PassportPrintPage() {
   })
   const skills = useQuery({ queryKey: ['passport', 'skills', userId], queryFn: () => listMySkills(userId) })
   const catalogue = useQuery({ queryKey: ['approved', 'skill'], queryFn: () => listApprovedRecords('skill') })
+  const documents = useQuery({ queryKey: ['my-documents', userId], queryFn: () => listMyDocuments(userId) })
   const verifs = useQuery({
     queryKey: ['passport', 'verifications', userId],
     queryFn: () => listCurrentVerifications([userId]),
@@ -37,6 +41,7 @@ export function PassportPrintPage() {
   if (identity.isPending || entries.isPending || skills.isPending || verifs.isPending)
     return <Skeleton className="h-64" />
   const skillName = new Map((catalogue.data ?? []).map((s) => [s.id, s.name]))
+  const fieldName = fieldOfSkill(catalogue.data ?? [])
   const groups = groupSkillsByProvenance(skills.data ?? [])
   const current = (entries.data ?? []).filter((e) => e.status === 'current')
   return (
@@ -90,12 +95,32 @@ export function PassportPrintPage() {
               {g.skills.map((s) => (
                 <li key={s.id ?? s.skill_id}>
                   {(s.skill_id && skillName.get(s.skill_id)) || 'Skill'}
+                  {s.skill_id && fieldName.get(s.skill_id) ? ` — ${fieldName.get(s.skill_id)}` : ''}
                   {s.claimed_level ? ` (level ${s.claimed_level})` : ''}
                 </li>
               ))}
             </ul>
           </section>
         ))}
+        {DOCUMENT_GROUPS.map((g) => {
+          const list = (documents.data ?? []).filter(
+            (d) => d.status === 'active' && groupOf(d.category).value === g.value,
+          )
+          if (list.length === 0) return null
+          return (
+            <section key={g.value} className="mt-5">
+              <h3 className="border-b font-semibold">Documents: {g.label}</h3>
+              <ul className="mt-2 list-disc pl-5">
+                {list.map((d) => (
+                  <li key={d.id}>
+                    {d.title}{' '}
+                    <em>[{d.verification_status === 'verified' ? 'verified' : 'not yet verified'}]</em>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        })}
         <p className="mt-6 text-xs text-slate-500">
           Items marked self-declared have not been independently verified. This document is a summary, not a
           certificate.

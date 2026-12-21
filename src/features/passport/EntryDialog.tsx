@@ -26,24 +26,27 @@ export function EntryDialog({
   userId,
   entry,
   kind,
+  initial,
   onClose,
 }: {
   userId: string
   entry?: PassportEntry
   kind: EntryKind
+  /** Values to start with when adding (for example the title and file of an uploaded document). */
+  initial?: Partial<EntryInput>
   onClose: () => void
 }) {
   const qc = useQueryClient()
   const [v, setV] = useState<Required<EntryInput>>({
-    title: entry?.title ?? '',
-    issuer_name: entry?.issuer_name ?? '',
-    detail: entry?.detail ?? '',
-    location: entry?.location ?? '',
-    start_date: entry?.start_date ?? '',
-    end_date: entry?.end_date ?? '',
-    valid_until: entry?.valid_until ?? '',
-    description: entry?.description ?? '',
-    document_id: entry?.document_id ?? '',
+    title: entry?.title ?? initial?.title ?? '',
+    issuer_name: entry?.issuer_name ?? initial?.issuer_name ?? '',
+    detail: entry?.detail ?? initial?.detail ?? '',
+    location: entry?.location ?? initial?.location ?? '',
+    start_date: entry?.start_date ?? initial?.start_date ?? '',
+    end_date: entry?.end_date ?? initial?.end_date ?? '',
+    valid_until: entry?.valid_until ?? initial?.valid_until ?? '',
+    description: entry?.description ?? initial?.description ?? '',
+    document_id: entry?.document_id ?? initial?.document_id ?? '',
   })
   const set = (k: keyof EntryInput) => (e: { target: { value: string } }) =>
     setV((p) => ({ ...p, [k]: e.target.value }))
@@ -114,7 +117,7 @@ export function EntryDialog({
         </FormField>
         <FormField
           label="Supporting document (optional)"
-          description="Upload documents first on My documents."
+          description="Documents you add under Documents on this page (or on My documents) appear here."
         >
           <NativeSelect value={v.document_id} onChange={set('document_id')}>
             <option value="">None</option>

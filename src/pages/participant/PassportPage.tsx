@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Loader2, Plus } from 'lucide-react'
+import { FileText, Loader2, Plus } from 'lucide-react'
 import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
@@ -13,16 +13,19 @@ import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
+import { DocumentsPanel } from '@/features/documents/DocumentsPanel'
 import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
 import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
 import { EmployerConfirmation } from '@/features/passport/EmployerConfirmation'
 import { LocationCard } from '@/features/passport/LocationCard'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
+import { fieldOfSkill, groupSkills } from '@/features/passport/skills'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
 import { SKILL_LEVELS } from '@/features/competency/levels'
 import { setSkillLevel } from '@/services/competency'
 import { toUserMessage } from '@/lib/utils'
+import { getDownloadUrl, listMyDocuments } from '@/services/documents'
 import {
   claimSkill,
   listApprovedRecords,
@@ -40,6 +43,7 @@ export function PassportPage() {
   const qc = useQueryClient()
   const [dialog, setDialog] = useState<{ kind: EntryKind; entry?: PassportEntry } | null>(null)
   const [showHistory, setShowHistory] = useState(false)
+  const [fieldId, setFieldId] = useState('')
   const [skillId, setSkillId] = useState('')
   const [skillNote, setSkillNote] = useState('')
 
@@ -53,6 +57,7 @@ export function PassportPage() {
     queryKey: ['passport', 'verifications', userId],
     queryFn: () => listCurrentVerifications([userId]),
   })
+  const documents = useQuery({ queryKey: ['my-documents', userId], queryFn: () => listMyDocuments(userId) })
   const refresh = () => qc.invalidateQueries({ queryKey: ['passport'] })
 
   const withdraw = useMutation({
@@ -68,6 +73,7 @@ export function PassportPage() {
     onSuccess: () => {
       toast.success('Skill added as self-declared')
       setSkillId('')
+      setFieldId('')
       setSkillNote('')
       void refresh()
     },
@@ -87,6 +93,17 @@ export function PassportPage() {
   const current = (entries.data ?? []).filter((e) => e.status === 'current')
   const past = (entries.data ?? []).filter((e) => e.status !== 'current')
   const skillName = new Map((catalogue.data ?? []).map((s) => [s.id, `${s.name}`]))
+  const fieldName = fieldOfSkill(catalogue.data ?? [])
+  const skillFields = groupSkills(catalogue.data ?? [])
+  const fieldSkills = skillFields.find((f) => f.id === fieldId)?.skills ?? []
+  const docOf = new Map((documents.data ?? []).map((d) => [d.id, d]))
+  const downloadDoc = async (bucket: string, path: string) => {
+    try {
+      window.location.assign(await getDownloadUrl(bucket, path))
+    } catch (e) {
+      toast.error(toUserMessage(e))
+    }
+  }
   const claimed = new Set((skills.data ?? []).map((s) => s.skill_id))
   const verifs = verifications.data ?? []
 
@@ -94,7 +111,7 @@ export function PassportPage() {
     <>
       <PageHeader
         title="My Skill Passport"
-        description="Your education, experience, qualifications, skills and availability. Everything is labelled as self-declared until someone with authority verifies it, field by field. Edits create revisions; earlier versions stay on record."
+        description="Your education, experience, qualifications, documents, skills and availability. Everything is labelled as self-declared until someone with authority verifies it, field by field. Edits create revisions; earlier versions stay on record."
         actions={
           <Button variant="outline" asChild>
             <Link to="/participant/passport/print">Printable version</Link>
@@ -164,6 +181,25 @@ export function PassportPage() {
                             </div>
                           </div>
                           {e.description && <p className="text-sm">{e.description}</p>}
+                          {e.document_id && docOf.get(e.document_id) && (
+                            <p className="flex flex-wrap items-center gap-1.5 text-sm">
+                              <FileText className="size-4 text-muted-foreground" aria-hidden />
+                              <span className="text-muted-foreground">Document:</span>
+                              {docOf.get(e.document_id)!.title}
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() =>
+                                  void downloadDoc(
+                                    docOf.get(e.document_id!)!.bucket_id,
+                                    docOf.get(e.document_id!)!.object_path,
+                                  )
+                                }
+                              >
+                                Download
+                              </Button>
+                            </p>
+                          )}
                           <VerificationBadges verifications={verifs.filter((v) => v.entry_id === e.id)} />
                         </article>
                       )
@@ -175,12 +211,15 @@ export function PassportPage() {
           })
         )}
 
+        <DocumentsPanel />
+
         <Card>
           <CardHeader>
             <CardTitle>Skills</CardTitle>
             <CardDescription>
-              Choose from the approved skill catalogue. A skill is self-declared until it is verified, and is
-              then shown as externally verified. “Swetark-certified” appears only once the certification
+              Choose a field (for example Communication, Computer and office tools or Finance), then a skill
+              in it, such as Microsoft Excel or PowerPoint. A skill is self-declared until it is verified, and
+              is then shown as externally verified. “Swetark-certified” appears only once the certification
               module exists.
             </CardDescription>
           </CardHeader>
@@ -197,7 +236,14 @@ export function PassportPage() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-md border p-3"
                   >
                     <div className="grid gap-1">
-                      <span className="font-medium">{skillName.get(s.skill_id ?? '') ?? 'Skill'}</span>
+                      <span className="font-medium">
+                        {skillName.get(s.skill_id ?? '') ?? 'Skill'}
+                        {fieldName.get(s.skill_id ?? '') && (
+                          <span className="ml-2 text-xs font-normal text-muted-foreground">
+                            {fieldName.get(s.skill_id ?? '')}
+                          </span>
+                        )}
+                      </span>
                       {s.note && <span className="text-sm text-muted-foreground">{s.note}</span>}
                       <VerificationBadges
                         fields={['claim']}
@@ -241,15 +287,35 @@ export function PassportPage() {
                 ))}
               </ul>
             )}
-            <div className="grid max-w-xl gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-              <FormField label="Add a skill">
-                <NativeSelect value={skillId} onChange={(e) => setSkillId(e.target.value)}>
-                  <option value="">Select…</option>
-                  {(catalogue.data ?? [])
-                    .filter((s) => !claimed.has(s.id))
-                    .map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
+            <div className="grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+              <FormField label="Field">
+                <NativeSelect
+                  value={fieldId}
+                  onChange={(e) => {
+                    setFieldId(e.target.value)
+                    setSkillId('')
+                  }}
+                >
+                  <option value="">Choose a field…</option>
+                  {skillFields.map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </FormField>
+              <FormField label="Skill">
+                <NativeSelect
+                  value={skillId}
+                  disabled={!fieldId}
+                  onChange={(e) => setSkillId(e.target.value)}
+                >
+                  <option value="">{fieldId ? 'Choose a skill…' : 'Choose a field first'}</option>
+                  {fieldSkills
+                    .filter((x) => !claimed.has(x.id))
+                    .map((x) => (
+                      <option key={x.id} value={x.id}>
+                        {x.name}
                       </option>
                     ))}
                 </NativeSelect>
