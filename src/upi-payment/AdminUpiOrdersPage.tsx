@@ -309,7 +309,10 @@ function PricesPanel() {
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
           Only programmes with a price here can be bought with UPI. For these programmes the free Enrol button
-          is replaced by Enrol now, which opens the payment window. To test, set a price of 1 rupee.
+          is replaced by Enrol now, which opens the payment window. A price set here is also saved as the
+          course fee under Finance → Fees and tax, and a rupee fee saved there (or when creating a course)
+          sets the price here. Approved students on a free-for-students course never pay. To test, set a price
+          of 1 rupee.
         </p>
         <form
           className="grid items-end gap-3 sm:grid-cols-[2fr_1fr_auto]"

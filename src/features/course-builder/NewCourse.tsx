@@ -5,9 +5,11 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
+import { feeProblem, useFeeOrganisation } from '@/features/course-builder/fee'
 import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
 import { parseQuestionText } from '@/features/course-builder/question-text'
 import { toUserMessage } from '@/lib/utils'
+import { setFee } from '@/services/commercial'
 import {
   checkMaterialFile,
   createChapter,
@@ -29,7 +31,10 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
     hours: '',
     publish: true,
     freeForStudents: false,
+    fee: '',
   })
+  const feeOrg = useFeeOrganisation()
+  const [feeSaved, setFeeSaved] = useState(false)
   const [hasChapters, setHasChapters] = useState(true)
   const [count, setCount] = useState('1')
   const [rows, setRows] = useState<Row[]>([blank()])
@@ -54,6 +59,8 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
     const out: string[] = []
     if (!form.code.trim()) out.push('Enter a programme code.')
     if (!form.name.trim()) out.push('Enter the course name.')
+    const fp = feeOrg ? feeProblem(form.fee) : null
+    if (fp) out.push(fp)
     const titles = used.map((r) => r.title.trim().toLowerCase())
     used.forEach((r, i) => {
       const who = hasChapters ? `Chapter ${i + 1}` : 'The course'
@@ -100,6 +107,13 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
           is_practical: false,
         })
         say('Course added')
+      }
+      if (feeOrg && form.fee.trim() !== '' && !feeSaved) {
+        await setFee({ org: feeOrg, programme: programmeId, currency: 'INR', amount: Number(form.fee) })
+        setFeeSaved(true)
+        say(
+          Number(form.fee) === 0 ? 'Fee saved: free' : `Fee saved: ₹${Number(form.fee)} (also the UPI price)`,
+        )
       }
       for (const [i, r] of used.entries()) {
         const label = hasChapters ? `Chapter ${i + 1} (${r.title.trim()})` : 'Course study material'
@@ -179,6 +193,20 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
             />
             Publish when saved (participants can enrol)
           </label>
+          {feeOrg && (
+            <FormField
+              label="Course fee in rupees (GST included)"
+              description="What a student pays by UPI. It is the same fee as Finance → Fees and tax. Enter 0 for a free course, or leave blank to set it later."
+              className="sm:col-span-2"
+            >
+              <Input
+                inputMode="decimal"
+                value={form.fee}
+                onChange={(e) => setForm({ ...form, fee: e.target.value })}
+                placeholder="e.g. 1180"
+              />
+            </FormField>
+          )}
           <label className="flex items-start gap-2 text-sm sm:col-span-2">
             <input
               type="checkbox"
@@ -188,7 +216,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
             />
             <span>
               Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone
-              else pays the fee you set under Finance → Fees and tax.
+              else pays the fee above (also under Finance → Fees and tax).
             </span>
           </label>
         </CardContent>

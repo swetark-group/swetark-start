@@ -164,10 +164,41 @@ export function UpiOrderPage() {
                   </AlertDescription>
                 </Alert>
               )}
+              <p className="text-muted-foreground">
+                Paying from the same phone? Take a screenshot of this QR code, then open your UPI app, choose
+                scan, and pick the screenshot from your gallery.
+              </p>
+              {o.pay?.pa && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span>
+                    Or pay to the UPI ID <strong className="break-all">{o.pay.pa}</strong>
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      void navigator.clipboard
+                        ?.writeText(o.pay?.pa ?? '')
+                        .then(() => toast.success('UPI ID copied'))
+                        .catch(() => toast.error('Could not copy. Select the UPI ID and copy it.'))
+                    }}
+                  >
+                    Copy UPI ID
+                  </Button>
+                </div>
+              )}
               {link && (
-                <Button asChild variant="outline" className="w-fit">
-                  <a href={link}>Pay with UPI app (on a phone)</a>
-                </Button>
+                <div className="grid gap-1">
+                  <Button asChild variant="outline" className="w-fit">
+                    <a href={link}>Open my UPI app (on a phone)</a>
+                  </Button>
+                  <p className="text-muted-foreground">
+                    If your app shows a payment alert such as &ldquo;may fail as per UPI risk policy&rdquo;,
+                    that message comes from the UPI app, not from this site. Use the QR code or the UPI ID
+                    above instead.
+                  </p>
+                </div>
               )}
               <p className="text-muted-foreground">This order expires on {formatDateTime(o.expires_at)}.</p>
             </CardContent>

@@ -481,3 +481,11 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - Unchanged: issued identifiers (`STDP-…`), DB/code names, edge functions `ai-assistant` / `send-emails` (repo text updated earlier, not redeployed).
 
 - 0.50.1: `BrandMark` (`large`) renders logo + START + one-line full form (container-query font size) inside the logo height, then the tagline; `FullForm` highlights the S-T-A-R-T initials. `BRAND_FULL_NAME` is again 'Swetark Talent Advancement, Recruitment & Transformation'. Sanskrit line is solid orange (`oklch(0.6 0.19 45)`), line-height 1.9.
+
+## Course fee and UPI price linked (0.51.0)
+
+- `programme_fees` (INR) and `upi_trial_prices` now move together through `private.sync_upi_price_from_fee` / `private.sync_fee_from_upi_price`, called from `set_programme_fee`, `retire_programme_fee` and `set_upi_trial_price`. The fee typed is treated as the GST-inclusive price a student pays by UPI.
+- Free-for-students: `UpiGate` takes `freeForStudents` and checks `myStudentStatus`; the server rule is in `upi_trial_create_order`.
+- UPI "may fail as per UPI risk policy" (Paytm Protect) is a UPI-app rule for payments to a personal account through a payment link. The page now leads with the QR / UPI ID. The lasting fix is a merchant (business) UPI ID or QR, which needs a business registration; not done.
+- Needs applying to stdp-dev after the Project Authority approves: migration 20270142000100.
+- 2026-12-20/21: on the Project Authority's instruction the stdp-dev data was cleared (5 people, COURSE 1 and its questions, invoices, UPI orders, GST rates) with a one-off script, not a migration; audit trail kept, UPI invoice counter kept. Storage files may remain.
