@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.51.1 — Leftover unpaid UPI orders are closed on enrolment
+
+- When a person becomes enrolled (requested or active) in a course, their UPI order for that course that is still "awaiting payment" is closed (status expired). Orders sent for review or paid are never touched. The ones already left over are closed by the migration.
+- Migration `20270143000100_close_leftover_upi_orders.sql`; DB test 66 (6 assertions).
+
 ## 0.51.0 — One course fee; free-for-students no longer asks for UPI payment
 
 - **Free for students:** an approved student opening a course marked "free for students" now sees the normal free Enrol button, not the UPI "Enrol now · ₹…" payment. The database also refuses a UPI order from an approved student for such a course (`upi_trial_create_order`).
