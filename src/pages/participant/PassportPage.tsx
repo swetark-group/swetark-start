@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { FileText, Loader2, Plus } from 'lucide-react'
+import { FileText, Loader2, Pencil, Plus, Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
+import { MoreMenu } from '@/components/common/MoreMenu'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
@@ -17,8 +18,6 @@ import { DocumentsPanel } from '@/features/documents/DocumentsPanel'
 import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
 import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
-import { EmployerConfirmation } from '@/features/passport/EmployerConfirmation'
-import { LocationCard } from '@/features/passport/LocationCard'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
 import { fieldOfSkill, groupSkills } from '@/features/passport/skills'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
@@ -130,10 +129,10 @@ export function PassportPage() {
             const list = current.filter((e) => e.kind === k.value)
             return (
               <Card key={k.value}>
-                <CardHeader className="flex flex-row items-center justify-between gap-2">
+                <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <CardTitle>{k.plural}</CardTitle>
-                  <Button size="sm" variant="outline" onClick={() => setDialog({ kind: k.value })}>
-                    <Plus aria-hidden /> Add
+                  <Button className="w-full sm:w-auto" onClick={() => setDialog({ kind: k.value })}>
+                    <Plus aria-hidden /> Add {k.label.toLowerCase()}
                   </Button>
                 </CardHeader>
                 <CardContent className="grid gap-4">
@@ -163,21 +162,21 @@ export function PassportPage() {
                                     : `Expired ${e.valid_until}`}
                                 </Badge>
                               )}
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => setDialog({ kind: e.kind, entry: e })}
-                              >
-                                Revise
+                              <Button variant="outline" onClick={() => setDialog({ kind: e.kind, entry: e })}>
+                                <Pencil aria-hidden /> Revise
                               </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                disabled={withdraw.isPending}
-                                onClick={() => withdraw.mutate(e.id)}
-                              >
-                                Withdraw
-                              </Button>
+                              <MoreMenu
+                                label={`More actions for ${e.title}`}
+                                items={[
+                                  {
+                                    label: 'Withdraw',
+                                    icon: <Trash2 aria-hidden />,
+                                    destructive: true,
+                                    disabled: withdraw.isPending,
+                                    onSelect: () => withdraw.mutate(e.id),
+                                  },
+                                ]}
+                              />
                             </div>
                           </div>
                           {e.description && <p className="text-sm">{e.description}</p>}
@@ -279,9 +278,17 @@ export function PassportPage() {
                             ? 'Externally verified'
                             : 'Self-declared'}
                       </Badge>
-                      <Button size="sm" variant="ghost" onClick={() => dropSkill.mutate(s.id!)}>
-                        Remove
-                      </Button>
+                      <MoreMenu
+                        label={`More actions for ${skillName.get(s.skill_id ?? '') ?? 'skill'}`}
+                        items={[
+                          {
+                            label: 'Remove skill',
+                            icon: <Trash2 aria-hidden />,
+                            destructive: true,
+                            onSelect: () => dropSkill.mutate(s.id!),
+                          },
+                        ]}
+                      />
                     </div>
                   </li>
                 ))}
@@ -335,10 +342,6 @@ export function PassportPage() {
             )}
           </CardContent>
         </Card>
-
-        <EmployerConfirmation entries={current} />
-
-        <LocationCard />
 
         <PreferencesCard userId={userId} />
 
