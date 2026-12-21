@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { formatDate } from '@/lib/utils'
-import { formatRupees } from './money'
+import { formatRupees, percentLabel } from './money'
 import { getUpiInvoice } from './service'
 import { stateName } from './states'
 
@@ -18,6 +18,9 @@ export function UpiInvoicePage() {
   const i = inv.data
   if (!i) return <Skeleton className="h-64" />
   const intra = i.igst_paise === 0
+  const hasTax = i.tax_percent > 0
+  const rate = percentLabel(i.tax_percent)
+  const half = percentLabel(i.tax_percent / 2)
   return (
     <>
       <PageHeader
@@ -65,17 +68,17 @@ export function UpiInvoicePage() {
                 <td className="py-2">{i.sac}</td>
                 <td className="py-2 text-right">{formatRupees(i.taxable_paise)}</td>
               </tr>
-              {intra ? (
+              {!hasTax ? null : intra ? (
                 <>
                   <tr>
                     <td className="py-1" colSpan={2}>
-                      CGST 9%
+                      CGST {half}%
                     </td>
                     <td className="py-1 text-right">{formatRupees(i.cgst_paise)}</td>
                   </tr>
                   <tr>
                     <td className="py-1" colSpan={2}>
-                      SGST 9%
+                      SGST {half}%
                     </td>
                     <td className="py-1 text-right">{formatRupees(i.sgst_paise)}</td>
                   </tr>
@@ -83,22 +86,25 @@ export function UpiInvoicePage() {
               ) : (
                 <tr>
                   <td className="py-1" colSpan={2}>
-                    IGST 18%
+                    IGST {rate}%
                   </td>
                   <td className="py-1 text-right">{formatRupees(i.igst_paise)}</td>
                 </tr>
               )}
               <tr className="border-t font-semibold">
                 <td className="py-2" colSpan={2}>
-                  Total (incl. GST)
+                  {hasTax ? 'Total (incl. GST)' : 'Total'}
                 </td>
                 <td className="py-2 text-right">{formatRupees(i.total_paise)}</td>
               </tr>
             </tbody>
           </table>
-          <p className="text-muted-foreground">
-            Taxable value = total × 100 ÷ 118, rounded to the nearest paisa. GST = total − taxable value.
-          </p>
+          {hasTax && (
+            <p className="text-muted-foreground">
+              Taxable value = total × 100 ÷ {percentLabel(100 + i.tax_percent)}, rounded to the nearest paisa.
+              GST = total − taxable value.
+            </p>
+          )}
         </CardContent>
       </Card>
     </>

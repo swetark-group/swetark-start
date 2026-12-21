@@ -22,7 +22,7 @@ import { NativeSelect } from '@/components/ui/native-select'
 import { toUserMessage } from '@/lib/utils'
 import { myStudentStatus } from '@/services/students'
 import { upiTrialEnabled } from './flag'
-import { formatRupees } from './money'
+import { formatRupees, percentLabel } from './money'
 import { createUpiOrder, isUpiTrialOn, listMyUpiOrders, listUpiPrices } from './service'
 import { GST_STATES } from './states'
 import { UpiStatusBadge } from './StatusBadge'
@@ -86,8 +86,9 @@ function GateInner({
     onError: (e) => toast.error(toUserMessage(e)),
   })
 
-  const price = prices.data?.get(programmeId)
-  if (on.data !== true || price === undefined) return <>{children}</>
+  const priceRow = prices.data?.get(programmeId)
+  const price = priceRow?.paise
+  if (on.data !== true || price === undefined || priceRow === undefined) return <>{children}</>
   // An approved student on a free-for-students course does not pay: show the normal free Enrol button.
   if (freeForStudents) {
     if (student.isPending)
@@ -125,8 +126,9 @@ function GateInner({
           <DialogHeader>
             <DialogTitle>Enrol in this course</DialogTitle>
             <DialogDescription>
-              The price is {formatRupees(price)} including 18% GST. Choose your state; it decides how GST is
-              shown on your invoice.
+              {priceRow.taxPercent > 0
+                ? `The price is ${formatRupees(price)} including ${percentLabel(priceRow.taxPercent)}% GST. Choose your state; it decides how GST is shown on your invoice.`
+                : `The price is ${formatRupees(price)}. Choose your state; it is shown on your invoice.`}
             </DialogDescription>
           </DialogHeader>
           <FormField label="Your state">

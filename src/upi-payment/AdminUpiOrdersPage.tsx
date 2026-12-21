@@ -16,8 +16,11 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { ReasonDialog } from '@/pages/admin/ReasonDialog'
 import { formatDateTime, toUserMessage } from '@/lib/utils'
+import { choicePercent, feeProblem, useFeeOrganisation, useFeeTaxRates } from '@/features/course-builder/fee'
+import { FeeFields } from '@/features/course-builder/FeeFields'
+import { listFees, setFee } from '@/services/commercial'
 import { listProgrammes } from '@/services/learning'
-import { formatRupees, paiseToPlain, rupeesToPaise } from './money'
+import { feeTotalPaise, formatRupees, paiseToPlain, percentLabel, splitGst } from './money'
 import {
   approveUpiOrder,
   clearUpiQr,
@@ -30,6 +33,7 @@ import {
   upiFileUrl,
   setUpiPrice,
   setUpiTrialOn,
+  type UpiPrice,
 } from './service'
 import { GST_STATES, stateName } from './states'
 import { UpiStatusBadge } from './StatusBadge'
@@ -287,97 +291,151 @@ function SettingsPanel() {
 
 function PricesPanel() {
   const qc = useQueryClient()
+  const feeOrg = useFeeOrganisation()
+  const { rates } = useFeeTaxRates(feeOrg)
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
   const prices = useQuery({ queryKey: ['upi-trial', 'prices'], queryFn: listUpiPrices })
+  const fees = useQuery({ queryKey: ['commercial', 'fees'], queryFn: listFees, enabled: feeOrg !== null })
   const [programme, setProgramme] = useState('')
-  const [rupees, setRupees] = useState('')
+  const [fee, setFee_] = useState('')
+  const [taxChoice, setTaxChoice] = useState('')
   const [error, setError] = useState<string | null>(null)
+  const percent = choicePercent(taxChoice, rates)
+  const feeIssue = feeProblem(fee, percent)
+  const invalidate = () => {
+    void qc.invalidateQueries({ queryKey: ['upi-trial'] })
+    void qc.invalidateQueries({ queryKey: ['commercial'] })
+  }
+  // The fee (without tax), the tax and the total are saved as the course fee in Finance; the total becomes the UPI price.
   const save = useMutation({
-    mutationFn: (v: { id: string; paise: number; active: boolean }) => setUpiPrice(v.id, v.paise, v.active),
+    mutationFn: () =>
+      setFee({
+        org: feeOrg as string,
+        programme,
+        currency: 'INR',
+        amount: Number(fee),
+        taxRateId: taxChoice || null,
+      }),
     onSuccess: () => {
-      setRupees('')
-      void qc.invalidateQueries({ queryKey: ['upi-trial'] })
+      setFee_('')
+      setTaxChoice('')
+      setProgramme('')
+      invalidate()
+      toast.success('Price saved')
     },
     onError: (e) => toast.error(toUserMessage(e)),
   })
+  const remove = useMutation({
+    mutationFn: (v: { id: string; paise: number }) => setUpiPrice(v.id, v.paise, false),
+    onSuccess: invalidate,
+    onError: (e) => toast.error(toUserMessage(e)),
+  })
   const published = (programmes.data ?? []).filter((p) => p.status === 'published')
+  const feeOf = (id: string) => (fees.data ?? []).find((f) => f.programme_id === id && f.currency === 'INR')
   return (
     <Card className="mb-6">
       <CardHeader>
-        <CardTitle>Prices (what the student pays, GST included)</CardTitle>
+        <CardTitle>Prices (fee, tax and the total the student pays)</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
-          Only programmes with a price here can be bought with UPI. For these programmes the free Enrol button
-          is replaced by Enrol now, which opens the payment window. A price set here is also saved as the
-          course fee under Finance → Fees and tax, and a rupee fee saved there (or when creating a course)
-          sets the price here. Approved students on a free-for-students course never pay. To test, set a price
-          of 1 rupee.
+          Only programmes with a price here can be bought with UPI. Enter the fee without tax and choose the
+          tax; the total is what the student pays by UPI, and the tax invoice splits that total at the chosen
+          rate. It is saved as the course fee under Finance → Fees and tax, and a fee saved there (or when
+          creating a course) sets the price here. For these programmes the free Enrol button is replaced by
+          Enrol now, which opens the payment window. Approved students on a free-for-students course never
+          pay. To test, use a total of 1 rupee.
         </p>
-        <form
-          className="grid items-end gap-3 sm:grid-cols-[2fr_1fr_auto]"
-          onSubmit={(e) => {
-            e.preventDefault()
-            const paise = rupeesToPaise(rupees)
-            if (!programme || paise === null || paise < 100) {
-              setError('Choose a programme and enter a price of at least ₹1 (up to two decimals).')
-              return
-            }
-            setError(null)
-            save.mutate({ id: programme, paise, active: true })
-          }}
-        >
-          <FormField label="Programme" error={error ?? undefined}>
-            <NativeSelect value={programme} onChange={(e) => setProgramme(e.target.value)}>
-              <option value="">Choose…</option>
-              {published.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </NativeSelect>
-          </FormField>
-          <FormField label="Price in rupees">
-            <Input
-              inputMode="decimal"
-              value={rupees}
-              onChange={(e) => setRupees(e.target.value)}
-              placeholder="1180"
+        {feeOrg === null ? (
+          <p className="text-muted-foreground">
+            Setting a price needs the Finance permission to manage fees (commercial.manage).
+          </p>
+        ) : (
+          <form
+            className="grid items-start gap-3"
+            onSubmit={(e) => {
+              e.preventDefault()
+              const total = feeTotalPaise(fee, percent)
+              if (!programme || fee.trim() === '' || total === null || feeIssue !== null || total < 100) {
+                setError(feeIssue ?? 'Choose a programme and enter a fee. The total must be at least ₹1.')
+                return
+              }
+              setError(null)
+              save.mutate()
+            }}
+          >
+            <FormField label="Programme" error={error ?? undefined}>
+              <NativeSelect value={programme} onChange={(e) => setProgramme(e.target.value)}>
+                <option value="">Choose…</option>
+                {published.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </NativeSelect>
+            </FormField>
+            <FeeFields
+              fee={fee}
+              onFee={setFee_}
+              taxChoice={taxChoice}
+              onTaxChoice={setTaxChoice}
+              rates={rates}
+              percent={percent}
+              error={feeIssue ?? undefined}
             />
-          </FormField>
-          <Button type="submit" disabled={save.isPending}>
-            Set price
-          </Button>
-        </form>
+            <div>
+              <Button type="submit" disabled={save.isPending}>
+                {save.isPending && <Loader2 className="animate-spin" aria-hidden />}
+                Set price
+              </Button>
+            </div>
+          </form>
+        )}
         {(prices.data?.size ?? 0) > 0 && (
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Programme</TableHead>
-                <TableHead>Price</TableHead>
+                <TableHead>Fee (without tax)</TableHead>
+                <TableHead>Tax</TableHead>
+                <TableHead>Total</TableHead>
                 <TableHead />
               </TableRow>
             </TableHeader>
             <TableBody>
-              {[...(prices.data ?? new Map<string, number>()).entries()].map(([id, paise]) => (
-                <TableRow key={id}>
-                  <TableCell>{programmes.data?.find((p) => p.id === id)?.name ?? id}</TableCell>
-                  <TableCell>
-                    {formatRupees(paise)}{' '}
-                    <span className="text-muted-foreground">({paiseToPlain(paise)})</span>
-                  </TableCell>
-                  <TableCell>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={save.isPending}
-                      onClick={() => save.mutate({ id, paise, active: false })}
-                    >
-                      Remove price
-                    </Button>
-                  </TableCell>
-                </TableRow>
-              ))}
+              {[...(prices.data ?? new Map<string, UpiPrice>()).entries()].map(([id, p]) => {
+                const f = feeOf(id)
+                // the fee row shown only when it is the one behind this price
+                const own = f && Math.round(Number(f.total_amount) * 100) === p.paise ? f : undefined
+                const taxable = own
+                  ? Math.round(Number(own.amount) * 100)
+                  : splitGst(p.paise, true, p.taxPercent).taxable
+                return (
+                  <TableRow key={id}>
+                    <TableCell>{programmes.data?.find((x) => x.id === id)?.name ?? id}</TableCell>
+                    <TableCell>{formatRupees(taxable)}</TableCell>
+                    <TableCell>
+                      {p.taxPercent > 0
+                        ? `${own?.tax_name ?? 'GST'} ${percentLabel(p.taxPercent)}% · ${formatRupees(p.paise - taxable)}`
+                        : 'No tax'}
+                    </TableCell>
+                    <TableCell>
+                      <strong>{formatRupees(p.paise)}</strong>{' '}
+                      <span className="text-muted-foreground">({paiseToPlain(p.paise)})</span>
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={remove.isPending}
+                        onClick={() => remove.mutate({ id, paise: p.paise })}
+                      >
+                        Remove price
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                )
+              })}
             </TableBody>
           </Table>
         )}

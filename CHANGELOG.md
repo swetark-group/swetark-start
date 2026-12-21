@@ -4,6 +4,17 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.52.0 — Course fee without tax, a tax field, and a total that goes to UPI
+
+- Finance → Fees and tax, the UPI Prices tab and the course create/edit forms now show the same three fields: **Fee in rupees (without tax)**, **Tax** (a drop-down of the saved tax rates, or "No tax") and a read-only **Total**. The total (fee plus tax, to the paisa) is the UPI price the student pays.
+- The fee row keeps the tax rate, its name and percent, and the total. A fee saved on the UPI tab or in a course is the same Finance fee.
+- The UPI tax invoice splits the total at the stored rate (CGST and SGST half each, or IGST); it used to assume 18%. A 0% total shows no GST rows. The student sees "including X% GST" or no GST line.
+- A draft invoice made from an enrolment starts with the fee's tax rate; its line is the fee without tax.
+- A total under ₹1 (but not 0), or above ₹10,00,000, is refused for a rupee fee. 0 still means free and switches UPI off.
+- Existing course fee that was linked to a UPI price (the ₹2 test course): the old ₹2.00 is now read as the total, so it becomes ₹1.69 + 18% GST = ₹2.00. Nothing a student pays or any issued invoice changes.
+- Migration `20270144000100_fee_excl_tax_total.sql` (new columns on `programme_fees` and the UPI price, order and invoice tables; `set_programme_fee` takes a tax rate; GST split takes a rate); DB test 67 (25 assertions), test 65 updated; unit tests for the total, the split at any rate and the tax choice.
+- Not tested with real UPI money.
+
 ## 0.51.1 — Leftover unpaid UPI orders are closed on enrolment
 
 - When a person becomes enrolled (requested or active) in a course, their UPI order for that course that is still "awaiting payment" is closed (status expired). Orders sent for review or paid are never touched. The ones already left over are closed by the migration.

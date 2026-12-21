@@ -491,3 +491,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - 2026-12-20/21: on the Project Authority's instruction the stdp-dev data was cleared (5 people, COURSE 1 and its questions, invoices, UPI orders, GST rates) with a one-off script, not a migration; audit trail kept, UPI invoice counter kept. Storage files may remain.
 
 - 0.51.1: trigger `enrolments_close_leftover_upi_orders` (function `private.close_leftover_upi_orders`) expires an `awaiting_payment` UPI order when the same person enrols in the same course (e.g. a free-for-students enrolment made after an order was started).
+
+## Fee without tax, tax and total (0.52.0)
+
+- The fee is entered without tax; the tax is one of the saved rates (Finance → Fees and tax, add a GST rate first; the rate list is empty after the clean-up); the total (fee plus tax) is the UPI price. Same three fields in Finance, the UPI Prices tab and the course forms (`src/features/course-builder/FeeFields.tsx`; arithmetic in `src/upi-payment/money.ts` mirrors the database).
+- Migration `20270144000100_fee_excl_tax_total.sql`. Rounding note: a fee saved from the older "UPI price in paise" path stores the exact total, so a fee of 211.86 shown with 18% (249.99 on recomputing) keeps total 250.00 until it is saved again from the form.
+- Status: built and tested locally; applied to stdp-dev only after the Project Authority's yes (see the latest PR).

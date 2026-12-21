@@ -8,7 +8,14 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Textarea } from '@/components/ui/textarea'
-import { feeProblem, useFeeOrganisation } from '@/features/course-builder/fee'
+import {
+  choicePercent,
+  feeProblem,
+  initialTaxChoice,
+  useFeeOrganisation,
+  useFeeTaxRates,
+} from '@/features/course-builder/fee'
+import { FeeFields } from '@/features/course-builder/FeeFields'
 import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
 import { isWholeCourse, parseQuestionText } from '@/features/course-builder/question-text'
 import { toUserMessage } from '@/lib/utils'
@@ -114,11 +121,22 @@ function Details({
   const qc = useQueryClient()
   const feeOrg = useFeeOrganisation()
   const fees = useQuery({ queryKey: ['commercial', 'fees'], queryFn: listFees, enabled: feeOrg !== null })
-  const currentFee = fees.data?.find((x) => x.programme_id === programme.id && x.currency === 'INR')?.amount
-  // undefined until the person types; then the typed text. Shows the saved fee until then.
+  const { rates } = useFeeTaxRates(feeOrg)
+  const currentRow = fees.data?.find((x) => x.programme_id === programme.id && x.currency === 'INR')
+  const currentFee = currentRow?.amount
+  // undefined until the person types or chooses; then what they typed or chose. Shows the saved fee and tax until then.
   const [feeText, setFeeText] = useState<string | undefined>(undefined)
+  const [taxText, setTaxText] = useState<string | undefined>(undefined)
   const feeShown = feeText ?? (currentFee === undefined ? '' : String(currentFee))
-  const feeIssue = feeOrg ? feeProblem(feeShown) : null
+  const savedChoice = initialTaxChoice(
+    currentRow && { tax_rate_id: currentRow.tax_rate_id, tax_percent: Number(currentRow.tax_percent) },
+    rates,
+  )
+  const taxShown = taxText ?? savedChoice
+  const feePercent = choicePercent(taxShown, rates)
+  const feeIssue = feeOrg ? feeProblem(feeShown, feePercent) : null
+  const feeChanged =
+    feeShown.trim() !== '' && (Number(feeShown) !== Number(currentFee ?? NaN) || taxShown !== savedChoice)
   const save = useMutation({
     mutationFn: async () => {
       await updateProgramme(programme.id, {
@@ -130,14 +148,21 @@ function Details({
       // A course without chapters keeps its material under a chapter named like the course: keep them in step.
       if (wholeChapterId && f.name.trim() !== programme.name)
         await renameChapter(wholeChapterId, f.name.trim())
-      // The fee is also the UPI price: one number in both places.
-      if (feeOrg && feeShown.trim() !== '' && Number(feeShown) !== Number(currentFee ?? NaN))
-        await setFee({ org: feeOrg, programme: programme.id, currency: 'INR', amount: Number(feeShown) })
+      // The total (fee plus tax) is also the UPI price: one set of numbers in both places.
+      if (feeOrg && feeChanged)
+        await setFee({
+          org: feeOrg,
+          programme: programme.id,
+          currency: 'INR',
+          amount: Number(feeShown),
+          taxRateId: taxShown || null,
+        })
     },
     onSuccess: () => {
       void qc.invalidateQueries({ queryKey: ['commercial'] })
       void qc.invalidateQueries({ queryKey: ['upi-trial'] })
       setFeeText(undefined)
+      setTaxText(undefined)
       toast.success('Course details saved')
       onSaved()
     },
@@ -172,19 +197,20 @@ function Details({
           />
         </FormField>
         {feeOrg && (
-          <FormField
-            label="Course fee in rupees (GST included)"
-            description="What a student pays by UPI. It is the same fee as Finance → Fees and tax. Enter 0 for free."
-            error={feeIssue ?? undefined}
-            className="sm:col-span-2"
-          >
-            <Input
-              inputMode="decimal"
-              value={feeShown}
-              onChange={(e) => setFeeText(e.target.value)}
-              placeholder="e.g. 1180"
+          <div className="grid gap-1.5 sm:col-span-2">
+            <FeeFields
+              fee={feeShown}
+              onFee={setFeeText}
+              taxChoice={taxShown}
+              onTaxChoice={setTaxText}
+              rates={rates}
+              percent={feePercent}
+              error={feeIssue ?? undefined}
             />
-          </FormField>
+            <p className="text-xs text-muted-foreground">
+              Same as Finance → Fees and tax. The total is what a student pays by UPI. Enter 0 for free.
+            </p>
+          </div>
         )}
         <label className="flex items-start gap-2 text-sm sm:col-span-2">
           <input

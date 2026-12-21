@@ -9,8 +9,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
 import { useAccess } from '@/features/access/AccessProvider'
+import { choicePercent, feeProblem } from '@/features/course-builder/fee'
+import { FeeFields } from '@/features/course-builder/FeeFields'
 import { toUserMessage } from '@/lib/utils'
 import { listProgrammes } from '@/services/learning'
+import { percentLabel } from '@/upi-payment/money'
 import { listFees, listTaxRates, retireFee, retireTaxRate, setFee, setTaxRate } from '@/services/commercial'
 
 /** Programme fees and tax rates. Nothing is pre-filled: every figure is typed in by an administrator (proposed designs PD-13.1, PD-13.2). */
@@ -19,7 +22,7 @@ export function PricingPage() {
   const { can, context } = useAccess()
   const manage = can('commercial.manage')
   const [org, setOrg] = useState('')
-  const [fee, setFeeForm] = useState({ programme: '', currency: 'INR', amount: '' })
+  const [fee, setFeeForm] = useState({ programme: '', currency: 'INR', amount: '', tax: '' })
   const canShare = can('commercial.credit.approve')
   const [tax, setTax] = useState({ name: '', percent: '', scope: '' })
   const taxScope = tax.scope || (canShare ? 'all' : 'org')
@@ -29,6 +32,14 @@ export function PricingPage() {
   const programmes = useQuery({ queryKey: ['learning', 'programmes', 'all'], queryFn: listProgrammes })
   const fees = useQuery({ queryKey: ['commercial', 'fees'], queryFn: listFees })
   const rates = useQuery({ queryKey: ['commercial', 'tax'], queryFn: listTaxRates })
+  // the saved rates this fee's organisation may use: its own and the shared ones
+  const feeRates = (rates.data ?? [])
+    .filter((t) => t.organisation_id === null || t.organisation_id === org)
+    .map((t) => ({ id: t.id, name: t.name, percent: Number(t.percent) }))
+  // a tax chosen for another organisation is ignored when the organisation changes
+  const feeTax = feeRates.some((r) => r.id === fee.tax) ? fee.tax : ''
+  const feePercent = choicePercent(feeTax, feeRates)
+  const feeIssue = fee.currency === 'INR' && org ? feeProblem(fee.amount, feePercent) : null
   const done = () =>
     Promise.all([
       qc.invalidateQueries({ queryKey: ['commercial'] }),
@@ -37,10 +48,16 @@ export function PricingPage() {
   const fail = (e: unknown) => toast.error(toUserMessage(e))
   const saveFee = useMutation({
     mutationFn: () =>
-      setFee({ org, programme: fee.programme, currency: fee.currency, amount: Number(fee.amount) }),
+      setFee({
+        org,
+        programme: fee.programme,
+        currency: fee.currency,
+        amount: Number(fee.amount),
+        taxRateId: feeTax || null,
+      }),
     onSuccess: () => {
       toast.success('Fee saved')
-      setFeeForm({ ...fee, amount: '' })
+      setFeeForm({ ...fee, amount: '', tax: '' })
       void done()
     },
     onError: fail,
@@ -86,8 +103,8 @@ export function PricingPage() {
             <CardTitle>Programme fees</CardTitle>
             <CardDescription>
               Used to draft an invoice from an enrolment. A programme without a fee cannot be invoiced this
-              way. A fee in rupees (INR) is also the UPI price students pay, GST included; a fee of 0 switches
-              the UPI price off.
+              way. Enter the fee without tax, choose the tax, and the total is worked out. A fee in rupees
+              (INR) makes the total the UPI price students pay; a total of 0 switches the UPI price off.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm">
@@ -97,8 +114,16 @@ export function PricingPage() {
                   {progName(f.programme_id)}{' '}
                   <span className="text-muted-foreground">· {orgName(f.organisation_id)}</span>
                 </span>
-                <span className="flex items-center gap-2">
-                  {f.currency} {f.amount}
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-muted-foreground">
+                    {f.currency} {Number(f.amount).toFixed(2)}
+                    {Number(f.tax_percent) > 0
+                      ? ` + ${f.tax_name ?? 'Tax'} ${percentLabel(Number(f.tax_percent))}% =`
+                      : ' ='}
+                  </span>
+                  <strong>
+                    {f.currency} {Number(f.total_amount).toFixed(2)}
+                  </strong>
                   {manage && (
                     <Button size="sm" variant="ghost" onClick={() => retireFee(f.id).then(done, fail)}>
                       Remove
@@ -131,17 +156,21 @@ export function PricingPage() {
                     onChange={(e) => setFeeForm({ ...fee, currency: e.target.value.toUpperCase() })}
                   />
                 </FormField>
-                <FormField label="Amount">
-                  <Input
-                    className="w-32"
-                    type="number"
-                    min={0}
-                    value={fee.amount}
-                    onChange={(e) => setFeeForm({ ...fee, amount: e.target.value })}
-                  />
-                </FormField>
+                <FeeFields
+                  className="grid w-full gap-3 sm:grid-cols-3"
+                  fee={fee.amount}
+                  onFee={(v) => setFeeForm({ ...fee, amount: v })}
+                  taxChoice={feeTax}
+                  onTaxChoice={(v) => setFeeForm({ ...fee, tax: v })}
+                  rates={feeRates}
+                  percent={feePercent}
+                  currency={fee.currency || 'INR'}
+                  error={feeIssue ?? undefined}
+                />
                 <Button
-                  disabled={!org || !fee.programme || fee.amount === '' || saveFee.isPending}
+                  disabled={
+                    !org || !fee.programme || fee.amount === '' || feeIssue !== null || saveFee.isPending
+                  }
                   onClick={() => saveFee.mutate()}
                 >
                   Save fee

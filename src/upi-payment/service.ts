@@ -11,10 +11,17 @@ export async function isUpiTrialOn(): Promise<boolean> {
 }
 
 /** programme id -> price in paise, for programmes that can be bought with UPI (active prices only). */
-export async function listUpiPrices(): Promise<Map<string, number>> {
-  const { data, error } = await rpc().from('upi_trial_prices').select('programme_id, price_paise')
+/** The UPI price per programme: the total the student pays, and the GST rate inside it. */
+export type UpiPrice = { paise: number; taxPercent: number }
+
+export async function listUpiPrices(): Promise<Map<string, UpiPrice>> {
+  const { data, error } = await rpc()
+    .from('upi_trial_prices')
+    .select('programme_id, price_paise, tax_percent')
   if (error) throw error
-  return new Map((data ?? []).map((r) => [r.programme_id, r.price_paise]))
+  return new Map(
+    (data ?? []).map((r) => [r.programme_id, { paise: r.price_paise, taxPercent: Number(r.tax_percent) }]),
+  )
 }
 
 export async function createUpiOrder(programmeId: string, stateCode: string): Promise<UpiOrder> {

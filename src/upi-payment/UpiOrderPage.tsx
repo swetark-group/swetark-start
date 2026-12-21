@@ -326,8 +326,9 @@ export function UpiOrderPage() {
       )}
 
       <p className="mt-4 text-xs text-muted-foreground">
-        Order {o.order_ref} · {formatRupees(o.amount_paise)} incl. GST · state: {stateName(o.state_code)} ·
-        started {formatDateTime(o.created_at)}
+        Order {o.order_ref} · {formatRupees(o.amount_paise)}
+        {o.tax_percent > 0 ? ' incl. GST' : ''} · state: {stateName(o.state_code)} · started{' '}
+        {formatDateTime(o.created_at)}
       </p>
     </>
   )
