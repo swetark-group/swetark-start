@@ -64,7 +64,7 @@ export function BrandMark({
     }
     return (
       <div className={cn('w-full text-center', className)}>
-        <img src={mark} alt="Swetark START" className="mx-auto h-auto w-40" />
+        <img src={mark} alt="Swetark START" className="mx-auto h-auto w-48" />
         <p
           className={cn(
             'mt-1.5 text-[10.5px] leading-snug font-bold text-balance',
@@ -91,7 +91,7 @@ export function BrandMark({
     const mark = inverted ? startMarkLight : startMark
     return (
       <div className={cn('w-full max-w-lg text-center', className)}>
-        <img src={mark} alt="Swetark START" className="mx-auto h-auto w-72 sm:w-96" />
+        <img src={mark} alt="Swetark START" className="mx-auto h-auto w-64 sm:w-80" />
         <p
           className={cn(
             'mt-3 text-sm leading-snug font-bold text-balance sm:text-base',

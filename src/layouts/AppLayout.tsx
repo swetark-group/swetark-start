@@ -50,7 +50,7 @@ export function AppLayout() {
       <aside
         className={cn(
           'sticky top-0 hidden h-svh shrink-0 border-r border-sidebar-border transition-[width] duration-200 lg:block',
-          collapsed ? 'w-16' : 'w-64',
+          collapsed ? 'w-16' : 'w-72',
         )}
       >
         <SidebarContent collapsed={collapsed} />
