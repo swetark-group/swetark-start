@@ -166,3 +166,25 @@ export async function lookupPeople(ids: string[]) {
   if (error) throw error
   return new Map(data.map((p) => [p.id, { full_name: p.full_name, stdp_id: p.stdp_id }]))
 }
+
+export interface NewOrganisation {
+  orgCode: string
+  name: string
+  legalName: string
+  type: Enums['organisation_type']
+  countryCode: string
+}
+
+/** Creates an organisation (platform administrators only; the database enforces this). The code is permanent. */
+export async function createOrganisation(input: NewOrganisation): Promise<void> {
+  const { error } = await requireSupabase()
+    .from('organisations')
+    .insert({
+      org_code: input.orgCode,
+      name: input.name,
+      legal_name: input.legalName || null,
+      organisation_type: input.type,
+      country_code: input.countryCode || null,
+    })
+  if (error) throw error
+}
