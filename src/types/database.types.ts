@@ -4106,6 +4106,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          free_for_partners: boolean
           free_for_students: boolean
           id: string
           is_faculty_academy: boolean
@@ -4122,6 +4123,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          free_for_partners?: boolean
           free_for_students?: boolean
           id?: string
           is_faculty_academy?: boolean
@@ -4137,6 +4139,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          free_for_partners?: boolean
           free_for_students?: boolean
           id?: string
           is_faculty_academy?: boolean
