@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.55.0 — Courses free for students who come through any partner university
+
+- A new switch on a course (New course and Edit course): **Free for students who come through any partner university**. An approved partner student (joined with a partner code, approved by an administrator) of **any** active partnership, within its term, gets that course free. The course does not have to be linked to each university, so a new partner is covered at once. The earlier rule still works: a programme linked to a partnership is free for that partnership's students.
+- Free means a zero-amount draft invoice (line "free through partner") and no UPI payment; the Courses page shows "Free through <partner>". Everyone else pays the fee. A pending, declined or ended student pays; an ended partnership gives nothing free.
+- The first letters of the full name (**S**wetark **T**alent **A**dvancement, **R**ecruitment & **T**ransformation) are highlighted in gold in the sidebar and on the sign-in and sign-up screens.
+- Migration `20270146000100_free_for_partner_students.sql` (new column `programmes.free_for_partners`, rule and "my free courses" updated); DB test 69 (14 assertions). Not tested with real students.
+
 ## 0.54.3 — Narrower sign-in panel, bigger sidebar logo, soft page background
 
 - Sign-in and sign-up: the dark left panel is narrower (about a third of the width, at most 30 rem) and the logo a little smaller.

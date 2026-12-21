@@ -101,8 +101,9 @@ export function PartnerStudentsPanel({
       </CardHeader>
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
-          Students who join with the partner code ask for approval. Once approved, the programmes linked to
-          this partnership are free for them until the partnership ends. Other courses stay paid.
+          Students who join with the partner code ask for approval. Once approved, courses marked “free for
+          students who come through any partner university”, and the programmes linked to this partnership,
+          are free for them until the partnership ends. Other courses stay paid.
         </p>
         {code && (
           <div className="grid gap-2 rounded-md border p-3">

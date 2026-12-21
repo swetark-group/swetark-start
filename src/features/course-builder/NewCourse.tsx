@@ -33,6 +33,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
     hours: '',
     publish: true,
     freeForStudents: false,
+    freeForPartners: false,
     fee: '',
     taxChoice: '',
   })
@@ -102,6 +103,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
           name: form.name,
           description: form.description,
           freeForStudents: form.freeForStudents,
+          freeForPartners: form.freeForPartners,
         })
         setCreatedId(programmeId)
         say('Programme created')
@@ -231,6 +233,19 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
             <span>
               Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone
               else pays the fee above (also under Finance → Fees and tax).
+            </span>
+          </label>
+          <label className="flex items-start gap-2 text-sm sm:col-span-2">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={form.freeForPartners}
+              onChange={(e) => setForm({ ...form, freeForPartners: e.target.checked })}
+            />
+            <span>
+              Free for students who come through any partner university. Students who joined with a partner
+              code and were approved by an administrator pay nothing, whichever partner they come through (a
+              zero-amount invoice is drafted).
             </span>
           </label>
         </CardContent>

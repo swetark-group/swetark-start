@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
  * The full form of the name with the first letter of each word that spells S-T-A-R-T highlighted
  * (Swetark, Talent, Advancement, Recruitment, Transformation).
  */
-function FullForm({ inverted }: { inverted: boolean }) {
+function FullForm({ inverted, accent }: { inverted: boolean; accent?: string }) {
   return (
     <>
       {BRAND_FULL_NAME.split(' ').map((word, i) =>
@@ -17,7 +17,9 @@ function FullForm({ inverted }: { inverted: boolean }) {
         ) : (
           <span key={i}>
             {i > 0 && ' '}
-            <span className={cn('font-extrabold', inverted ? 'text-amber' : 'text-violet')}>{word[0]}</span>
+            <span className={cn('font-extrabold', accent ?? (inverted ? 'text-amber' : 'text-violet'))}>
+              {word[0]}
+            </span>
             {word.slice(1)}
           </span>
         ),
@@ -71,7 +73,7 @@ export function BrandMark({
             inverted ? 'text-sidebar-accent-foreground' : 'text-[#001a46]',
           )}
         >
-          {BRAND_FULL_NAME}
+          <FullForm inverted={inverted} accent={inverted ? 'text-[#ffc233]' : 'text-[#c47f00]'} />
         </p>
         <div className="mx-auto mt-1.5 h-px w-full bg-[#ecaa00]" aria-hidden />
         <p
@@ -98,7 +100,7 @@ export function BrandMark({
             inverted ? 'text-sidebar-accent-foreground' : 'text-[#001a46]',
           )}
         >
-          {BRAND_FULL_NAME}
+          <FullForm inverted={inverted} accent={inverted ? 'text-[#ffc233]' : 'text-[#c47f00]'} />
         </p>
         <div className="mx-auto mt-2.5 h-px w-full bg-[#ecaa00]" aria-hidden />
         <p

@@ -117,6 +117,7 @@ function Details({
     description: programme.description ?? '',
     status: programme.status,
     free: programme.free_for_students,
+    freePartners: programme.free_for_partners,
   })
   const qc = useQueryClient()
   const feeOrg = useFeeOrganisation()
@@ -144,6 +145,7 @@ function Details({
         description: f.description.trim() || null,
         status: f.status as 'draft' | 'published' | 'retired',
         free_for_students: f.free,
+        free_for_partners: f.freePartners,
       })
       // A course without chapters keeps its material under a chapter named like the course: keep them in step.
       if (wholeChapterId && f.name.trim() !== programme.name)
@@ -222,6 +224,19 @@ function Details({
           <span>
             Free for students. Approved students pay nothing (a zero-amount invoice is drafted); everyone else
             pays the fee. Applies to enrolments made from now on.
+          </span>
+        </label>
+        <label className="flex items-start gap-2 text-sm sm:col-span-2">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={f.freePartners}
+            onChange={(e) => setF({ ...f, freePartners: e.target.checked })}
+          />
+          <span>
+            Free for students who come through any partner university. Approved partner students pay nothing,
+            whichever partner they come through; everyone else pays the fee. Applies to enrolments made from
+            now on.
           </span>
         </label>
         <div className="sm:col-span-2">
