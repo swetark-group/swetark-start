@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.56.0 — Tile layout for learner pages (22 Dec 2026)
+
+- New shared tile component. **Courses**, **My learning** and **Study material** now show tiles in a responsive grid (one column on a phone, two on a tablet, three on a wide screen) instead of one long list.
+- Course tile: coloured band with the course code, a Free badge when it applies, short description, modules, and Enrol now. My learning tile: progress bar and four quick links (Study material, Mock tests, Final exam, Certificate). Study material tile: one per chapter with Open PDF.
+- No database change. Admin tables and the other learner pages are unchanged.
+
 ## 0.55.1 — Add organisations from the Organisations page (21 Dec 2026)
 
 - Admin → Organisations now has a **New organisation** form (name, permanent code, type, country, legal name) for people who may manage organisations, so a partner university can be added and then linked under Partnerships. No database change: the existing rules already allowed platform administrators to create organisations.

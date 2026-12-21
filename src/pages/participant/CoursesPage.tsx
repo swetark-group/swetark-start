@@ -1,12 +1,13 @@
 import { Link } from 'react-router'
+import { BookOpen } from 'lucide-react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Tile, TileGrid } from '@/components/common/Tile'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
@@ -88,78 +89,86 @@ export function CoursesPage() {
       ) : published.length === 0 ? (
         <EmptyState title="No courses are open" description="Published courses appear here." />
       ) : (
-        <div className="grid gap-6">
+        <TileGrid>
           {published.map((p) => {
             const state = mine.get(p.id)
+            const mods = (courses.data ?? []).filter((c) => c.programme_id === p.id)
+            const hours = mods.reduce((n, c) => n + (c.hours ?? 0), 0)
             return (
-              <Card key={p.id}>
-                <CardHeader>
-                  <CardTitle>{p.name}</CardTitle>
-                </CardHeader>
-                <CardContent className="grid gap-2 text-sm">
-                  {free.data?.has(p.id) && (
-                    <p>
-                      <Badge variant="success">
-                        {free.data.get(p.id)?.reason === 'partner'
-                          ? `Free through ${free.data.get(p.id)?.partnerName ?? 'your partner'}`
-                          : 'Free for students'}
+              <Tile
+                key={p.id}
+                seed={p.id}
+                icon={BookOpen}
+                label={p.code}
+                badge={
+                  free.data?.has(p.id) ? (
+                    <Badge variant="success" className="bg-white/90">
+                      {free.data.get(p.id)?.reason === 'partner'
+                        ? `Free through ${free.data.get(p.id)?.partnerName ?? 'your partner'}`
+                        : 'Free for students'}
+                    </Badge>
+                  ) : undefined
+                }
+                title={p.name}
+                footer={
+                  state ? (
+                    <>
+                      <Badge variant={state === 'requested' ? 'info' : 'success'}>
+                        {state === 'requested'
+                          ? 'Requested'
+                          : state === 'completed'
+                            ? 'Completed'
+                            : 'Enrolled'}
                       </Badge>
-                    </p>
-                  )}
-                  {p.description && <p>{p.description}</p>}
-                  <ul className="list-disc pl-5">
-                    {(courses.data ?? [])
-                      .filter((c) => c.programme_id === p.id)
-                      .map((c) => (
-                        <li key={c.id}>
+                      <Link className="ml-auto text-sm underline" to="/participant/learning">
+                        Open in My learning
+                      </Link>
+                    </>
+                  ) : (
+                    // UPI-TRIAL START
+                    <UpiGate programmeId={p.id} approved={approved}>
+                      {/* UPI-TRIAL END */}
+                      <Button
+                        size="sm"
+                        disabled={!approved || enrol.isPending}
+                        aria-describedby={approved ? undefined : 'enrol-blocked'}
+                        onClick={() => enrol.mutate(p.id)}
+                      >
+                        Enrol now
+                      </Button>
+                      {!approved && (
+                        <span id="enrol-blocked" className="text-xs text-muted-foreground">
+                          {approval.isPending
+                            ? 'Checking your profile…'
+                            : 'Available after your profile is approved.'}
+                        </span>
+                      )}
+                      {/* UPI-TRIAL START */}
+                    </UpiGate>
+                    // UPI-TRIAL END
+                  )
+                }
+              >
+                {p.description && <p className="line-clamp-3">{p.description}</p>}
+                {mods.length > 0 && (
+                  <ul className="grid gap-1">
+                    {mods.slice(0, 4).map((c) => (
+                      <li key={c.id} className="flex gap-2">
+                        <span aria-hidden>•</span>
+                        <span>
                           {c.title}
                           {c.hours ? ` · ${c.hours} h` : ''}
-                        </li>
-                      ))}
+                        </span>
+                      </li>
+                    ))}
+                    {mods.length > 4 && <li className="text-xs">+ {mods.length - 4} more</li>}
                   </ul>
-                  <div className="flex flex-wrap items-center gap-3">
-                    {state ? (
-                      <>
-                        <Badge variant={state === 'requested' ? 'info' : 'success'}>
-                          {state === 'requested'
-                            ? 'Requested'
-                            : state === 'completed'
-                              ? 'Completed'
-                              : 'Enrolled'}
-                        </Badge>
-                        <Link className="underline" to="/participant/learning">
-                          Open in My learning
-                        </Link>
-                      </>
-                    ) : (
-                      // UPI-TRIAL START
-                      <UpiGate programmeId={p.id} approved={approved}>
-                        {/* UPI-TRIAL END */}
-                        <Button
-                          size="sm"
-                          disabled={!approved || enrol.isPending}
-                          aria-describedby={approved ? undefined : 'enrol-blocked'}
-                          onClick={() => enrol.mutate(p.id)}
-                        >
-                          Enrol now
-                        </Button>
-                        {!approved && (
-                          <span id="enrol-blocked" className="text-muted-foreground">
-                            {approval.isPending
-                              ? 'Checking your profile…'
-                              : 'Available after your profile is approved.'}
-                          </span>
-                        )}
-                        {/* UPI-TRIAL START */}
-                      </UpiGate>
-                      // UPI-TRIAL END
-                    )}
-                  </div>
-                </CardContent>
-              </Card>
+                )}
+                {hours > 0 && <p className="text-xs font-medium text-foreground">{hours} hours in total</p>}
+              </Tile>
             )
           })}
-        </div>
+        </TileGrid>
       )}
     </>
   )
