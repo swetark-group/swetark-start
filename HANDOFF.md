@@ -489,3 +489,5 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - UPI "may fail as per UPI risk policy" (Paytm Protect) is a UPI-app rule for payments to a personal account through a payment link. The page now leads with the QR / UPI ID. The lasting fix is a merchant (business) UPI ID or QR, which needs a business registration; not done.
 - Needs applying to stdp-dev after the Project Authority approves: migration 20270142000100.
 - 2026-12-20/21: on the Project Authority's instruction the stdp-dev data was cleared (5 people, COURSE 1 and its questions, invoices, UPI orders, GST rates) with a one-off script, not a migration; audit trail kept, UPI invoice counter kept. Storage files may remain.
+
+- 0.51.1: trigger `enrolments_close_leftover_upi_orders` (function `private.close_leftover_upi_orders`) expires an `awaiting_payment` UPI order when the same person enrols in the same course (e.g. a free-for-students enrolment made after an order was started).
