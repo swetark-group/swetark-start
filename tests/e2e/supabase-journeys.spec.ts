@@ -164,7 +164,7 @@ test.describe('@supabase full flow', () => {
     await expect(page.getByText(name).first()).toBeVisible()
     await page.locator(`a[href*="study-material?course=${programmeId}"]`).click()
     await expect(page.getByText(/Showing only/)).toBeVisible()
-    await expect(page.getByText('1. Whole course')).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Whole course' })).toBeVisible()
 
     // Mock test.
     await page.goto(`/participant/mock-tests?course=${programmeId}`)
