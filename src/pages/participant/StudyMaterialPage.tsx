@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
+import { FileText } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
+import { Tile, TileGrid } from '@/components/common/Tile'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
@@ -37,38 +38,41 @@ export function StudyMaterialPage() {
           description="Material appears here once you are enrolled in a programme and its chapters are set up."
         />
       )}
-      <div className="grid gap-6">
+      <div className="grid gap-8">
         {[...byProgramme.entries()].map(([id, g]) => (
-          <Card key={id}>
-            <CardHeader>
-              <CardTitle>{g.name}</CardTitle>
-            </CardHeader>
-            <CardContent className="grid gap-2">
+          <section key={id} aria-labelledby={`sm-${id}`}>
+            <h2 id={`sm-${id}`} className="mb-3 text-lg font-semibold">
+              {g.name}
+            </h2>
+            <TileGrid>
               {g.rows.map((r) => (
-                <div key={r.chapter_id} className="flex items-center justify-between gap-3 text-sm">
-                  <span>
-                    {r.chapter_sequence}. {r.chapter_title}
-                  </span>
-                  {r.material_path ? (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() =>
-                        materialUrl(r.material_path!).then(
-                          (u) => window.open(u, '_blank', 'noopener'),
-                          (e) => toast.error(toUserMessage(e)),
-                        )
-                      }
-                    >
-                      Open PDF
-                    </Button>
-                  ) : (
-                    <span className="text-muted-foreground">PDF not added yet</span>
-                  )}
-                </div>
+                <Tile
+                  key={r.chapter_id}
+                  seed={id}
+                  icon={FileText}
+                  label={`Chapter ${r.chapter_sequence}`}
+                  title={r.chapter_title}
+                  footer={
+                    r.material_path ? (
+                      <Button
+                        size="sm"
+                        onClick={() =>
+                          materialUrl(r.material_path!).then(
+                            (u) => window.open(u, '_blank', 'noopener'),
+                            (e) => toast.error(toUserMessage(e)),
+                          )
+                        }
+                      >
+                        Open PDF
+                      </Button>
+                    ) : (
+                      <span className="text-sm text-muted-foreground">PDF not added yet</span>
+                    )
+                  }
+                />
               ))}
-            </CardContent>
-          </Card>
+            </TileGrid>
+          </section>
         ))}
       </div>
     </>

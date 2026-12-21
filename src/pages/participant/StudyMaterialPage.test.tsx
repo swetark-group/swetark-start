@@ -40,13 +40,13 @@ function show(url: string) {
 describe('StudyMaterialPage', () => {
   it('shows only the chosen course when opened from one course', async () => {
     show('/participant/study-material?course=p2')
-    expect(await screen.findByText('1. GIFT chapter')).toBeInTheDocument()
-    expect(screen.queryByText('1. GC chapter')).toBeNull()
+    expect(await screen.findByText('GIFT chapter')).toBeInTheDocument()
+    expect(screen.queryByText('GC chapter')).toBeNull()
     expect(screen.getByText(/Show all my courses/)).toBeInTheDocument()
   })
   it('shows every enrolled course when opened from the menu', async () => {
     show('/participant/study-material')
-    expect(await screen.findByText('1. GIFT chapter')).toBeInTheDocument()
-    expect(screen.getByText('1. GC chapter')).toBeInTheDocument()
+    expect(await screen.findByText('GIFT chapter')).toBeInTheDocument()
+    expect(screen.getByText('GC chapter')).toBeInTheDocument()
   })
 })
