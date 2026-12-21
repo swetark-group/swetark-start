@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Building2 } from 'lucide-react'
+import { useAccess } from '@/features/access/AccessProvider'
+import { NewOrganisationForm } from '@/features/organisations/NewOrganisationForm'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { RecordStatusBadge } from '@/components/common/StatusBadge'
@@ -11,6 +13,7 @@ import { listOrganisations } from '@/services/admin'
 import { formatDateTime } from '@/lib/utils'
 
 export function AdminOrganisationsPage() {
+  const { can } = useAccess()
   const q = useQuery({ queryKey: ['organisations'], queryFn: listOrganisations })
   const names = new Map((q.data ?? []).map((o) => [o.id, o.name]))
 
@@ -18,8 +21,9 @@ export function AdminOrganisationsPage() {
     <>
       <PageHeader
         title="Organisations"
-        description="Organisations you are permitted to see. Organisation codes are permanent identifiers. Creating and governing organisations through approval workflows is planned for Phase 02."
+        description="Organisations you are permitted to see. Organisation codes are permanent identifiers. Add a partner university or other organisation here, then link it under Partnerships."
       />
+      {can('admin.organisations.manage') && <NewOrganisationForm />}
       <Card className="py-0">
         <CardContent className="px-0">
           {q.isPending ? (

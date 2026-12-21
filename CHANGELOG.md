@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.55.1 — Add organisations from the Organisations page (21 Dec 2026)
+
+- Admin → Organisations now has a **New organisation** form (name, permanent code, type, country, legal name) for people who may manage organisations, so a partner university can be added and then linked under Partnerships. No database change: the existing rules already allowed platform administrators to create organisations.
+
 ## 0.55.0 — Courses free for students who come through any partner university
 
 - A new switch on a course (New course and Edit course): **Free for students who come through any partner university**. An approved partner student (joined with a partner code, approved by an administrator) of **any** active partnership, within its term, gets that course free. The course does not have to be linked to each university, so a new partner is covered at once. The earlier rule still works: a programme linked to a partnership is free for that partnership's students.
