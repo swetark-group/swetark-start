@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.56.1 — My profile page redesign (22 Dec 2026)
+
+- **My profile** now opens with a banner showing your initials, name, participant ID, e-mail, phone, member-since date and account status. Personal details and Organisations and roles sit below it, and a set of tiles leads to the rest of your profile: Skill Passport, documents, competency gaps, student status, notifications and security. Tiles you have no permission for are not shown.
+- No database change.
+
 ## 0.56.0 — Tile layout for learner pages (22 Dec 2026)
 
 - New shared tile component. **Courses**, **My learning** and **Study material** now show tiles in a responsive grid (one column on a phone, two on a tablet, three on a wide screen) instead of one long list.
