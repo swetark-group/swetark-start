@@ -4,7 +4,6 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import {
   BadgeCheck,
-  BarChart3,
   Bell,
   FileText,
   GraduationCap,
@@ -50,13 +49,6 @@ const SECTIONS: {
     text: 'Certificates, ID and CV, stored privately.',
     icon: FileText,
     permission: 'documents.self.manage',
-  },
-  {
-    to: '/participant/competency',
-    label: 'My competency gaps',
-    text: 'Where your skills meet or miss a role.',
-    icon: BarChart3,
-    permission: 'passport.self.manage',
   },
   {
     to: '/participant/student-status',

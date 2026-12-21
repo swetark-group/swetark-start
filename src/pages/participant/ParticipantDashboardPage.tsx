@@ -27,6 +27,7 @@ export function ParticipantDashboardPage() {
     (d) => d.verification_status === 'submitted' || d.verification_status === 'under_review',
   ).length
   const firstName = profile.full_name.split(' ')[0]
+  const comingModules = (activeWorkspace?.plannedModules ?? []).map(getModule).filter((m) => !!m)
 
   return (
     <>
@@ -121,21 +122,19 @@ export function ParticipantDashboardPage() {
         </Card>
       </div>
 
-      <Card className="mt-6">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <BadgeCheck className="size-4 text-muted-foreground" aria-hidden /> Coming to your workspace
-          </CardTitle>
-          <CardDescription>
-            These capabilities are approved in scope but not yet built. Nothing below is active yet.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {(activeWorkspace?.plannedModules ?? [])
-              .map(getModule)
-              .filter((m) => !!m)
-              .map((m) => (
+      {comingModules.length > 0 && (
+        <Card className="mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <BadgeCheck className="size-4 text-muted-foreground" aria-hidden /> Coming to your workspace
+            </CardTitle>
+            <CardDescription>
+              These capabilities are approved in scope but not yet built. Nothing below is active yet.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {comingModules.map((m) => (
                 <li key={m.code}>
                   <Link
                     to={`/modules/${m.code}`}
@@ -155,9 +154,10 @@ export function ParticipantDashboardPage() {
                   </Link>
                 </li>
               ))}
-          </ul>
-        </CardContent>
-      </Card>
+            </ul>
+          </CardContent>
+        </Card>
+      )}
 
       <p className="mt-4 text-xs text-muted-foreground">
         Account status: <RecordStatusBadge status={profile.account_status} />

@@ -200,12 +200,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: BadgeCheck,
         permission: 'passport.self.manage',
       },
-      {
-        label: 'My competency gaps',
-        to: '/participant/competency',
-        icon: BarChart3,
-        permission: 'passport.self.manage',
-      },
+      // 'My competency gaps' (/participant/competency) is hidden from participants (Project Authority, 22 Dec 2026).
       {
         label: 'Courses',
         to: '/participant/courses',
@@ -259,7 +254,8 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'documents.self.manage',
       },
     ],
-    plannedModules: ['M03'],
+    // Related modules are not shown to participants and students (Project Authority, 22 Dec 2026).
+    plannedModules: [],
     // Opportunities / employment preferences (Handover 01 §6.4–6.6) arrive with M12.
   },
   {
