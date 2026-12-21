@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.56.2 — Simpler participant and student view (22 Dec 2026)
+
+- Participants and students no longer see **Module register**, **Related modules** or **My competency gaps** in the menu, and the "Coming to your workspace" card is gone from their dashboard. The My profile tile for competency gaps is removed too.
+- Hidden, not deleted: the competency page and the module pages still exist and other roles see them as before. No database change.
+
 ## 0.56.1 — My profile page redesign (22 Dec 2026)
 
 - **My profile** now opens with a banner showing your initials, name, participant ID, e-mail, phone, member-since date and account status. Personal details and Organisations and roles sit below it, and a set of tiles leads to the rest of your profile: Skill Passport, documents, competency gaps, student status, notifications and security. Tiles you have no permission for are not shown.

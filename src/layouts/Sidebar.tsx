@@ -26,6 +26,8 @@ export function SidebarContent({
 }) {
   const { activeWorkspace, activeMembership } = useAccess()
   const nav = activeWorkspace ? visibleNav(activeWorkspace, activeMembership) : []
+  // Participants and students do not see the module register (Project Authority, 22 Dec 2026).
+  const showModules = activeWorkspace?.key !== 'participant'
   const planned = (activeWorkspace?.plannedModules ?? []).map(getModule).filter((m) => !!m)
   const home =
     activeWorkspace && !activeWorkspace.implemented
@@ -119,18 +121,20 @@ export function SidebarContent({
         )}
       </nav>
 
-      <div className="border-t border-sidebar-border p-3">
-        <NavLink
-          to="/modules"
-          end
-          className={itemClass(collapsed)}
-          onClick={onNavigate}
-          title={collapsed ? 'Module register' : undefined}
-        >
-          <Blocks className="size-4 shrink-0" aria-hidden />
-          {!collapsed && <span>Module register</span>}
-        </NavLink>
-      </div>
+      {showModules && (
+        <div className="border-t border-sidebar-border p-3">
+          <NavLink
+            to="/modules"
+            end
+            className={itemClass(collapsed)}
+            onClick={onNavigate}
+            title={collapsed ? 'Module register' : undefined}
+          >
+            <Blocks className="size-4 shrink-0" aria-hidden />
+            {!collapsed && <span>Module register</span>}
+          </NavLink>
+        </div>
+      )}
     </div>
   )
 }
