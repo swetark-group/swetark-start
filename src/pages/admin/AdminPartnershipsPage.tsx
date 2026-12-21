@@ -25,6 +25,7 @@ import {
   type PartnershipType,
 } from '@/services/faculty'
 import { NominationsReview } from '@/features/partner/NominationsReview'
+import { PartnerStudentsPanel } from '@/features/partners/PartnerStudentsPanel'
 import { listProgrammes } from '@/services/learning'
 import { CONTRIBUTION_LABEL, setContribution, type Contribution } from '@/services/partner'
 
@@ -262,6 +263,15 @@ export function AdminPartnershipsPage() {
             )}
           </CardContent>
         </Card>
+      )}
+      {selected && (
+        <PartnerStudentsPanel
+          partnershipId={selected}
+          code={(partnerships.data ?? []).find((p) => p.id === selected)?.registration_code ?? null}
+          canDecide={can('learning.enrolments.manage')}
+          canRotate={manage}
+          className="mt-6"
+        />
       )}
       <NominationsReview />
     </>

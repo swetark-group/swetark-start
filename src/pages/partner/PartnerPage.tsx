@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
+import { PartnerStudentsPanel } from '@/features/partners/PartnerStudentsPanel'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
@@ -226,6 +227,12 @@ export function PartnerPage() {
             })}
           </CardContent>
         </Card>
+        <PartnerStudentsPanel
+          partnershipId={mine.id}
+          code={mine.registration_code}
+          canDecide={false}
+          canRotate={false}
+        />
       </div>
     </>
   )

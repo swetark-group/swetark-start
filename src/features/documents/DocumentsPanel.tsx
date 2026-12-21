@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Download, FileText, Loader2, Lock, Plus, Upload } from 'lucide-react'
+import { BookmarkPlus, Download, FileText, Loader2, Lock, Plus, Trash2, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
+import { MoreMenu } from '@/components/common/MoreMenu'
 import { RecordStatusBadge } from '@/components/common/StatusBadge'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -91,7 +92,7 @@ export function DocumentsPanel() {
         const list = docs.data.filter((d) => groupOf(d.category).value === g.value && d.status === 'active')
         return (
           <Card key={g.value}>
-            <CardHeader className="flex flex-row flex-wrap items-start justify-between gap-2">
+            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="grid gap-1">
                 <CardTitle className="flex items-center gap-2">
                   {g.label} <Badge variant="outline">{list.length}</Badge>
@@ -101,8 +102,8 @@ export function DocumentsPanel() {
                   <span className="font-medium">For example:</span> {g.examples.slice(0, 5).join(' · ')}
                 </p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => setUploadFor(g)}>
-                <Plus aria-hidden /> Add document
+              <Button className="w-full sm:w-auto" onClick={() => setUploadFor(g)}>
+                <Plus aria-hidden /> Add {g.label.toLowerCase()}
               </Button>
             </CardHeader>
             <CardContent className="grid gap-2">
@@ -135,29 +136,32 @@ export function DocumentsPanel() {
                           </div>
                         )}
                       </div>
-                      <div className="flex flex-wrap items-center gap-1">
+                      <div className="flex flex-wrap items-center gap-2">
                         <RecordStatusBadge status={d.verification_status} />
-                        {g.passportKind && used.length === 0 && (
-                          <Button size="sm" variant="outline" onClick={() => setToPassport(d)}>
-                            Add to passport
-                          </Button>
-                        )}
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          onClick={() => void download(d.bucket_id, d.object_path)}
-                          aria-label={`Download ${d.title}`}
-                        >
-                          <Download aria-hidden />
+                        <Button variant="outline" onClick={() => void download(d.bucket_id, d.object_path)}>
+                          <Download aria-hidden /> Download
                         </Button>
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={withdraw.isPending}
-                          onClick={() => withdraw.mutate(d.id)}
-                        >
-                          Withdraw
-                        </Button>
+                        <MoreMenu
+                          label={`More actions for ${d.title}`}
+                          items={[
+                            ...(g.passportKind && used.length === 0
+                              ? [
+                                  {
+                                    label: 'Add to passport',
+                                    icon: <BookmarkPlus aria-hidden />,
+                                    onSelect: () => setToPassport(d),
+                                  },
+                                ]
+                              : []),
+                            {
+                              label: 'Withdraw',
+                              icon: <Trash2 aria-hidden />,
+                              destructive: true,
+                              disabled: withdraw.isPending,
+                              onSelect: () => withdraw.mutate(d.id),
+                            },
+                          ]}
+                        />
                       </div>
                     </article>
                   )
