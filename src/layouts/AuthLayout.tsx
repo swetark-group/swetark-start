@@ -15,8 +15,8 @@ const YEAR = new Date().getFullYear()
 
 export function AuthLayout() {
   return (
-    <div className="grid min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      <aside className="sidebar-surface relative hidden overflow-hidden bg-sidebar p-10 text-sidebar-foreground lg:flex lg:flex-col">
+    <div className="grid min-h-svh lg:grid-cols-[clamp(22rem,32vw,30rem)_minmax(0,1fr)]">
+      <aside className="sidebar-surface relative hidden overflow-hidden bg-sidebar p-8 text-sidebar-foreground lg:flex lg:flex-col">
         <div
           aria-hidden
           className="fx-float pointer-events-none absolute -top-32 -right-32 size-[28rem] rounded-full bg-sidebar-highlight/20 blur-3xl"

@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.54.3 — Narrower sign-in panel, bigger sidebar logo, soft page background
+
+- Sign-in and sign-up: the dark left panel is narrower (about a third of the width, at most 30 rem) and the logo a little smaller.
+- After sign-in: the sidebar is a little wider (18 rem instead of 16 rem) and the logo is larger.
+- The page background (right side, whole app) is no longer plain white or bright corner colours: a very light, soft cool-grey tint that fades slightly deeper towards the bottom. Cards stay white so they stand out. The "muted" grey was darkened a little so chips and table headers still show on the new tint. Presentation only.
+
 ## 0.54.2 — Swetark START logo on the sign-in and sign-up screens
 
 - The sign-in and sign-up screens show the same logo lockup as the sidebar (logo, full name, gold line, tagline), with no background box: light letters on the dark left panel, the original dark-blue letters on the light page (phones). Presentation only.
