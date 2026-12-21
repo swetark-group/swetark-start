@@ -44,11 +44,11 @@ export function SidebarContent({
     <div className="sidebar-surface flex h-full flex-col bg-sidebar text-sidebar-foreground">
       <div
         className={cn(
-          'flex h-14 items-center border-b border-sidebar-border px-4',
-          collapsed && 'justify-center px-0',
+          'flex items-center border-b border-sidebar-border',
+          collapsed ? 'h-14 justify-center px-0' : 'px-3 py-3',
         )}
       >
-        <BrandMark inverted compact={collapsed} />
+        <BrandMark inverted lockup compact={collapsed} />
       </div>
 
       <nav aria-label="Main navigation" className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
