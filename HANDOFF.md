@@ -10,6 +10,10 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
+## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles)
+
+Built and tested locally, **not merged and not applied to stdp-dev**: migration 20270145 (partner code, partnership_students, approval, free partner courses, invoice and UPI rules), DB test 68, screens (Courses code card, sign-up field, Admin → Partnerships panel, Partner workspace), passport cleanup, `supabase/ops/starter_industries_and_job_roles.sql`. Waiting on the Project Authority: yes to merge, yes to apply the migration and the ops script; which duplicate roles to retire (none retired yet); the logo file and an empty repo name for the logo test copy (backup branch `backup/2026-12-21-before-logo` exists).
+
 ## 2.00000000000000000000000000000000000 Delete course (19 Dec 2026)
 
 Branch `admin-delete-course`. Admin > Programmes has a **Delete course** button (type the code to confirm). `delete_programme` (migration 20270138) deletes a course and its own content only when no student records depend on it; otherwise it refuses and says to Retire. APPLIED to stdp-dev on 19 Dec 2026 with the Project Authority's yes (`schema_migrations` version fixed). Migration 20270139 (fix of the refusal message, an array-append bug) is APPLIED to stdp-dev (19 Dec 2026, with the Project Authority's yes). Both courses now on stdp-dev (MS, SCS) have enrolments, so they cannot be deleted; use Retire. Not tried by a person in the live app.

@@ -51,6 +51,15 @@ export const registerSchema = z
     password: passwordSchema,
     confirmPassword: z.string(),
     acceptTerms: z.literal(true, { error: 'You must accept the terms to register' }),
+    /** Optional code from a university or partner (ten letters and digits, as the database issues it). */
+    partnerCode: z
+      .string()
+      .trim()
+      .optional()
+      .refine(
+        (v) => !v || /^[A-F0-9]{10}$/.test(v.replace(/[^a-zA-Z0-9]/g, '').toUpperCase()),
+        'This code is not valid. Check it with your university or partner, or leave it empty.',
+      ),
   })
   .refine((d) => d.password === d.confirmPassword, passwordsMatch)
 

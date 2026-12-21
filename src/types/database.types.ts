@@ -3335,6 +3335,74 @@ export type Database = {
           },
         ]
       }
+      partnership_students: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          decided_at: string | null
+          decided_by: string | null
+          decision_note: string | null
+          id: string
+          organisation_id: string
+          partnership_id: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          organisation_id: string
+          partnership_id: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+          valid_until?: string | null
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          decided_at?: string | null
+          decided_by?: string | null
+          decision_note?: string | null
+          id?: string
+          organisation_id?: string
+          partnership_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'partnership_students_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'partnership_students_partnership_id_fkey'
+            columns: ['partnership_id']
+            referencedRelation: 'partnerships'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'partnership_students_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       partnerships: {
         Row: {
           created_at: string
@@ -3343,6 +3411,7 @@ export type Database = {
           id: string
           organisation_id: string
           partnership_type: Database['public']['Enums']['partnership_type']
+          registration_code: string | null
           starts_on: string | null
           status: Database['public']['Enums']['partnership_status']
           summary: string | null
@@ -3357,6 +3426,7 @@ export type Database = {
           id?: string
           organisation_id: string
           partnership_type: Database['public']['Enums']['partnership_type']
+          registration_code?: string | null
           starts_on?: string | null
           status?: Database['public']['Enums']['partnership_status']
           summary?: string | null
@@ -3370,6 +3440,7 @@ export type Database = {
           id?: string
           organisation_id?: string
           partnership_type?: Database['public']['Enums']['partnership_type']
+          registration_code?: string | null
           starts_on?: string | null
           status?: Database['public']['Enums']['partnership_status']
           summary?: string | null
@@ -6525,6 +6596,10 @@ export type Database = {
         Args: { p_accept: boolean; p_nomination_id: string; p_reason: string }
         Returns: undefined
       }
+      decide_partnership_student: {
+        Args: { p_approve: boolean; p_id: string; p_note?: string }
+        Returns: undefined
+      }
       decide_quotation: {
         Args: { p_accept: boolean; p_quotation_id: string }
         Returns: undefined
@@ -6567,6 +6642,10 @@ export type Database = {
         }[]
       }
       end_allocation: { Args: { p_allocation_id: string }; Returns: undefined }
+      end_partnership_student: {
+        Args: { p_id: string; p_reason: string }
+        Returns: undefined
+      }
       exam_answer_key: {
         Args: { p_assessment_id: string }
         Returns: {
@@ -6757,6 +6836,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      join_partnership: { Args: { p_code: string }; Returns: string }
       join_waitlist: { Args: { p_session_id: string }; Returns: string }
       kpi_formula_values: {
         Args: { p_end: string; p_start: string }
@@ -7024,6 +7104,14 @@ export type Database = {
           total_marks: number
         }[]
       }
+      my_free_programmes: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          partner_name: string
+          programme_id: string
+          reason: string
+        }[]
+      }
       my_location: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -7045,6 +7133,18 @@ export type Database = {
           status: string
           submitted_at: string
           total_marks: number
+        }[]
+      }
+      my_partnerships: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          decision_note: string
+          id: string
+          partner_name: string
+          partnership_id: string
+          status: string
+          valid_until: string
         }[]
       }
       my_pathways: {
@@ -7165,6 +7265,18 @@ export type Database = {
           programme_id: string
           programme_name: string
           withdrawn: number
+        }[]
+      }
+      partnership_students_list: {
+        Args: { p_partnership: string }
+        Returns: {
+          created_at: string
+          decision_note: string
+          id: string
+          status: string
+          student_email: string
+          student_name: string
+          valid_until: string
         }[]
       }
       prepare_orphan_cleanup: {
@@ -7608,6 +7720,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      rotate_partnership_code: {
+        Args: { p_partnership: string }
+        Returns: string
       }
       run_reminders: {
         Args: Record<PropertyKey, never>

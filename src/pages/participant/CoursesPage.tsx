@@ -12,6 +12,8 @@ import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
 import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
 import { getMyApproval } from '@/services/profile-approval'
+import { PartnerCodeCard } from '@/features/partners/PartnerCodeCard'
+import { myFreeProgrammes } from '@/services/partner-students'
 // UPI-TRIAL START
 import { UpiGate } from '@/upi-payment/UpiGate'
 // UPI-TRIAL END
@@ -35,6 +37,7 @@ export function CoursesPage() {
     queryFn: async () => (await Promise.all((programmes.data ?? []).map((p) => listCourses(p.id)))).flat(),
     enabled: !!programmes.data?.length,
   })
+  const free = useQuery({ queryKey: ['partner-students', 'free-programmes'], queryFn: myFreeProgrammes })
   const enrol = useMutation({
     mutationFn: requestEnrolment,
     onSuccess: () => {
@@ -77,6 +80,7 @@ export function CoursesPage() {
           </AlertDescription>
         </Alert>
       )}
+      <PartnerCodeCard />
       {programmes.isError ? (
         <ErrorState error={programmes.error} onRetry={() => programmes.refetch()} />
       ) : programmes.isPending ? (
@@ -93,6 +97,15 @@ export function CoursesPage() {
                   <CardTitle>{p.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="grid gap-2 text-sm">
+                  {free.data?.has(p.id) && (
+                    <p>
+                      <Badge variant="success">
+                        {free.data.get(p.id)?.reason === 'partner'
+                          ? `Free through ${free.data.get(p.id)?.partnerName ?? 'your partner'}`
+                          : 'Free for students'}
+                      </Badge>
+                    </p>
+                  )}
                   {p.description && <p>{p.description}</p>}
                   <ul className="list-disc pl-5">
                     {(courses.data ?? [])
@@ -120,7 +133,7 @@ export function CoursesPage() {
                       </>
                     ) : (
                       // UPI-TRIAL START
-                      <UpiGate programmeId={p.id} approved={approved} freeForStudents={p.free_for_students}>
+                      <UpiGate programmeId={p.id} approved={approved}>
                         {/* UPI-TRIAL END */}
                         <Button
                           size="sm"

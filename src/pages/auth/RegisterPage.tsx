@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { Link, useNavigate } from 'react-router'
+import { Link, useNavigate, useSearchParams } from 'react-router'
 import { Loader2 } from 'lucide-react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -10,10 +10,12 @@ import { FormField } from '@/components/common/FormField'
 import { GoogleButton } from '@/features/auth/GoogleButton'
 import { PASSWORD_MIN_LENGTH, registerSchema, type RegisterValues } from '@/features/auth/schemas'
 import { appUrl, requireSupabase } from '@/lib/supabase'
+import { cleanPartnerCode } from '@/services/partner-students'
 import { toUserMessage } from '@/lib/utils'
 
 export function RegisterPage({ student = false }: { student?: boolean }) {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
   const [error, setError] = useState<string | null>(null)
   const form = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
@@ -23,6 +25,7 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
       password: '',
       confirmPassword: '',
       acceptTerms: false as unknown as true,
+      partnerCode: params.get('code') ?? '',
     },
   })
   const { errors, isSubmitting } = form.formState
@@ -30,13 +33,17 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
   const onSubmit = form.handleSubmit(async (raw) => {
     setError(null)
     const values = registerSchema.parse(raw)
-    // Only the display name travels in metadata. Roles are NEVER accepted from
-    // the client — the database assigns the default participant role.
+    // Only the display name and the optional partner code travel in metadata. Roles are NEVER accepted from
+    // the client — the database assigns the default participant role, and a partner code only creates a
+    // request that an administrator must approve.
+    const partnerCode = values.partnerCode ? cleanPartnerCode(values.partnerCode) : ''
     const { data, error: err } = await requireSupabase().auth.signUp({
       email: values.email,
       password: values.password,
       options: {
-        data: { full_name: values.fullName },
+        data: partnerCode
+          ? { full_name: values.fullName, partner_code: partnerCode }
+          : { full_name: values.fullName },
         emailRedirectTo: appUrl('/login?verified=1'),
       },
     })
@@ -88,6 +95,14 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
         </FormField>
         <FormField label="Confirm password" error={errors.confirmPassword?.message}>
           <Input type="password" autoComplete="new-password" {...form.register('confirmPassword')} />
+        </FormField>
+
+        <FormField
+          label="University or partner code (optional)"
+          error={errors.partnerCode?.message}
+          description="If your university or a partner gave you a code, enter it. After an administrator approves you, their courses are free for you."
+        >
+          <Input autoComplete="off" {...form.register('partnerCode')} />
         </FormField>
 
         <div className="grid gap-1.5">

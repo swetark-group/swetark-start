@@ -2,7 +2,7 @@
 // Trial off  -> shows exactly the normal block (children).
 // Trial on, programme has a UPI price -> shows an Enrol-now button that opens the payment window (or the order's status) INSTEAD of the free Enrol button.
 // Trial on, programme has no UPI price -> the normal block.
-// A course that is free for students, opened by an approved student -> the normal (free) block: there is nothing to pay.
+// A course that is free for this person (an approved student on a free-for-students course, or an approved partner student on a course of that partner) -> the normal (free) block: there is nothing to pay.
 import { useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
@@ -20,7 +20,7 @@ import {
 import { FormField } from '@/components/common/FormField'
 import { NativeSelect } from '@/components/ui/native-select'
 import { toUserMessage } from '@/lib/utils'
-import { myStudentStatus } from '@/services/students'
+import { myFreeProgrammes } from '@/services/partner-students'
 import { upiTrialEnabled } from './flag'
 import { formatRupees, percentLabel } from './money'
 import { createUpiOrder, isUpiTrialOn, listMyUpiOrders, listUpiPrices } from './service'
@@ -30,18 +30,15 @@ import { UpiStatusBadge } from './StatusBadge'
 export function UpiGate({
   programmeId,
   approved,
-  freeForStudents = false,
   children,
 }: {
   programmeId: string
   approved: boolean
-  /** The course is marked free for students. */
-  freeForStudents?: boolean
   children: ReactNode
 }) {
   if (!upiTrialEnabled) return <>{children}</>
   return (
-    <GateInner programmeId={programmeId} approved={approved} freeForStudents={freeForStudents}>
+    <GateInner programmeId={programmeId} approved={approved}>
       {children}
     </GateInner>
   )
@@ -50,12 +47,10 @@ export function UpiGate({
 function GateInner({
   programmeId,
   approved,
-  freeForStudents,
   children,
 }: {
   programmeId: string
   approved: boolean
-  freeForStudents: boolean
   children: ReactNode
 }) {
   const navigate = useNavigate()
@@ -70,10 +65,10 @@ function GateInner({
     queryFn: listMyUpiOrders,
     enabled: on.data === true,
   })
-  const student = useQuery({
-    queryKey: ['student', 'status'],
-    queryFn: myStudentStatus,
-    enabled: freeForStudents && on.data === true,
+  const free = useQuery({
+    queryKey: ['partner-students', 'free-programmes'],
+    queryFn: myFreeProgrammes,
+    enabled: on.data === true,
   })
   const [open, setOpen] = useState(false)
   const [state, setState] = useState('')
@@ -89,12 +84,12 @@ function GateInner({
   const priceRow = prices.data?.get(programmeId)
   const price = priceRow?.paise
   if (on.data !== true || price === undefined || priceRow === undefined) return <>{children}</>
-  // An approved student on a free-for-students course does not pay: show the normal free Enrol button.
-  if (freeForStudents) {
-    if (student.isPending)
-      return <span className="text-sm text-muted-foreground">Checking your student status…</span>
-    if (student.data?.isStudent) return <>{children}</>
-  }
+  // A course that is free for this person: show the normal free Enrol button.
+  if (free.isPending)
+    return (
+      <span className="text-sm text-muted-foreground">Checking whether this course is free for you…</span>
+    )
+  if (free.data?.has(programmeId)) return <>{children}</>
 
   const open_ = (orders.data ?? []).find(
     (o) =>

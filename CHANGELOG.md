@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.54.0 — Partner students get the partner's courses free; passport and document screens tidied
+
+- **Partner students (M07/M13, proposed design PD-07.5).** Every partnership now has a ten-character **partner code**. A student joins by typing it on the Courses page, or at sign-up (optional field; a link `/register?code=…` fills it in). The request is **pending** until a learning administrator approves it; nobody gets anything free by typing a code. Decline needs a reason (at least 5 characters); an administrator can end an approved student with a reason.
+- **What becomes free:** only programmes linked to that partnership (active link), while the partnership is active and within its dates. The approval lasts until the partnership's end date (or has no end if none is set). Other courses stay paid. A free partner course drafts a zero invoice (line says "free through partner") and cannot be bought by UPI. Free-for-students courses for approved students work as before; the Courses page and the UPI gate now read one list ("my free programmes").
+- **Screens:** a Partner code card on Courses (status of each link), "Free through <partner>" label on free courses, Students from this partner panel on Admin → Partnerships (code, copy code, copy sign-up link, new code, approve/decline/end) and on the Partner workspace (code and student names with status only, never e-mail).
+- Passport: **Employer confirmation** and **Where you are based** removed from My Skill Passport (database untouched). Buttons redesigned in My Skill Passport and My documents (one clear primary button per section, outlined Download/Revise, a three-dots menu for secondary actions such as Withdraw and Remove).
+- `supabase/ops/starter_industries_and_job_roles.sql` (28 industries, 48 job roles; run once, safe to repeat) so Employment preferences has industries and job roles to choose. **Not yet run on stdp-dev.**
+- Migration `20270145000100_partner_students_free_courses.sql` (not yet applied to stdp-dev); DB test 68 (37 assertions); unit tests for the partner code. Not tested with real students.
+
 ## 0.53.0 — Documents and Skill Passport linked; six document categories; skills by field
 
 - **One Documents section, two places.** My documents and My Skill Passport now show the same Documents section (one shared component reading the same records), so a file uploaded in one place is in the other.

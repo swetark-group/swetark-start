@@ -105,7 +105,7 @@ export const PARTNERSHIP_LABEL: Record<PartnershipType, string> = {
 export async function listPartnerships() {
   const { data, error } = await requireSupabase()
     .from('partnerships')
-    .select('id, organisation_id, partnership_type, status, starts_on, ends_on, summary')
+    .select('id, organisation_id, partnership_type, status, starts_on, ends_on, summary, registration_code')
     .order('created_at', { ascending: false })
   if (error) throw error
   return data
