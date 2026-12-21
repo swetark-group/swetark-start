@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.54.1 — Swetark START logo in the sidebar (trial)
+
+- The top-left of the sidebar shows the supplied Swetark START logo with the full name and the tagline under it, with **no background box**. On the dark sidebar the dark-blue letters of the logo are drawn light (star and swoosh keep their colours) and the text uses the sidebar colours. When the sidebar is collapsed, a small logo is shown.
+- New images: `swetark-start-mark.png` (original colours, for light surfaces) and `swetark-start-mark-light.png` (for dark surfaces). The sign-in screens are unchanged. Presentation only; no database change.
+
 ## 0.54.0 — Partner students get the partner's courses free; passport and document screens tidied
 
 - **Partner students (M07/M13, proposed design PD-07.5).** Every partnership now has a ten-character **partner code**. A student joins by typing it on the Courses page, or at sign-up (optional field; a link `/register?code=…` fills it in). The request is **pending** until a learning administrator approves it; nobody gets anything free by typing a code. Decline needs a reason (at least 5 characters); an administrator can end an approved student with a reason.
