@@ -3857,6 +3857,10 @@ export type Database = {
           organisation_id: string
           programme_id: string
           status: Database['public']['Enums']['record_status']
+          tax_name: string | null
+          tax_percent: number
+          tax_rate_id: string | null
+          total_amount: number
         }
         ComputedFields: never
         Insert: {
@@ -3868,6 +3872,10 @@ export type Database = {
           organisation_id: string
           programme_id: string
           status?: Database['public']['Enums']['record_status']
+          tax_name?: string | null
+          tax_percent?: number
+          tax_rate_id?: string | null
+          total_amount: number
         }
         Update: {
           amount?: number
@@ -3878,6 +3886,10 @@ export type Database = {
           organisation_id?: string
           programme_id?: string
           status?: Database['public']['Enums']['record_status']
+          tax_name?: string | null
+          tax_percent?: number
+          tax_rate_id?: string | null
+          total_amount?: number
         }
         Relationships: [
           {
@@ -3890,6 +3902,12 @@ export type Database = {
             foreignKeyName: 'programme_fees_programme_id_fkey'
             columns: ['programme_id']
             referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_fees_tax_rate_id_fkey'
+            columns: ['tax_rate_id']
+            referencedRelation: 'tax_rates'
             referencedColumns: ['id']
           },
         ]
@@ -5326,6 +5344,7 @@ export type Database = {
           supplier_gstin: string
           supplier_name: string
           supplier_state_code: string
+          tax_percent: number
           taxable_paise: number
           total_paise: number
         }
@@ -5349,6 +5368,7 @@ export type Database = {
           supplier_gstin: string
           supplier_name: string
           supplier_state_code: string
+          tax_percent?: number
           taxable_paise: number
           total_paise: number
         }
@@ -5371,6 +5391,7 @@ export type Database = {
           supplier_gstin?: string
           supplier_name?: string
           supplier_state_code?: string
+          tax_percent?: number
           taxable_paise?: number
           total_paise?: number
         }
@@ -5407,6 +5428,7 @@ export type Database = {
           student_id: string
           student_name: string
           submitted_at: string | null
+          tax_percent: number
           utr: string | null
         }
         ComputedFields: never
@@ -5433,6 +5455,7 @@ export type Database = {
           student_id: string
           student_name: string
           submitted_at?: string | null
+          tax_percent?: number
           utr?: string | null
         }
         Update: {
@@ -5458,6 +5481,7 @@ export type Database = {
           student_id?: string
           student_name?: string
           submitted_at?: string | null
+          tax_percent?: number
           utr?: string | null
         }
         Relationships: [
@@ -5486,6 +5510,7 @@ export type Database = {
           active: boolean
           price_paise: number
           programme_id: string
+          tax_percent: number
           updated_at: string
           updated_by: string | null
         }
@@ -5494,6 +5519,7 @@ export type Database = {
           active?: boolean
           price_paise: number
           programme_id: string
+          tax_percent?: number
           updated_at?: string
           updated_by?: string | null
         }
@@ -5501,6 +5527,7 @@ export type Database = {
           active?: boolean
           price_paise?: number
           programme_id?: string
+          tax_percent?: number
           updated_at?: string
           updated_by?: string | null
         }
@@ -7893,6 +7920,7 @@ export type Database = {
           p_currency: string
           p_org: string
           p_programme: string
+          p_tax_rate?: string
         }
         Returns: string
       }

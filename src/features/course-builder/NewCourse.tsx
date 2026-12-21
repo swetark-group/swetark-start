@@ -5,10 +5,12 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { feeProblem, useFeeOrganisation } from '@/features/course-builder/fee'
+import { choicePercent, feeProblem, useFeeOrganisation, useFeeTaxRates } from '@/features/course-builder/fee'
+import { FeeFields } from '@/features/course-builder/FeeFields'
 import { QuestionsCsv } from '@/features/course-builder/QuestionsCsv'
 import { parseQuestionText } from '@/features/course-builder/question-text'
 import { toUserMessage } from '@/lib/utils'
+import { feeTotalPaise, formatRupees } from '@/upi-payment/money'
 import { setFee } from '@/services/commercial'
 import {
   checkMaterialFile,
@@ -32,8 +34,11 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
     publish: true,
     freeForStudents: false,
     fee: '',
+    taxChoice: '',
   })
   const feeOrg = useFeeOrganisation()
+  const { rates } = useFeeTaxRates(feeOrg)
+  const feePercent = choicePercent(form.taxChoice, rates)
   const [feeSaved, setFeeSaved] = useState(false)
   const [hasChapters, setHasChapters] = useState(true)
   const [count, setCount] = useState('1')
@@ -59,7 +64,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
     const out: string[] = []
     if (!form.code.trim()) out.push('Enter a programme code.')
     if (!form.name.trim()) out.push('Enter the course name.')
-    const fp = feeOrg ? feeProblem(form.fee) : null
+    const fp = feeOrg ? feeProblem(form.fee, feePercent) : null
     if (fp) out.push(fp)
     const titles = used.map((r) => r.title.trim().toLowerCase())
     used.forEach((r, i) => {
@@ -109,11 +114,16 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
         say('Course added')
       }
       if (feeOrg && form.fee.trim() !== '' && !feeSaved) {
-        await setFee({ org: feeOrg, programme: programmeId, currency: 'INR', amount: Number(form.fee) })
+        await setFee({
+          org: feeOrg,
+          programme: programmeId,
+          currency: 'INR',
+          amount: Number(form.fee),
+          taxRateId: form.taxChoice || null,
+        })
         setFeeSaved(true)
-        say(
-          Number(form.fee) === 0 ? 'Fee saved: free' : `Fee saved: ₹${Number(form.fee)} (also the UPI price)`,
-        )
+        const total = feeTotalPaise(form.fee, feePercent) ?? 0
+        say(total === 0 ? 'Fee saved: free' : `Fee saved: total ${formatRupees(total)} (also the UPI price)`)
       }
       for (const [i, r] of used.entries()) {
         const label = hasChapters ? `Chapter ${i + 1} (${r.title.trim()})` : 'Course study material'
@@ -194,18 +204,22 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
             Publish when saved (participants can enrol)
           </label>
           {feeOrg && (
-            <FormField
-              label="Course fee in rupees (GST included)"
-              description="What a student pays by UPI. It is the same fee as Finance → Fees and tax. Enter 0 for a free course, or leave blank to set it later."
-              className="sm:col-span-2"
-            >
-              <Input
-                inputMode="decimal"
-                value={form.fee}
-                onChange={(e) => setForm({ ...form, fee: e.target.value })}
-                placeholder="e.g. 1180"
+            <div className="grid gap-1.5 sm:col-span-2">
+              <FeeFields
+                fee={form.fee}
+                onFee={(v) => setForm({ ...form, fee: v })}
+                taxChoice={form.taxChoice}
+                onTaxChoice={(v) => setForm({ ...form, taxChoice: v })}
+                rates={rates}
+                percent={feePercent}
+                error={feeProblem(form.fee, feePercent) ?? undefined}
               />
-            </FormField>
+              <p className="text-xs text-muted-foreground">
+                The fee without tax, the tax and the total are the same as Finance → Fees and tax, and the
+                total is what a student pays by UPI. Enter 0 for a free course, or leave blank to set it
+                later.
+              </p>
+            </div>
           )}
           <label className="flex items-start gap-2 text-sm sm:col-span-2">
             <input

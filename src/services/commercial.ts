@@ -108,18 +108,28 @@ export async function listMembers(organisationId: string) {
 export async function listFees() {
   const { data, error } = await requireSupabase()
     .from('programme_fees')
-    .select('id, organisation_id, programme_id, currency, amount')
+    .select(
+      'id, organisation_id, programme_id, currency, amount, tax_rate_id, tax_name, tax_percent, total_amount',
+    )
     .eq('status', 'active')
     .order('created_at', { ascending: false })
   if (error) throw error
   return data
 }
-export async function setFee(i: { org: string; programme: string; currency: string; amount: number }) {
+/** Saves the fee (without tax) with its tax rate (none when not given); the database works out the total and the UPI price. */
+export async function setFee(i: {
+  org: string
+  programme: string
+  currency: string
+  amount: number
+  taxRateId?: string | null
+}) {
   const { error } = await requireSupabase().rpc('set_programme_fee', {
     p_org: i.org,
     p_programme: i.programme,
     p_currency: i.currency,
     p_amount: i.amount,
+    p_tax_rate: i.taxRateId || undefined,
   })
   if (error) throw error
 }

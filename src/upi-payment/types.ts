@@ -11,6 +11,8 @@ export type UpiOrder = {
   student_email: string | null
   state_code: string
   amount_paise: number
+  /** GST rate inside amount_paise, in percent (0 = no tax). */
+  tax_percent: number
   utr: string | null
   attempts: number
   attempts_left: number
@@ -63,6 +65,7 @@ export type UpiInvoice = {
   cgst_paise: number
   sgst_paise: number
   igst_paise: number
+  tax_percent: number
 }
 
 export type UpiSettings = {

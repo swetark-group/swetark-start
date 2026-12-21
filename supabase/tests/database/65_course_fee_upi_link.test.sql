@@ -50,11 +50,11 @@ select tests.ok((select not active from public.upi_trial_prices where programme_
 select tests.authenticate_as('superadmin@stdp.test');
 select tests.lives(format($$select public.set_upi_trial_price('%s', 25000, true)$$, current_setting('t.b')), 'the Super Administrator sets a UPI price of 250 rupees');
 reset role;
-select tests.ok((select count(*) = 1 and bool_and(amount = 250.00) from public.programme_fees where programme_id = current_setting('t.b')::uuid and currency = 'INR' and status = 'active'), 'the Finance fee is 250 rupees too');
+select tests.ok((select count(*) = 1 and bool_and(total_amount = 250.00 and tax_percent = 18 and amount = 211.86) from public.programme_fees where programme_id = current_setting('t.b')::uuid and currency = 'INR' and status = 'active'), 'the Finance fee has the same 250 rupee total (211.86 plus 18% tax)');
 select tests.authenticate_as('superadmin@stdp.test');
 select tests.lives(format($$select public.set_upi_trial_price('%s', 30000, true)$$, current_setting('t.b')), 'the price is changed to 300 rupees');
 reset role;
-select tests.ok((select count(*) = 1 and bool_and(amount = 300.00) from public.programme_fees where programme_id = current_setting('t.b')::uuid and currency = 'INR' and status = 'active'), 'there is still exactly one active fee, now 300 rupees');
+select tests.ok((select count(*) = 1 and bool_and(total_amount = 300.00) from public.programme_fees where programme_id = current_setting('t.b')::uuid and currency = 'INR' and status = 'active'), 'there is still exactly one active fee, now a 300 rupee total');
 select tests.authenticate_as('superadmin@stdp.test');
 select tests.lives(format($$select public.set_upi_trial_price('%s', 30000, false)$$, current_setting('t.b')), 'removing the UPI price');
 reset role;
