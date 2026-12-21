@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.51.0 — One course fee; free-for-students no longer asks for UPI payment
+
+- **Free for students:** an approved student opening a course marked "free for students" now sees the normal free Enrol button, not the UPI "Enrol now · ₹…" payment. The database also refuses a UPI order from an approved student for such a course (`upi_trial_create_order`).
+- **One fee, one number:** the fee saved under Finance → Fees and tax is also the UPI price (rupees, GST included); a fee of 0 switches the UPI price off; removing the rupee fee switches it off. Setting a price on the UPI page also writes the Finance fee (under the root organisation). A rupee fee under ₹1 (but not 0) or above ₹10,00,000 is refused. Fees in other currencies do not touch the UPI price.
+- **Course creation and editing:** new "Course fee in rupees (GST included)" field (shown to people who may manage fees). It saves the fee, and so the UPI price.
+- **Payment page:** the QR code and the UPI ID (with a Copy button) come first, with a tip for paying from the same phone; the "Open my UPI app" link is kept but explains that a "payment may fail as per UPI risk policy" alert is shown by the UPI app (Paytm Protect etc.) for payments to a personal account, not by this site.
+- Migration `20270142000100_course_fee_upi_link.sql`; DB test 65 (27 assertions).
+
 ## 0.50.1 — Sign-in screen: full form, highlighted letters, tagline on top
 
 - The full form again reads "Swetark Talent Advancement, Recruitment & Transformation" (the name stays START). The first letters S-T-A-R-T are highlighted (amber on the dark panel and sidebar, violet on light).

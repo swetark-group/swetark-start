@@ -120,7 +120,7 @@ export function CoursesPage() {
                       </>
                     ) : (
                       // UPI-TRIAL START
-                      <UpiGate programmeId={p.id} approved={approved}>
+                      <UpiGate programmeId={p.id} approved={approved} freeForStudents={p.free_for_students}>
                         {/* UPI-TRIAL END */}
                         <Button
                           size="sm"

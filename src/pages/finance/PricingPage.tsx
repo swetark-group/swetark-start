@@ -29,7 +29,11 @@ export function PricingPage() {
   const programmes = useQuery({ queryKey: ['learning', 'programmes', 'all'], queryFn: listProgrammes })
   const fees = useQuery({ queryKey: ['commercial', 'fees'], queryFn: listFees })
   const rates = useQuery({ queryKey: ['commercial', 'tax'], queryFn: listTaxRates })
-  const done = () => qc.invalidateQueries({ queryKey: ['commercial'] })
+  const done = () =>
+    Promise.all([
+      qc.invalidateQueries({ queryKey: ['commercial'] }),
+      qc.invalidateQueries({ queryKey: ['upi-trial'] }),
+    ])
   const fail = (e: unknown) => toast.error(toUserMessage(e))
   const saveFee = useMutation({
     mutationFn: () =>
@@ -82,7 +86,8 @@ export function PricingPage() {
             <CardTitle>Programme fees</CardTitle>
             <CardDescription>
               Used to draft an invoice from an enrolment. A programme without a fee cannot be invoiced this
-              way.
+              way. A fee in rupees (INR) is also the UPI price students pay, GST included; a fee of 0 switches
+              the UPI price off.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-3 text-sm">
