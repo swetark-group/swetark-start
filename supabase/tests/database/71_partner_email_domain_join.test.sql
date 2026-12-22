@@ -43,9 +43,11 @@ update auth.users set email_confirmed_at = now() where id = current_setting('tes
 
 -- ---- a person with a waiting code request is approved by the domain
 select tests.authenticate_as('participant@stdp.test');
-select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the person first asks with the code');
+select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the person first joins with the code');
 reset role;
-select tests.ok((select status = 'pending' and joined_via = 'code' from public.partnership_students), 'it waits for an administrator');
+select tests.ok((select status = 'approved' and joined_via = 'code' from public.partnership_students), 'the code joins at once');
+-- a request made before the code joined at once, still waiting
+update public.partnership_students set status = 'pending', valid_until = null, joined_via = 'code', decided_at = null, decision_note = null;
 select tests.authenticate_as('participant@stdp.test');
 select tests.ok(public.claim_partner_domain() = 1, 'the verified domain approves the waiting request');
 reset role;

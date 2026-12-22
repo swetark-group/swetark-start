@@ -11,10 +11,9 @@ select set_config('test.code', (select registration_code from public.partnership
 select set_config('test.me', tests.user_id('participant@stdp.test')::text, false);
 
 select tests.authenticate_as('participant@stdp.test');
-select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the participant joins with the code');
+select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the participant joins with the code and is approved at once');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives($$select public.decide_partnership_student((select id from public.partnership_students), true, null)$$, 'an administrator approves');
 reset role;
 select tests.ok((select valid_until = current_date + 30 from public.partnership_students), 'approval copies the partnership end date');
 select tests.ok(private.course_free_reason(current_setting('test.me')::uuid, current_setting('test.prg')::uuid) = 'partner', 'the course is free');

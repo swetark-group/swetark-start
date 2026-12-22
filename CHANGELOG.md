@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.57.1 — The partner code now joins students at once (22 Dec 2026)
+
+- New migration `20270149000100` (proposed design PD-07.7, from the Project Authority's answer in chat; not an approved numbered decision). A student who enters the partner code, on the Courses page or at sign-up, becomes an approved partner student immediately and the partner's courses are free for them until the partnership ends. Before, an administrator had to approve each student.
+- Unchanged: the partnership must be active and inside its term; an administrator can end a student with a reason and issue a new code (the old one stops working). A student an administrator declined or ended cannot rejoin with the code. Requests still waiting from before are approved when the person enters the code, or by an administrator. Administrators are told when someone joins.
+- Wording on the Courses page, sign-up page and the partnership student panel is updated. New database tests (file 72); tests 68 to 71 adjusted.
+
 ## 0.57.0 — University e-mail domain joins partner students automatically (22 Dec 2026)
 
 - New migration `20270148000100` (proposed design PD-07.6, from the Project Authority's request in chat; not an approved numbered decision). A partnership can list the e-mail domains of its university (for example `gujaratuniversity.ac.in`). A signed-in person whose **verified** e-mail ends in a listed domain becomes an approved partner student at once, with no administrator approval, and gets that partnership's courses free until the partnership ends.

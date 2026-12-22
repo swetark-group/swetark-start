@@ -26,7 +26,7 @@ export function PartnerCodeCard() {
     mutationFn: () => joinPartnership(code),
     onSuccess: () => {
       setCode('')
-      toast.success('Sent. An administrator will check it. You are told when it is approved.')
+      toast.success('You have joined. The courses of this partner are now free for you.')
       void qc.invalidateQueries({ queryKey: ['partner-students'] })
     },
     onError: (e) => toast.error(toUserMessage(e)),
@@ -40,8 +40,8 @@ export function PartnerCodeCard() {
       <CardContent className="grid gap-3 text-sm">
         <p className="text-muted-foreground">
           If you signed up with your university e-mail address, you are recognised automatically and its
-          courses are free for you. Otherwise, enter the code your university or partner gave you. Once an
-          administrator approves you, the courses of that partner are free for you.
+          courses are free for you. Otherwise, enter the code your university or partner gave you. You join at
+          once, and the courses of that partner are free for you.
         </p>
         <form
           className="flex flex-wrap items-end gap-3"
@@ -60,7 +60,7 @@ export function PartnerCodeCard() {
           </FormField>
           <Button type="submit" disabled={!isPartnerCode(code) || join.isPending}>
             {join.isPending && <Loader2 className="animate-spin" aria-hidden />}
-            Send for approval
+            Join
           </Button>
         </form>
         {rows.length > 0 && (

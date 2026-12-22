@@ -19,13 +19,13 @@ Build the Swetark Talent Development Programme as **one** secure, enterprise web
 **Applied to stdp-dev with the Project Authority's yes:** migrations 20270142 to 20270146 (20270145 = partner students; 20270146 = `programmes.free_for_partners`), the starter skills catalogue (17 fields, 144 skills), industries (28) and job roles (48), and six roles set inactive (professional, trainer, master_trainer, mentor, examiner, recruiter; reversible).
 
 **Course data on stdp-dev (not in the repository):** `GPFP` Global Professional Foundation Programme, published, 20 chapters, all 20 study-material PDFs uploaded (chapter 7 was losslessly recompressed from 11.7 MB to 137 KB, same text and pixels), no fee, free for partner students. **No MCQs uploaded yet** (mock tests and the final exam have no questions for GPFP). The chapter 18 PDF cover says "Course 17" (typo in the book). The study-material PDFs are not committed.
-Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, partner code 6D7EB5BD1D), GPFP linked as "sponsored". No student has joined yet.
+Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, partner code 6D7EB5BD1D), GPFP linked as "sponsored". No student has joined yet. The organisation name was corrected to Gujarat University.
 
 **Not tried by a person in the live app:** the partner-code sign-up and approval path, the tile pages and the My profile page as a participant, the New organisation form, UPI payments with real money. Local and CI checks pass.
 
 **GPFP questions (22 Dec 2026):** 281 AI-drafted multiple-choice questions (99 Basic, 104 Intermediate, 78 Hard; 13 to 15 per chapter) were loaded into GPFP on stdp-dev through `import_chapter_questions`. They live only in the database and need the Project Authority's review (some chapter texts were noisy).
 
-**In progress (branch `feature/partner-email-domain-join`, PR not yet merged, migration 20270148 NOT yet applied to stdp-dev):** university e-mail domains (PD-07.6). A partnership lists domains; a verified e-mail ending in one joins the person as an approved partner student with no approval. Set the domain for Gujrat University after the migration is applied.
+**Partner joining (22 Dec 2026):** two routes, both free and with no approval. (1) University e-mail domain (PD-07.6, migration 20270148, merged in PR #101 and applied to stdp-dev): `gujaratuniversity.ac.in` is set on the Gujarat University partnership. (2) Partner code (PD-07.7, migration 20270149, branch `feature/partner-code-joins-at-once`): joins at once; NOT yet merged or applied to stdp-dev until the Project Authority says yes. Partner students end on the partnership end date (21 Jan 2027).
 
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
