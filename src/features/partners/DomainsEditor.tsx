@@ -35,7 +35,7 @@ export function DomainsEditor({ partnershipId, canEdit }: { partnershipId: strin
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-muted-foreground">University e-mail domains</span>
         {current.length === 0 ? (
-          <span className="text-muted-foreground">None. Students need the code and approval.</span>
+          <span className="text-muted-foreground">None. Students join with the partner code.</span>
         ) : (
           current.map((d) => (
             <Badge key={d} variant="outline">

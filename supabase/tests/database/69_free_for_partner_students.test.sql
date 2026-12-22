@@ -25,15 +25,13 @@ update public.programmes set free_for_partners = false where id = current_settin
 reset role;
 select tests.ok((select free_for_partners from public.programmes where id = current_setting('test.any')::uuid), 'a participant cannot change the flag (the change is ignored)');
 
--- pending: not free
+-- joining with the code
 select tests.authenticate_as('participant@stdp.test');
-select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the participant joins with the code');
+select tests.lives(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'the participant joins with the code and is approved at once');
 reset role;
-select tests.ok(private.course_free_reason(current_setting('test.me')::uuid, current_setting('test.any')::uuid) is null, 'pending means not free');
 
 -- approved: the flagged course is free, the other is not, with no link to the partnership
 select tests.authenticate_as('orgadmin@stdp.test');
-select tests.lives(format($$select public.decide_partnership_student((select id from public.partnership_students), true, null)$$), 'an administrator approves');
 reset role;
 select tests.ok(private.course_free_reason(current_setting('test.me')::uuid, current_setting('test.any')::uuid) = 'partner', 'the flagged course is free through the partner');
 select tests.ok(private.course_free_reason(current_setting('test.me')::uuid, current_setting('test.not')::uuid) is null, 'a course without the flag (and not linked) is not free');

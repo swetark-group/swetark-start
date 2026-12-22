@@ -23,9 +23,15 @@ reset role;
 -- joining
 select tests.authenticate_as('participant@stdp.test');
 select tests.throws($$select public.join_partnership('NOTACODE00')$$, 'a wrong code is refused', '22023');
-select tests.lives(format($$select public.join_partnership('  %s ')$$, lower(current_setting('test.code'))), 'a correct code (any case, with spaces) creates a request');
+select tests.lives(format($$select public.join_partnership('  %s ')$$, lower(current_setting('test.code'))), 'a correct code (any case, with spaces) joins at once');
 select tests.throws(format($$select public.join_partnership('%s')$$, current_setting('test.code')), 'a second request is refused', '23505');
-select tests.ok((select count(*) = 1 and bool_and(status = 'pending') from public.my_partnerships()), 'the person sees a pending link');
+select tests.ok((select count(*) = 1 and bool_and(status = 'approved') from public.my_partnerships()), 'the person sees an approved link');
+reset role;
+select tests.ok(private.course_free_reason(current_setting('test.me')::uuid, current_setting('test.pf')::uuid) = 'partner', 'the course is free straight away');
+-- from here on, act as if the request had been made before this change and is still waiting
+update public.partnership_students set status = 'pending', valid_until = null, decided_at = null, decision_note = null;
+select tests.authenticate_as('participant@stdp.test');
+select tests.ok((select count(*) = 1 and bool_and(status = 'pending') from public.my_partnerships()), 'a request made earlier is still pending');
 select tests.throws($$insert into public.partnership_students (partnership_id, user_id, organisation_id, status) select partnership_id, user_id, organisation_id, 'approved' from public.partnership_students$$, 'nobody writes the table directly', '42501');
 select set_config('test.req', (select id::text from public.partnership_students limit 1), false);
 select tests.throws(format($$select public.decide_partnership_student('%s', true, null)$$, current_setting('test.req')), 'nobody approves themselves', '42501');

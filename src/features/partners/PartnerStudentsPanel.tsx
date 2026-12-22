@@ -102,10 +102,10 @@ export function PartnerStudentsPanel({
       </CardHeader>
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
-          Students who join with the partner code ask for approval. Students whose verified e-mail ends in one
-          of the partner’s domains (listed below) join at once. Once approved, courses marked “free for
-          students who come through any partner university”, and the programmes linked to this partnership,
-          are free for them until the partnership ends. Other courses stay paid.
+          Students who join with the partner code, and students whose verified e-mail ends in one of the
+          partner’s domains (listed below), join at once. Courses marked “free for students who come through
+          any partner university”, and the programmes linked to this partnership, are free for them until the
+          partnership ends. Other courses stay paid.
         </p>
         <DomainsEditor partnershipId={partnershipId} canEdit={canRotate} />
         {code && (
@@ -141,8 +141,9 @@ export function PartnerStudentsPanel({
               )}
             </div>
             <p className="text-xs text-muted-foreground">
-              Share the code or the sign-up link with the partner’s students. Anyone with the code can ask to
-              join, but nobody gets free courses until an administrator approves them.
+              Share the code or the sign-up link with the partner’s students. Anyone who enters the code joins
+              at once and gets the free courses, so share it only with the partner’s students. You can end a
+              student at any time and issue a new code.
             </p>
           </div>
         )}
