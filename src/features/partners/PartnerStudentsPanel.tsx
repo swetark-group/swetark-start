@@ -24,6 +24,7 @@ import {
   partnershipStudents,
   rotatePartnershipCode,
 } from '@/services/partner-students'
+import { DomainsEditor } from './DomainsEditor'
 
 const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive', ended: 'outline' } as const
 
@@ -101,10 +102,12 @@ export function PartnerStudentsPanel({
       </CardHeader>
       <CardContent className="grid gap-4 text-sm">
         <p className="text-muted-foreground">
-          Students who join with the partner code ask for approval. Once approved, courses marked “free for
+          Students who join with the partner code ask for approval. Students whose verified e-mail ends in one
+          of the partner’s domains (listed below) join at once. Once approved, courses marked “free for
           students who come through any partner university”, and the programmes linked to this partnership,
           are free for them until the partnership ends. Other courses stay paid.
         </p>
+        <DomainsEditor partnershipId={partnershipId} canEdit={canRotate} />
         {code && (
           <div className="grid gap-2 rounded-md border p-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -154,6 +157,7 @@ export function PartnerStudentsPanel({
                 <strong>{s.student_name}</strong>
                 {s.student_email && <span className="text-muted-foreground">{s.student_email}</span>}
                 <Badge variant={VARIANT[s.status]}>{PARTNER_STUDENT_LABEL[s.status]}</Badge>
+                {s.joined_via === 'domain' && <Badge variant="outline">University e-mail</Badge>}
                 {s.valid_until && s.status === 'approved' && (
                   <span className="text-muted-foreground">until {s.valid_until}</span>
                 )}

@@ -39,8 +39,9 @@ export function PartnerCodeCard() {
       </CardHeader>
       <CardContent className="grid gap-3 text-sm">
         <p className="text-muted-foreground">
-          Enter the code your university or partner gave you. Once an administrator approves you, the courses
-          of that partner are free for you.
+          If you signed up with your university e-mail address, you are recognised automatically and its
+          courses are free for you. Otherwise, enter the code your university or partner gave you. Once an
+          administrator approves you, the courses of that partner are free for you.
         </p>
         <form
           className="flex flex-wrap items-end gap-3"
@@ -68,6 +69,9 @@ export function PartnerCodeCard() {
               <li key={r.id} className="flex flex-wrap items-center gap-2">
                 <strong>{r.partner_name}</strong>
                 <Badge variant={VARIANT[r.status]}>{PARTNER_STUDENT_LABEL[r.status]}</Badge>
+                {r.status === 'approved' && r.decision_note?.startsWith('Approved automatically') && (
+                  <span className="text-muted-foreground">through your university e-mail</span>
+                )}
                 {r.status === 'approved' && r.valid_until && (
                   <span className="text-muted-foreground">until {r.valid_until}</span>
                 )}

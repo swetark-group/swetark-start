@@ -166,6 +166,7 @@ export const MODULES: readonly StdpModule[] = [
       'Partnerships linked to programmes; partner organisation administrators see their own partnership',
       'Partner workspace for the partner organisation: its partnership, joint programmes (co-delivered, accredited or sponsored) and nominations; administrators accept or decline; nominees still request enrolment normally; partners see only status of the people they nominated',
       "Partner students: a partner code, students ask to join and an administrator approves each; approved students get the partnership's linked programmes free (PD-07.5, proposed)",
+      'Partner e-mail domains: a verified university e-mail joins the partner automatically, with no approval (PD-07.6, proposed)',
       'Not yet: built under proposed designs PD-07 and PD-07.3 (not approved numbered decisions); a partner report gives counts per programme for their own nominees (PD-07.4)',
     ],
     decisionSources: ['Handover 03 §6I (6.3861–6.4470)', 'Proposed design PD-07'],

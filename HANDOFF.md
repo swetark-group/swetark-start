@@ -23,7 +23,11 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Not tried by a person in the live app:** the partner-code sign-up and approval path, the tile pages and the My profile page as a participant, the New organisation form, UPI payments with real money. Local and CI checks pass.
 
-**Open items:** upload GPFP MCQs; extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
+**GPFP questions (22 Dec 2026):** 281 AI-drafted multiple-choice questions (99 Basic, 104 Intermediate, 78 Hard; 13 to 15 per chapter) were loaded into GPFP on stdp-dev through `import_chapter_questions`. They live only in the database and need the Project Authority's review (some chapter texts were noisy).
+
+**In progress (branch `feature/partner-email-domain-join`, PR not yet merged, migration 20270148 NOT yet applied to stdp-dev):** university e-mail domains (PD-07.6). A partnership lists domains; a verified e-mail ending in one joins the person as an approved partner student with no approval. Set the domain for Gujrat University after the migration is applied.
+
+**Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
 ## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above
 
