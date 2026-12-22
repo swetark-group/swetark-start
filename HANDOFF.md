@@ -10,9 +10,24 @@
 
 Build the Swetark Talent Development Programme as **one** secure, enterprise web application at **one** permanent URL (proposed `https://stdp.swetark.com`), with one Supabase backend, one authentication system and one GitHub repository, progressively delivering 16 modules over 12 phases while preserving every approved business decision.
 
-## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles)
+## 2.00000000000000000000000000000000000000 Status at 22 December 2026 (read this first)
 
-Built and tested locally, **not merged and not applied to stdp-dev**: migration 20270145 (partner code, partnership_students, approval, free partner courses, invoice and UPI rules), DB test 68, screens (Courses code card, sign-up field, Admin → Partnerships panel, Partner workspace), passport cleanup, `supabase/ops/starter_industries_and_job_roles.sql`. Waiting on the Project Authority: yes to merge, yes to apply the migration and the ops script; which duplicate roles to retire (none retired yet); the logo file and an empty repo name for the logo test copy (backup branch `backup/2026-12-21-before-logo` exists).
+**Repository** is now `swetark-group/swetark-start`; the live site is https://swetark-group.github.io/swetark-start/ (GitHub Pages, publishes on every push to `main`; Netlify is not wanted). `main` is at PR #98 (5462cc4). Everything below is merged and the site is published.
+
+**Merged since 21 Dec (PRs #88 to #98):** fee excluding tax + tax + total for UPI (#88); Documents linked to the Skill Passport, six document categories, skills by field (#89); passport tidy-up, partner students, role retirement (#90); Swetark START logo in sidebar and sign-in, narrower sign-in panel, soft page background (#91 to #93); "free for students who come through any partner university" switch on a course, gold START initials (#94); New organisation form in Admin > Organisations (#95); tile layout for Courses, My learning and Study material (#96); My profile redesign with section tiles (#97); the participant and student view no longer shows Module register, Related modules, My competency gaps or the dashboard "Coming to your workspace" card (#98; hidden, not deleted).
+
+**Applied to stdp-dev with the Project Authority's yes:** migrations 20270142 to 20270146 (20270145 = partner students; 20270146 = `programmes.free_for_partners`), the starter skills catalogue (17 fields, 144 skills), industries (28) and job roles (48), and six roles set inactive (professional, trainer, master_trainer, mentor, examiner, recruiter; reversible).
+
+**Course data on stdp-dev (not in the repository):** `GPFP` Global Professional Foundation Programme, published, 20 chapters, all 20 study-material PDFs uploaded (chapter 7 was losslessly recompressed from 11.7 MB to 137 KB, same text and pixels), no fee, free for partner students. **No MCQs uploaded yet** (mock tests and the final exam have no questions for GPFP). The chapter 18 PDF cover says "Course 17" (typo in the book). The study-material PDFs are not committed.
+Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, partner code 6D7EB5BD1D), GPFP linked as "sponsored". No student has joined yet.
+
+**Not tried by a person in the live app:** the partner-code sign-up and approval path, the tile pages and the My profile page as a participant, the New organisation form, UPI payments with real money. Local and CI checks pass.
+
+**Open items:** upload GPFP MCQs; extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
+
+## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above
+
+Built and tested locally (since merged and applied): migration 20270145 (partner code, partnership_students, approval, free partner courses, invoice and UPI rules), DB test 68, screens (Courses code card, sign-up field, Admin → Partnerships panel, Partner workspace), passport cleanup, `supabase/ops/starter_industries_and_job_roles.sql`. Waiting on the Project Authority: yes to merge, yes to apply the migration and the ops script; which duplicate roles to retire (none retired yet); the logo file and an empty repo name for the logo test copy (backup branch `backup/2026-12-21-before-logo` exists).
 
 ## 2.00000000000000000000000000000000000 Delete course (19 Dec 2026)
 
