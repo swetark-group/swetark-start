@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.56.3 — Partnership end date now carries to approved students (22 Dec 2026)
+
+- New migration `20270147000100`: when a partnership's end date is changed, students already approved under it get the same end date. Before, their free access was fixed at the partnership end date seen on approval day, so extending a partnership did not extend it for them. Shortening works the same way. Pending, rejected and ended students are not touched. DB test 70 (10 assertions).
+
 ## 0.56.2 — Simpler participant and student view (22 Dec 2026)
 
 - Participants and students no longer see **Module register**, **Related modules** or **My competency gaps** in the menu, and the "Coming to your workspace" card is gone from their dashboard. The My profile tile for competency gaps is removed too.
