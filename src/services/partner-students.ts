@@ -50,6 +50,30 @@ export async function endPartnershipStudent(id: string, reason: string) {
   const { error } = await requireSupabase().rpc('end_partnership_student', { p_id: id, p_reason: reason })
   if (error) throw error
 }
+/** Called after sign-in: a verified university e-mail joins its partner at once. Returns how many partners were newly joined. */
+export async function claimPartnerDomain() {
+  const { data, error } = await requireSupabase().rpc('claim_partner_domain')
+  if (error) throw error
+  return data ?? 0
+}
+
+/** Turns what an administrator typed ("@Uni.ac.in, uni.ac.in; other.edu") into a list of lower-case domains. */
+export function parseDomains(raw: string) {
+  const out: string[] = []
+  for (const part of raw.split(/[\s,;]+/)) {
+    const d = part.trim().replace(/^@+/, '').toLowerCase()
+    if (d && !out.includes(d)) out.push(d)
+  }
+  return out
+}
+export async function setPartnershipDomains(partnershipId: string, domains: string[]) {
+  const { data, error } = await requireSupabase().rpc('set_partnership_domains', {
+    p_partnership: partnershipId,
+    p_domains: domains,
+  })
+  if (error) throw error
+  return data ?? []
+}
 export async function rotatePartnershipCode(partnershipId: string) {
   const { data, error } = await requireSupabase().rpc('rotate_partnership_code', {
     p_partnership: partnershipId,

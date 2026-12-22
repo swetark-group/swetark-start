@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.57.0 — University e-mail domain joins partner students automatically (22 Dec 2026)
+
+- New migration `20270148000100` (proposed design PD-07.6, from the Project Authority's request in chat; not an approved numbered decision). A partnership can list the e-mail domains of its university (for example `gujaratuniversity.ac.in`). A signed-in person whose **verified** e-mail ends in a listed domain becomes an approved partner student at once, with no administrator approval, and gets that partnership's courses free until the partnership ends.
+- Safeguards: the e-mail must be confirmed; the partnership must be active and inside its term; public mail services (gmail.com and similar) are refused as a domain; a person an administrator declined or ended is never joined again automatically; an earlier waiting code request is approved by the domain; every automatic join is audited and marked "University e-mail". Joining with the code still needs approval.
+- Screens: administrators set the domains on the partnership's student panel; the claim runs once after sign-in and tells the student; the student card explains the university e-mail route; the student list shows who joined by e-mail.
+- New database tests (30 assertions); migrations are applied to stdp-dev only after approval.
+
 ## 0.56.3 — Partnership end date now carries to approved students (22 Dec 2026)
 
 - New migration `20270147000100`: when a partnership's end date is changed, students already approved under it get the same end date. Before, their free access was fixed at the partnership end date seen on approval day, so extending a partnership did not extend it for them. Shortening works the same way. Pending, rejected and ended students are not touched. DB test 70 (10 assertions).

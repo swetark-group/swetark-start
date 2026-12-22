@@ -3343,6 +3343,7 @@ export type Database = {
           decided_by: string | null
           decision_note: string | null
           id: string
+          joined_via: string
           organisation_id: string
           partnership_id: string
           status: string
@@ -3359,6 +3360,7 @@ export type Database = {
           decided_by?: string | null
           decision_note?: string | null
           id?: string
+          joined_via?: string
           organisation_id: string
           partnership_id: string
           status?: string
@@ -3374,6 +3376,7 @@ export type Database = {
           decided_by?: string | null
           decision_note?: string | null
           id?: string
+          joined_via?: string
           organisation_id?: string
           partnership_id?: string
           status?: string
@@ -3414,6 +3417,7 @@ export type Database = {
           registration_code: string | null
           starts_on: string | null
           status: Database['public']['Enums']['partnership_status']
+          student_email_domains: string[]
           summary: string | null
           updated_at: string
           updated_by: string | null
@@ -3429,6 +3433,7 @@ export type Database = {
           registration_code?: string | null
           starts_on?: string | null
           status?: Database['public']['Enums']['partnership_status']
+          student_email_domains?: string[]
           summary?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -3443,6 +3448,7 @@ export type Database = {
           registration_code?: string | null
           starts_on?: string | null
           status?: Database['public']['Enums']['partnership_status']
+          student_email_domains?: string[]
           summary?: string | null
           updated_at?: string
           updated_by?: string | null
@@ -6193,6 +6199,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      claim_partner_domain: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       claim_skill: {
         Args: { p_note: string; p_skill_id: string }
         Returns: {
@@ -7276,6 +7286,7 @@ export type Database = {
           created_at: string
           decision_note: string
           id: string
+          joined_via: string
           status: string
           student_email: string
           student_name: string
@@ -8028,6 +8039,10 @@ export type Database = {
       set_online_payments_enabled: {
         Args: { p_enabled: boolean }
         Returns: undefined
+      }
+      set_partnership_domains: {
+        Args: { p_domains: string[]; p_partnership: string }
+        Returns: string[]
       }
       set_programme_certificate_design: {
         Args: { p_design_id: string; p_programme_id: string }
