@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.57.2
+
+- Live walk-through of about 75 screens as administrator (admin, management, finance, partner, employer, participant, account, audit, 404): all load, no console errors found. Screens that need an id in the address (exam attempts, mock-test runs, certificates, workspace pages) were not opened and remain untested live.
+- Student status page now tells partner-university students they do not need an ID-card request (university e-mail sign-in or partner code instead).
+
 ## 0.57.1 — The partner code now joins students at once (22 Dec 2026)
 
 - New migration `20270149000100` (proposed design PD-07.7, from the Project Authority's answer in chat; not an approved numbered decision). A student who enters the partner code, on the Courses page or at sign-up, becomes an approved partner student immediately and the partner's courses are free for them until the partnership ends. Before, an administrator had to approve each student.

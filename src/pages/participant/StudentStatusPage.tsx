@@ -43,7 +43,7 @@ export function StudentStatusPage() {
     <>
       <PageHeader
         title="Student status"
-        description="Courses marked free for students are free only for people an administrator has approved as students."
+        description="Courses marked free for students are free only for people an administrator has approved as students. If your university is a partner, you do not need this: sign in with your university e-mail address or enter your partner code on the Courses page."
       />
       {isStudent && (
         <Card className="mb-6">
