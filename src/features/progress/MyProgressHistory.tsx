@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { describeEstimate, estimateFinish } from '@/features/progress/finish-estimate'
 import { listProgrammes } from '@/services/learning'
 import { myProgressHistory } from '@/services/progress'
 
@@ -18,6 +19,18 @@ export function MyProgressHistory() {
         {hist.data.map((h) => (
           <p key={`${h.programme_id}-${h.taken_on}`}>
             {h.taken_on} · {name.get(h.programme_id) ?? 'Programme'}: {h.percent}%
+          </p>
+        ))}
+        {[...new Set(hist.data.map((h) => h.programme_id))].map((id) => (
+          <p key={`est-${id}`} className="mt-2 text-muted-foreground">
+            <strong className="text-foreground">{name.get(id) ?? 'Programme'}, estimate:</strong>{' '}
+            {describeEstimate(
+              estimateFinish(
+                hist.data
+                  .filter((h) => h.programme_id === id)
+                  .map((h) => ({ takenOn: h.taken_on, percent: h.percent })),
+              ),
+            )}
           </p>
         ))}
       </CardContent>
