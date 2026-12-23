@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**23 Dec 2026 — Progress snapshot job live on stdp-dev:** migration 20270151000100 applied, `run-jobs` redeployed (version 5), and the job `progress_snapshots` switched ON by the Project Authority's instruction. Background jobs now ON: student status ending notices, session reminders, progress snapshots; OFF: ID card clean-up, scheduled exports, subscription invoices. First run is the daily schedule at 20:30 UTC. Estimated finish dates need at least 3 snapshots over 14 days or more.
+
 **23 Dec 2026 — Staff role test (branch `fix/staff-default-workspace`):** nine staff roles tested on a throwaway local DB (synthetic people). Fixed: staff roles now open on their own workspace, not the participant dashboard. Not yet tested by a real person holding these roles on stdp-dev.
 
 **23 Dec 2026 — Automatic progress snapshots (branch `feature/auto-progress-snapshot`):** job `progress_snapshots` (PD-10.7, proposed), migration 20270151000100, `run-jobs` updated. Apply the migration to stdp-dev, redeploy `run-jobs`, then switch the job on (Admin, Background jobs) only with the Project Authority's yes.

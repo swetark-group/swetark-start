@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.62.2
+
+- Docs only: the daily progress snapshot job is applied, deployed and switched on at stdp-dev (23 Dec 2026, Project Authority's instruction).
+
 ## 0.62.1 — Staff open on their own workspace (23 Dec 2026)
 
 - Found by testing nine staff roles on a throwaway local database with synthetic people: Assessor, Certification Officer, Auditor, Support Administrator, Faculty and Verification Officer opened on the participant dashboard because the participant role is listed before theirs. A person with a staff role now opens on that workspace; the participant workspace is one switch away. Programme and Learning Administrators and Management users already opened correctly.
