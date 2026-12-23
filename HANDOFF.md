@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**23 Dec 2026 — Staff role test (branch `fix/staff-default-workspace`):** nine staff roles tested on a throwaway local DB (synthetic people). Fixed: staff roles now open on their own workspace, not the participant dashboard. Not yet tested by a real person holding these roles on stdp-dev.
+
 **23 Dec 2026 — Automatic progress snapshots (branch `feature/auto-progress-snapshot`):** job `progress_snapshots` (PD-10.7, proposed), migration 20270151000100, `run-jobs` updated. Apply the migration to stdp-dev, redeploy `run-jobs`, then switch the job on (Admin, Background jobs) only with the Project Authority's yes.
 
 **23 Dec 2026 — Staff workspaces (branch `feature/learning-dashboard`):** Learning, Faculty, Assessment, Certification, Verification, Audit and Support workspaces now have a counted-figures dashboard and their tools (proposed design PD-05.9, no database change). `/admin/*` tool pages open from these workspaces via `RequireAnyWorkspace`. Not yet tested by a person holding these roles (none assigned yet).

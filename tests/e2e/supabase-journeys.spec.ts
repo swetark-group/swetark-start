@@ -72,12 +72,13 @@ test.describe('@supabase journeys', () => {
     await expect(page.getByRole('button', { name: 'Change registration.enabled' })).toBeVisible()
   })
 
-  test('multi-role person switches between participant and faculty workspaces', async ({ page }) => {
+  test('multi-role person opens on Faculty and can switch to the participant workspace', async ({ page }) => {
     await signIn(page, 'faculty@stdp.test')
-    await page.getByRole('button', { name: 'Switch workspace' }).click()
-    await page.getByRole('menuitem', { name: 'Faculty' }).click()
     await expect(page.getByRole('heading', { name: 'Faculty', level: 1 })).toBeVisible()
     await expect(page).toHaveURL(/\/faculty$/)
+    await page.getByRole('button', { name: 'Switch workspace' }).click()
+    await page.getByRole('menuitem', { name: 'Participant' }).click()
+    await expect(page).toHaveURL(/\/participant$/)
   })
 
   test('session survives a page refresh and sign-out ends it', async ({ page }) => {
