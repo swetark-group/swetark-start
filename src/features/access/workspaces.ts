@@ -76,8 +76,6 @@ export interface WorkspaceDefinition {
   implemented: boolean
 }
 
-const generic = (key: WorkspaceKey) => `/workspace/${key}`
-
 export const WORKSPACES: readonly WorkspaceDefinition[] = [
   {
     key: 'admin',
@@ -546,10 +544,33 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Audit',
     description: 'Read-only audit and compliance review.',
     permission: 'audit.workspace.access',
-    homePath: generic('audit'),
+    homePath: '/audit',
     icon: FileSearch,
-    implemented: false,
-    nav: [{ label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' }],
+    implemented: true,
+    nav: [
+      {
+        label: 'Audit trail',
+        to: '/audit',
+        icon: ScrollText,
+        permission: 'audit.read',
+        end: true,
+        description: 'Read-only record of who changed what and when.',
+      },
+      {
+        label: 'People',
+        to: '/admin/people',
+        icon: Users,
+        permission: 'admin.users.read',
+        description: 'Read-only list of people and their roles.',
+      },
+      {
+        label: 'Organisations',
+        to: '/admin/organisations',
+        icon: Building2,
+        permission: 'admin.organisations.read',
+        description: 'Read-only list of organisations.',
+      },
+    ],
     plannedModules: ['M16'],
   },
   {
@@ -557,10 +578,19 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Support',
     description: 'User support and account assistance.',
     permission: 'support.workspace.access',
-    homePath: generic('support'),
+    homePath: '/support',
     icon: LifeBuoy,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/support', icon: LayoutDashboard, end: true },
+      {
+        label: 'People',
+        to: '/admin/people',
+        icon: Users,
+        permission: 'admin.users.read',
+        description: 'Look up a person, their roles and account status (read only).',
+      },
+    ],
     plannedModules: ['M01'],
   },
 ]

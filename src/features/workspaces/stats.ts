@@ -21,6 +21,16 @@ async function n(q: CountResult): Promise<number> {
 const head = { count: 'exact', head: true } as const
 
 export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
+  support: [
+    {
+      key: 'members_active',
+      label: 'Active members',
+      hint: 'People with an active membership you can see',
+      to: '/admin/people',
+      count: () =>
+        n(requireSupabase().from('organisation_memberships').select('id', head).eq('status', 'active')),
+    },
+  ],
   learning: [
     {
       key: 'programmes_published',

@@ -36,8 +36,15 @@ function page<M extends Record<string, unknown>>(load: () => Promise<M>, name: k
 }
 
 /** Staff workspaces that have their own home page and open the shared tools under /admin. */
-const STAFF_WORKSPACES = ['learning', 'faculty', 'assessment', 'certification', 'verification'] as const
-const ADMIN_TOOL_WORKSPACES: WorkspaceKey[] = ['admin', ...STAFF_WORKSPACES]
+const STAFF_WORKSPACES = [
+  'learning',
+  'faculty',
+  'assessment',
+  'certification',
+  'verification',
+  'support',
+] as const
+const ADMIN_TOOL_WORKSPACES: WorkspaceKey[] = ['admin', 'audit', ...STAFF_WORKSPACES]
 
 const crumb = (c: RouteHandle['crumb']): RouteHandle => ({ crumb: c })
 

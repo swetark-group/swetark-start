@@ -11,7 +11,17 @@ const withPermissions = (permissions: string[]): AccessMembership => ({
   permissions,
 })
 
-const STAFF = ['learning', 'faculty', 'assessment', 'certification', 'verification'] as const
+const STAFF = ['learning', 'faculty', 'assessment', 'certification', 'verification', 'support'] as const
+
+describe('audit workspace', () => {
+  it('opens on the audit trail and offers read-only lists', () => {
+    const ws = getWorkspace('audit')!
+    expect(ws.implemented).toBe(true)
+    expect(ws.homePath).toBe('/audit')
+    const m = withPermissions(['audit.workspace.access', 'audit.read', 'admin.users.read'])
+    expect(visibleNav(ws, m).map((n) => n.label)).toEqual(['Audit trail', 'People'])
+  })
+})
 
 describe('staff workspaces', () => {
   it('each has its own dashboard, listed first, at its own path', () => {

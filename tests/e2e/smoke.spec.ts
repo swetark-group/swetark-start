@@ -31,6 +31,8 @@ test.describe('single-URL application shell', () => {
     '/assessment',
     '/certification',
     '/verification',
+    '/support',
+    '/audit',
     '/admin/reminders',
     '/admin/email',
     '/partner',
