@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.64.1
+
+- Docs only: the student data download (20270152000100) and the developer panel (20270153000100) are applied to stdp-dev (23 Dec 2026, Project Authority's instruction). The one developer account was added; as that account, every active permission (66 of 66) is held and the developer status works; as Super Administrator, `am_i_developer()` is false and the developer status is refused (checked in a rolled-back test). Not yet opened in the live app by a person.
+
 ## 0.64.0 — Hidden developer panel (23 Dec 2026)
 
 - New address `/developer` (proposed design PD-17.1, requested by the Project Authority): opens only for the one account on the developer list; for everyone else, signed in or not, Super Administrator included, it shows the ordinary "page not found". It is not in any menu, workspace switcher or module list.
