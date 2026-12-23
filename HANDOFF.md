@@ -29,6 +29,8 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Go-live (23 Dec 2026):** see `docs/deployment/GO_LIVE_CHECKLIST.md` for the full list of what only the Project Authority can do (Google app to Production, custom SMTP, authenticator, fees and GST, privacy decisions, MCQ review, production project and backups) and for assigning roles. 3 weak MCQs were rewritten on 22 Dec (old versions kept inactive).
 
+**Background jobs (23 Dec 2026):** `student_status_expiry_notice` and `session_reminders` switched ON on stdp-dev with the Project Authority's go-ahead ("do complete all"); the other three stay OFF. Runs daily at 02:00 India time; not yet seen to run.
+
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
 ## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above

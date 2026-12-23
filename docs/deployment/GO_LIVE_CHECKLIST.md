@@ -36,7 +36,7 @@ Note: the only Supabase project is `stdp-dev`. If real people start using it, tr
 
 ## 4. Background jobs (Admin, Background jobs)
 
-All are OFF. Switch on only after reading "waiting" counts on that page.
+Student status expiry notice and session reminders are ON (23 Dec 2026); the rest are OFF. Switch on others only after reading "waiting" counts on that page.
 
 | Job                          | What it does                                     | Note                       |
 | ---------------------------- | ------------------------------------------------ | -------------------------- |
