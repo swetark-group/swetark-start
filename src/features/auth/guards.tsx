@@ -9,6 +9,8 @@ import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AccessDeniedPage } from '@/pages/system/AccessDeniedPage'
 import { AccountStatusPage } from '@/pages/system/AccountStatusPage'
 import { ConfigurationRequiredPage } from '@/pages/system/ConfigurationRequiredPage'
+import { NotFoundPage } from '@/pages/system/NotFoundPage'
+import { amIDeveloper } from '@/services/developer'
 import { getAssurance, needsStepUp } from '@/services/mfa'
 import { useAuth } from './AuthProvider'
 
@@ -25,11 +27,30 @@ export function RequireAuth() {
 }
 
 /** Sends people who enabled an authenticator app, but have not used it in this session, to the second step. */
-function StepUpGate() {
+export function StepUpGate() {
   const assurance = useQuery({ queryKey: ['mfa', 'assurance'], queryFn: getAssurance, staleTime: 60_000 })
   if (assurance.isPending) return <LoadingScreen label="Checking your session…" />
   if (assurance.data && needsStepUp(assurance.data)) return <Navigate to="/verify-mfa" replace />
   return <Outlet />
+}
+
+/**
+ * Guard for the hidden developer panel at /developer. It is not linked from anywhere. Anyone who is not signed in, or
+ * whose account is not on the developer list in the database, sees exactly the page they would see for an address that
+ * does not exist. The database decides; this only hides the page.
+ */
+export function RequireDeveloper() {
+  const { status } = useAuth()
+  const check = useQuery({
+    queryKey: ['developer', 'am-i'],
+    queryFn: amIDeveloper,
+    enabled: status === 'authenticated',
+    staleTime: 60_000,
+    retry: false,
+  })
+  if (status === 'loading' || (status === 'authenticated' && check.isPending)) return <LoadingScreen />
+  if (status !== 'authenticated' || check.data !== true) return <NotFoundPage />
+  return <StepUpGate />
 }
 
 /** For login/register: signed-in people go straight to their workspace. */

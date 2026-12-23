@@ -12,7 +12,11 @@ import { routes } from './router'
 // Mock Supabase client (no network). Query builders resolve to empty results.
 // ---------------------------------------------------------------------------
 const mock = vi.hoisted(() => {
-  const state: { session: unknown; access: unknown } = { session: null, access: null }
+  const state: { session: unknown; access: unknown; developer: unknown } = {
+    session: null,
+    access: null,
+    developer: false,
+  }
   const builder = (): unknown => {
     const result = { data: [], error: null, count: 0 }
     const b: unknown = new Proxy(() => {}, {
@@ -34,7 +38,27 @@ const mock = vi.hoisted(() => {
       signUp: vi.fn(async (_args: unknown) => ({ data: { session: null, user: null }, error: null })),
       signOut: vi.fn(async () => ({ error: null })),
     },
-    rpc: vi.fn(async () => ({ data: state.access, error: null })),
+    rpc: vi.fn(async (name: string) => ({
+      data:
+        name === 'am_i_developer'
+          ? state.developer
+          : name === 'developer_system_status'
+            ? {
+                people: 7,
+                active_people: 7,
+                organisations: 2,
+                programmes_published: 1,
+                programmes_other: 0,
+                enrolments_active: 1,
+                certificates_issued: 0,
+                audit_events: 3,
+                student_downloads: 0,
+                jobs: [],
+                migrations: {},
+              }
+            : state.access,
+      error: null,
+    })),
     from: vi.fn(() => builder()),
   }
   return { state, client }
@@ -67,6 +91,7 @@ function signIn(access: AccessContext) {
 beforeEach(() => {
   mock.state.session = null
   mock.state.access = null
+  mock.state.developer = false
   vi.clearAllMocks()
 })
 
@@ -83,6 +108,34 @@ describe('route protection', () => {
   it('shows a not-found page for unknown routes', async () => {
     renderAt('/no-such-page')
     expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+})
+
+describe('hidden developer panel', () => {
+  it('looks like an unknown address to a visitor who is not signed in', async () => {
+    const router = renderAt('/developer')
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/developer')
+  })
+
+  it('looks like an unknown address to an administrator who is not on the developer list', async () => {
+    signIn(makeContext([orgAdminMembership]))
+    renderAt('/developer')
+    expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+  })
+
+  it('opens for the account on the developer list', async () => {
+    signIn(makeContext([participantMembership]))
+    mock.state.developer = true
+    renderAt('/developer')
+    expect(await screen.findByRole('heading', { name: 'Developer' })).toBeInTheDocument()
+    expect(await screen.findByText('Audit events')).toBeInTheDocument()
+  })
+
+  it('is not offered in any workspace menu', async () => {
+    const { WORKSPACES } = await import('@/features/access/workspaces')
+    const links = WORKSPACES.flatMap((w) => w.nav.map((n) => n.to))
+    expect(links.some((to) => to.includes('developer'))).toBe(false)
   })
 })
 
