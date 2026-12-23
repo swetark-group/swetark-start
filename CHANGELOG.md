@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.57.3
+
+- Docs only: `docs/deployment/GO_LIVE_CHECKLIST.md` (23 Dec 2026): what is pending and who must do it, how to assign roles, first-week order. Checked against the live database: 6 accounts, all jobs off, no authenticator set up. No code or database change.
+
 ## 0.57.2
 
 - Live walk-through of about 75 screens as administrator (admin, management, finance, partner, employer, participant, account, audit, 404): all load, no console errors found. Screens that need an id in the address (exam attempts, mock-test runs, certificates, workspace pages) were not opened and remain untested live.
