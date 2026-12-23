@@ -3947,6 +3947,7 @@ export type Database = {
           approval_note: string | null
           approval_status: string
           avatar_path: string | null
+          city: string | null
           country_code: string | null
           created_at: string
           email: string | null
@@ -3967,6 +3968,7 @@ export type Database = {
           approval_note?: string | null
           approval_status?: string
           avatar_path?: string | null
+          city?: string | null
           country_code?: string | null
           created_at?: string
           email?: string | null
@@ -3986,6 +3988,7 @@ export type Database = {
           approval_note?: string | null
           approval_status?: string
           avatar_path?: string | null
+          city?: string | null
           country_code?: string | null
           created_at?: string
           email?: string | null
@@ -6003,6 +6006,7 @@ export type Database = {
           approval_note: string | null
           approval_status: string
           avatar_path: string | null
+          city: string | null
           country_code: string | null
           created_at: string
           email: string | null
@@ -6315,6 +6319,16 @@ export type Database = {
       clear_upi_trial_qr: {
         Args: Record<PropertyKey, never>
         Returns: undefined
+      }
+      complete_my_profile: {
+        Args: {
+          p_avatar_path: string
+          p_city: string
+          p_country: string
+          p_full_name: string
+          p_phone: string
+        }
+        Returns: string[]
       }
       complete_remedial_plan: {
         Args: { p_plan_id: string }
@@ -7257,6 +7271,10 @@ export type Database = {
           step_no: number
           step_state: string
         }[]
+      }
+      my_profile_missing: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
       }
       my_progress: {
         Args: Record<PropertyKey, never>

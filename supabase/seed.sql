@@ -95,3 +95,7 @@ end $$;
 
 -- Synthetic accounts are treated as already approved (profile approval applies to new sign-ups).
 update public.profiles set approval_status = 'approved', approval_decided_at = now(), approval_note = 'Synthetic seed account';
+-- Synthetic accounts have a complete profile (photo, country, city, mobile), so the enrolment tests can enrol them.
+update public.profiles
+   set avatar_path = id::text || '/synthetic.png', country_code = 'IN', city = 'Synthetic City',
+       phone = coalesce(phone, '+91 90000 00000');

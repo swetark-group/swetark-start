@@ -28,7 +28,22 @@ vi.mock('@/features/access/AccessProvider', () => ({
     },
   }),
 }))
-vi.mock('@/services/profile', () => ({ updateMyProfile: vi.fn() }))
+vi.mock('@/features/auth/AuthProvider', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }))
+vi.mock('@/services/profile', () => ({
+  getMyProfileDetails: vi.fn(async () => ({
+    full_name: 'Test Learner',
+    phone: '+91 90000 00000',
+    email: 'learner@example.test',
+    country_code: 'IN',
+    city: 'Pune',
+    avatar_path: null,
+  })),
+  profilePhotoUrl: vi.fn(async () => null),
+  completeMyProfile: vi.fn(),
+  uploadProfilePhoto: vi.fn(),
+  PHOTO_MAX_BYTES: 2 * 1024 * 1024,
+  PHOTO_TYPES: ['image/jpeg', 'image/png', 'image/webp'],
+}))
 
 function show() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
@@ -61,5 +76,18 @@ describe('ProfilePage', () => {
     )
     expect(screen.getByRole('link', { name: /My documents/ })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /Student status/ })).toBeNull()
+  })
+})
+
+describe('ProfilePage details form', () => {
+  it('asks for the mandatory details and shows the saved ones', async () => {
+    allowed = []
+    show()
+    expect(await screen.findByLabelText('Choose your photo')).toBeInTheDocument()
+    expect(await screen.findByDisplayValue('Pune')).toBeInTheDocument()
+    expect(screen.getByLabelText('Mobile number')).toHaveValue('+91 90000 00000')
+    expect(screen.getByLabelText('Country')).toHaveValue('IN')
+    expect(screen.getByLabelText('E-mail')).toBeDisabled()
+    expect(screen.queryByText('Education (optional)')).toBeNull()
   })
 })

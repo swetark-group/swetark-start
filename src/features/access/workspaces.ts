@@ -131,12 +131,6 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
       { label: 'Competency', to: '/admin/competency', icon: BarChart3, permission: 'competency.manage' },
       {
-        label: 'Profile approvals',
-        to: '/admin/profile-approvals',
-        icon: UserRound,
-        permission: 'admin.roles.assign',
-      },
-      {
         label: 'Student requests',
         to: '/admin/student-requests',
         icon: GraduationCap,
