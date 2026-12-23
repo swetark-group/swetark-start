@@ -75,7 +75,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M02',
     name: 'Talent Registration and Participant Management',
     plannedPhase: 3,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Registration, professional profiles, education, employment, career preferences, documents and verification.',
     delivered: [
@@ -90,7 +90,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M03',
     name: 'Digital Skill Passport',
     plannedPhase: 3,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Permanent professional identity with provenance-separated skills, qualifications, certifications and history.',
     delivered: [
@@ -110,7 +110,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M04',
     name: 'Skill and Competency Intelligence',
     plannedPhase: 4,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Skill, industry and job-role masters, competency frameworks, gap identification and recommendations.',
     delivered: [
@@ -124,7 +124,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M05',
     name: 'Professional Learning Management',
     plannedPhase: 5,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
     delivered: [
@@ -142,7 +142,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M06',
     name: 'Faculty Management',
     plannedPhase: 6,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Faculty registration, development, Train-the-Trainer, Master Trainers and the Global Faculty Development Academy.',
     delivered: [
@@ -158,7 +158,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M07',
     name: 'Institutional and Knowledge Partnerships',
     plannedPhase: 6,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'University, professional and corporate partnerships, visiting faculty and the Global Knowledge Alliance.',
     delivered: [
@@ -175,7 +175,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M08',
     name: 'Assessment and Examination',
     plannedPhase: 7,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Assessment configuration, question banks, examinations, evaluation workflows and competency validation.',
     delivered: [
@@ -197,7 +197,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M09',
     name: 'Certification Management',
     plannedPhase: 7,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Certification master, eligibility, issuance, verification, validity, renewal, suspension and revocation.',
     delivered: [
@@ -215,7 +215,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M10',
     name: 'Learning Progress and Milestone Management',
     plannedPhase: 8,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Progress policy, weighted multi-dimensional progress, milestones, baselines, exceptions and forecasting.',
     delivered: [
@@ -250,7 +250,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M12',
     name: 'Employer and Employment Management',
     plannedPhase: 9,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary: 'Employers, opportunities, talent search, candidate matching, applications and placements.',
     delivered: [
       'Employer opportunities with required skills; applications (applied, shortlisted, offered, placed, rejected, withdrawn)',
@@ -298,7 +298,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M15',
     name: 'Management Intelligence',
     plannedPhase: 12,
-    status: 'Development in Progress',
+    status: 'Developed',
     summary:
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
     delivered: [

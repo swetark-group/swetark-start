@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.57.4
+
+- Module register: M02 to M10, M12 and M15 are now shown as **Developed** (features built and tested by machine, every screen opened in the live app on 22 Dec 2026). This is not "Tested" or "Approved for Production": those need the Project Authority's own hands-on check. M01, M11, M13, M14 and M16 stay as before. The remaining gaps are unchanged and listed in `MODULE_DEVELOPMENT_REGISTER.md`. The administration dashboard now lists Developed modules too.
+
 ## 0.57.3
 
 - Docs only: `docs/deployment/GO_LIVE_CHECKLIST.md` (23 Dec 2026): what is pending and who must do it, how to assign roles, first-week order. Checked against the live database: 6 accounts, all jobs off, no authenticator set up. No code or database change.
