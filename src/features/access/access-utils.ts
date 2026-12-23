@@ -47,7 +47,11 @@ export function resolveSelection(
   const pool = sameMembership.length > 0 ? sameMembership : options
   const memberships = [...new Map(pool.map((o) => [o.membership.membership_id, o.membership])).values()]
   for (const m of memberships) {
-    for (const role of m.roles) {
+    // A staff role opens its own workspace; the participant workspace is the fallback, one switch away.
+    const ordered = [...m.roles].sort(
+      (x, y) => Number(x.default_workspace === 'participant') - Number(y.default_workspace === 'participant'),
+    )
+    for (const role of ordered) {
       const match = pool.find(
         (o) => o.membership.membership_id === m.membership_id && o.workspace.key === role.default_workspace,
       )

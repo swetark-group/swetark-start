@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { participantMembership } from '@/test/fixtures'
+import { makeContext, participantMembership } from '@/test/fixtures'
 import type { AccessMembership } from '@/types/access'
-import { visibleNav, workspacesForMembership } from './access-utils'
+import { resolveSelection, visibleNav, workspacesForMembership } from './access-utils'
 import { getWorkspace, WORKSPACES } from './workspaces'
 import { WORKSPACE_STATS } from '@/features/workspaces/stats'
 
@@ -83,5 +83,30 @@ describe('staff workspaces', () => {
         expect(s.hint).not.toBe('')
       }
     }
+  })
+})
+
+describe('which workspace a staff member opens on', () => {
+  const role = (code: string, ws: string) => ({
+    code,
+    name: code,
+    scope: 'organisation' as const,
+    default_workspace: ws,
+    is_privileged: false,
+  })
+  const none = { membershipId: null, workspace: null }
+
+  it('opens an assessor on Assessment even though the participant role is listed first', () => {
+    const m: AccessMembership = {
+      ...participantMembership,
+      membership_id: 'm-assessor',
+      roles: [role('participant', 'participant'), role('assessor', 'assessment')],
+      permissions: ['participant.workspace.access', 'assessment.workspace.access', 'assessment.record'],
+    }
+    expect(resolveSelection(makeContext([m]), none)?.workspace.key).toBe('assessment')
+  })
+
+  it('still opens a plain participant on the participant workspace', () => {
+    expect(resolveSelection(makeContext([participantMembership]), none)?.workspace.key).toBe('participant')
   })
 })
