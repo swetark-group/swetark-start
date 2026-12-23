@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.62.3
+
+- The module list in the app now matches the module register document: M11 Adaptive Learning shows "Awaiting Approval" (Section 9E approval is not on file; the Project Authority chose to leave it as it is on 23 Dec 2026) and M14 Artificial Intelligence shows "Blocked" (no AI provider key added; the Project Authority chose not now). No functionality changed.
+
 ## 0.62.2
 
 - Docs only: the daily progress snapshot job is applied, deployed and switched on at stdp-dev (23 Dec 2026, Project Authority's instruction).
