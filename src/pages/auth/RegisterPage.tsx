@@ -150,6 +150,17 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
           </Link>
         )}
       </p>
+      <p className="mt-3 text-center text-xs text-muted-foreground">
+        By creating an account you agree to the{' '}
+        <Link to="/terms" className="underline">
+          Terms
+        </Link>{' '}
+        and the{' '}
+        <Link to="/privacy" className="underline">
+          Privacy policy
+        </Link>
+        .
+      </p>
     </div>
   )
 }

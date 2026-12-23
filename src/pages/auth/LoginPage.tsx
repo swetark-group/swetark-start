@@ -118,6 +118,15 @@ export function LoginPage() {
           Create an account
         </Link>
       </p>
+      <p className="mt-3 text-center text-xs text-muted-foreground">
+        <Link to="/privacy" className="underline">
+          Privacy
+        </Link>
+        {' · '}
+        <Link to="/terms" className="underline">
+          Terms
+        </Link>
+      </p>
     </div>
   )
 }
