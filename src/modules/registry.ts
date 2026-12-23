@@ -306,6 +306,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
     delivered: [
+      'Student data download (Excel with four tabs, or CSV per table) for Management and Administration roles in their own organisation, every download logged (PD-15.10, proposed; not yet applied to stdp-dev)',
       'Management dashboard: headline counts, a needs-attention list and monthly column charts of six counted measures for one organisation, from recorded dates only (PD-15.9, proposed)',
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
       'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',

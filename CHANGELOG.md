@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.63.0 — Student data download (23 Dec 2026)
+
+- New Student data page under Management and Administration (proposed design PD-15.10): choose an organisation and download an Excel file (tabs Students, Enrolments, Exam results, Certificates) or one CSV per table. Profile fields, learning progress, sessions attended, results and certificates are included; payments, uploaded documents and ID card files are not.
+- New migration `20270152000100`: permission `students.export` (Super Admin, Group Admin, Organisation Admin, Management Executive), log table `data_export_log` (every download is recorded and audited) and function `export_student_data`. The database checks the permission per organisation, an active account and MFA.
+- New library `write-excel-file` (MIT) for the Excel file; text is always written as text, and CSV cells that start with a formula character are neutralised.
+- DB test 75 (17 checks) and unit tests for the column layout. The migration is not yet applied to stdp-dev. More profile fields will be added once the Project Authority sends the list.
+
 ## 0.62.3
 
 - The module list in the app now matches the module register document: M11 Adaptive Learning shows "Awaiting Approval" (Section 9E approval is not on file; the Project Authority chose to leave it as it is on 23 Dec 2026) and M14 Artificial Intelligence shows "Blocked" (no AI provider key added; the Project Authority chose not now). No functionality changed.

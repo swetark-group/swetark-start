@@ -308,6 +308,16 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="students.export" />,
+                    children: [
+                      {
+                        path: 'student-data',
+                        lazy: page(() => import('@/pages/shared/StudentDataPage'), 'StudentDataPage'),
+                        handle: crumb('Student data'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {
@@ -389,6 +399,16 @@ export const routes: RouteObject[] = [
                           'ScheduledExportsPage',
                         ),
                         handle: crumb('Scheduled exports'),
+                      },
+                      {
+                        element: <RequirePermission permission="students.export" />,
+                        children: [
+                          {
+                            path: 'student-data',
+                            lazy: page(() => import('@/pages/shared/StudentDataPage'), 'StudentDataPage'),
+                            handle: crumb('Student data'),
+                          },
+                        ],
                       },
                     ],
                   },
