@@ -35,6 +35,8 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Privacy and Terms (23 Dec 2026):** public draft pages at `/privacy` and `/terms` (`src/pages/system/LegalPages.tsx`). They need the Project Authority's approval and a lawyer's review, retention periods, and a contact address (placeholders say so). Once approved they can be used as the privacy and terms links on the Google consent screen.
 
+**Decisions 23 Dec 2026 (chat):** stdp-dev stays the live database; no subject review of the MCQs; authenticator set up on the Super Administrator (verified in the database); fees set by the Project Authority; Google publishing dropped for now (Testing mode, e-mail registration instead); sign-up e-mail sender postponed (Resend cannot use a Gmail address; Gmail SMTP or an owned domain are the options). Privacy and Terms pages merged as drafts (PR #108).
+
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
 ## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above

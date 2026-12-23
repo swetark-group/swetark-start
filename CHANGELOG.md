@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.58.1
+
+- Docs only: decisions of 23 Dec 2026 recorded in HANDOFF and the go-live checklist (live database stays `stdp-dev`, no MCQ subject review, Google publishing dropped for now, e-mail sender later).
+
 ## 0.58.0 — Privacy policy and Terms pages (23 Dec 2026)
 
 - New public pages `/privacy` and `/terms` (no sign-in), linked from sign-in and sign-up. They describe only what START does today (what is kept, who can see it, services used, ID-card photos deleted 6 months after the decision). **Draft for review**: shown on the page; not approved by the Project Authority or a lawyer. Retention periods other than the ID card and the contact address are still to be decided and are written as such. No migration.

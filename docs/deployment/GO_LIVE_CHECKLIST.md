@@ -16,6 +16,15 @@ Note: the only Supabase project is `stdp-dev`. If real people start using it, tr
 | Super Administrator sign-in | No authenticator (two-step) set up.                                                                                                         |
 | Security advisors           | No new problems. Open warnings are intended or dashboard settings (section 2, item 4).                                                      |
 
+## 1a. Decisions and confirmations by the Project Authority (23 Dec 2026, in chat)
+
+- Authenticator for the Super Administrator: **done** (one verified authenticator factor found in the database).
+- Fees for courses: **set by the Project Authority** (not re-checked by Claude beyond two active fee rows existing).
+- MCQ review by a subject expert: **not required** (Project Authority's decision; the questions remain AI-drafted).
+- Database: **`stdp-dev` stays the live database** (Project Authority's decision). Backups still to be checked in the Supabase dashboard.
+- Google "Publish app" and test users: **dropped for now**. Google sign-in stays in Testing mode; people register with e-mail and password. The Privacy and Terms pages are merged (draft).
+- Sign-up e-mail sender: **later**. Resend cannot send from a Gmail address; options are Gmail SMTP with an app password or Resend with an owned domain.
+
 ## 2. Only you can do these (outside accounts or decisions)
 
 1. **Google sign-in in Testing mode.** While the Google Cloud OAuth app is in Testing, only listed test users can sign in with Google. For real users: Google Cloud Console, OAuth consent screen, publish the app (Production).
