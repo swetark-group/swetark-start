@@ -128,6 +128,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
     delivered: [
+      'Learning administration workspace (PD-05.9, proposed): a dashboard of counted figures (programmes, enrolments, upcoming sessions, open remedial plans) and the programme, course builder, schedule, enrolment, progress, remedial, competency, faculty and partnership tools, each shown only if the person holds its permission',
       'Programme catalogue with courses and skill outcomes',
       'Enrolment with no approval step (PD-05.7, proposed: active at once, capacity enforced when enrolling) and withdrawal; course progress recorded by an administrator',
       'Programme suggestions from competency gaps',
@@ -146,6 +147,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Faculty registration, development, Train-the-Trainer, Master Trainers and the Global Faculty Development Academy.',
     delivered: [
+      "Faculty workspace (PD-05.9, proposed): a dashboard of counted figures (applications waiting, active faculty, allocations), a page for a faculty member's own profile, and faculty management for those who hold the permission",
       'Faculty application, approval, suspension and reactivation (self-approval refused)',
       'Skills taught, course allocation, directory of active faculty',
       'Visiting faculty linked to an active partnership',
@@ -325,8 +327,8 @@ export const MODULES: readonly StdpModule[] = [
       'Configuration screen: typed, validated settings changed with a recorded reason and history (10.83–10.84)',
       'Master-data framework for the nine types named in 10.85: lifecycle, stewards, aliases, duplicate detection, controlled merge, identifier mapping (10.85–10.88)',
       'Approval workflow for privileged role requests; invitations that attach on confirmed e-mail; in-app notifications (no e-mail yet)',
-      'Administrator-run orphan-upload clean-up; master-data CSV import; authenticator-app (TOTP) enrolment and step-up screens (need the Supabase MFA setting; not yet exercised in a browser)',
-      'Background jobs: an admin page with an on/off switch, Run now and run log for ID card clean-up (photos deleted 6 months after the decision) and student status ending notices (PD-16.1, proposed); needs the Edge Function deployed and a one-off schedule script before it runs by itself',
+      'Administrator-run orphan-upload clean-up; master-data CSV import; authenticator-app (TOTP) enrolment and step-up screens (the Super Administrator account has a verified authenticator factor on stdp-dev, 23 Dec 2026)',
+      'Background jobs: an admin page with an on/off switch, Run now and run log for ID card clean-up (photos deleted 6 months after the decision) and student status ending notices (PD-16.1, proposed); on stdp-dev the run-jobs Edge Function is deployed and a daily schedule (20:30 UTC) exists; two jobs (student status ending notices, session reminders) were switched on by the Project Authority on 23 Dec 2026, the others stay off',
       'Scheduled exports (Management > Scheduled exports): weekly or monthly saved copies of the management overview, KPI scorecard and geography report, kept inside the app and downloaded as CSV or PDF (PD-16.2, proposed); made by the daily job, which starts switched off',
       'Not yet: e-mail notifications and e-mailed exports (need a provider), decision 10.89 (wording not available)',
     ],

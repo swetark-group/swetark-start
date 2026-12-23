@@ -76,7 +76,8 @@ test.describe('@supabase journeys', () => {
     await signIn(page, 'faculty@stdp.test')
     await page.getByRole('button', { name: 'Switch workspace' }).click()
     await page.getByRole('menuitem', { name: 'Faculty' }).click()
-    await expect(page.getByRole('heading', { name: 'Faculty workspace' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Faculty', level: 1 })).toBeVisible()
+    await expect(page).toHaveURL(/\/faculty$/)
   })
 
   test('session survives a page refresh and sign-out ends it', async ({ page }) => {

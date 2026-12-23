@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**23 Dec 2026 — Staff workspaces (branch `feature/learning-dashboard`):** Learning, Faculty, Assessment, Certification, Verification, Audit and Support workspaces now have a counted-figures dashboard and their tools (proposed design PD-05.9, no database change). `/admin/*` tool pages open from these workspaces via `RequireAnyWorkspace`. Not yet tested by a person holding these roles (none assigned yet).
+
 **23 Dec 2026 — Management dashboard (branch `feature/management-dashboard`):** new Management → Dashboard page (headline counts, needs-attention list, six monthly column charts from `kpi_monthly_history`), proposed design PD-15.9, no database change. M15 stays **Developed** (not Tested or Approved for Production).
 
 ---

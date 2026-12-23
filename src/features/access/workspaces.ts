@@ -57,6 +57,8 @@ export interface NavItem {
   /** Permission required in the active organisation (optional). */
   permission?: string
   end?: boolean
+  /** One line shown on the workspace dashboard. */
+  description?: string
 }
 
 export interface WorkspaceDefinition {
@@ -73,8 +75,6 @@ export interface WorkspaceDefinition {
   /** Whether a working Phase 01 dashboard exists. */
   implemented: boolean
 }
-
-const generic = (key: WorkspaceKey) => `/workspace/${key}`
 
 export const WORKSPACES: readonly WorkspaceDefinition[] = [
   {
@@ -286,10 +286,82 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Learning administration',
     description: 'Programmes, courses, progress and milestones.',
     permission: 'learning.workspace.access',
-    homePath: generic('learning'),
+    homePath: '/learning',
     icon: GraduationCap,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/learning', icon: LayoutDashboard, end: true },
+      {
+        label: 'Programmes',
+        to: '/admin/programmes',
+        icon: GraduationCap,
+        permission: 'learning.manage',
+        description: 'Create, publish and retire programmes and their courses.',
+      },
+      {
+        label: 'Course builder',
+        to: '/admin/course-builder',
+        icon: Blocks,
+        permission: 'learning.manage',
+        description: 'Chapters, study material, question bank and exam settings.',
+      },
+      {
+        label: 'Schedule and pathways',
+        to: '/admin/schedule',
+        icon: CalendarDays,
+        permission: 'learning.manage',
+        description: 'Dated sessions, bookings, attendance and learning pathways.',
+      },
+      {
+        label: 'Enrolments',
+        to: '/admin/enrolments',
+        icon: ClipboardCheck,
+        permission: 'learning.enrolments.manage',
+        description: 'Enrol, withdraw and record course progress.',
+      },
+      {
+        label: 'Progress',
+        to: '/admin/progress',
+        icon: BarChart3,
+        permission: 'learning.enrolments.manage',
+        description: 'Progress snapshots, trend and estimated finish dates.',
+      },
+      {
+        label: 'Remedial plans',
+        to: '/admin/remedial-plans',
+        icon: ClipboardCheck,
+        permission: 'learning.enrolments.manage',
+        description: 'Plans for learners who need extra support.',
+      },
+      {
+        label: 'Competency',
+        to: '/admin/competency',
+        icon: BarChart3,
+        permission: 'competency.manage',
+        description: 'Competency framework and gaps.',
+      },
+      {
+        label: 'Faculty',
+        to: '/admin/faculty',
+        icon: Landmark,
+        permission: 'faculty.manage',
+        description: 'Decide applications and allocate faculty to courses.',
+      },
+      {
+        label: 'Partnerships',
+        to: '/admin/partnerships',
+        icon: Handshake,
+        permission: 'partnerships.read',
+        description: 'Partner universities and companies.',
+      },
+      {
+        label: 'People',
+        to: '/admin/people',
+        icon: Users,
+        permission: 'admin.users.read',
+        description: 'Look up people (read only unless you also administer).',
+      },
+    ],
     plannedModules: ['M05', 'M10', 'M11'],
   },
   {
@@ -297,10 +369,26 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Faculty',
     description: 'Faculty development, allocation and Train-the-Trainer.',
     permission: 'faculty.workspace.access',
-    homePath: generic('faculty'),
+    homePath: '/faculty',
     icon: Landmark,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/faculty', icon: LayoutDashboard, end: true },
+      {
+        label: 'My faculty profile',
+        to: '/faculty/profile',
+        icon: UserRound,
+        permission: 'faculty.apply',
+        description: 'Your application, headline, skills and course allocations.',
+      },
+      {
+        label: 'Faculty management',
+        to: '/admin/faculty',
+        icon: Landmark,
+        permission: 'faculty.manage',
+        description: 'Decide applications and allocate faculty to courses.',
+      },
+    ],
     plannedModules: ['M06', 'M05'],
   },
   {
@@ -308,10 +396,19 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Assessment',
     description: 'Assessments, examinations and evaluation.',
     permission: 'assessment.workspace.access',
-    homePath: generic('assessment'),
+    homePath: '/assessment',
     icon: ClipboardCheck,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/assessment', icon: LayoutDashboard, end: true },
+      {
+        label: 'Assessments',
+        to: '/admin/assessments',
+        icon: ClipboardCheck,
+        permission: 'assessment.record',
+        description: 'Record results and manage assessments.',
+      },
+    ],
     plannedModules: ['M08'],
   },
   {
@@ -319,10 +416,26 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Certification',
     description: 'Certification issuance, validity and renewal.',
     permission: 'certification.workspace.access',
-    homePath: generic('certification'),
+    homePath: '/certification',
     icon: Award,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/certification', icon: LayoutDashboard, end: true },
+      {
+        label: 'Certification',
+        to: '/admin/certification',
+        icon: Award,
+        permission: 'certification.read',
+        description: 'Issue, view and revoke certificates.',
+      },
+      {
+        label: 'Certificate designs',
+        to: '/admin/certificate-designs',
+        icon: Award,
+        permission: 'certification.manage',
+        description: 'Design the certificate layout for each programme.',
+      },
+    ],
     plannedModules: ['M09'],
   },
   {
@@ -330,11 +443,18 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Verification',
     description: 'Document and claim verification.',
     permission: 'verification.workspace.access',
-    homePath: generic('verification'),
+    homePath: '/verification',
     icon: BadgeCheck,
-    implemented: false,
+    implemented: true,
     nav: [
-      { label: 'Passport review', to: '/passport-review', icon: FileSearch, permission: 'passport.read' },
+      { label: 'Dashboard', to: '/verification', icon: LayoutDashboard, end: true },
+      {
+        label: 'Passport review',
+        to: '/passport-review',
+        icon: FileSearch,
+        permission: 'passport.read',
+        description: 'Verify passport fields and documents.',
+      },
     ],
     plannedModules: ['M02', 'M03'],
   },
@@ -425,10 +545,33 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Audit',
     description: 'Read-only audit and compliance review.',
     permission: 'audit.workspace.access',
-    homePath: generic('audit'),
+    homePath: '/audit',
     icon: FileSearch,
-    implemented: false,
-    nav: [{ label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' }],
+    implemented: true,
+    nav: [
+      {
+        label: 'Audit trail',
+        to: '/audit',
+        icon: ScrollText,
+        permission: 'audit.read',
+        end: true,
+        description: 'Read-only record of who changed what and when.',
+      },
+      {
+        label: 'People',
+        to: '/admin/people',
+        icon: Users,
+        permission: 'admin.users.read',
+        description: 'Read-only list of people and their roles.',
+      },
+      {
+        label: 'Organisations',
+        to: '/admin/organisations',
+        icon: Building2,
+        permission: 'admin.organisations.read',
+        description: 'Read-only list of organisations.',
+      },
+    ],
     plannedModules: ['M16'],
   },
   {
@@ -436,10 +579,19 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     label: 'Support',
     description: 'User support and account assistance.',
     permission: 'support.workspace.access',
-    homePath: generic('support'),
+    homePath: '/support',
     icon: LifeBuoy,
-    implemented: false,
-    nav: [],
+    implemented: true,
+    nav: [
+      { label: 'Dashboard', to: '/support', icon: LayoutDashboard, end: true },
+      {
+        label: 'People',
+        to: '/admin/people',
+        icon: Users,
+        permission: 'admin.users.read',
+        description: 'Look up a person, their roles and account status (read only).',
+      },
+    ],
     plannedModules: ['M01'],
   },
 ]
