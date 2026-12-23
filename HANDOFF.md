@@ -33,7 +33,7 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Module status (23 Dec 2026):** M02 to M10, M12 and M15 set to Developed at the Project Authority's request after an honest review (built, machine-tested, screens opened live; NOT Tested or Approved for Production). M01, M13, M16 in progress; M11 awaiting approval; M14 blocked.
 
-**Privacy and Terms (23 Dec 2026):** public draft pages at `/privacy` and `/terms` (`src/pages/system/LegalPages.tsx`). They need the Project Authority's approval and a lawyer's review, retention periods, and a contact address (placeholders say so). Once approved they can be used as the privacy and terms links on the Google consent screen.
+**Privacy and Terms (23 Dec 2026):** public pages at `/privacy` and `/terms` (`src/pages/system/LegalPages.tsx`). Wording approved by the Project Authority on 23 Dec 2026 (no lawyer review claimed); contact teamscspl2@swetark.com; retention periods other than the ID card are still to be set.
 
 **Decisions 23 Dec 2026 (chat):** stdp-dev stays the live database; no subject review of the MCQs; authenticator set up on the Super Administrator (verified in the database); fees set by the Project Authority; Google publishing dropped for now (Testing mode, e-mail registration instead); sign-up e-mail sender postponed (Resend cannot use a Gmail address; Gmail SMTP or an owned domain are the options). Privacy and Terms pages merged as drafts (PR #108).
 
