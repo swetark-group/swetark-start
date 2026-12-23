@@ -267,6 +267,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     icon: BarChart3,
     implemented: true,
     nav: [
+      { label: 'Dashboard', to: '/management/dashboard', icon: BarChart3, permission: 'management.read' },
       { label: 'Overview', to: '/management/overview', icon: BarChart3, permission: 'management.read' },
       { label: 'KPI scorecard', to: '/management/kpi', icon: BarChart3, permission: 'management.read' },
       { label: 'Trends', to: '/management/trends', icon: BarChart3, permission: 'management.read' },

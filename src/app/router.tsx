@@ -347,10 +347,18 @@ export const routes: RouteObject[] = [
                 element: <RequireWorkspace workspace="management" />,
                 handle: crumb('Management'),
                 children: [
-                  { index: true, element: <Navigate to="/management/overview" replace /> },
+                  { index: true, element: <Navigate to="/management/dashboard" replace /> },
                   {
                     element: <RequirePermission permission="management.read" />,
                     children: [
+                      {
+                        path: 'dashboard',
+                        lazy: page(
+                          () => import('@/pages/management/ManagementDashboardPage'),
+                          'ManagementDashboardPage',
+                        ),
+                        handle: crumb('Dashboard'),
+                      },
                       {
                         path: 'overview',
                         lazy: page(

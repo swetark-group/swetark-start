@@ -226,7 +226,8 @@ export const MODULES: readonly StdpModule[] = [
       'Optional weights per programme for courses, assessments and milestones (empty parts are left out and the rest scaled)',
       'Day streak on My learning from your own submitted mock tests and exams (PD-10.5, proposed)',
       "Exceptions list of learners with nothing recorded for 14 days, a matching administrator-run reminder, and recorded progress snapshots with a cohort trend and each learner's own history",
-      'Not yet: built under proposed designs PD-10 and PD-10.4 (not approved numbered decisions); no forecasting (it would be an estimate) or learner-validated progress',
+      "Estimated finish date for a course (PD-10.6, proposed): worked out on screen from the learner's own recorded progress snapshots, at least 3 points over 14 days, always labelled an estimate and never stored; shown to the learner and to administrators on Progress",
+      'Not yet: built under proposed designs PD-10, PD-10.4 and PD-10.6 (not approved numbered decisions); estimates appear only once administrators have recorded enough progress snapshots (no automatic daily snapshot job yet); no learner-validated progress',
     ],
     decisionSources: ['Handover 03 §9D (9.901–9.1260)', 'Proposed design PD-10'],
   },
@@ -304,6 +305,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
     delivered: [
+      'Management dashboard: headline counts, a needs-attention list and monthly column charts of six counted measures for one organisation, from recorded dates only (PD-15.9, proposed)',
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
       'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',
       'Geography report (PD-03.9); CSV and PDF download of the overview, scorecard and geography report (PD-15.6); a "Needs attention" list with links',

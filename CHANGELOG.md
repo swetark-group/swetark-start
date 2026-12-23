@@ -10,6 +10,22 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Staff roles no longer need the Administration workspace to use their tools: the shared pages under `/admin` also open from these workspaces (`RequireAnyWorkspace`); every page still checks its own permission. The Administration dashboard itself stays Administration-only.
 - Faculty members get their profile page inside the Faculty workspace (`/faculty/profile`). No database change. The module register now states what is verified about the daily job schedule and the authenticator on `stdp-dev`.
 
+## 0.60.0 — Management dashboard (23 Dec 2026)
+
+- New page Management → Dashboard (now the first page of the Management workspace): headline counts, the "Needs attention" list and monthly column charts for six counted measures (people joined, enrolments started and completed, exam results passed, certificates issued, session places attended) for one organisation. All figures are counted from recorded data (proposed design PD-15.9); no estimates on this page.
+- New accessible `BarChart` component (SVG with a screen-reader table); overview helpers moved to `src/features/management/`. No database change.
+
+## 0.59.0 — Estimated finish date for courses (23 Dec 2026)
+
+- New migration `20270150000100` (proposed design PD-10.6): `programme_progress_history(programme)` returns the recorded progress snapshots of a programme to people who may manage enrolments. DB test 73 (5 assertions).
+- Learners (My learning) and administrators (Admin, Progress) see an **estimated** finish date worked out on screen from recorded snapshots (at least 3 points over 14 days). Labelled an estimate, never stored. Unit-tested (`finish-estimate.test.ts`).
+- Limit: snapshots are still taken by an administrator, so estimates appear only after enough snapshots exist. An automatic daily snapshot job is the next step.
+- Applied to stdp-dev on 23 Dec 2026 with the Project Authority's go-ahead (function present, anonymous access refused, signed-in access granted).
+
+## 0.58.2
+
+- Privacy policy and Terms pages: the Project Authority approved the wording (23 Dec 2026) and gave the contact address teamscspl2@swetark.com; the "Draft for review" note is removed. Retention periods other than the ID-card photo are still stated as being set.
+
 ## 0.58.1
 
 - Docs only: decisions of 23 Dec 2026 recorded in HANDOFF and the go-live checklist (live database stays `stdp-dev`, no MCQ subject review, Google publishing dropped for now, e-mail sender later).

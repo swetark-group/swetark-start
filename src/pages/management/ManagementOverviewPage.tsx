@@ -1,25 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
-import { Link } from 'react-router'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { downloadCsv } from '@/lib/csv'
 import { downloadPdf } from '@/lib/pdf'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
-import { requireSupabase } from '@/lib/supabase'
-
-async function overview() {
-  const { data, error } = await requireSupabase().rpc('management_overview')
-  if (error) throw error
-  return data ?? []
-}
-
-const fmt = (value: number, unit: string) =>
-  /^[A-Z]{3}$/.test(unit)
-    ? new Intl.NumberFormat('en-IN', { style: 'currency', currency: unit }).format(value)
-    : new Intl.NumberFormat('en-IN').format(value)
+import { ActionCentre } from '@/features/management/ActionCentre'
+import { fmt, overview } from '@/features/management/overview'
 
 export function ManagementOverviewPage() {
   const q = useQuery({ queryKey: ['management', 'overview'], queryFn: overview })
@@ -103,50 +92,5 @@ export function ManagementOverviewPage() {
         </div>
       )}
     </>
-  )
-}
-
-const ACTIONS = [
-  {
-    metric: 'Enrolment requests waiting',
-    label: 'enrolment requests are waiting for a decision',
-    to: '/admin/enrolments',
-  },
-  { metric: 'Overdue invoices', label: 'invoices are overdue', to: '/finance/invoices' },
-  {
-    metric: 'Availability not recently reconfirmed',
-    label: 'people have not reconfirmed their availability',
-    to: '',
-  },
-]
-
-/** Things that need someone's attention, counted from recorded data. Only counts above zero are listed. */
-function ActionCentre({ rows }: { rows: { metric: string; value: number }[] }) {
-  const items = ACTIONS.map((a) => ({
-    ...a,
-    n: rows.filter((r) => r.metric === a.metric).reduce((t, r) => t + r.value, 0),
-  })).filter((a) => a.n > 0)
-  return (
-    <Card className="mb-4">
-      <CardHeader>
-        <CardTitle>Needs attention</CardTitle>
-      </CardHeader>
-      <CardContent className="grid gap-1 text-sm">
-        {items.length === 0 ? (
-          <p className="text-muted-foreground">Nothing is waiting.</p>
-        ) : (
-          items.map((a) => (
-            <p key={a.metric}>
-              <strong>{a.n}</strong> {a.label}.{' '}
-              {a.to && (
-                <Link className="underline" to={a.to}>
-                  Open
-                </Link>
-              )}
-            </p>
-          ))
-        )}
-      </CardContent>
-    </Card>
   )
 }

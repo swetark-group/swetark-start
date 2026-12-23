@@ -1,0 +1,22 @@
+-- Phase 79: programme_progress_history (PD-10.6, proposed): recorded points only, visible to enrolment managers only.
+begin;
+select tests.authenticate_as('superadmin@stdp.test');
+insert into public.programmes (code, name, status) values ('PRG-H', 'History programme', 'published');
+insert into public.courses (programme_id, title, sequence) select id, 'H course 1', 1 from public.programmes where code = 'PRG-H';
+reset role;
+select set_config('test.ph', (select id::text from public.programmes where code = 'PRG-H'), false);
+select tests.authenticate_as('participant@stdp.test');
+select public.request_enrolment(current_setting('test.ph')::uuid);
+reset role;
+select tests.authenticate_as('superadmin@stdp.test');
+select tests.ok((select public.take_progress_snapshot()) >= 1, 'a snapshot is taken');
+select tests.ok((select count(*) from public.programme_progress_history(current_setting('test.ph')::uuid)) = 1, 'the administrator sees the recorded point');
+select tests.ok((select participant_id = tests.user_id('participant@stdp.test') from public.programme_progress_history(current_setting('test.ph')::uuid)), 'the point belongs to the enrolled learner');
+reset role;
+select tests.authenticate_as('participant@stdp.test');
+select tests.ok((select count(*) from public.programme_progress_history(current_setting('test.ph')::uuid)) = 0, 'a learner sees none of this (own history uses my_progress_history)');
+reset role;
+select tests.authenticate_as('faculty@stdp.test');
+select tests.ok((select count(*) from public.programme_progress_history(current_setting('test.ph')::uuid)) = 0, 'faculty without enrolment management sees nothing');
+reset role;
+rollback;

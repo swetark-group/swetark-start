@@ -6,6 +6,8 @@
 
 **23 Dec 2026 — Staff workspaces (branch `feature/learning-dashboard`):** Learning, Faculty, Assessment, Certification, Verification, Audit and Support workspaces now have a counted-figures dashboard and their tools (proposed design PD-05.9, no database change). `/admin/*` tool pages open from these workspaces via `RequireAnyWorkspace`. Not yet tested by a person holding these roles (none assigned yet).
 
+**23 Dec 2026 — Management dashboard (branch `feature/management-dashboard`):** new Management → Dashboard page (headline counts, needs-attention list, six monthly column charts from `kpi_monthly_history`), proposed design PD-15.9, no database change. M15 stays **Developed** (not Tested or Approved for Production).
+
 ---
 
 ## 1. Project goal
@@ -35,9 +37,11 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Module status (23 Dec 2026):** M02 to M10, M12 and M15 set to Developed at the Project Authority's request after an honest review (built, machine-tested, screens opened live; NOT Tested or Approved for Production). M01, M13, M16 in progress; M11 awaiting approval; M14 blocked.
 
-**Privacy and Terms (23 Dec 2026):** public draft pages at `/privacy` and `/terms` (`src/pages/system/LegalPages.tsx`). They need the Project Authority's approval and a lawyer's review, retention periods, and a contact address (placeholders say so). Once approved they can be used as the privacy and terms links on the Google consent screen.
+**Privacy and Terms (23 Dec 2026):** public pages at `/privacy` and `/terms` (`src/pages/system/LegalPages.tsx`). Wording approved by the Project Authority on 23 Dec 2026 (no lawyer review claimed); contact teamscspl2@swetark.com; retention periods other than the ID card are still to be set.
 
 **Decisions 23 Dec 2026 (chat):** stdp-dev stays the live database; no subject review of the MCQs; authenticator set up on the Super Administrator (verified in the database); fees set by the Project Authority; Google publishing dropped for now (Testing mode, e-mail registration instead); sign-up e-mail sender postponed (Resend cannot use a Gmail address; Gmail SMTP or an owned domain are the options). Privacy and Terms pages merged as drafts (PR #108).
+
+**Forecasting (23 Dec 2026, branch `feature/forecasting`):** estimated finish date per course for learners and administrators (PD-10.6, proposed). Migration 20270150000100 applied to stdp-dev on 23 Dec 2026 with the Project Authority's go-ahead. Needs at least 3 progress snapshots over 14 days; snapshots are still admin-run (an automatic daily snapshot job is the follow-up). KPI forecasting from monthly history already existed (PD-15.8).
 
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 

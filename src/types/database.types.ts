@@ -7329,6 +7329,14 @@ export type Database = {
           programme_id: string
         }[]
       }
+      programme_progress_history: {
+        Args: { p_programme_id: string }
+        Returns: {
+          participant_id: string
+          percent: number
+          taken_on: string
+        }[]
+      }
       programme_suggestions: {
         Args: { p_framework_id: string }
         Returns: {
