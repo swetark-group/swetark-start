@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.62.0 — Automatic daily progress snapshots (23 Dec 2026)
+
+- New migration `20270151000100` (proposed design PD-10.7): background job `progress_snapshots` (starts switched off) and its daily run `progress_snapshots_run_due()` (service role only). It saves the same snapshots as the administrator's button, once per enrolment per day, so trends and estimated finish dates fill in by themselves.
+- The `run-jobs` Edge Function knows the new job; the Jobs page lists it as "Daily progress snapshots". Needs the migration applied and `run-jobs` redeployed on stdp-dev, then a Super Administrator switches it on.
+
 ## 0.61.0 — Staff workspaces (23 Dec 2026)
 
 - Learning, Faculty, Assessment, Certification, Verification, Audit and Support are now working workspaces (they said "not yet implemented"). Each opens on a dashboard of counted figures and lists the tools the person's permissions allow (proposed design PD-05.9).

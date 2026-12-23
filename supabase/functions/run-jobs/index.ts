@@ -5,7 +5,8 @@
 // Jobs: student_id_card_cleanup (removes ID card photos 6 months after a decision), student_status_expiry_notice,
 // scheduled_exports (saves the report copies people have scheduled; the database makes them, as each owner),
 // session_reminders (reminds everyone with a booked place the day before a scheduled session, India time),
-// subscription_invoices (drafts, never issues, the invoice for each new period of subscriptions switched to automatic).
+// subscription_invoices (drafts, never issues, the invoice for each new period of subscriptions switched to automatic),
+// progress_snapshots (saves one progress snapshot per active or completed enrolment per day).
 // The service-role key is used only here, on the server; it is never sent to the browser. A scheduled run does a job only if
 // its switch is on. A manual run does the job asked for even if its switch is off, and is logged as manual.
 import { createClient } from 'npm:@supabase/supabase-js@2'
@@ -21,6 +22,7 @@ const JOBS = [
   'scheduled_exports',
   'session_reminders',
   'subscription_invoices',
+  'progress_snapshots',
 ] as const
 const BUCKET = 'student-ids'
 
@@ -112,6 +114,12 @@ Deno.serve(async (req) => {
         processed = made
         if (failed > 0) status = 'error'
         message = `Drafted ${made} invoice${made === 1 ? '' : 's'}${failed > 0 ? `; ${failed} subscription${failed === 1 ? '' : 's'} could not be invoiced (see the subscription)` : ''}.`
+      } else if (job === 'progress_snapshots') {
+        const { data: r, error } = await admin.rpc('progress_snapshots_run_due')
+        if (error) throw error
+        const made = Number((r as { made?: number } | null)?.made ?? 0)
+        processed = made
+        message = `Saved ${made} progress snapshot${made === 1 ? '' : 's'}.`
       } else if (job === 'session_reminders') {
         const { data: r, error } = await admin.rpc('session_reminders_run_due')
         if (error) throw error

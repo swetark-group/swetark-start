@@ -221,6 +221,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Progress policy, weighted multi-dimensional progress, milestones, baselines, exceptions and forecasting.',
     delivered: [
+      'Daily progress snapshots (PD-10.7, proposed): a background job saves one snapshot per active or completed enrolment per day so trends and finish estimates fill in by themselves; it starts switched off and a Super Administrator switches it on',
       'Programme milestones (course reached, assessment passed, manual); course and assessment milestones are derived from recorded data',
       'Progress counts for participants and cohort progress for administrators; nothing is estimated',
       'Optional weights per programme for courses, assessments and milestones (empty parts are left out and the rest scaled)',

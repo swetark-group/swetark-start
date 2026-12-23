@@ -7,6 +7,7 @@ export const JOB_LABEL: Record<string, string> = {
   scheduled_exports: 'Scheduled report exports',
   session_reminders: 'Session reminders',
   subscription_invoices: 'Subscription draft invoices',
+  progress_snapshots: 'Daily progress snapshots',
 }
 
 export async function listBackgroundJobs() {
