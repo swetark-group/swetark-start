@@ -13,12 +13,14 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
 import { ProgressPolicyPanel } from '@/features/progress/ProgressPolicyPanel'
+import { describeEstimate, estimateFinish } from '@/features/progress/finish-estimate'
 import { listAssessments, listCourses, listProgrammes } from '@/services/learning'
 import { listPeopleNames } from '@/services/learning-people'
 import {
   addMilestone,
   listMilestones,
   programmeProgress,
+  programmeProgressHistory,
   recordMilestone,
   removeMilestone,
   type MilestoneKind,
@@ -40,6 +42,11 @@ export function AdminProgressPage() {
   const cohort = useQuery({
     queryKey: ['progress', 'cohort', prog],
     queryFn: () => programmeProgress(prog),
+    enabled: !!prog,
+  })
+  const history = useQuery({
+    queryKey: ['progress', 'history', prog],
+    queryFn: () => programmeProgressHistory(prog),
     enabled: !!prog,
   })
   const courses = useQuery({
@@ -215,6 +222,7 @@ export function AdminProgressPage() {
                       <TableHead>Assessments</TableHead>
                       <TableHead>Milestones</TableHead>
                       <TableHead>Progress</TableHead>
+                      <TableHead>Estimated finish</TableHead>
                       <TableHead>Record milestone</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -235,6 +243,15 @@ export function AdminProgressPage() {
                           {c.milestones_reached}/{c.milestones_total}
                         </TableCell>
                         <TableCell>{c.percent}%</TableCell>
+                        <TableCell className="max-w-64 text-xs text-muted-foreground">
+                          {describeEstimate(
+                            estimateFinish(
+                              (history.data ?? [])
+                                .filter((h) => h.participant_id === c.participant_id)
+                                .map((h) => ({ takenOn: h.taken_on, percent: h.percent })),
+                            ),
+                          )}
+                        </TableCell>
                         <TableCell>
                           {manual.length > 0 && (
                             <div className="flex gap-2">

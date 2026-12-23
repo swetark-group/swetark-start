@@ -101,3 +101,10 @@ export async function myProgressHistory() {
   if (error) throw error
   return data ?? []
 }
+export async function programmeProgressHistory(programmeId: string) {
+  const { data, error } = await requireSupabase().rpc('programme_progress_history', {
+    p_programme_id: programmeId,
+  })
+  if (error) throw error
+  return data ?? []
+}
