@@ -115,9 +115,10 @@ describe('role-based access', () => {
 
   it('lets one identity open both of its workspaces (participant + faculty)', async () => {
     signIn(makeContext([multiRoleMembership]))
-    renderAt('/workspace/faculty')
-    expect(await screen.findByRole('heading', { name: 'Faculty workspace' })).toBeInTheDocument()
-    expect(screen.getByText(/functionality not yet implemented/i)).toBeInTheDocument()
+    const router = renderAt('/workspace/faculty')
+    expect(await screen.findByRole('heading', { name: 'Faculty', level: 1 })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/faculty')
+    expect(screen.getByText('Your tools')).toBeInTheDocument()
   })
 
   it('blocks a suspended account entirely', async () => {

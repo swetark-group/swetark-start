@@ -82,6 +82,30 @@ export function RequireWorkspace({ workspace }: { workspace: WorkspaceKey }) {
   return <Outlet />
 }
 
+/**
+ * Like `RequireWorkspace`, but the page may be opened from any of several workspaces (for example the programme
+ * tools are used from Administration and from Learning administration). Each page still checks its own permission.
+ */
+export function RequireAnyWorkspace({ workspaces }: { workspaces: WorkspaceKey[] }) {
+  const { context, activeMembership, activeWorkspace, select } = useAccess()
+  const inList = !!activeWorkspace && workspaces.includes(activeWorkspace.key)
+  const activeOk =
+    inList && !!activeMembership && activeMembership.permissions.includes(activeWorkspace.permission)
+  const fallback = workspaces
+    .map((w) => ({ w, m: membershipForWorkspace(context, w, activeMembership?.membership_id ?? null) }))
+    .find((x) => !!x.m)
+
+  useEffect(() => {
+    if (!activeOk && fallback?.m) select(fallback.m.membership_id, fallback.w)
+  }, [activeOk, fallback?.m, fallback?.w, select])
+
+  if (activeOk) return <Outlet />
+  if (!fallback) {
+    return <AccessDeniedPage detail="Your roles do not include a workspace that can open this page." />
+  }
+  return <LoadingScreen label="Switching workspace…" />
+}
+
 /** Permission check within the active organisation. */
 export function RequirePermission({ permission }: { permission: string }) {
   const { activeMembership } = useAccess()

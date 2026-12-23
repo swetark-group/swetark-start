@@ -1,11 +1,12 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router'
 import {
   RedirectIfAuthenticated,
+  RequireAnyWorkspace,
   RequireAuth,
   RequirePermission,
   RequireWorkspace,
 } from '@/features/auth/guards'
-import { getWorkspace } from '@/features/access/workspaces'
+import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import type { RouteHandle } from '@/layouts/Breadcrumbs'
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
@@ -33,6 +34,10 @@ function page<M extends Record<string, unknown>>(load: () => Promise<M>, name: k
     return { Component: m[name] as React.ComponentType }
   }
 }
+
+/** Staff workspaces that have their own home page and open the shared tools under /admin. */
+const STAFF_WORKSPACES = ['learning', 'faculty', 'assessment', 'certification', 'verification'] as const
+const ADMIN_TOOL_WORKSPACES: WorkspaceKey[] = ['admin', ...STAFF_WORKSPACES]
 
 const crumb = (c: RouteHandle['crumb']): RouteHandle => ({ crumb: c })
 
@@ -77,12 +82,19 @@ export const routes: RouteObject[] = [
               { path: 'app', element: <AppHome /> },
               {
                 path: 'admin',
-                element: <RequireWorkspace workspace="admin" />,
+                // Staff workspaces (learning, faculty, assessment, certification, verification) open the same tools;
+                // every page below still checks its own permission, and the database is the authority.
+                element: <RequireAnyWorkspace workspaces={ADMIN_TOOL_WORKSPACES} />,
                 handle: crumb('Administration'),
                 children: [
                   {
-                    index: true,
-                    lazy: page(() => import('@/pages/admin/AdminDashboardPage'), 'AdminDashboardPage'),
+                    element: <RequireWorkspace workspace="admin" />,
+                    children: [
+                      {
+                        index: true,
+                        lazy: page(() => import('@/pages/admin/AdminDashboardPage'), 'AdminDashboardPage'),
+                      },
+                    ],
                   },
                   // UPI-TRIAL START
                   ...(upiTrialEnabled ? upiTrialAdminRoutes : []),
@@ -666,6 +678,34 @@ export const routes: RouteObject[] = [
                   { index: true, lazy: page(() => import('@/pages/audit/AuditTrailPage'), 'AuditTrailPage') },
                 ],
               },
+              ...STAFF_WORKSPACES.map((w) => ({
+                path: w,
+                element: <RequireWorkspace workspace={w} />,
+                handle: crumb(getWorkspace(w)?.label ?? 'Workspace'),
+                children: [
+                  {
+                    index: true,
+                    lazy: async () => {
+                      const m = await import('@/pages/workspace/StaffWorkspacePage')
+                      return { Component: () => <m.StaffWorkspacePage workspace={w} /> }
+                    },
+                  },
+                  ...(w === 'faculty'
+                    ? [
+                        {
+                          element: <RequirePermission permission="faculty.apply" />,
+                          children: [
+                            {
+                              path: 'profile',
+                              lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
+                              handle: crumb('My faculty profile'),
+                            },
+                          ],
+                        },
+                      ]
+                    : []),
+                ],
+              })),
               {
                 path: 'workspace/:workspaceKey',
                 element: <GenericWorkspaceRoute />,

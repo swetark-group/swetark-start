@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.61.0 — Staff workspaces (23 Dec 2026)
+
+- Learning, Faculty, Assessment, Certification and Verification are now working workspaces (they said "not yet implemented"). Each opens on a dashboard of counted figures and lists the tools the person's permissions allow (proposed design PD-05.9).
+- Staff roles no longer need the Administration workspace to use their tools: the shared pages under `/admin` also open from these workspaces (`RequireAnyWorkspace`); every page still checks its own permission. The Administration dashboard itself stays Administration-only.
+- Faculty members get their profile page inside the Faculty workspace (`/faculty/profile`). No database change.
+
 ## 0.58.1
 
 - Docs only: decisions of 23 Dec 2026 recorded in HANDOFF and the go-live checklist (live database stays `stdp-dev`, no MCQ subject review, Google publishing dropped for now, e-mail sender later).

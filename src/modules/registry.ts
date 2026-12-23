@@ -128,6 +128,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Programmes, courses, curricula, pathways, theoretical and practical learning, schedules and allocation.',
     delivered: [
+      'Learning administration workspace (PD-05.9, proposed): a dashboard of counted figures (programmes, enrolments, upcoming sessions, open remedial plans) and the programme, course builder, schedule, enrolment, progress, remedial, competency, faculty and partnership tools, each shown only if the person holds its permission',
       'Programme catalogue with courses and skill outcomes',
       'Enrolment with no approval step (PD-05.7, proposed: active at once, capacity enforced when enrolling) and withdrawal; course progress recorded by an administrator',
       'Programme suggestions from competency gaps',
@@ -146,6 +147,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Faculty registration, development, Train-the-Trainer, Master Trainers and the Global Faculty Development Academy.',
     delivered: [
+      "Faculty workspace (PD-05.9, proposed): a dashboard of counted figures (applications waiting, active faculty, allocations), a page for a faculty member's own profile, and faculty management for those who hold the permission",
       'Faculty application, approval, suspension and reactivation (self-approval refused)',
       'Skills taught, course allocation, directory of active faculty',
       'Visiting faculty linked to an active partnership',
