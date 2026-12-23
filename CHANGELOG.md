@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.64.0 — Hidden developer panel (23 Dec 2026)
+
+- New address `/developer` (proposed design PD-17.1, requested by the Project Authority): opens only for the one account on the developer list; for everyone else, signed in or not, Super Administrator included, it shows the ordinary "page not found". It is not in any menu, workspace switcher or module list.
+- New migration `20270153000100`: table `developer_access` (the list; no access through the API, audited, no account added by the migration), `private.is_developer()`, `am_i_developer()`, `developer_system_status()`, `developer_lookup_person()`. `private.current_permission_grants()` now also gives a listed developer every active permission at platform level, so every existing permission check treats the developer as holding every right (privileged permissions still need MFA). Nobody can change their own role assignments, and no hard deletes of people, memberships, role assignments, documents or audit rows were added.
+- The panel shows system status (counts, background jobs, applied database changes), a lookup of who holds which roles and permissions, links to every tool, and the student data download. Erasing test and draft data uses the existing programme delete (type the code; refused when learner records exist; recorded in the audit trail).
+- DB test 76 (23 checks) and four route tests. The migration is not yet applied to stdp-dev, and the developer account has not been added: both need the Project Authority's yes.
+
 ## 0.63.0 — Student data download (23 Dec 2026)
 
 - New Student data page under Management and Administration (proposed design PD-15.10): choose an organisation and download an Excel file (tabs Students, Enrolments, Exam results, Certificates) or one CSV per table. Profile fields, learning progress, sessions attended, results and certificates are included; payments, uploaded documents and ID card files are not.

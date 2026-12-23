@@ -3,6 +3,7 @@ import {
   RedirectIfAuthenticated,
   RequireAnyWorkspace,
   RequireAuth,
+  RequireDeveloper,
   RequirePermission,
   RequireWorkspace,
 } from '@/features/auth/guards'
@@ -77,6 +78,22 @@ export const routes: RouteObject[] = [
           { path: 'verify-mfa', element: <VerifyMfaPage /> },
           // Public: certificate check by random code, no sign-in (PD-09.5).
           { path: 'verify/:code', element: <PublicVerifyPage /> },
+        ],
+      },
+      // Hidden developer panel: no link, no menu entry. Everyone else gets the normal "page not found".
+      {
+        path: 'developer',
+        element: <RequireDeveloper />,
+        children: [
+          {
+            element: <AuthenticatedShell />,
+            children: [
+              {
+                index: true,
+                lazy: page(() => import('@/pages/developer/DeveloperPage'), 'DeveloperPage'),
+              },
+            ],
+          },
         ],
       },
       {

@@ -1092,6 +1092,38 @@ export type Database = {
           },
         ]
       }
+      developer_access: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          note: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          note?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          note?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'developer_access_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       documents: {
         Row: {
           bucket_id: string
@@ -6038,6 +6070,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      am_i_developer: { Args: Record<PropertyKey, never>; Returns: boolean }
       apply_as_faculty: {
         Args: {
           p_bio: string
@@ -6667,6 +6700,11 @@ export type Database = {
       }
       delete_programme: { Args: { p_programme: string }; Returns: undefined }
       delete_saved_search: { Args: { p_id: string }; Returns: undefined }
+      developer_lookup_person: { Args: { p_query: string }; Returns: Json }
+      developer_system_status: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       draft_invoice_for_enrolment: {
         Args: { p_enrolment_id: string }
         Returns: string
