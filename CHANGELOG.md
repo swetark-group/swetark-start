@@ -11,6 +11,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 - Limit: snapshots are still taken by an administrator, so estimates appear only after enough snapshots exist. An automatic daily snapshot job is the next step.
 - NOT yet applied to stdp-dev: needs the Project Authority's yes.
 
+## 0.58.2
+
+- Privacy policy and Terms pages: the Project Authority approved the wording (23 Dec 2026) and gave the contact address teamscspl2@swetark.com; the "Draft for review" note is removed. Retention periods other than the ID-card photo are still stated as being set.
+
 ## 0.58.1
 
 - Docs only: decisions of 23 Dec 2026 recorded in HANDOFF and the go-live checklist (live database stays `stdp-dev`, no MCQ subject review, Google publishing dropped for now, e-mail sender later).
