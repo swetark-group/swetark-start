@@ -303,6 +303,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'Executive and functional dashboards, KPI Master, scorecards, action centres and historical analytics.',
     delivered: [
+      'Management dashboard: headline counts, a needs-attention list and monthly column charts of six counted measures for one organisation, from recorded dates only (PD-15.9, proposed)',
       'Management overview: counts of recorded people, learning, assessment, certification, passport, employment and (with commercial access) money per currency',
       'KPI scorecards with administrator-entered targets and actuals counted from records (PD-15.3)',
       'Geography report (PD-03.9); CSV and PDF download of the overview, scorecard and geography report (PD-15.6); a "Needs attention" list with links',

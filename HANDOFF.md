@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**23 Dec 2026 — Management dashboard (branch `feature/management-dashboard`):** new Management → Dashboard page (headline counts, needs-attention list, six monthly column charts from `kpi_monthly_history`), proposed design PD-15.9, no database change. M15 stays **Developed** (not Tested or Approved for Production).
+
 ---
 
 ## 1. Project goal
@@ -37,7 +39,7 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Decisions 23 Dec 2026 (chat):** stdp-dev stays the live database; no subject review of the MCQs; authenticator set up on the Super Administrator (verified in the database); fees set by the Project Authority; Google publishing dropped for now (Testing mode, e-mail registration instead); sign-up e-mail sender postponed (Resend cannot use a Gmail address; Gmail SMTP or an owned domain are the options). Privacy and Terms pages merged as drafts (PR #108).
 
-**Forecasting (23 Dec 2026, branch `feature/forecasting`):** estimated finish date per course for learners and administrators (PD-10.6, proposed). Migration 20270150000100 NOT applied to stdp-dev until the Project Authority says yes. Needs at least 3 progress snapshots over 14 days; snapshots are still admin-run (an automatic daily snapshot job is the follow-up). KPI forecasting from monthly history already existed (PD-15.8).
+**Forecasting (23 Dec 2026, branch `feature/forecasting`):** estimated finish date per course for learners and administrators (PD-10.6, proposed). Migration 20270150000100 applied to stdp-dev on 23 Dec 2026 with the Project Authority's go-ahead. Needs at least 3 progress snapshots over 14 days; snapshots are still admin-run (an automatic daily snapshot job is the follow-up). KPI forecasting from monthly history already existed (PD-15.8).
 
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
