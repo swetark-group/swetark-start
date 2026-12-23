@@ -7353,6 +7353,10 @@ export type Database = {
           taken_on: string
         }[]
       }
+      progress_snapshots_run_due: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       public_verify_certificate: {
         Args: { p_code: string }
         Returns: {
