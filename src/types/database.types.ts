@@ -1048,6 +1048,50 @@ export type Database = {
           },
         ]
       }
+      data_export_log: {
+        Row: {
+          actor_id: string
+          format: string
+          id: string
+          kind: string
+          occurred_at: string
+          organisation_id: string | null
+          row_count: number
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id: string
+          format: string
+          id?: string
+          kind: string
+          occurred_at?: string
+          organisation_id?: string | null
+          row_count: number
+        }
+        Update: {
+          actor_id?: string
+          format?: string
+          id?: string
+          kind?: string
+          occurred_at?: string
+          organisation_id?: string | null
+          row_count?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'data_export_log_actor_id_fkey'
+            columns: ['actor_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'data_export_log_organisation_id_fkey'
+            columns: ['organisation_id']
+            referencedRelation: 'organisations'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       documents: {
         Row: {
           bucket_id: string
@@ -6707,6 +6751,10 @@ export type Database = {
           question_id: string
           question_sequence: number
         }[]
+      }
+      export_student_data: {
+        Args: { p_format: string; p_organisation_id: string }
+        Returns: Json
       }
       fees_not_paid: {
         Args: Record<PropertyKey, never>

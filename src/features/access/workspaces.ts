@@ -1,4 +1,5 @@
 import {
+  FileSpreadsheet,
   Mail,
   CalendarDays,
   Sparkles,
@@ -141,6 +142,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: GraduationCap,
         permission: 'admin.roles.assign',
       },
+      {
+        label: 'Student data',
+        to: '/admin/student-data',
+        icon: FileSpreadsheet,
+        permission: 'students.export',
+      },
       { label: 'Course builder', to: '/admin/course-builder', icon: Blocks, permission: 'learning.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
@@ -277,6 +284,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         to: '/management/exports',
         icon: CalendarDays,
         permission: 'management.read',
+      },
+      {
+        label: 'Student data',
+        to: '/management/student-data',
+        icon: FileSpreadsheet,
+        permission: 'students.export',
       },
     ],
     plannedModules: [],
