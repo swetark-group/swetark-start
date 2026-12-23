@@ -15,13 +15,6 @@ function LegalShell({ title, children }: { title: string; children: ReactNode })
       <main className="mx-auto max-w-3xl px-5 py-10 sm:px-10">
         <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
         <p className="mt-2 text-sm text-muted-foreground">Last updated {UPDATED}</p>
-        <p
-          role="note"
-          className="mt-4 rounded-md border border-amber/40 bg-amber/10 p-3 text-sm text-foreground"
-        >
-          Draft for review. This text describes what START does today. It has not yet been approved by the
-          Project Authority of Swetark Group or reviewed by a lawyer, and it is not legal advice.
-        </p>
         <div className="mt-8 space-y-6 text-sm leading-6 [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
           {children}
         </div>
@@ -116,7 +109,13 @@ export function PrivacyPage() {
       </p>
 
       <h2>Contact</h2>
-      <p>The contact address for privacy requests will be published here before general launch.</p>
+      <p>
+        For privacy requests, write to{' '}
+        <a href="mailto:teamscspl2@swetark.com" className="underline">
+          teamscspl2@swetark.com
+        </a>
+        .
+      </p>
     </LegalShell>
   )
 }
@@ -175,7 +174,13 @@ export function TermsPage() {
       </p>
 
       <h2>Contact</h2>
-      <p>The contact address will be published here before general launch.</p>
+      <p>
+        Questions about these terms: write to{' '}
+        <a href="mailto:teamscspl2@swetark.com" className="underline">
+          teamscspl2@swetark.com
+        </a>
+        .
+      </p>
     </LegalShell>
   )
 }
