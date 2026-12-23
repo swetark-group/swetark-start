@@ -236,7 +236,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M11',
     name: 'Adaptive Learning and Remedial Development',
     plannedPhase: 8,
-    status: 'Development in Progress',
+    status: 'Awaiting Approval',
     summary: 'Capability gaps, recommendations, remedial learning and personalised pathways.',
     delivered: [
       'Learning plan (PD-11.1, built on your instruction; not an approved numbered decision): chapters you are weak in (under 60% over at least 5 questions) from your own exam and mock-test answers, with one-click practice',
@@ -288,7 +288,7 @@ export const MODULES: readonly StdpModule[] = [
     code: 'M14',
     name: 'Artificial Intelligence and Automation',
     plannedPhase: 11,
-    status: 'Development in Progress',
+    status: 'Blocked',
     summary:
       'AI assistants and automation, always subject to validation and human approval for consequential decisions.',
     delivered: [
