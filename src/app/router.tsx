@@ -15,6 +15,7 @@ import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
 import { VerifyMfaPage } from '@/pages/auth/VerifyMfaPage'
 import { VerifyEmailPage } from '@/pages/auth/VerifyEmailPage'
 import { PublicVerifyPage } from '@/pages/system/PublicVerifyPage'
+import { PrivacyPage, TermsPage } from '@/pages/system/LegalPages'
 import { NotFoundPage } from '@/pages/system/NotFoundPage'
 // UPI-TRIAL START
 import { upiTrialEnabled } from '@/upi-payment/flag'
@@ -43,6 +44,9 @@ export const routes: RouteObject[] = [
   {
     errorElement: <RouteError />,
     children: [
+      // Public legal pages: no sign-in needed (also used for the Google consent screen).
+      { path: 'privacy', element: <PrivacyPage /> },
+      { path: 'terms', element: <TermsPage /> },
       {
         element: <AuthLayout />,
         children: [

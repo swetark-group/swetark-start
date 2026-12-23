@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.58.0 — Privacy policy and Terms pages (23 Dec 2026)
+
+- New public pages `/privacy` and `/terms` (no sign-in), linked from sign-in and sign-up. They describe only what START does today (what is kept, who can see it, services used, ID-card photos deleted 6 months after the decision). **Draft for review**: shown on the page; not approved by the Project Authority or a lawyer. Retention periods other than the ID card and the contact address are still to be decided and are written as such. No migration.
+
 ## 0.57.4
 
 - Module register: M02 to M10, M12 and M15 are now shown as **Developed** (features built and tested by machine, every screen opened in the live app on 22 Dec 2026). This is not "Tested" or "Approved for Production": those need the Project Authority's own hands-on check. M01, M11, M13, M14 and M16 stay as before. The remaining gaps are unchanged and listed in `MODULE_DEVELOPMENT_REGISTER.md`. The administration dashboard now lists Developed modules too.
