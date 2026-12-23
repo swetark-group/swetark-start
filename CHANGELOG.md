@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.59.0 — Estimated finish date for courses (23 Dec 2026)
+
+- New migration `20270150000100` (proposed design PD-10.6): `programme_progress_history(programme)` returns the recorded progress snapshots of a programme to people who may manage enrolments. DB test 73 (5 assertions).
+- Learners (My learning) and administrators (Admin, Progress) see an **estimated** finish date worked out on screen from recorded snapshots (at least 3 points over 14 days). Labelled an estimate, never stored. Unit-tested (`finish-estimate.test.ts`).
+- Limit: snapshots are still taken by an administrator, so estimates appear only after enough snapshots exist. An automatic daily snapshot job is the next step.
+- NOT yet applied to stdp-dev: needs the Project Authority's yes.
+
 ## 0.58.2
 
 - Privacy policy and Terms pages: the Project Authority approved the wording (23 Dec 2026) and gave the contact address teamscspl2@swetark.com; the "Draft for review" note is removed. Retention periods other than the ID-card photo are still stated as being set.

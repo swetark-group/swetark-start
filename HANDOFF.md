@@ -37,6 +37,8 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Decisions 23 Dec 2026 (chat):** stdp-dev stays the live database; no subject review of the MCQs; authenticator set up on the Super Administrator (verified in the database); fees set by the Project Authority; Google publishing dropped for now (Testing mode, e-mail registration instead); sign-up e-mail sender postponed (Resend cannot use a Gmail address; Gmail SMTP or an owned domain are the options). Privacy and Terms pages merged as drafts (PR #108).
 
+**Forecasting (23 Dec 2026, branch `feature/forecasting`):** estimated finish date per course for learners and administrators (PD-10.6, proposed). Migration 20270150000100 NOT applied to stdp-dev until the Project Authority says yes. Needs at least 3 progress snapshots over 14 days; snapshots are still admin-run (an automatic daily snapshot job is the follow-up). KPI forecasting from monthly history already existed (PD-15.8).
+
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
 ## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above
