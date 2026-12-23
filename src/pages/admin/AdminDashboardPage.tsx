@@ -66,7 +66,7 @@ export function AdminDashboardPage() {
     enabled: canAudit,
   })
 
-  const inProgress = MODULES.filter((m) => m.status === 'Development in Progress')
+  const inProgress = MODULES.filter((m) => m.status === 'Development in Progress' || m.status === 'Developed')
 
   return (
     <>
@@ -168,7 +168,8 @@ export function AdminDashboardPage() {
           <CardHeader>
             <CardTitle>Platform build status</CardTitle>
             <CardDescription>
-              Modules currently under development. Everything else is planned.
+              Built and in-progress modules. Built means the features exist and are tested by machine; it does
+              not mean accepted for production. Everything else is planned.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">

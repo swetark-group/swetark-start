@@ -1,6 +1,6 @@
 # Module Development Register
 
-**Updated:** 16 December 2026 — all migrations through 20270117 are applied to `stdp-dev` and the site is on GitHub Pages. Everything below is built under proposed designs (not approved numbered decisions). No module is complete; see "Remaining gaps" at the end.
+**Updated:** 23 December 2026 (M02–M10, M12 and M15 set to Developed: features built and machine-tested; not accepted for production; gaps in the table at the end remain). Earlier: 16 December 2026 — all migrations through 20270117 are applied to `stdp-dev` and the site is on GitHub Pages. Everything below is built under proposed designs (not approved numbered decisions). No module is complete; see "Remaining gaps" at the end.
 **Rule:** a module or feature is never marked complete because a screen or navigation item exists. "Tested" below means automated tests were actually executed in this session; "Deployed" is used only after a verified live URL.
 Keep in sync with `src/modules/registry.ts`.
 
@@ -9,20 +9,20 @@ Keep in sync with `src/modules/registry.ts`.
 | Module | Name                                           | Planned phase | Status                                                                                                                                          |
 | ------ | ---------------------------------------------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | M01    | Application Administration                     | 01–02         | Development in Progress                                                                                                                         |
-| M02    | Talent Registration and Participant Management | 01, 03        | Development in Progress                                                                                                                         |
-| M03    | Digital Skill Passport                         | 03            | Development in Progress                                                                                                                         |
-| M04    | Skill and Competency Intelligence              | 04            | Development in Progress (proposed design)                                                                                                       |
-| M05    | Professional Learning Management               | 05            | Development in Progress (proposed design)                                                                                                       |
-| M06    | Faculty Management                             | 06            | Development in Progress (proposed design)                                                                                                       |
-| M07    | Institutional and Knowledge Partnerships       | 06            | Development in Progress (proposed design)                                                                                                       |
-| M08    | Assessment and Examination                     | 07            | Development in Progress (proposed design)                                                                                                       |
-| M09    | Certification Management                       | 07            | Development in Progress (proposed design)                                                                                                       |
-| M10    | Learning Progress and Milestone Management     | 08            | Development in Progress (proposed design)                                                                                                       |
+| M02    | Talent Registration and Participant Management | 01, 03        | Developed                                                                                                                                       |
+| M03    | Digital Skill Passport                         | 03            | Developed                                                                                                                                       |
+| M04    | Skill and Competency Intelligence              | 04            | Developed (proposed design)                                                                                                                     |
+| M05    | Professional Learning Management               | 05            | Developed (proposed design)                                                                                                                     |
+| M06    | Faculty Management                             | 06            | Developed (proposed design)                                                                                                                     |
+| M07    | Institutional and Knowledge Partnerships       | 06            | Developed (proposed design)                                                                                                                     |
+| M08    | Assessment and Examination                     | 07            | Developed (proposed design)                                                                                                                     |
+| M09    | Certification Management                       | 07            | Developed (proposed design)                                                                                                                     |
+| M10    | Learning Progress and Milestone Management     | 08            | Developed (proposed design)                                                                                                                     |
 | M11    | Adaptive Learning and Remedial Development     | 08            | Awaiting Approval (9E not evidenced)                                                                                                            |
-| M12    | Employer and Employment Management             | 09            | Development in Progress (proposed design)                                                                                                       |
+| M12    | Employer and Employment Management             | 09            | Developed (proposed design)                                                                                                                     |
 | M13    | Commercial and Revenue Management              | 10            | Development in Progress (proposed design)                                                                                                       |
 | M14    | Artificial Intelligence and Automation         | 11            | Blocked — AI provider not approved; administrator-run in-app reminders exist, and a daily job can send them automatically (starts switched off) |
-| M15    | Management Intelligence                        | 12            | Development in Progress (proposed design)                                                                                                       |
+| M15    | Management Intelligence                        | 12            | Developed (proposed design)                                                                                                                     |
 | M16    | Governance, Security and Compliance            | 01–02         | Development in Progress                                                                                                                         |
 
 ## Phase 01 feature status
