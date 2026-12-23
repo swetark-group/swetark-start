@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.60.0 — Management dashboard (23 Dec 2026)
+
+- New page Management → Dashboard (now the first page of the Management workspace): headline counts, the "Needs attention" list and monthly column charts for six counted measures (people joined, enrolments started and completed, exam results passed, certificates issued, session places attended) for one organisation. All figures are counted from recorded data (proposed design PD-15.9); no estimates on this page.
+- New accessible `BarChart` component (SVG with a screen-reader table); overview helpers moved to `src/features/management/`. No database change.
+
 ## 0.58.1
 
 - Docs only: decisions of 23 Dec 2026 recorded in HANDOFF and the go-live checklist (live database stays `stdp-dev`, no MCQ subject review, Google publishing dropped for now, e-mail sender later).

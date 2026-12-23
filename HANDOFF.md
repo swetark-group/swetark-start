@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**23 Dec 2026 — Management dashboard (branch `feature/management-dashboard`):** new Management → Dashboard page (headline counts, needs-attention list, six monthly column charts from `kpi_monthly_history`), proposed design PD-15.9, no database change. M15 stays **Developed** (not Tested or Approved for Production).
+
 ---
 
 ## 1. Project goal
