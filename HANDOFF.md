@@ -27,6 +27,8 @@ Partnership: Gujrat University (university, active, 21 Dec 2026 to 21 Jan 2027, 
 
 **Partner joining (22 Dec 2026):** two routes, both free and with no approval. (1) University e-mail domain (PD-07.6, migration 20270148, merged in PR #101 and applied to stdp-dev): `gujaratuniversity.ac.in` is set on the Gujarat University partnership. (2) Partner code (PD-07.7, migration 20270149, merged in PR #102 and applied to stdp-dev): joins at once. Partner students end on the partnership end date (21 Jan 2027).
 
+**Go-live (23 Dec 2026):** see `docs/deployment/GO_LIVE_CHECKLIST.md` for the full list of what only the Project Authority can do (Google app to Production, custom SMTP, authenticator, fees and GST, privacy decisions, MCQ review, production project and backups) and for assigning roles. 3 weak MCQs were rewritten on 22 Dec (old versions kept inactive).
+
 **Open items:** extend the Gujrat University end date if the pilot runs longer; add staff roles for the pilot (only the Super Administrator exists); add a GST rate under Finance > Fees and tax; test Google sign-in at the new address. Still on hold: SMS, WhatsApp, e-mail provider, study assistant (AI keys), payment gateway, job-board syndication, adaptive learning, decision 10.89.
 
 ## 2.0000000000000000000000000000000000000 Partner students and passport tidy-up (21 Dec 2026, branch passport-partners-roles) — SUPERSEDED, see the status above
