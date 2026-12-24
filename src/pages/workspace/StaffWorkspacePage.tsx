@@ -75,7 +75,7 @@ export function StaffWorkspacePage({ workspace }: { workspace: WorkspaceKey }) {
           more.
         </p>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((t) => (
             <Link
               key={t.to}

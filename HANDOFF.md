@@ -578,3 +578,8 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `/` is now a full public landing page (`src/pages/home/HomePage.tsx`, wording in `src/content/home.ts`), outside `AuthLayout`, wrapped by `RedirectIfAuthenticated`.
 - About Us and CEO message are **drafts** for Project Authority approval. CEO photo supplied (`src/assets/ceo.webp`, cut out); name "CA Swetang Pandya", designation "Executive Chairman & Group CEO" (the supplied image showed two lines; the longer one used, change in `src/content/home.ts` if wrong). Social links pending URLs.
 - Next planned: animated polish of sign-in and signed-in dashboards (scope chosen by the Project Authority: Home, sign-in, then dashboards).
+
+## Interface polish (24 Dec 2026, 0.72.0)
+
+- Sign-in card, staggered entrances (`.stagger` utility in `globals.css`), hover lift, shimmer skeletons, growing title underline. Pure CSS/class changes; no logic changes.
+- Next candidates: remaining workspace pages (tables, forms) and the sidebar; only on the Project Authority's instruction.

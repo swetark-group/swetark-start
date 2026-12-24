@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.72.0 — 2026-12-24 — Interface polish: sign-in and dashboards
+
+- Sign-in and sign-up forms sit in a soft glass card with a gentle entrance; the left panel points rise in one by one.
+- Dashboards and tile grids (participant, admin, management, workspace, courses) animate in with a short stagger; dashboard cards and tiles lift slightly on hover.
+- Page title underline grows in; buttons give press feedback; loading placeholders shimmer.
+- All motion follows the effects toggle and the device's reduced-motion setting. No data, permission or routing changes.
+
 ## 0.71.0 — 2026-12-24 — New Home page
 
 - The main address now opens a full Home page (header with About Us / CEO Message / Contact Us links, animated hero, About Us, Message from the CEO, Contact Us with both offices, footer with Privacy policy, Terms and addresses). Signed-in people still go straight to their workspace.
