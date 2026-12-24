@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.70.0 — New Swetark START logo and colour theme (24 Dec 2026)
+
+- New logo supplied by the Project Authority (book, steps and star with SWETARK START) replaces the old logo everywhere: sidebar, collapsed sidebar, sign-in and sign-up, legal pages and the browser icon. The full form (Swetark Talent Advancement, Recruitment & Transformation) and the tagline stay under it. On dark surfaces the logo sits on a white plate because its navy and teal need a light background.
+- Colour theme changed from indigo and violet to the logo's teal (#075e5c), navy (#0c2944) and orange (#eb641b): buttons, links, focus rings, sidebar, banners and gradients. Status colours (success, warning, error) are unchanged. Certificate designs are not changed.
+- Old logo files removed. No database change.
+
 ## 0.69.2 — Know Yourself: Skip on the last question (24 Dec 2026)
 
 - Skip is now available on the very last question too; it marks the question skipped and returns to the module page (it was disabled there). The handover asks for Skip throughout. Test added. No database change.

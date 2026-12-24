@@ -7,12 +7,12 @@ export function TileGrid({ children, className }: { children: ReactNode; classNa
 }
 
 const BANNERS = [
-  'from-indigo-700 to-violet-600',
-  'from-sky-700 to-indigo-600',
-  'from-teal-700 to-emerald-600',
-  'from-violet-700 to-fuchsia-600',
-  'from-blue-800 to-cyan-600',
-  'from-orange-700 to-amber-600',
+  'from-primary to-violet',
+  'from-navy to-primary',
+  'from-teal-800 to-emerald-700',
+  'from-navy to-sky-700',
+  'from-cyan-900 to-cyan-700',
+  'from-orange-800 to-orange-700',
 ] as const
 
 /** The same record always gets the same colour. */
