@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import { DownloadPdfButton } from '@/components/common/DownloadPdfButton'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
@@ -49,13 +50,20 @@ export function PassportPrintPage() {
       <div className="print:hidden">
         <PageHeader
           title="Printable passport"
-          description="Use Print, then choose Save as PDF. Anything not verified is labelled self-declared."
+          description="Download your passport as a PDF, or print it. Anything not verified is labelled self-declared."
           actions={
             <>
               <Button variant="outline" asChild>
                 <Link to="/participant/passport">Back</Link>
               </Button>
-              <Button onClick={() => window.print()}>Print / save as PDF</Button>
+              <Button variant="outline" onClick={() => window.print()}>
+                Print
+              </Button>
+              <DownloadPdfButton
+                targetId="printable"
+                filename={`START-passport-${identity.data?.stdp_id ?? 'participant'}.pdf`}
+                layout="a4"
+              />
             </>
           }
         />

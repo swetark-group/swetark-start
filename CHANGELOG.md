@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.74.0 — 2026-12-24 — PDF downloads; staff menus tidied
+
+- "Download PDF" on the certificate and passport pages (made in the browser; Print is still there).
+- The "Related modules" list is removed from the sidebar (Project Authority's instruction).
+
 ## 0.73.0 — 2026-12-24 — My competency gaps restored
 
 - Back in the participant menu (Project Authority's instruction), now also listing the published programmes that develop the missing skills.

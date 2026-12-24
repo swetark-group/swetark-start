@@ -3,7 +3,6 @@ import { Blocks, UserRound } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { useAccess } from '@/features/access/AccessProvider'
 import { visibleNav } from '@/features/access/access-utils'
-import { getModule } from '@/modules/registry'
 import { cn } from '@/lib/utils'
 
 const itemClass =
@@ -28,7 +27,6 @@ export function SidebarContent({
   const nav = activeWorkspace ? visibleNav(activeWorkspace, activeMembership) : []
   // Participants and students do not see the module register (Project Authority, 22 Dec 2026).
   const showModules = activeWorkspace?.key !== 'participant'
-  const planned = (activeWorkspace?.plannedModules ?? []).map(getModule).filter((m) => !!m)
   const home =
     activeWorkspace && !activeWorkspace.implemented
       ? [
@@ -89,35 +87,6 @@ export function SidebarContent({
               </NavLink>
             </li>
           </ul>
-        )}
-
-        {planned.length > 0 && (
-          <div>
-            {!collapsed && (
-              <p className="mb-2 px-2.5 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase">
-                Related modules
-              </p>
-            )}
-            <ul className="space-y-0.5">
-              {planned.map((m) => (
-                <li key={m.code}>
-                  <NavLink
-                    to={`/modules/${m.code}`}
-                    className={itemClass(collapsed)}
-                    onClick={onNavigate}
-                    title={`${m.name} — ${m.status}`}
-                  >
-                    <Blocks className="size-4 shrink-0 opacity-70" aria-hidden />
-                    {!collapsed && (
-                      <>
-                        <span className="flex-1 truncate opacity-90">{m.name}</span>
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
         )}
       </nav>
 
