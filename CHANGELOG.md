@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.65.0 — Complete profile before enrolling (23 Dec 2026)
+
+- New mandatory profile (proposed design PD-02.9, the Project Authority's list): photo, full name, country, city, mobile number and e-mail. Education is optional and can list several institutes (saved as Skill Passport education entries).
+- Everyone with a participant or student role sees a pop-up first after sign-in until the profile is complete; it cannot be closed (sign out is the only other way out). The same form is on My profile.
+- The database refuses enrolment (`request_enrolment`) and UPI order creation until the profile is complete. New migration `20270154000100`: `profiles.city`, `private.profile_missing()`, `my_profile_missing()`, `complete_my_profile()`; photos use the existing private `profile-photos` bucket.
+- Administrator profile approval (PD-13.9) is removed: the admin page, menu item and "waiting for approval" notices are gone; the review functions can no longer be called. Old approval columns stay for history; nothing is dropped.
+- The student data download now has City, Profile complete, Photo given and Education columns instead of Region and Profile approval.
+- The migration is not yet applied to stdp-dev. Until it is applied, enrolment keeps asking for the old approval; once applied, everyone, including existing members, must complete the pop-up before enrolling.
+
 ## 0.64.1
 
 - Docs only: the student data download (20270152000100) and the developer panel (20270153000100) are applied to stdp-dev (23 Dec 2026, Project Authority's instruction). The one developer account was added; as that account, every active permission (66 of 66) is held and the developer status works; as Super Administrator, `am_i_developer()` is false and the developer status is refused (checked in a rolled-back test). Not yet opened in the live app by a person.

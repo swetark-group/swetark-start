@@ -12,7 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
 import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
-import { getMyApproval } from '@/services/profile-approval'
+import { myProfileMissing } from '@/services/profile'
 import { PartnerCodeCard } from '@/features/partners/PartnerCodeCard'
 import { myFreeProgrammes } from '@/services/partner-students'
 // UPI-TRIAL START
@@ -20,15 +20,15 @@ import { UpiGate } from '@/upi-payment/UpiGate'
 // UPI-TRIAL END
 
 /**
- * All published courses. Anyone can look; enrolling needs the administrator to have approved the person's profile.
- * Only the courses a person is enrolled in appear under My learning (proposed design PD-13.9).
+ * All published courses. Anyone can look; enrolling needs a complete profile (proposed design PD-02.9).
+ * Only the courses a person is enrolled in appear under My learning.
  */
 export function CoursesPage() {
   const { user } = useAuth()
   const qc = useQueryClient()
-  const approval = useQuery({
-    queryKey: ['profile-approval', user?.id],
-    queryFn: () => getMyApproval(user!.id),
+  const missing = useQuery({
+    queryKey: ['profile-missing', user?.id],
+    queryFn: myProfileMissing,
     enabled: !!user,
   })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
@@ -48,7 +48,9 @@ export function CoursesPage() {
     onError: (e) => toast.error(toUserMessage(e)),
   })
 
-  const approved = approval.data?.status === 'approved'
+  const incomplete = (missing.data?.length ?? 0) > 0
+  /** True once the check has run and nothing is missing (the name is kept for the UPI gate's prop). */
+  const approved = missing.data !== undefined && !incomplete
   const mine = new Map(
     (enrolments.data ?? [])
       .filter((e) => e.status === 'requested' || e.status === 'active' || e.status === 'completed')
@@ -60,24 +62,17 @@ export function CoursesPage() {
     <>
       <PageHeader
         title="Courses"
-        description="Every course that is open. You can look at all of them; you can enrol as soon as an administrator has approved your profile. Enrolling needs no further approval. The courses you enrol in appear under My learning."
+        description="Every course that is open. You can look at all of them; you can enrol as soon as your profile is complete. Enrolling needs no approval. The courses you enrol in appear under My learning."
       />
-      {approval.data && !approved && (
+      {incomplete && (
         <Alert className="mb-4" role="status">
-          <AlertTitle>
-            {approval.data.status === 'rejected'
-              ? 'Your profile was not approved'
-              : 'Your profile is waiting for approval'}
-          </AlertTitle>
+          <AlertTitle>Complete your profile to enrol</AlertTitle>
           <AlertDescription>
-            {approval.data.status === 'rejected' && approval.data.note
-              ? `Reason: ${approval.data.note}. `
-              : 'An administrator will check it. '}
-            You cannot enrol until it is approved. Students can speed this up by sending their ID card on the{' '}
-            <Link className="underline" to="/participant/student-status">
-              Student status
+            Your photo, name, country, city and mobile number are needed before you can enrol. Open{' '}
+            <Link className="underline" to="/account/profile">
+              My profile
             </Link>{' '}
-            page.
+            to give them.
           </AlertDescription>
         </Alert>
       )}
@@ -138,9 +133,9 @@ export function CoursesPage() {
                       </Button>
                       {!approved && (
                         <span id="enrol-blocked" className="text-xs text-muted-foreground">
-                          {approval.isPending
+                          {missing.isPending
                             ? 'Checking your profile…'
-                            : 'Available after your profile is approved.'}
+                            : 'Available after your profile is complete.'}
                         </span>
                       )}
                       {/* UPI-TRIAL START */}

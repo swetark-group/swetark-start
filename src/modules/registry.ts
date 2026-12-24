@@ -135,7 +135,7 @@ export const MODULES: readonly StdpModule[] = [
       "Dated course sessions (online, in person or hybrid) with an active-faculty facilitator and cancel-with-reason; ordered learning pathways with each learner's place and next step (advisory, they do not block enrolment)",
       'Session booking with seat limits and an attendance register (marked by the facilitator or an enrolment manager)',
       'Not yet: built under proposed designs PD-05, PD-05.2, PD-05.3 and PD-05.4, not approved numbered decisions; session reminders are sent by hand (PD-05.6) or by the daily background job the day before (PD-05.8, proposed; the job starts switched off); in-app only, no e-mail or SMS',
-      "Courses page showing every published course; enrolment only after an administrator approves the person's profile (PD-13.9, proposed); My learning shows only enrolled courses, and each link opens only that course",
+      "Courses page showing every published course; enrolment only once the person's profile is complete: photo, name, country, city, mobile and e-mail, asked in a first-sign-in pop-up (PD-02.9, proposed; administrator profile approval is retired); My learning shows only enrolled courses, and each link opens only that course",
     ],
     decisionSources: ['Proposed design PD-05'],
   },

@@ -114,7 +114,7 @@ function GateInner({
       <span className="text-muted-foreground">
         {approved
           ? 'Pay by UPI. The course opens after the payment is approved.'
-          : 'Available after your profile is approved.'}
+          : 'Available after your profile is complete.'}
       </span>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>

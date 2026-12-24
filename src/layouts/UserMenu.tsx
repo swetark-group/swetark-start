@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router'
 import { Bell, LogOut, ShieldCheck, UserRound } from 'lucide-react'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { useProfilePhoto } from '@/features/profile/useProfilePhoto'
 import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
@@ -19,11 +20,13 @@ export function UserMenu() {
   const { context, activeMembership } = useAccess()
   const navigate = useNavigate()
   const profile = context?.profile
+  const photo = useProfilePhoto(profile?.avatar_path)
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" className="rounded-full" aria-label="Open user menu">
           <Avatar>
+            {photo && <AvatarImage src={photo} alt="" />}
             <AvatarFallback>{initials(profile?.full_name)}</AvatarFallback>
           </Avatar>
         </Button>

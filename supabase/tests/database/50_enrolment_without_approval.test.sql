@@ -28,10 +28,10 @@ select tests.authenticate_as('unistudent@stdp.test');
 select tests.throws(format($$select public.request_enrolment('%s')$$, current_setting('test.prog')), 'a full programme refuses the next person', '23514');
 reset role;
 
--- a person whose profile is not approved still cannot enrol
-update public.profiles set approval_status = 'pending' where id = tests.user_id('unistudent@stdp.test');
+-- a person whose profile is incomplete still cannot enrol
+update public.profiles set city = null where id = tests.user_id('unistudent@stdp.test');
 update public.programmes set capacity = null where id = current_setting('test.prog')::uuid;
 select tests.authenticate_as('unistudent@stdp.test');
-select tests.throws(format($$select public.request_enrolment('%s')$$, current_setting('test.prog')), 'an unapproved profile still cannot enrol', '42501');
+select tests.throws(format($$select public.request_enrolment('%s')$$, current_setting('test.prog')), 'an incomplete profile still cannot enrol', '42501');
 reset role;
 rollback;

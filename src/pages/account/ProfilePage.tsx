@@ -1,6 +1,3 @@
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import {
   BadgeCheck,
@@ -8,26 +5,20 @@ import {
   FileText,
   GraduationCap,
   KeyRound,
-  Loader2,
   Mail,
   Phone,
   type LucideIcon,
 } from 'lucide-react'
-import { toast } from 'sonner'
-import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
 import { RecordStatusBadge } from '@/components/common/StatusBadge'
-import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { useAccess } from '@/features/access/AccessProvider'
-import { profileSchema, type ProfileInput, type ProfileValues } from '@/features/auth/schemas'
-import { updateMyProfile } from '@/services/profile'
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'
+import { ProfileDetailsForm } from '@/features/profile/ProfileDetailsForm'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { useProfilePhoto } from '@/features/profile/useProfilePhoto'
 import { TileGrid } from '@/components/common/Tile'
-import { formatDateTime, initials, toUserMessage } from '@/lib/utils'
+import { formatDateTime, initials } from '@/lib/utils'
 
 const SECTIONS: {
   to: string
@@ -69,23 +60,8 @@ const SECTIONS: {
 export function ProfilePage() {
   const { context, can } = useAccess()
   const profile = context!.profile!
-  const queryClient = useQueryClient()
+  const photo = useProfilePhoto(profile.avatar_path)
   const sections = SECTIONS.filter((x) => !x.permission || can(x.permission))
-  const form = useForm<ProfileInput, unknown, ProfileValues>({
-    resolver: zodResolver(profileSchema),
-    defaultValues: { full_name: profile.full_name, phone: profile.phone ?? '' },
-  })
-  const { errors, isDirty } = form.formState
-
-  const save = useMutation({
-    mutationFn: (values: ProfileValues) => updateMyProfile(profile.id, values),
-    onSuccess: async (_d, values) => {
-      toast.success('Profile updated')
-      await queryClient.invalidateQueries({ queryKey: ['access-context'] })
-      form.reset({ full_name: values.full_name, phone: values.phone ?? '' })
-    },
-  })
-
   return (
     <>
       <PageHeader
@@ -96,6 +72,7 @@ export function ProfilePage() {
         <div className="h-20 bg-gradient-to-br from-indigo-700 via-violet-600 to-sky-600" aria-hidden />
         <CardContent className="-mt-10 flex flex-wrap items-end gap-x-5 gap-y-3 pb-5">
           <Avatar className="size-20 border-4 border-card text-2xl">
+            {photo && <AvatarImage src={photo} alt="Your photo" />}
             <AvatarFallback className="bg-primary text-primary-foreground">
               {initials(profile.full_name)}
             </AvatarFallback>
@@ -124,42 +101,12 @@ export function ProfilePage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Personal details</CardTitle>
-            <CardDescription>Changes are recorded in your profile history.</CardDescription>
+            <CardDescription>
+              Changes are recorded in your profile history. Education lives in your Skill Passport.
+            </CardDescription>
           </CardHeader>
           <CardContent>
-            <form
-              onSubmit={form.handleSubmit((v) => save.mutate(v))}
-              noValidate
-              className="grid max-w-lg gap-4"
-            >
-              <FormField label="Full name" error={errors.full_name?.message}>
-                <Input autoComplete="name" {...form.register('full_name')} />
-              </FormField>
-              <FormField
-                label="Phone (optional)"
-                error={errors.phone?.message}
-                description="Include the country code, e.g. +91 98765 43210."
-              >
-                <Input type="tel" autoComplete="tel" {...form.register('phone')} />
-              </FormField>
-              <FormField
-                label="E-mail address"
-                description="Changing your sign-in e-mail will be available in a later phase."
-              >
-                <Input value={profile.email ?? ''} readOnly disabled />
-              </FormField>
-              {save.isError && (
-                <Alert variant="destructive">
-                  <AlertDescription>{toUserMessage(save.error)}</AlertDescription>
-                </Alert>
-              )}
-              <div>
-                <Button type="submit" disabled={!isDirty || save.isPending}>
-                  {save.isPending && <Loader2 className="animate-spin" aria-hidden />}
-                  Save changes
-                </Button>
-              </div>
-            </form>
+            <ProfileDetailsForm withEducation={false} submitLabel="Save changes" />
           </CardContent>
         </Card>
 
