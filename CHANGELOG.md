@@ -4,6 +4,16 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.68.0 — Know Yourself, the applicant discovery questionnaire (24 Dec 2026)
+
+- New module **Know Yourself** (START.AD, from the "Know Your Applicant" handover). Migration `20270157000100` (NOT yet applied to stdp-dev): version namespace `AD36` with version `AD36-V1` published, 8 sections, 36 questions and 225 answer options with their codes (AD01 to AD08). Tables are reached only through functions.
+- Applicants (Participant, Student): a Know Yourself card on the dashboard right after login (name, completion %, progress bar, Continue My Profile button, reminder until 100% and encouragement at 100%, never a pop-up); page `/participant/know-yourself` shows the four-paragraph introduction on every visit, overall and per-section completion, last update date, and a question flow with Previous, Next, Skip and Save and Exit. Every tap is saved at once, any section can be opened in any order, resume goes to the first unanswered question, answers can be changed or removed, None-type answers cannot be combined with others, Other takes an optional 200-character description. Completion is answered questions / 36 x 100; skipped or removed answers do not count. Nothing else in the app waits for it.
+- Administrators: `/admin/applicant-profiles` (also under Management): overview, search, completion range, characteristic filter by answer, per-person detail, people with similar interests and abilities (sections AD04 and AD05), how often each answer was chosen, and a logged Excel or CSV download. Only learners of the organisations where the person holds the right are visible; no e-mail or phone is shown or exported.
+- Wording and options: `/admin/applicant-questionnaire` (draft, edit wording, add or remove answers, publish). Publishing retires the old version without deleting it; each person's answers carry across by question and answer code; earlier answers stay under the earlier version.
+- Rights (Project Authority's answers): complete = Participant, Student (and Super Administrator); view = Super, Group, Organisation, Programme and Learning Administrator, Management and Executive User; export = Super, Group, Organisation Administrator; edit wording = Super, Group, Learning Administrator. No Employer, Institutional Partner, Participant or Student can see answers. AD06.01 (time contribution) allows several answers.
+- Nothing here decides eligibility, matching, course allocation or remuneration. Answers are self-declared. No earlier detailed questionnaire exists in the app, so there was nothing to preserve; the separate namespace lets one be added later beside it.
+- Tests: DB test 80 (rights, seed counts, answer rules, percentages, isolation between organisations, export log, version publish and carry-forward); unit tests for the card, page, logic, admin page and export sheets; e2e deep links.
+
 ## 0.67.0 — Rights review (24 Dec 2026)
 
 - Decided by the Project Authority through the roles questionnaire. Migration `20270156000100` (NOT yet applied to stdp-dev): four roles retired with status only and history kept (Assessor, Auditor, Certification Officer, Commercial Administrator; nobody held them).

@@ -4,6 +4,318 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      ad_answers: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          first_answered_at: string | null
+          id: string
+          last_modified_at: string
+          option_ids: string[]
+          other_text: string | null
+          question_id: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          first_answered_at?: string | null
+          id?: string
+          last_modified_at?: string
+          option_ids?: string[]
+          other_text?: string | null
+          question_id: string
+          status: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+          version_id: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          first_answered_at?: string | null
+          id?: string
+          last_modified_at?: string
+          option_ids?: string[]
+          other_text?: string | null
+          question_id?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_answers_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'ad_questions'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'ad_answers_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'ad_answers_version_id_fkey'
+            columns: ['version_id']
+            referencedRelation: 'ad_versions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      ad_options: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          id: string
+          is_exclusive: boolean
+          is_other: boolean
+          label: string
+          position: number
+          question_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_exclusive?: boolean
+          is_other?: boolean
+          label: string
+          position: number
+          question_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          is_exclusive?: boolean
+          is_other?: boolean
+          label?: string
+          position?: number
+          question_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_options_question_id_fkey'
+            columns: ['question_id']
+            referencedRelation: 'ad_questions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      ad_progress: {
+        Row: {
+          answered_count: number
+          first_response_at: string | null
+          last_modified_at: string | null
+          percent: number
+          section_status: NonNullable<Json>
+          total_questions: number
+          updated_at: string
+          user_id: string
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered_count: number
+          first_response_at?: string | null
+          last_modified_at?: string | null
+          percent: number
+          section_status?: NonNullable<Json>
+          total_questions: number
+          updated_at?: string
+          user_id: string
+          version_id: string
+        }
+        Update: {
+          answered_count?: number
+          first_response_at?: string | null
+          last_modified_at?: string | null
+          percent?: number
+          section_status?: NonNullable<Json>
+          total_questions?: number
+          updated_at?: string
+          user_id?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_progress_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'ad_progress_version_id_fkey'
+            columns: ['version_id']
+            referencedRelation: 'ad_versions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      ad_questions: {
+        Row: {
+          code: string
+          created_at: string
+          created_by: string | null
+          id: string
+          position: number
+          prompt: string
+          section_id: string
+          selection: string
+          updated_at: string
+          updated_by: string | null
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          position: number
+          prompt: string
+          section_id: string
+          selection: string
+          updated_at?: string
+          updated_by?: string | null
+          version_id: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          position?: number
+          prompt?: string
+          section_id?: string
+          selection?: string
+          updated_at?: string
+          updated_by?: string | null
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_questions_section_id_fkey'
+            columns: ['section_id']
+            referencedRelation: 'ad_sections'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'ad_questions_version_id_fkey'
+            columns: ['version_id']
+            referencedRelation: 'ad_versions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      ad_sections: {
+        Row: {
+          code: string
+          id: string
+          position: number
+          title: string
+          version_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          id?: string
+          position: number
+          title: string
+          version_id: string
+        }
+        Update: {
+          code?: string
+          id?: string
+          position?: number
+          title?: string
+          version_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_sections_version_id_fkey'
+            columns: ['version_id']
+            referencedRelation: 'ad_versions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      ad_versions: {
+        Row: {
+          based_on: string | null
+          code: string
+          created_at: string
+          created_by: string | null
+          id: string
+          name: string
+          namespace: string
+          published_at: string | null
+          retired_at: string | null
+          status: string
+          updated_at: string
+          updated_by: string | null
+          version_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          based_on?: string | null
+          code: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name: string
+          namespace?: string
+          published_at?: string | null
+          retired_at?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          version_number: number
+        }
+        Update: {
+          based_on?: string | null
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          name?: string
+          namespace?: string
+          published_at?: string | null
+          retired_at?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          version_number?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'ad_versions_based_on_fkey'
+            columns: ['based_on']
+            referencedRelation: 'ad_versions'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       ai_requests: {
         Row: {
           created_at: string
@@ -5963,6 +6275,105 @@ export type Database = {
       }
     }
     Functions: {
+      ad_add_option: {
+        Args: {
+          p_is_exclusive?: boolean
+          p_is_other?: boolean
+          p_label: string
+          p_question_id: string
+        }
+        Returns: string
+      }
+      ad_applicant_detail: { Args: { p_user: string }; Returns: Json }
+      ad_clear_answer: { Args: { p_question_id: string }; Returns: Json }
+      ad_create_draft_version: { Args: { p_name: string }; Returns: string }
+      ad_discard_draft: { Args: { p_version: string }; Returns: undefined }
+      ad_distribution: {
+        Args: { p_org?: string }
+        Returns: {
+          answered_applicants: number
+          label: string
+          option_code: string
+          prompt: string
+          question_code: string
+          section_code: string
+          selected_count: number
+        }[]
+      }
+      ad_export_responses: {
+        Args: { p_format: string; p_organisation_id: string }
+        Returns: Json
+      }
+      ad_get_version: { Args: { p_version: string }; Returns: Json }
+      ad_list_applicants: {
+        Args: {
+          p_include_not_started?: boolean
+          p_limit?: number
+          p_max?: number
+          p_min?: number
+          p_offset?: number
+          p_option_ids?: string[]
+          p_org?: string
+          p_search?: string
+        }
+        Returns: {
+          answered_count: number
+          first_response_at: string
+          full_name: string
+          last_modified_at: string
+          organisation_name: string
+          percent: number
+          stdp_id: string
+          total_count: number
+          total_questions: number
+          user_id: string
+        }[]
+      }
+      ad_list_versions: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          answer_rows: number
+          applicants: number
+          code: string
+          id: string
+          name: string
+          published_at: string
+          status: string
+          version_number: number
+        }[]
+      }
+      ad_my_progress: { Args: Record<PropertyKey, never>; Returns: Json }
+      ad_my_questionnaire: { Args: Record<PropertyKey, never>; Returns: Json }
+      ad_overview: { Args: { p_org?: string }; Returns: Json }
+      ad_publish_version: { Args: { p_version: string }; Returns: string }
+      ad_remove_option: { Args: { p_option_id: string }; Returns: undefined }
+      ad_save_answer: {
+        Args: {
+          p_option_ids: string[]
+          p_other_text: string
+          p_question_id: string
+        }
+        Returns: Json
+      }
+      ad_similar_applicants: {
+        Args: { p_org?: string; p_user: string }
+        Returns: {
+          full_name: string
+          shared_count: number
+          shared_labels: string[]
+          stdp_id: string
+          user_id: string
+        }[]
+      }
+      ad_skip_question: { Args: { p_question_id: string }; Returns: Json }
+      ad_update_option_label: {
+        Args: { p_label: string; p_option_id: string }
+        Returns: undefined
+      }
+      ad_update_question_prompt: {
+        Args: { p_prompt: string; p_question_id: string }
+        Returns: undefined
+      }
       add_passport_entry: {
         Args: {
           p_description: string

@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
+import { KnowYourselfCard } from '@/features/applicant-discovery/KnowYourselfCard'
 import { listMyDocuments } from '@/services/documents'
 import { getModule } from '@/modules/registry'
 import { formatDateTime } from '@/lib/utils'
@@ -35,6 +36,8 @@ export function ParticipantDashboardPage() {
         title={`Welcome, ${firstName}`}
         description="Your START participant workspace. Features appear here as each programme phase is delivered."
       />
+
+      <KnowYourselfCard />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
