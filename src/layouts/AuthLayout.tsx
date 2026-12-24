@@ -23,7 +23,7 @@ export function AuthLayout() {
         />
         <div
           aria-hidden
-          className="fx-float pointer-events-none absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-violet/40 blur-3xl [animation-delay:-3s] [animation-duration:9s]"
+          className="fx-float pointer-events-none absolute -bottom-40 -left-24 size-[26rem] rounded-full bg-violet/30 blur-3xl [animation-delay:-3s] [animation-duration:9s]"
         />
         <div
           aria-hidden

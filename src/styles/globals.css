@@ -8,49 +8,52 @@
  * assets are supplied). Colours are OKLCH; every foreground/background pair
  * meets WCAG AA contrast.
  */
-/* Phase 61 palette: indigo and violet brand, cyan and amber accents. Pairs checked for readable contrast. */
+/* Brand palette (new Swetark START logo, 24 Dec 2026): teal #075e5c, navy #0c2944 and orange #eb641b. Pairs checked for readable contrast. */
 :root {
   --radius: 0.75rem;
 
-  --background: oklch(0.955 0.01 262);
-  --foreground: oklch(0.22 0.04 275);
+  --background: oklch(0.972 0.005 197);
+  --foreground: oklch(0.275 0.061 250);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.04 275);
+  --card-foreground: oklch(0.275 0.061 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 275);
+  --popover-foreground: oklch(0.275 0.061 250);
 
-  --primary: oklch(0.42 0.18 277);
-  --primary-foreground: oklch(0.99 0.004 275);
-  --violet: oklch(0.5 0.21 298);
-  --secondary: oklch(0.945 0.025 280);
-  --secondary-foreground: oklch(0.3 0.1 277);
-  --muted: oklch(0.93 0.012 268);
-  --muted-foreground: oklch(0.47 0.03 275);
-  --accent: oklch(0.93 0.06 205);
-  --accent-foreground: oklch(0.3 0.08 225);
-  --amber: oklch(0.8 0.16 78);
-  --destructive: oklch(0.55 0.21 25);
+  --primary: oklch(0.437 0.073 192);
+  --primary-foreground: oklch(0.99 0.004 192);
+  /* second brand colour for gradients and accents (kept under its old name): a brighter teal */
+  --violet: oklch(0.573 0.096 190);
+  --navy: oklch(0.275 0.061 250);
+  --secondary: oklch(0.943 0.013 191);
+  --secondary-foreground: oklch(0.34 0.06 192);
+  --muted: oklch(0.948 0.007 209);
+  --muted-foreground: oklch(0.478 0.036 241);
+  --accent: oklch(0.933 0.022 190);
+  --accent-foreground: oklch(0.364 0.06 192);
+  /* the logo's orange, for highlights on dark surfaces */
+  --amber: oklch(0.664 0.184 44);
+  --destructive: oklch(0.549 0.174 31);
   --destructive-foreground: oklch(0.98 0 0);
   --success: oklch(0.5 0.13 160);
   --success-foreground: oklch(0.98 0 0);
   --warning: oklch(0.78 0.16 78);
   --warning-foreground: oklch(0.25 0.06 60);
-  --info: oklch(0.55 0.16 245);
+  --info: oklch(0.518 0.106 240);
 
-  --border: oklch(0.91 0.015 275);
-  --input: oklch(0.86 0.02 275);
-  --ring: oklch(0.58 0.2 285);
+  --border: oklch(0.903 0.014 202);
+  --input: oklch(0.845 0.019 205);
+  --ring: oklch(0.633 0.099 189);
 
-  --sidebar: oklch(0.2 0.09 278);
-  --sidebar-foreground: oklch(0.93 0.02 280);
-  --sidebar-muted: oklch(0.75 0.04 280);
-  --sidebar-accent: oklch(0.31 0.13 285);
+  --sidebar: oklch(0.288 0.066 251);
+  --sidebar-foreground: oklch(0.945 0.011 235);
+  --sidebar-muted: oklch(0.772 0.033 241);
+  --sidebar-accent: oklch(0.359 0.067 239);
   --sidebar-accent-foreground: oklch(0.99 0 0);
-  --sidebar-border: oklch(0.3 0.08 280);
-  --sidebar-highlight: oklch(0.84 0.13 195);
+  --sidebar-border: oklch(0.367 0.067 246);
+  --sidebar-highlight: oklch(0.74 0.15 49);
 
   --gradient-brand: linear-gradient(135deg, var(--primary), var(--violet));
-  --gradient-sidebar: linear-gradient(180deg, oklch(0.23 0.1 280), oklch(0.17 0.08 262));
+  --gradient-sidebar: linear-gradient(180deg, oklch(0.288 0.066 251), oklch(0.214 0.047 252));
 }
 
 @theme inline {
@@ -85,6 +88,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
   --color-violet: var(--violet);
+  --color-navy: var(--navy);
   --color-amber: var(--amber);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -126,7 +130,7 @@
     background-image: var(--gradient-sidebar);
   }
   .fx-title {
-    background-image: linear-gradient(90deg, var(--primary), var(--violet) 60%, oklch(0.55 0.15 215));
+    background-image: linear-gradient(90deg, var(--primary), var(--violet) 55%, var(--navy));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -143,14 +147,14 @@
       border-color 200ms ease;
   }
   html[data-effects='on'] [data-slot='card']:hover {
-    border-color: oklch(0.75 0.06 280);
-    box-shadow: 0 6px 18px -10px oklch(0.45 0.18 280 / 0.3);
+    border-color: oklch(0.75 0.05 192);
+    box-shadow: 0 6px 18px -10px oklch(0.437 0.073 192 / 0.3);
   }
   html[data-effects='on'] tbody tr {
     transition: background-color 150ms ease;
   }
   html[data-effects='on'] tbody tr:hover {
-    background-color: oklch(0.95 0.03 285 / 0.6);
+    background-color: oklch(0.95 0.02 192 / 0.6);
   }
 
   /* Cursor accent: one small ring that trails the pointer */
@@ -169,7 +173,7 @@
     height: 1.75rem;
     margin: -0.875rem 0 0 -0.875rem;
     border-radius: 9999px;
-    border: 1.5px solid oklch(0.42 0.18 277 / 0.55);
+    border: 1.5px solid oklch(0.437 0.073 192 / 0.55);
     opacity: 0;
     will-change: transform;
     transition:
@@ -186,7 +190,7 @@
     width: 2.5rem;
     height: 2.5rem;
     margin: -1.25rem 0 0 -1.25rem;
-    background-color: oklch(0.42 0.18 277 / 0.08);
+    background-color: oklch(0.437 0.073 192 / 0.08);
   }
   .fx-ring.is-text {
     opacity: 0 !important;
@@ -237,11 +241,11 @@ html[data-effects='off'] .cursor-fx {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: 'cv11', 'ss01';
     /* A soft, low-colour tint so the page is not plain white; cards stay white and stand out against it. */
-    background-image: linear-gradient(180deg, oklch(0.968 0.008 262), oklch(0.94 0.014 262));
+    background-image: linear-gradient(180deg, oklch(0.975 0.005 197), oklch(0.945 0.01 200));
     background-attachment: fixed;
   }
   ::selection {
-    background: oklch(0.58 0.2 285 / 0.28);
+    background: oklch(0.633 0.099 189 / 0.3);
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;

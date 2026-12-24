@@ -69,7 +69,7 @@ export function ProfilePage() {
         description="Your account details and the places where the rest of your profile lives."
       />
       <Card className="mb-6 overflow-hidden py-0">
-        <div className="h-20 bg-gradient-to-br from-indigo-700 via-violet-600 to-sky-600" aria-hidden />
+        <div className="h-20 bg-gradient-to-br from-navy via-primary to-violet" aria-hidden />
         <CardContent className="-mt-10 flex flex-wrap items-end gap-x-5 gap-y-3 pb-5">
           <Avatar className="size-20 border-4 border-card text-2xl">
             {photo && <AvatarImage src={photo} alt="Your photo" />}
