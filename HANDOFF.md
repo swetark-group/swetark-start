@@ -583,3 +583,5 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 
 - Sign-in card, staggered entrances (`.stagger` utility in `globals.css`), hover lift, shimmer skeletons, growing title underline. Pure CSS/class changes; no logic changes.
 - Next candidates: remaining workspace pages (tables, forms) and the sidebar; only on the Project Authority's instruction.
+
+- Social links (0.72.3): LinkedIn, Instagram, YouTube in `src/content/home.ts` (`contact.social`). WhatsApp and X still waiting for links.

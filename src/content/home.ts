@@ -67,6 +67,16 @@ export const HOME = {
     email: 'info@swetark.com',
     phone: '+916352730431',
     phoneDisplay: '+91 63527 30431',
+    // Official pages supplied by the Project Authority (24 Dec 2026). WhatsApp and X: no links supplied, so not shown.
+    social: [
+      {
+        id: 'linkedin',
+        label: 'LinkedIn',
+        url: 'https://www.linkedin.com/company/swetark-consultancy-services',
+      },
+      { id: 'instagram', label: 'Instagram', url: 'https://www.instagram.com/swetark_group' },
+      { id: 'youtube', label: 'YouTube', url: 'https://www.youtube.com/@teamswetark' },
+    ],
     offices: [
       {
         label: 'International Office (GIFT CITY)',

@@ -121,6 +121,18 @@ describe('route protection', () => {
     for (const link of screen.getAllByRole('link', { name: /^Create an account$/ }))
       expect(link).toHaveAttribute('href', '/register')
     expect(screen.getAllByRole('link', { name: 'Privacy policy' })[0]).toHaveAttribute('href', '/privacy')
+    for (const [name, url] of [
+      ['LinkedIn', 'https://www.linkedin.com/company/swetark-consultancy-services'],
+      ['Instagram', 'https://www.instagram.com/swetark_group'],
+      ['YouTube', 'https://www.youtube.com/@teamswetark'],
+    ] as const) {
+      const links = screen.getAllByRole('link', { name: new RegExp(`Swetark on ${name}`) })
+      for (const link of links) {
+        expect(link).toHaveAttribute('href', url)
+        expect(link).toHaveAttribute('target', '_blank')
+        expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
+      }
+    }
     for (const link of screen.getAllByRole('link', { name: 'info@swetark.com' }))
       expect(link).toHaveAttribute('href', 'mailto:info@swetark.com')
   })

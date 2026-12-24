@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.72.3 — 2026-12-24 — Home page: social media links
+
+- LinkedIn, Instagram and YouTube icons in Contact Us and the footer, linking to the official pages supplied by the Project Authority (open in a new tab). WhatsApp and X are not shown because no links were supplied.
+
 ## 0.72.2 — 2026-12-24 — Home page: Message from the CEO
 
 - The message now opens with the Project Authority's own paragraph, unchanged, followed by three short paragraphs written from what START already says about itself (Know Yourself, Digital Skill Passport, verified progress). No figures, awards or claims about the Group.
