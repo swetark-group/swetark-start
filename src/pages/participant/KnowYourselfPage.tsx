@@ -237,10 +237,12 @@ export function KnowYourselfPage() {
               </Button>
               <Button
                 variant="ghost"
-                disabled={skip.isPending || index >= flat.length - 1}
+                disabled={skip.isPending}
                 onClick={() => {
                   if (!isAnswered(q)) skip.mutate(q)
-                  open(index + 1)
+                  // on the last question there is nothing further to open, so skipping returns to the module page
+                  if (index >= flat.length - 1) exit()
+                  else open(index + 1)
                 }}
               >
                 <SkipForward aria-hidden /> Skip
