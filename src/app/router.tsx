@@ -11,6 +11,7 @@ import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import type { RouteHandle } from '@/layouts/Breadcrumbs'
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
+import { HomePage } from '@/pages/auth/HomePage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
@@ -66,6 +67,7 @@ export const routes: RouteObject[] = [
           {
             element: <RedirectIfAuthenticated />,
             children: [
+              { index: true, element: <HomePage /> },
               { path: 'login', element: <LoginPage /> },
               { path: 'register', element: <RegisterPage /> },
               { path: 'register/student', element: <RegisterPage student /> },
@@ -99,7 +101,6 @@ export const routes: RouteObject[] = [
       {
         element: <RequireAuth />,
         children: [
-          { index: true, element: <Navigate to="/app" replace /> },
           {
             element: <AuthenticatedShell />,
             children: [

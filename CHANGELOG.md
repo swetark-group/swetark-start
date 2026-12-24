@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.70.1 — Home page and logo without a white panel (24 Dec 2026)
+
+- The main address now opens a **Home page** with Sign in and Create an account (and a link for students of a partner university). People who are already signed in still go straight to their workspace. Before, the main address went straight to the sign-in form.
+- On dark surfaces (sidebar, sign-in side panel) the logo is shown in a light version directly on the surface, with no white panel behind it. Light logo and icon files added. No database change.
+
 ## 0.70.0 — New Swetark START logo and colour theme (24 Dec 2026)
 
 - New logo supplied by the Project Authority (book, steps and star with SWETARK START) replaces the old logo everywhere: sidebar, collapsed sidebar, sign-in and sign-up, legal pages and the browser icon. The full form (Swetark Talent Advancement, Recruitment & Transformation) and the tagline stay under it. On dark surfaces the logo sits on a white plate because its navy and teal need a light background.

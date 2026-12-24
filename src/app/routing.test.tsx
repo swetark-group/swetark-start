@@ -96,7 +96,7 @@ beforeEach(() => {
 })
 
 describe('route protection', () => {
-  it.each(['/admin', '/participant/documents', '/audit', '/account/profile', '/app', '/'])(
+  it.each(['/admin', '/participant/documents', '/audit', '/account/profile', '/app'])(
     'redirects unauthenticated visitors from %s to sign-in',
     async (path) => {
       const router = renderAt(path)
@@ -104,6 +104,14 @@ describe('route protection', () => {
       expect(router.state.location.pathname).toBe('/login')
     },
   )
+
+  it('opens the home page at the main address, with Sign in and Create an account', async () => {
+    const router = renderAt('/')
+    expect(await screen.findByRole('heading', { name: 'Welcome to START' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/')
+    expect(screen.getByRole('link', { name: /Sign in/ })).toHaveAttribute('href', '/login')
+    expect(screen.getByRole('link', { name: /Create an account/ })).toHaveAttribute('href', '/register')
+  })
 
   it('shows a not-found page for unknown routes', async () => {
     renderAt('/no-such-page')
