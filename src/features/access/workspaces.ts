@@ -186,6 +186,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       },
       { label: 'Reminders', to: '/admin/reminders', icon: SlidersHorizontal, permission: 'automation.run' },
       { label: 'E-mail', to: '/admin/email', icon: Mail, permission: 'automation.run' },
+      { label: 'System health', to: '/admin/system', icon: SlidersHorizontal, permission: 'automation.run' },
       { label: 'Background jobs', to: '/admin/jobs', icon: SlidersHorizontal, permission: 'automation.run' },
       { label: 'Audit trail', to: '/audit/trail', icon: ScrollText, permission: 'audit.read' },
     ],
