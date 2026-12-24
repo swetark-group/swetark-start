@@ -27,6 +27,7 @@ const ICONS = { identity: BadgeCheck, learning: GraduationCap, progress: LineCha
 
 const NAV = [
   { href: '#about', label: 'About Us' },
+  { href: '#vision', label: 'Vision' },
   { href: '#ceo', label: 'CEO Message' },
   { href: '#contact', label: 'Contact Us' },
 ]
@@ -245,6 +246,40 @@ function About() {
   )
 }
 
+function Vision() {
+  const v = HOME.vision
+  return (
+    <section
+      id="vision"
+      className="sidebar-surface relative scroll-mt-20 overflow-hidden bg-sidebar py-16 text-sidebar-foreground md:py-24"
+      aria-labelledby="vision-title"
+    >
+      <div
+        aria-hidden
+        className="fx-float pointer-events-none absolute -top-32 -left-24 size-[26rem] rounded-full bg-violet/25 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-4xl px-5">
+        <Reveal>
+          <p className="text-sm font-semibold tracking-widest text-sidebar-highlight uppercase">{v.intro}</p>
+          <h2 id="vision-title" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
+            {v.heading}
+          </h2>
+          <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
+        </Reveal>
+        <Reveal delay={100}>
+          <p className="mt-8 text-lg leading-relaxed text-balance sm:text-xl">{v.text}</p>
+        </Reveal>
+        <Reveal delay={200}>
+          <div className="mt-8 flex items-start gap-3 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+            <GraduationCap className="mt-0.5 size-6 shrink-0 text-sidebar-highlight" aria-hidden />
+            <p className="text-base leading-relaxed">{v.students}</p>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 function CeoMessage() {
   const c = HOME.ceo
   return (
@@ -446,6 +481,7 @@ export function HomePage() {
       <main>
         <Hero />
         <About />
+        <Vision />
         <CeoMessage />
         <Contact />
       </main>

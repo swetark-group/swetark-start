@@ -114,7 +114,7 @@ describe('route protection', () => {
       }),
     ).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/')
-    for (const name of ['About Us', 'Message from the CEO', 'Contact Us'])
+    for (const name of ['About Us', 'Our Vision', 'Message from the CEO', 'Contact Us'])
       expect(screen.getByRole('heading', { name })).toBeInTheDocument()
     for (const link of screen.getAllByRole('link', { name: /^Sign in$/ }))
       expect(link).toHaveAttribute('href', '/login')
