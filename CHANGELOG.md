@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.67.0 — Rights review (24 Dec 2026)
+
+- Decided by the Project Authority through the roles questionnaire. Migration `20270156000100` (NOT yet applied to stdp-dev): four roles retired with status only and history kept (Assessor, Auditor, Certification Officer, Commercial Administrator; nobody held them).
+- Finance Officer takes over Commercial Administrator's work (Commercial workspace) and may approve credit notes and refunds. Tax rates shared by every organisation moved to their own right `commercial.shared_rates.manage`, held by the Super Administrator only, so the refund right does not widen it.
+- Learning Administrator may design and revoke certificates (certificates are issued automatically): new rights `certification.design.manage`, `certification.revoke`, plus `certification.read`. Group Administrator and Super Administrator hold them too; the older `certification.manage` still works for issuing.
+- Faculty get **My participants** (`/faculty/participants`, right `faculty.participants.read`): participants of the courses they are allocated to, with name, STDP ID and progress only (no e-mail or phone).
+- Tests: DB test 79 (rights, retirement, faculty view, revoke and design, refusal for others); unit test for the new page. Test 09 now uses Finance Officer as its privileged role.
+- Not built yet: limiting Programme Administrator to assigned programmes (about 48 functions and 32 policies need the check; planned as its own milestone).
+
 ## 0.66.1
 
 - Docs only: migration `20270155000100` (organisation settings) is applied to stdp-dev and PR #124 is merged (24 Dec 2026, Project Authority's yes). Checked in the database: permission held by 3 roles, four contact columns present, function not executable by anonymous visitors, executable by signed-in users. Not yet tried by a person in a signed-in browser.

@@ -6820,6 +6820,27 @@ export type Database = {
         Args: { p_format: string; p_organisation_id: string }
         Returns: Json
       }
+      faculty_course_participants: {
+        Args: { p_course_id: string }
+        Returns: {
+          course_status: string
+          enrolment_id: string
+          enrolment_status: string
+          last_recorded: string
+          participant_name: string
+          stdp_id: string
+        }[]
+      }
+      faculty_my_courses: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          allocation_role: string
+          course_id: string
+          course_title: string
+          enrolled_count: number
+          programme_name: string
+        }[]
+      }
       fees_not_paid: {
         Args: Record<PropertyKey, never>
         Returns: {

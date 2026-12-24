@@ -171,11 +171,11 @@ select tests.throws(
   'non-privileged roles do not need an approval request', '23514');
 select tests.throws(
   format($$select public.request_role_assignment('%s', '%s', 'Requesting a role for myself is not allowed')$$,
-         tests.membership_id('orgadmin@stdp.test', 'STDP-PARTICIPANTS'), tests.role_id('commercial_admin')),
+         tests.membership_id('orgadmin@stdp.test', 'STDP-PARTICIPANTS'), tests.role_id('finance_officer')),
   'nobody can request a role for themselves', '42501');
 select tests.throws(
   format($$select public.request_role_assignment('%s', '%s', 'This person is in another organisation')$$,
-         tests.membership_id('uniadmin@stdp.test', 'DEMO-UNIVERSITY'), tests.role_id('commercial_admin')),
+         tests.membership_id('uniadmin@stdp.test', 'DEMO-UNIVERSITY'), tests.role_id('finance_officer')),
   'a request is limited to organisations the requester administers', '42501');
 select tests.throws(
   format($$select public.decide_approval('%s', true, 'I approve my own request, please')$$,
@@ -227,7 +227,7 @@ reset role;
 select tests.authenticate_as('orgadmin@stdp.test');
 select tests.lives(
   format($$select public.request_role_assignment('%s', '%s', 'Request that will be rejected for the test')$$,
-         tests.membership_id('faculty@stdp.test', 'STDP-PARTICIPANTS'), tests.role_id('commercial_admin')),
+         tests.membership_id('faculty@stdp.test', 'STDP-PARTICIPANTS'), tests.role_id('finance_officer')),
   'another request is raised');
 reset role;
 select tests.authenticate_as('superadmin@stdp.test');
@@ -238,7 +238,7 @@ select tests.lives(
 select tests.ok(
   not exists (select 1 from public.membership_roles mr
               where mr.membership_id = tests.membership_id('faculty@stdp.test', 'STDP-PARTICIPANTS')
-                and mr.role_id = tests.role_id('commercial_admin')),
+                and mr.role_id = tests.role_id('finance_officer')),
   'a rejected request grants nothing');
 reset role;
 select tests.authenticate_as('orgadmin@stdp.test');

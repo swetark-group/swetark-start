@@ -23,7 +23,7 @@ export function PricingPage() {
   const manage = can('commercial.manage')
   const [org, setOrg] = useState('')
   const [fee, setFeeForm] = useState({ programme: '', currency: 'INR', amount: '', tax: '' })
-  const canShare = can('commercial.credit.approve')
+  const canShare = can('commercial.shared_rates.manage')
   const [tax, setTax] = useState({ name: '', percent: '', scope: '' })
   const taxScope = tax.scope || (canShare ? 'all' : 'org')
   const orgList = (context?.memberships ?? [])
