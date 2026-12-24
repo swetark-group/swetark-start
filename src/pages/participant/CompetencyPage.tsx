@@ -4,13 +4,14 @@ import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { NativeSelect } from '@/components/ui/native-select'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { FormField } from '@/components/common/FormField'
 import { GAP_LABEL, GAP_TONE, levelLabel, readiness, type GapStatus } from '@/features/competency/levels'
 import { getGaps, listFrameworks } from '@/services/competency'
+import { getSuggestions } from '@/services/learning'
 
 export function CompetencyPage() {
   const [fw, setFw] = useState('')
@@ -18,13 +19,18 @@ export function CompetencyPage() {
   const active = (frameworks.data ?? []).filter((f) => f.status === 'active')
   const id = fw || active[0]?.id || ''
   const gaps = useQuery({ queryKey: ['competency', 'gaps', id], queryFn: () => getGaps(id), enabled: !!id })
+  const suggestions = useQuery({
+    queryKey: ['learning', 'suggestions', id],
+    queryFn: () => getSuggestions(id),
+    enabled: !!id,
+  })
   const r = readiness((gaps.data ?? []).map((g) => ({ weight: g.weight, gap_status: g.gap_status })))
 
   return (
     <>
       <PageHeader
         title="My competency gaps"
-        description="Your passport skills compared with what a role needs. “Met (verified)” counts only when a verifier has confirmed the claim. Proposed design PD-04."
+        description="Your passport skills compared with what a role needs. “Met (verified)” counts only when a verifier has confirmed the claim."
       />
       {frameworks.isError ? (
         <ErrorState error={frameworks.error} onRetry={() => frameworks.refetch()} />
@@ -32,8 +38,8 @@ export function CompetencyPage() {
         <Skeleton className="h-32" />
       ) : active.length === 0 ? (
         <EmptyState
-          title="No active competency frameworks"
-          description="An administrator publishes frameworks under Administration → Competency."
+          title="No job roles to compare with yet"
+          description="Your gaps appear here once START publishes the skills a job role needs. You can add your own skills in My passport now."
         />
       ) : (
         <div className="grid gap-4">
@@ -86,6 +92,33 @@ export function CompetencyPage() {
                       ))}
                     </TableBody>
                   </Table>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle>Programmes that develop your missing skills</CardTitle>
+                </CardHeader>
+                <CardContent className="grid gap-3 text-sm">
+                  {suggestions.isPending ? (
+                    <Skeleton className="h-10" />
+                  ) : suggestions.isError ? (
+                    <ErrorState error={suggestions.error} onRetry={() => suggestions.refetch()} />
+                  ) : suggestions.data.length === 0 ? (
+                    <p className="text-muted-foreground">No published programme covers your current gaps.</p>
+                  ) : (
+                    suggestions.data.map((s) => (
+                      <div
+                        key={s.programme_id}
+                        className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
+                      >
+                        <span>{s.programme_name}</span>
+                        <span className="text-muted-foreground">covers {s.skills_covered} gap skill(s)</span>
+                      </div>
+                    ))
+                  )}
+                  <Link className="w-fit underline" to="/participant/courses">
+                    Go to courses
+                  </Link>
                 </CardContent>
               </Card>
               <p className="text-sm text-muted-foreground">
