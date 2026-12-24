@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.73.0 — 2026-12-24 — My competency gaps restored
+
+- Back in the participant menu (Project Authority's instruction), now also listing the published programmes that develop the missing skills.
+- No competency framework exists yet on stdp-dev, so the page shows an empty state until one is published.
+
 ## 0.72.3 — 2026-12-24 — Home page: social media links
 
 - LinkedIn, Instagram and YouTube icons in Contact Us and the footer, linking to the official pages supplied by the Project Authority (open in a new tab). WhatsApp and X are not shown because no links were supplied.
