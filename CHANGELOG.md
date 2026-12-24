@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.71.0 — 2026-12-24 — New Home page
+
+- The main address now opens a full Home page (header with About Us / CEO Message / Contact Us links, animated hero, About Us, Message from the CEO, Contact Us with both offices, footer with Privacy policy, Terms and addresses). Signed-in people still go straight to their workspace.
+- Contact details as supplied by the Project Authority: info@swetark.com, +91 63527 30431, International Office (GIFT CITY) and Domestic Office (India).
+- Subtle motion: content rises in on load, sections fade in as they are scrolled to, feature cards float gently; all of it is switched off for people who ask their device for reduced motion.
+- Sign-in and sign-up pages have a "Home" link and a soft entrance.
+- **Drafts awaiting approval:** the About Us text and the CEO message are drafts written only from what START already says (no figures, awards or quotes). The CEO photo is in (`src/assets/ceo.webp`, background removed, shown on the brand gradient); name "CA Swetang Pandya" and designation "Executive Chairman & Group CEO" as supplied by the Project Authority. No social-media links yet (URLs not supplied).
+- Wording lives in `src/content/home.ts`.
+
 ## 0.70.1 — Home page and logo without a white panel (24 Dec 2026)
 
 - The main address now opens a **Home page** with Sign in and Create an account (and a link for students of a partner university). People who are already signed in still go straight to their workspace. Before, the main address went straight to the sign-in form.

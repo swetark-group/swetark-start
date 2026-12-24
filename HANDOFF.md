@@ -572,3 +572,9 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - `src/features/documents/` (categories + shared `DocumentsPanel`) is used by `/participant/documents` and by My Skill Passport. Six categories with their own examples; `other` (older uploads) shows under Other certifications. No schema change.
 - Skills: `src/features/passport/skills.ts` groups the approved skill catalogue by field (a record with children is a field; only skills can be claimed). Starter catalogue: `supabase/ops/starter_skill_catalogue.sql` (17 fields, 144 skills), to be run once on each Supabase project after the Project Authority's yes; until it is run the skill list is empty (as before).
 - Not built: students proposing a skill that is not in the list; document type master data (10.85 `document_type`) is not used for the categories.
+
+## Home page (24 Dec 2026, 0.71.0)
+
+- `/` is now a full public landing page (`src/pages/home/HomePage.tsx`, wording in `src/content/home.ts`), outside `AuthLayout`, wrapped by `RedirectIfAuthenticated`.
+- About Us and CEO message are **drafts** for Project Authority approval. CEO photo supplied (`src/assets/ceo.webp`, cut out); name "CA Swetang Pandya", designation "Executive Chairman & Group CEO" (the supplied image showed two lines; the longer one used, change in `src/content/home.ts` if wrong). Social links pending URLs.
+- Next planned: animated polish of sign-in and signed-in dashboards (scope chosen by the Project Authority: Home, sign-in, then dashboards).

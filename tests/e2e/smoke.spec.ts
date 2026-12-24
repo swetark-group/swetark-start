@@ -96,15 +96,20 @@ test.describe('single-URL application shell', () => {
 })
 
 test.describe('home page', () => {
-  test('the main address opens the home page, and its buttons lead to sign-in and sign-up', async ({
+  test('the main address opens the home page with its sections; the buttons lead to sign-in and sign-up', async ({
     page,
   }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { name: 'Welcome to START' })).toBeVisible()
-    await page.getByRole('link', { name: 'Sign in' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Global Professional Excellence')
+    await expect(page.getByRole('heading', { name: 'About Us' })).toBeAttached()
+    await expect(page.getByRole('heading', { name: 'Contact Us' })).toBeAttached()
+    await expect(
+      page.getByRole('contentinfo').getByRole('link', { name: 'Privacy policy' }).first(),
+    ).toBeAttached()
+    await page.getByRole('main').getByRole('link', { name: 'Sign in' }).first().click()
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
     await page.goto('/')
-    await page.getByRole('link', { name: 'Create an account' }).click()
+    await page.getByRole('main').getByRole('link', { name: 'Create an account' }).first().click()
     await expect(page).toHaveURL(/\/register$/)
   })
 })
