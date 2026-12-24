@@ -1,7 +1,7 @@
 /**
  * Wording for the public Home page. Edit the text here; the page picks it up. The contact details were supplied by the
  * Project Authority (24 Dec 2026). About Us and the Vision use the Project Authority's own text (24 Dec 2026) plus two short
- * sentences added at his request (GIFT City presence; students). The CEO message is still a DRAFT for approval.
+ * sentences added at his request (GIFT City presence; students). The CEO message opens with his own paragraph; the rest is a draft for his approval.
  */
 export const HOME = {
   hero: {
@@ -53,10 +53,13 @@ export const HOME = {
     name: 'CA Swetang Pandya',
     title: 'Executive Chairman & Group CEO',
     initials: 'SP',
+    // The first paragraph is the Project Authority's own text (24 Dec 2026), unchanged. The rest was written for him
+    // from what START already says about itself, and is for him to approve.
     message: [
-      'Every person carries more potential than a CV can show. START was created so that potential can be discovered, developed and recognised.',
-      'Our aim is simple: to give each participant a clear starting point, an honest record of what they can do, and a path towards professional and earning opportunities.',
-      'I invite you to create your profile, complete Know Yourself at your own pace, and begin your journey with us.',
+      'Every individual possesses a unique combination of knowledge, experience, relationships, interests and abilities. You may already have capabilities that can open doors to professional and earning opportunities you have never considered before.',
+      'START was created to help you discover those capabilities, build on them and have them recognised. In Know Yourself, you can tell us about your education, interests, strengths and goals at your own pace, so that we can help you find the learning and opportunities that fit you.',
+      'Every participant receives one permanent professional identity and a Digital Skill Passport, with learning, practical training, assessment and certification in one place, so that your progress is verified and your path is clear: from potential to global professional excellence.',
+      'I invite you to create your profile and begin your journey with us.',
     ],
   },
   contact: {

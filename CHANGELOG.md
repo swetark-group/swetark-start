@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.72.2 — 2026-12-24 — Home page: Message from the CEO
+
+- The message now opens with the Project Authority's own paragraph, unchanged, followed by three short paragraphs written from what START already says about itself (Know Yourself, Digital Skill Passport, verified progress). No figures, awards or claims about the Group.
+
 ## 0.72.1 — 2026-12-24 — Home page: About Us and Our Vision wording
 
 - About Us now uses the Project Authority's own text, plus one sentence on the GIFT City presence (International Office and Domestic Office).
