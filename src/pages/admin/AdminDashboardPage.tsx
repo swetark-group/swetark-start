@@ -155,7 +155,7 @@ export function AdminDashboardPage() {
             )}
             {canAudit && (
               <Link
-                to="/audit"
+                to="/audit/trail"
                 className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
               >
                 Open audit trail <ArrowRight className="size-3.5" aria-hidden />

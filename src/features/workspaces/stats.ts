@@ -1,5 +1,6 @@
 import type { WorkspaceKey } from '@/features/access/workspaces'
 import { requireSupabase } from '@/lib/supabase'
+import { listUpiOrdersForReview } from '@/upi-payment/service'
 
 /** One counted figure on a staff workspace dashboard. Every figure is counted from recorded rows the person may see. */
 export interface StatDef {
@@ -21,6 +22,221 @@ async function n(q: CountResult): Promise<number> {
 const head = { count: 'exact', head: true } as const
 
 export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
+  finance: [
+    {
+      key: 'invoices_draft',
+      label: 'Draft invoices',
+      hint: 'Not yet issued',
+      to: '/finance/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'draft')),
+    },
+    {
+      key: 'invoices_issued',
+      label: 'Issued, unpaid',
+      hint: 'Issued and nothing received yet',
+      to: '/finance/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'issued')),
+    },
+    {
+      key: 'invoices_part_paid',
+      label: 'Part paid',
+      hint: 'Some money received, a balance remains',
+      to: '/finance/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'part_paid')),
+    },
+    {
+      key: 'invoices_paid',
+      label: 'Paid invoices',
+      hint: 'Settled in full',
+      to: '/finance/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'paid')),
+    },
+    {
+      key: 'payments_unreconciled',
+      label: 'Payments to reconcile',
+      hint: 'Recorded, not yet confirmed as received, and not reversed',
+      to: '/finance/invoices',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('payments')
+            .select('id', head)
+            .is('reconciled_at', null)
+            .is('reversed_at', null),
+        ),
+    },
+    {
+      key: 'quotations_sent',
+      label: 'Quotations sent',
+      hint: 'Waiting for the customer',
+      to: '/finance/quotations',
+      count: () => n(requireSupabase().from('quotations').select('id', head).eq('status', 'sent')),
+    },
+    {
+      key: 'credit_notes_requested',
+      label: 'Credit notes to decide',
+      hint: 'Requested and waiting for a second person',
+      to: '/finance/adjustments',
+      count: () => n(requireSupabase().from('credit_notes').select('id', head).eq('status', 'requested')),
+    },
+    {
+      key: 'refunds_requested',
+      label: 'Refunds to decide',
+      hint: 'Requested and waiting for a second person',
+      to: '/finance/adjustments',
+      count: () => n(requireSupabase().from('refunds').select('id', head).eq('status', 'requested')),
+    },
+    {
+      key: 'upi_pending',
+      label: 'UPI payments to review',
+      hint: 'Paid by the learner, waiting for your approval',
+      to: '/finance/online-payments',
+      count: async () => (await listUpiOrdersForReview('pending_review')).length,
+    },
+  ],
+  commercial: [
+    {
+      key: 'invoices_draft',
+      label: 'Draft invoices',
+      hint: 'Not yet issued',
+      to: '/commercial/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'draft')),
+    },
+    {
+      key: 'invoices_issued',
+      label: 'Issued, unpaid',
+      hint: 'Issued and nothing received yet',
+      to: '/commercial/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'issued')),
+    },
+    {
+      key: 'invoices_part_paid',
+      label: 'Part paid',
+      hint: 'Some money received, a balance remains',
+      to: '/commercial/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'part_paid')),
+    },
+    {
+      key: 'invoices_paid',
+      label: 'Paid invoices',
+      hint: 'Settled in full',
+      to: '/commercial/invoices',
+      count: () => n(requireSupabase().from('invoices').select('id', head).eq('status', 'paid')),
+    },
+    {
+      key: 'payments_unreconciled',
+      label: 'Payments to reconcile',
+      hint: 'Recorded, not yet confirmed as received, and not reversed',
+      to: '/commercial/invoices',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('payments')
+            .select('id', head)
+            .is('reconciled_at', null)
+            .is('reversed_at', null),
+        ),
+    },
+  ],
+  employer: [
+    {
+      key: 'opportunities_open',
+      label: 'Open opportunities',
+      hint: 'Visible to people who have given consent',
+      to: '/employer/opportunities',
+      count: () => n(requireSupabase().from('opportunities').select('id', head).eq('status', 'open')),
+    },
+    {
+      key: 'opportunities_draft',
+      label: 'Draft opportunities',
+      hint: 'Not yet published',
+      to: '/employer/opportunities',
+      count: () => n(requireSupabase().from('opportunities').select('id', head).eq('status', 'draft')),
+    },
+    {
+      key: 'applications_new',
+      label: 'New applications',
+      hint: 'Applied, not yet decided',
+      to: '/employer/opportunities',
+      count: () => n(requireSupabase().from('applications').select('id', head).eq('status', 'applied')),
+    },
+    {
+      key: 'applications_shortlisted',
+      label: 'Shortlisted',
+      hint: 'Candidates you shortlisted',
+      to: '/employer/opportunities',
+      count: () => n(requireSupabase().from('applications').select('id', head).eq('status', 'shortlisted')),
+    },
+    {
+      key: 'applications_placed',
+      label: 'Placed',
+      hint: 'Candidates who took a role',
+      to: '/employer/opportunities',
+      count: () => n(requireSupabase().from('applications').select('id', head).eq('status', 'placed')),
+    },
+    {
+      key: 'claims_to_confirm',
+      label: 'Claims to confirm',
+      hint: 'People asked you to confirm their employment',
+      to: '/employer/verifications',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('employer_verification_requests')
+            .select('id', head)
+            .eq('status', 'requested'),
+        ),
+    },
+  ],
+  audit: [
+    {
+      key: 'events_day',
+      label: 'Changes in the last 24 hours',
+      hint: 'Recorded in the audit trail',
+      to: '/audit/trail',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('audit_events')
+            .select('id', head)
+            .gte('occurred_at', new Date(Date.now() - 24 * 3600 * 1000).toISOString()),
+        ),
+    },
+    {
+      key: 'events_week',
+      label: 'Changes in the last 7 days',
+      hint: 'Recorded in the audit trail',
+      to: '/audit/trail',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('audit_events')
+            .select('id', head)
+            .gte('occurred_at', new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString()),
+        ),
+    },
+    {
+      key: 'events_deletes',
+      label: 'Deletions in the last 7 days',
+      hint: 'Rows removed (never people, roles, documents or audit rows)',
+      to: '/audit/trail',
+      count: () =>
+        n(
+          requireSupabase()
+            .from('audit_events')
+            .select('id', head)
+            .eq('action', 'DELETE')
+            .gte('occurred_at', new Date(Date.now() - 7 * 24 * 3600 * 1000).toISOString()),
+        ),
+    },
+    {
+      key: 'student_downloads',
+      label: 'Student data downloads',
+      hint: 'Every download is on record',
+      to: '/audit/trail',
+      count: () => n(requireSupabase().from('data_export_log').select('id', head)),
+    },
+  ],
   support: [
     {
       key: 'members_active',

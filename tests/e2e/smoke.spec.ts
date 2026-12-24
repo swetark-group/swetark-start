@@ -59,6 +59,13 @@ test.describe('single-URL application shell', () => {
     '/account/security',
     '/participant/documents',
     '/audit',
+    '/audit/trail',
+    '/finance',
+    '/commercial',
+    '/employer',
+    '/account/settings',
+    '/admin/organisation-settings',
+    '/admin/system',
     '/modules/M03',
     '/workspace/faculty',
   ]) {

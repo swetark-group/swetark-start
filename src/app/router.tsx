@@ -310,6 +310,11 @@ export const routes: RouteObject[] = [
                         handle: crumb('E-mail'),
                       },
                       {
+                        path: 'system',
+                        lazy: page(() => import('@/pages/admin/AdminSystemPage'), 'AdminSystemPage'),
+                        handle: crumb('System health'),
+                      },
+                      {
                         path: 'jobs',
                         lazy: page(() => import('@/pages/admin/AdminJobsPage'), 'AdminJobsPage'),
                         handle: crumb('Background jobs'),
@@ -343,6 +348,19 @@ export const routes: RouteObject[] = [
                         path: 'settings',
                         lazy: page(() => import('@/pages/admin/AdminSettingsPage'), 'AdminSettingsPage'),
                         handle: crumb('Configuration'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="admin.organisation.settings" />,
+                    children: [
+                      {
+                        path: 'organisation-settings',
+                        lazy: page(
+                          () => import('@/pages/admin/OrganisationSettingsPage'),
+                          'OrganisationSettingsPage',
+                        ),
+                        handle: crumb('Organisation settings'),
                       },
                     ],
                   },
@@ -428,7 +446,13 @@ export const routes: RouteObject[] = [
                 element: <RequireWorkspace workspace="finance" />,
                 handle: crumb('Finance'),
                 children: [
-                  { index: true, element: <Navigate to="/finance/invoices" replace /> },
+                  {
+                    index: true,
+                    lazy: async () => {
+                      const m = await import('@/pages/workspace/StaffWorkspacePage')
+                      return { Component: () => <m.StaffWorkspacePage workspace="finance" /> }
+                    },
+                  },
                   {
                     element: <RequirePermission permission="commercial.read" />,
                     children: [
@@ -487,7 +511,13 @@ export const routes: RouteObject[] = [
                 element: <RequireWorkspace workspace="commercial" />,
                 handle: crumb('Commercial'),
                 children: [
-                  { index: true, element: <Navigate to="/commercial/invoices" replace /> },
+                  {
+                    index: true,
+                    lazy: async () => {
+                      const m = await import('@/pages/workspace/StaffWorkspacePage')
+                      return { Component: () => <m.StaffWorkspacePage workspace="commercial" /> }
+                    },
+                  },
                   {
                     element: <RequirePermission permission="commercial.read" />,
                     children: [
@@ -505,7 +535,13 @@ export const routes: RouteObject[] = [
                 element: <RequireWorkspace workspace="employer" />,
                 handle: crumb('Employer'),
                 children: [
-                  { index: true, element: <Navigate to="/employer/opportunities" replace /> },
+                  {
+                    index: true,
+                    lazy: async () => {
+                      const m = await import('@/pages/workspace/StaffWorkspacePage')
+                      return { Component: () => <m.StaffWorkspacePage workspace="employer" /> }
+                    },
+                  },
                   {
                     element: <RequirePermission permission="opportunities.manage" />,
                     children: [
@@ -716,10 +752,31 @@ export const routes: RouteObject[] = [
               },
               {
                 path: 'audit',
-                element: <RequirePermission permission="audit.read" />,
-                handle: crumb('Audit trail'),
+                handle: crumb('Audit'),
                 children: [
-                  { index: true, lazy: page(() => import('@/pages/audit/AuditTrailPage'), 'AuditTrailPage') },
+                  {
+                    element: <RequireWorkspace workspace="audit" />,
+                    children: [
+                      {
+                        index: true,
+                        lazy: async () => {
+                          const m = await import('@/pages/workspace/StaffWorkspacePage')
+                          return { Component: () => <m.StaffWorkspacePage workspace="audit" /> }
+                        },
+                      },
+                    ],
+                  },
+                  {
+                    path: 'trail',
+                    element: <RequirePermission permission="audit.read" />,
+                    handle: crumb('Audit trail'),
+                    children: [
+                      {
+                        index: true,
+                        lazy: page(() => import('@/pages/audit/AuditTrailPage'), 'AuditTrailPage'),
+                      },
+                    ],
+                  },
                 ],
               },
               ...STAFF_WORKSPACES.map((w) => ({
@@ -776,6 +833,11 @@ export const routes: RouteObject[] = [
                 path: 'notifications',
                 lazy: page(() => import('@/pages/account/NotificationsPage'), 'NotificationsPage'),
                 handle: crumb('Notifications'),
+              },
+              {
+                path: 'account/settings',
+                lazy: page(() => import('@/pages/account/SettingsPage'), 'SettingsPage'),
+                handle: crumb('My settings'),
               },
               {
                 path: 'account/security',
