@@ -69,6 +69,7 @@ test.describe('single-URL application shell', () => {
     '/admin/applicant-questionnaire',
     '/management/applicant-profiles',
     '/faculty/participants',
+    '/admin/programme-assignments',
     '/admin/organisation-settings',
     '/admin/system',
     '/modules/M03',
