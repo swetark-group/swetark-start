@@ -41,8 +41,8 @@ export const HOME = {
   },
   ceo: {
     heading: 'Message from the CEO',
-    name: 'Swetang Pandya',
-    title: 'Chairman and Group CEO, Swetark Group',
+    name: 'CA Swetang Pandya',
+    title: 'Executive Chairman & Group CEO',
     initials: 'SP',
     message: [
       'Every person carries more potential than a CV can show. START was created so that potential can be discovered, developed and recognised.',

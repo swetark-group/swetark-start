@@ -260,11 +260,17 @@ function CeoMessage() {
           <Reveal className="mx-auto md:mx-0">
             <figure className="text-center">
               {CEO_PHOTO ? (
-                <img
-                  src={CEO_PHOTO}
-                  alt={`${c.name}, ${c.title}`}
-                  className="mx-auto aspect-[4/5] w-60 rounded-2xl object-cover shadow-lg ring-4 ring-white md:w-72"
-                />
+                <div className="brand-gradient relative mx-auto aspect-[4/5] w-60 overflow-hidden rounded-2xl shadow-lg ring-4 ring-white md:w-72">
+                  <div
+                    aria-hidden
+                    className="fx-float absolute -top-10 -right-10 size-44 rounded-full bg-amber/40 blur-3xl"
+                  />
+                  <img
+                    src={CEO_PHOTO}
+                    alt={`${c.name}, ${c.title}`}
+                    className="absolute inset-x-0 bottom-0 h-full w-full object-contain object-bottom"
+                  />
+                </div>
               ) : (
                 <div
                   role="img"
