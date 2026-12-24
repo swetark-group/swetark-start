@@ -6,7 +6,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 ## 0.69.0 — Programme Administrator limited to assigned programmes (24 Dec 2026)
 
-- Migration `20270158000100` (NOT yet applied to stdp-dev). Proposed design PD-01.13; answers given by the Project Authority.
+- Migration `20270158000100` (applied to stdp-dev on 24 Dec 2026 after the Project Authority's yes; PR #129 merged). Proposed design PD-01.13; answers given by the Project Authority.
 - New table `programme_assignments` (status and history kept, nothing deleted), new sensitive right `programme.assign` (Super Administrator only) and a **Programme assignments** screen (`/admin/programme-assignments`) to assign and end programmes.
 - A right held through any role other than Programme Administrator stays unrestricted. A Programme Administrator now acts only on assigned programmes (or ones they created, assigned automatically): enrolments, progress, results, exam chapters and question bank, course materials, schedules and bookings, remedial plans, nominations, faculty allocation, programme and course edits. 34 database functions and about 30 row policies were made programme-aware from their latest definitions; the Programme Administrator still sees every programme in lists.
 - Not tied to one programme and unchanged: partnerships, faculty applications and tiers. Learning pathways and their steps now need an unrestricted right (Super, Group and Learning Administrator).
