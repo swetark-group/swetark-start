@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.69.1 — First live role grants (24 Dec 2026)
+
+- Data only, no code change. Organisation Administrator granted to one person (kamlesh.wicasa@gmail.com) through People & roles, and the Global Professional Foundation Programme assigned to the same person on the new Programme assignments screen, both by the Project Authority's instruction. Checked with read-only queries; no live sign-in test as that person yet.
+
 ## 0.69.0 — Programme Administrator limited to assigned programmes (24 Dec 2026)
 
 - Migration `20270158000100` (applied to stdp-dev on 24 Dec 2026 after the Project Authority's yes; PR #129 merged). Proposed design PD-01.13; answers given by the Project Authority.
