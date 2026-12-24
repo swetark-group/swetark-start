@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router'
-import { Bell, LogOut, ShieldCheck, UserRound } from 'lucide-react'
+import { Bell, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useProfilePhoto } from '@/features/profile/useProfilePhoto'
 import { Button } from '@/components/ui/button'
@@ -49,6 +49,11 @@ export function UserMenu() {
           </div>
         )}
         <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+          <Link to="/account/settings">
+            <Settings aria-hidden /> My settings
+          </Link>
+        </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/account/profile">
             <UserRound aria-hidden /> My profile

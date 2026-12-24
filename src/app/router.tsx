@@ -817,6 +817,11 @@ export const routes: RouteObject[] = [
                 handle: crumb('Notifications'),
               },
               {
+                path: 'account/settings',
+                lazy: page(() => import('@/pages/account/SettingsPage'), 'SettingsPage'),
+                handle: crumb('My settings'),
+              },
+              {
                 path: 'account/security',
                 lazy: page(() => import('@/pages/account/SecurityPage'), 'SecurityPage'),
                 handle: crumb('Security'),
