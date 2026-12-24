@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.65.1
+
+- Docs only: migration `20270154000100` (complete profile before enrolling) is applied to stdp-dev and PR #122 is merged and published (24 Dec 2026). Checked in the database: review functions closed to administrators, approval notice trigger gone, `city` column present, 8 of 8 accounts incomplete until they use the pop-up. Not yet tried in the live app by a person.
+
 ## 0.65.0 — Complete profile before enrolling (23 Dec 2026)
 
 - New mandatory profile (proposed design PD-02.9, the Project Authority's list): photo, full name, country, city, mobile number and e-mail. Education is optional and can list several institutes (saved as Skill Passport education entries).
