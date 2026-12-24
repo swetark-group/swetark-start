@@ -26,6 +26,7 @@ import { listPeopleNames } from '@/services/learning-people'
 export function AdminCertificationPage() {
   const { can } = useAccess()
   const manage = can('certification.manage')
+  const canRevoke = can('certification.revoke')
   const qc = useQueryClient()
   const [expiry, setExpiry] = useState('')
   const [reason, setReason] = useState<Record<string, string>>({})
@@ -161,7 +162,7 @@ export function AdminCertificationPage() {
                       <Badge variant={c.status === 'issued' ? 'success' : 'muted'}>{c.status}</Badge>
                     </TableCell>
                     <TableCell>
-                      {manage && c.status === 'issued' && (
+                      {canRevoke && c.status === 'issued' && (
                         <div className="flex gap-2">
                           <Input
                             aria-label={`Revocation reason for ${c.certificate_number}`}

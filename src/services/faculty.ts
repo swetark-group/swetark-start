@@ -190,3 +190,20 @@ export async function listTierHistory() {
   if (error) throw error
   return data
 }
+
+/** Courses the signed-in faculty member is allocated to, with how many participants are enrolled. */
+export async function listMyTeachingCourses() {
+  const { data, error } = await requireSupabase().rpc('faculty_my_courses')
+  if (error) throw error
+  return data
+}
+export type TeachingCourse = Awaited<ReturnType<typeof listMyTeachingCourses>>[number]
+
+/** Participants of one allocated course: name, STDP ID, enrolment and course progress. No contact details. */
+export async function listCourseParticipants(courseId: string) {
+  const { data, error } = await requireSupabase().rpc('faculty_course_participants', {
+    p_course_id: courseId,
+  })
+  if (error) throw error
+  return data
+}

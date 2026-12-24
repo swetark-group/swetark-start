@@ -261,7 +261,7 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
-                    element: <RequirePermission permission="certification.manage" />,
+                    element: <RequirePermission permission="certification.design.manage" />,
                     children: [
                       {
                         path: 'certificate-designs',
@@ -800,6 +800,19 @@ export const routes: RouteObject[] = [
                               path: 'profile',
                               lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
                               handle: crumb('My faculty profile'),
+                            },
+                          ],
+                        },
+                        {
+                          element: <RequirePermission permission="faculty.participants.read" />,
+                          children: [
+                            {
+                              path: 'participants',
+                              lazy: page(
+                                () => import('@/pages/participant/FacultyParticipantsPage'),
+                                'FacultyParticipantsPage',
+                              ),
+                              handle: crumb('My participants'),
                             },
                           ],
                         },
