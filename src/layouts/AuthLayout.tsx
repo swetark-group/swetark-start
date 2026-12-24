@@ -1,5 +1,5 @@
-import { Outlet } from 'react-router'
-import { BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
+import { Link, Outlet } from 'react-router'
+import { ArrowLeft, BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { BRAND_SANSKRIT } from '@/lib/brand'
@@ -43,11 +43,17 @@ export function AuthLayout() {
         <p className="relative mt-10 text-xs text-sidebar-muted">© {YEAR} Swetark Group</p>
       </aside>
       <main className="relative flex flex-col px-5 pt-8 pb-20 sm:px-10">
-        <div className="flex flex-wrap items-start justify-between gap-3 lg:justify-end">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <Link
+            to="/"
+            className="order-last inline-flex items-center gap-1.5 rounded-md py-1 text-sm font-medium text-primary hover:underline lg:order-none"
+          >
+            <ArrowLeft className="size-4" aria-hidden /> Home
+          </Link>
           <BrandMark className="w-full lg:hidden" large />
           <EnvironmentBadge />
         </div>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
+        <div className="fx-page-enter mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <Outlet />
         </div>
         <p

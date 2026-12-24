@@ -11,7 +11,7 @@ import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import type { RouteHandle } from '@/layouts/Breadcrumbs'
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
-import { HomePage } from '@/pages/auth/HomePage'
+import { HomePage } from '@/pages/home/HomePage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
 import { ResetPasswordPage } from '@/pages/auth/ResetPasswordPage'
@@ -61,13 +61,17 @@ export const routes: RouteObject[] = [
       // Public legal pages: no sign-in needed (also used for the Google consent screen).
       { path: 'privacy', element: <PrivacyPage /> },
       { path: 'terms', element: <TermsPage /> },
+      // The Home page: what anyone sees first. People who are already signed in go straight to their workspace.
+      {
+        element: <RedirectIfAuthenticated />,
+        children: [{ index: true, element: <HomePage /> }],
+      },
       {
         element: <AuthLayout />,
         children: [
           {
             element: <RedirectIfAuthenticated />,
             children: [
-              { index: true, element: <HomePage /> },
               { path: 'login', element: <LoginPage /> },
               { path: 'register', element: <RegisterPage /> },
               { path: 'register/student', element: <RegisterPage student /> },

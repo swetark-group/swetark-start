@@ -105,12 +105,24 @@ describe('route protection', () => {
     },
   )
 
-  it('opens the home page at the main address, with Sign in and Create an account', async () => {
+  it('opens the home page at the main address, with its sections and the sign-in and sign-up buttons', async () => {
     const router = renderAt('/')
-    expect(await screen.findByRole('heading', { name: 'Welcome to START' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', {
+        level: 1,
+        name: /From Potential to Global Professional Excellence/,
+      }),
+    ).toBeInTheDocument()
     expect(router.state.location.pathname).toBe('/')
-    expect(screen.getByRole('link', { name: /Sign in/ })).toHaveAttribute('href', '/login')
-    expect(screen.getByRole('link', { name: /Create an account/ })).toHaveAttribute('href', '/register')
+    for (const name of ['About Us', 'Message from the CEO', 'Contact Us'])
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    for (const link of screen.getAllByRole('link', { name: /^Sign in$/ }))
+      expect(link).toHaveAttribute('href', '/login')
+    for (const link of screen.getAllByRole('link', { name: /^Create an account$/ }))
+      expect(link).toHaveAttribute('href', '/register')
+    expect(screen.getAllByRole('link', { name: 'Privacy policy' })[0]).toHaveAttribute('href', '/privacy')
+    for (const link of screen.getAllByRole('link', { name: 'info@swetark.com' }))
+      expect(link).toHaveAttribute('href', 'mailto:info@swetark.com')
   })
 
   it('shows a not-found page for unknown routes', async () => {
