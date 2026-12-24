@@ -106,7 +106,7 @@ export function ManagementDashboardPage() {
             One bar per complete calendar month, counted from recorded dates. Months before the organisation
             existed are not shown. For an estimate of the coming months, see the KPI scorecard.
           </p>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="stagger grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {MEASURES.map((m, i) => {
               const q = charts[i]!
               if (q.isError) return <ErrorState key={m.value} error={q.error} onRetry={() => q.refetch()} />

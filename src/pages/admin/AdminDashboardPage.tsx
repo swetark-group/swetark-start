@@ -83,7 +83,7 @@ export function AdminDashboardPage() {
       {summary.isError ? (
         <ErrorState error={summary.error} onRetry={() => summary.refetch()} />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <Metric
             label="Active members"
             value={summary.data?.people}

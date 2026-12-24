@@ -31,7 +31,7 @@ export function AuthLayout() {
         />
         <BrandMark inverted large />
         <div className="relative mt-auto max-w-md">
-          <ul className="space-y-4">
+          <ul className="stagger space-y-4">
             {points.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3 text-sm">
                 <Icon className="mt-0.5 size-4 shrink-0 text-sidebar-highlight" aria-hidden />
@@ -53,8 +53,10 @@ export function AuthLayout() {
           <BrandMark className="w-full lg:hidden" large />
           <EnvironmentBadge />
         </div>
-        <div className="fx-page-enter mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <Outlet />
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
+          <div className="auth-card fx-page-enter rounded-2xl border border-border/70 p-6 sm:p-8 [&>div>h1]:text-balance">
+            <Outlet />
+          </div>
         </div>
         <p
           lang="sa"

@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 
 /** Responsive grid for tiles: one column on a phone, two on a tablet, three on a wide screen. */
 export function TileGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn('grid gap-4 sm:grid-cols-2 xl:grid-cols-3', className)}>{children}</div>
+  return <div className={cn('stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3', className)}>{children}</div>
 }
 
 const BANNERS = [
@@ -51,7 +51,7 @@ export function Tile({
   return (
     <section
       className={cn(
-        'flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card text-card-foreground shadow-xs transition-shadow hover:shadow-md',
+        'group/tile flex flex-col overflow-hidden rounded-xl border border-border/80 bg-card text-card-foreground shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg',
         className,
       )}
     >
@@ -62,7 +62,7 @@ export function Tile({
         )}
       >
         <span className="flex min-w-0 items-center gap-2">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/20">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/20 transition-transform duration-300 group-hover/tile:scale-110">
             <Icon className="size-5" aria-hidden />
           </span>
           {label && <span className="truncate text-sm font-semibold tracking-wide">{label}</span>}

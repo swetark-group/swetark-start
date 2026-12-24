@@ -153,6 +153,48 @@
     opacity: 1;
     transform: none;
   }
+  /* Staggered entrance: put `stagger` on a grid or list and its children rise in one after another. */
+  .stagger > * {
+    animation: home-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .stagger > *:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .stagger > *:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .stagger > *:nth-child(4) {
+    animation-delay: 180ms;
+  }
+  .stagger > *:nth-child(5) {
+    animation-delay: 240ms;
+  }
+  .stagger > *:nth-child(6) {
+    animation-delay: 300ms;
+  }
+  .stagger > *:nth-child(n + 7) {
+    animation-delay: 360ms;
+  }
+  /* Page title underline grows in */
+  .fx-underline {
+    transform-origin: left;
+    animation: fx-underline 700ms 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  /* Loading placeholders shimmer instead of pulsing */
+  .fx-shimmer {
+    background-image: linear-gradient(100deg, transparent 20%, oklch(1 0 0 / 0.55) 50%, transparent 80%);
+    background-size: 200% 100%;
+    animation: fx-shimmer 1.4s linear infinite;
+  }
+  /* Sign-in card: soft glass panel */
+  .auth-card {
+    background-color: oklch(1 0 0 / 0.86);
+    backdrop-filter: blur(10px);
+    box-shadow:
+      0 1px 0 oklch(1 0 0 / 0.8) inset,
+      0 24px 48px -28px oklch(0.288 0.066 251 / 0.35),
+      0 2px 8px oklch(0.288 0.066 251 / 0.06);
+  }
   .fx-page-enter {
     animation: fx-page-enter 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -163,7 +205,17 @@
   }
   html[data-effects='on'] [data-slot='card']:hover {
     border-color: oklch(0.75 0.05 192);
-    box-shadow: 0 6px 18px -10px oklch(0.437 0.073 192 / 0.3);
+    box-shadow: 0 10px 24px -12px oklch(0.437 0.073 192 / 0.35);
+  }
+  /* Cards in a dashboard grid lift a little on hover */
+  html[data-effects='on'] .stagger > [data-slot='card'] {
+    transition:
+      box-shadow 200ms ease,
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+  html[data-effects='on'] .stagger > [data-slot='card']:hover {
+    transform: translateY(-2px);
   }
   html[data-effects='on'] tbody tr {
     transition: background-color 150ms ease;
@@ -238,6 +290,22 @@
     transform: none;
   }
 }
+@keyframes fx-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fx-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
 @keyframes fx-float {
   0%,
   100% {
@@ -249,8 +317,17 @@
 }
 
 html[data-effects='off'] .fx-page-enter,
-html[data-effects='off'] .fx-float {
+html[data-effects='off'] .fx-float,
+html[data-effects='off'] .home-rise,
+html[data-effects='off'] .stagger > *,
+html[data-effects='off'] .fx-underline,
+html[data-effects='off'] .fx-shimmer {
   animation: none;
+}
+html[data-effects='off'] .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 html[data-effects='off'] .cursor-fx {
   display: none;

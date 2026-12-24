@@ -39,7 +39,7 @@ export function ParticipantDashboardPage() {
 
       <KnowYourselfCard />
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="stagger grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export function ParticipantDashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="stagger grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {comingModules.map((m) => (
                 <li key={m.code}>
                   <Link

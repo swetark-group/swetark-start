@@ -26,7 +26,7 @@ export function WorkspaceHomePage() {
           phases; no operational data is shown here until they are built and tested.
         </AlertDescription>
       </Alert>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="stagger grid gap-4 md:grid-cols-2">
         {modules.map((m) => (
           <Card key={m.code}>
             <CardHeader>
