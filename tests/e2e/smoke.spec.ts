@@ -95,6 +95,20 @@ test.describe('single-URL application shell', () => {
   })
 })
 
+test.describe('home page', () => {
+  test('the main address opens the home page, and its buttons lead to sign-in and sign-up', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Welcome to START' })).toBeVisible()
+    await page.getByRole('link', { name: 'Sign in' }).click()
+    await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Create an account' }).click()
+    await expect(page).toHaveURL(/\/register$/)
+  })
+})
+
 test.describe('authentication pages', () => {
   test('sign-in validates input client-side', async ({ page }) => {
     await page.goto('/login')
