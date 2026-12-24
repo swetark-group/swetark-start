@@ -1,7 +1,7 @@
 /**
  * Wording for the public Home page. Edit the text here; the page picks it up. The contact details were supplied by the
- * Project Authority (24 Dec 2026). The About Us and CEO message are DRAFTS written from what START already says about
- * itself, for the Project Authority to correct and approve; they contain no figures, awards or claims about the Group.
+ * Project Authority (24 Dec 2026). About Us and the Vision use the Project Authority's own text (24 Dec 2026) plus two short
+ * sentences added at his request (GIFT City presence; students). The CEO message is still a DRAFT for approval.
  */
 export const HOME = {
   hero: {
@@ -32,12 +32,21 @@ export const HOME = {
   ],
   about: {
     heading: 'About Us',
-    intro: 'Swetark Group, from GIFT City, Gujarat',
+    intro: 'Swetark Group',
+    // The first, second and fourth paragraphs are the Project Authority's own text (24 Dec 2026), unchanged.
     paragraphs: [
-      'Swetark Group works from GIFT City, Gujarat, through an international office, Swetark Global Wealth (IFSC) Private Limited, and a domestic office in India, Swetark Consultancy Services.',
-      'START, short for Swetark Talent Advancement, Recruitment & Transformation, is the Group’s talent platform. It gives every participant one permanent professional identity and a Digital Skill Passport, and brings together learning, practical training, assessment and certification.',
-      'Participants can also tell us about their education, interests, strengths and goals in Know Yourself, so that Swetark can, over time, suggest the learning and opportunities that fit them. Progress is verified and recorded, with privacy and audit controls built in.',
+      'At Swetark Group, we are a dynamic consortium of Chartered Accountants, Company Secretaries, lawyers, MBAs, and seasoned finance professionals—each bringing specialized expertise and years of hands-on experience. Founded and actively managed by this multidisciplinary team, Swetark was built with one clear vision: to offer comprehensive, end-to-end business solutions under one roof.',
+      'What sets us apart is our owner’s mindset—a shared approach that drives accountability, innovation, and long-term value creation for our clients. Our leadership team draws from diverse industry backgrounds, ensuring we understand the complexities of modern finance, compliance, and strategy from every angle.',
+      'We have a strong presence in GIFT City, Gandhinagar, through our International Office and our Domestic Office, which lets us serve clients in India and across borders.',
+      'Whether you’re a startup, SME, or enterprise, Swetark is your trusted partner in navigating business challenges with insight, integrity, and impact.',
     ],
+  },
+  vision: {
+    heading: 'Our Vision',
+    intro: 'For START and its students',
+    text: 'To become the world’s most trusted and integrated financial ecosystem, enabling individuals, businesses, and institutions to achieve sustainable prosperity. We are committed to delivering seamless, expert-led financial solutions that transcend borders—empowering our clients to grow, adapt, and thrive across global markets and diverse industries.',
+    students:
+      'This vision is also for students and young professionals. Through START and our base in GIFT City, we help them learn from practising experts and grow into global careers, from potential to global professional excellence.',
   },
   ceo: {
     heading: 'Message from the CEO',

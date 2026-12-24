@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.72.1 — 2026-12-24 — Home page: About Us and Our Vision wording
+
+- About Us now uses the Project Authority's own text, plus one sentence on the GIFT City presence (International Office and Domestic Office).
+- New "Our Vision" section below About Us (his vision text unchanged) with a short note that the vision is also for students and young professionals; "Vision" added to the menu.
+- The Message from the CEO is still a draft awaiting approval.
+
 ## 0.72.0 — 2026-12-24 — Interface polish: sign-in and dashboards
 
 - Sign-in and sign-up forms sit in a soft glass card with a gentle entrance; the left panel points rise in one by one.
