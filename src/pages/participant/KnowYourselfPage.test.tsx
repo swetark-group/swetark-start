@@ -127,4 +127,17 @@ describe('KnowYourselfPage', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Open Who Are You?' }))
     expect(await screen.findByText('What is your educational status?')).toBeInTheDocument()
   })
+
+  it('lets the applicant skip the very last question and returns to the module page', async () => {
+    skip.mockClear()
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: /Start My Profile/ }))
+    fireEvent.click(await screen.findByRole('button', { name: /Next/ }))
+    expect(await screen.findByText('Which subjects do you understand?')).toBeInTheDocument()
+    const last = screen.getByRole('button', { name: /Skip/ })
+    expect(last).toBeEnabled()
+    fireEvent.click(last)
+    await waitFor(() => expect(skip).toHaveBeenCalledWith('q2'))
+    expect(await screen.findByText('Sections')).toBeInTheDocument()
+  })
 })

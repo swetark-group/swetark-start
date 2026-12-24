@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.69.2 — Know Yourself: Skip on the last question (24 Dec 2026)
+
+- Skip is now available on the very last question too; it marks the question skipped and returns to the module page (it was disabled there). The handover asks for Skip throughout. Test added. No database change.
+
 ## 0.69.1 — First live role grants (24 Dec 2026)
 
 - Data only, no code change. Organisation Administrator granted to one person (kamlesh.wicasa@gmail.com) through People & roles, and the Global Professional Foundation Programme assigned to the same person on the new Programme assignments screen, both by the Project Authority's instruction. Checked with read-only queries; no live sign-in test as that person yet.
