@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { SettingsPage } from './SettingsPage'
 
-const setCopy = vi.fn(async () => undefined)
+const setCopy = vi.fn(async (_v: boolean) => undefined)
 const signOutOthers = vi.fn(async () => undefined)
 let missing: string[] = []
 vi.mock('@/features/access/AccessProvider', () => ({
