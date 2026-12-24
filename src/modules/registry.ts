@@ -83,8 +83,9 @@ export const MODULES: readonly StdpModule[] = [
       'Basic profile editing',
       'Private document upload and verification status',
       'Availability (with reconfirmation and a stale marker) and employment preferences, with history (decisions 6.4–6.6, 6.8)',
+      'Know Yourself (START.AD, PD-18.1, proposed): optional 8-section, 36-question applicant discovery questionnaire with its own version namespace (AD36), autosave, skip and resume, completion shown on the dashboard, administrator view, filters, similar-interest groups, logged export and controlled version management. Self-declared; no eligibility, matching, course allocation or remuneration is built from it. Not yet tried by the Project Authority.',
     ],
-    decisionSources: ['Handover 01 §6.4–6.7'],
+    decisionSources: ['Handover 01 §6.4–6.7', 'Know Your Applicant handover (24 Dec 2026)'],
   },
   {
     code: 'M03',

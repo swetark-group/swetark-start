@@ -332,6 +332,32 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="applicant_profile.read" />,
+                    children: [
+                      {
+                        path: 'applicant-profiles',
+                        lazy: page(
+                          () => import('@/pages/admin/ApplicantProfilesPage'),
+                          'ApplicantProfilesPage',
+                        ),
+                        handle: crumb('Applicant profiles'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="applicant_profile.manage" />,
+                    children: [
+                      {
+                        path: 'applicant-questionnaire',
+                        lazy: page(
+                          () => import('@/pages/admin/ApplicantQuestionnairePage'),
+                          'ApplicantQuestionnairePage',
+                        ),
+                        handle: crumb('Know Yourself questionnaire'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {
@@ -434,6 +460,19 @@ export const routes: RouteObject[] = [
                             path: 'student-data',
                             lazy: page(() => import('@/pages/shared/StudentDataPage'), 'StudentDataPage'),
                             handle: crumb('Student data'),
+                          },
+                        ],
+                      },
+                      {
+                        element: <RequirePermission permission="applicant_profile.read" />,
+                        children: [
+                          {
+                            path: 'applicant-profiles',
+                            lazy: page(
+                              () => import('@/pages/admin/ApplicantProfilesPage'),
+                              'ApplicantProfilesPage',
+                            ),
+                            handle: crumb('Applicant profiles'),
                           },
                         ],
                       },
@@ -592,6 +631,16 @@ export const routes: RouteObject[] = [
                         path: 'faculty',
                         lazy: page(() => import('@/pages/participant/FacultyPage'), 'FacultyPage'),
                         handle: crumb('Faculty'),
+                      },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="applicant_profile.self" />,
+                    children: [
+                      {
+                        path: 'know-yourself',
+                        lazy: page(() => import('@/pages/participant/KnowYourselfPage'), 'KnowYourselfPage'),
+                        handle: crumb('Know Yourself'),
                       },
                     ],
                   },

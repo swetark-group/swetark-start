@@ -28,6 +28,7 @@ import {
   TrendingUp,
   UserRound,
   Users,
+  Compass,
   type LucideIcon,
 } from 'lucide-react'
 import type { ModuleCode } from '@/modules/registry'
@@ -149,6 +150,18 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: FileSpreadsheet,
         permission: 'students.export',
       },
+      {
+        label: 'Applicant profiles',
+        to: '/admin/applicant-profiles',
+        icon: Compass,
+        permission: 'applicant_profile.read',
+      },
+      {
+        label: 'Know Yourself questionnaire',
+        to: '/admin/applicant-questionnaire',
+        icon: Compass,
+        permission: 'applicant_profile.manage',
+      },
       { label: 'Course builder', to: '/admin/course-builder', icon: Blocks, permission: 'learning.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
@@ -203,6 +216,13 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     nav: [
       { label: 'My dashboard', to: '/participant', icon: LayoutDashboard, end: true },
       { label: 'My profile', to: '/account/profile', icon: UserRound },
+      {
+        label: 'Know Yourself',
+        to: '/participant/know-yourself',
+        icon: Compass,
+        permission: 'applicant_profile.self',
+        description: 'Discover your professional potential. Optional, and you can stop and resume any time.',
+      },
       {
         label: 'My passport',
         to: '/participant/passport',
@@ -293,6 +313,13 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: FileSpreadsheet,
         permission: 'students.export',
       },
+      {
+        label: 'Applicant profiles',
+        to: '/management/applicant-profiles',
+        icon: Compass,
+        permission: 'applicant_profile.read',
+        description: 'What applicants shared in Know Yourself.',
+      },
     ],
     plannedModules: [],
   },
@@ -368,6 +395,20 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         icon: Handshake,
         permission: 'partnerships.read',
         description: 'Partner universities and companies.',
+      },
+      {
+        label: 'Applicant profiles',
+        to: '/admin/applicant-profiles',
+        icon: Compass,
+        permission: 'applicant_profile.read',
+        description: 'What applicants shared in Know Yourself, with groups of similar interests.',
+      },
+      {
+        label: 'Know Yourself questionnaire',
+        to: '/admin/applicant-questionnaire',
+        icon: Compass,
+        permission: 'applicant_profile.manage',
+        description: 'Wording and answers of the 36 questions, in controlled versions.',
       },
       {
         label: 'Certificates',
