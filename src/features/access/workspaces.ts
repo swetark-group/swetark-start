@@ -180,7 +180,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       { label: 'Reminders', to: '/admin/reminders', icon: SlidersHorizontal, permission: 'automation.run' },
       { label: 'E-mail', to: '/admin/email', icon: Mail, permission: 'automation.run' },
       { label: 'Background jobs', to: '/admin/jobs', icon: SlidersHorizontal, permission: 'automation.run' },
-      { label: 'Audit trail', to: '/audit', icon: ScrollText, permission: 'audit.read' },
+      { label: 'Audit trail', to: '/audit/trail', icon: ScrollText, permission: 'audit.read' },
     ],
     plannedModules: [],
   },
@@ -474,6 +474,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     icon: Briefcase,
     implemented: true,
     nav: [
+      { label: 'Dashboard', to: '/employer', icon: LayoutDashboard, end: true },
       {
         label: 'Opportunities',
         to: '/employer/opportunities',
@@ -510,7 +511,10 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     homePath: '/commercial',
     icon: TrendingUp,
     implemented: true,
-    nav: [{ label: 'Invoices', to: '/commercial/invoices', icon: FileText, permission: 'commercial.read' }],
+    nav: [
+      { label: 'Dashboard', to: '/commercial', icon: LayoutDashboard, end: true },
+      { label: 'Invoices', to: '/commercial/invoices', icon: FileText, permission: 'commercial.read' },
+    ],
     plannedModules: ['M13'],
   },
   {
@@ -522,6 +526,7 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     icon: Receipt,
     implemented: true,
     nav: [
+      { label: 'Dashboard', to: '/finance', icon: LayoutDashboard, end: true },
       {
         label: 'Invoices and receivables',
         to: '/finance/invoices',
@@ -556,9 +561,10 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     icon: FileSearch,
     implemented: true,
     nav: [
+      { label: 'Dashboard', to: '/audit', icon: LayoutDashboard, end: true },
       {
         label: 'Audit trail',
-        to: '/audit',
+        to: '/audit/trail',
         icon: ScrollText,
         permission: 'audit.read',
         end: true,
