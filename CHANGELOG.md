@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.66.1
+
+- Docs only: migration `20270155000100` (organisation settings) is applied to stdp-dev and PR #124 is merged (24 Dec 2026, Project Authority's yes). Checked in the database: permission held by 3 roles, four contact columns present, function not executable by anonymous visitors, executable by signed-in users. Not yet tried by a person in a signed-in browser.
+
 ## 0.66.0 — Dashboards and settings for every role (24 Dec 2026)
 
 - Finance, Commercial, Employer and Audit now open on their own dashboard with live counts (invoices by status, payments to reconcile, quotations sent, credit notes and refunds waiting, UPI payments to review; open and draft opportunities and applications; claims to confirm; audit changes in 24 hours and 7 days, deletions, student data downloads). Counts come from recorded rows only and respect row-level security. The Audit trail moved to `/audit/trail`; `/audit` is the dashboard.
