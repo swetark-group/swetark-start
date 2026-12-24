@@ -329,7 +329,10 @@ function CeoMessage() {
                   <p key={i}>{p}</p>
                 ))}
               </div>
-              <p className="mt-5 font-semibold text-navy">{c.name}</p>
+              <footer className="mt-5">
+                <p className="font-semibold text-navy">{c.name}</p>
+                <p className="text-sm text-muted-foreground">{c.title}</p>
+              </footer>
             </blockquote>
           </Reveal>
         </div>
