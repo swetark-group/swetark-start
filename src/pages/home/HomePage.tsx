@@ -19,6 +19,7 @@ import { BrandMark } from '@/components/common/BrandMark'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/features/home/Reveal'
+import { SocialLinks } from '@/features/home/SocialLinks'
 import { HOME } from '@/content/home'
 import { BRAND_SANSKRIT } from '@/lib/brand'
 import { cn } from '@/lib/utils'
@@ -372,6 +373,8 @@ function Contact() {
               >
                 <Phone className="size-4 shrink-0" aria-hidden /> {c.phoneDisplay}
               </a>
+              <p className="mt-5 mb-2 text-sm font-semibold text-navy">Follow us</p>
+              <SocialLinks links={c.social} />
             </div>
           </Reveal>
           {c.offices.map((o, i) => (
@@ -448,6 +451,7 @@ function Footer() {
               </a>
             </li>
           </ul>
+          <SocialLinks links={c.social} dark className="mt-4" />
         </div>
       </div>
       <div className="border-t border-sidebar-border">
