@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.66.0 — Dashboards and settings for every role (24 Dec 2026)
+
+- Finance, Commercial, Employer and Audit now open on their own dashboard with live counts (invoices by status, payments to reconcile, quotations sent, credit notes and refunds waiting, UPI payments to review; open and draft opportunities and applications; claims to confirm; audit changes in 24 hours and 7 days, deletions, student data downloads). Counts come from recorded rows only and respect row-level security. The Audit trail moved to `/audit/trail`; `/audit` is the dashboard.
+- New page **My settings** (`/account/settings`, in the user menu) for everyone: account summary, profile completeness for learners, the e-mail copy switch, link to two-step verification, and "Sign out of my other devices".
+- New page **Organisation settings** (`/admin/organisation-settings`) for Organisation Administrators (own organisation only), Group Administrators and the Super Administrator: display name, legal name, country, contact e-mail, phone, website and address. Code, type, parent and status are not editable. New migration `20270155000100` (proposed design PD-01.11): permission `admin.organisation.settings` (not privileged), four contact columns on `organisations`, and `update_organisation_details()` (active account, MFA when required, permission in that organisation). DB test 78. **The migration is not yet applied to stdp-dev; it needs the Project Authority's yes.** Until it is applied the page cannot load contact fields.
+- New page **System health** (`/admin/system`, permission `automation.run`): read-only view of background jobs and the e-mail queue with a plain "needs attention" list (a job that is on but never ran or ended badly; failed e-mails).
+- Tests: new unit tests for the settings pages, system health and its findings, staff workspaces; e2e deep links for the new routes.
+
 ## 0.65.1
 
 - Docs only: migration `20270154000100` (complete profile before enrolling) is applied to stdp-dev and PR #122 is merged and published (24 Dec 2026). Checked in the database: review functions closed to administrators, approval notice trigger gone, `city` column present, 8 of 8 accounts incomplete until they use the pop-up. Not yet tried in the live app by a person.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
@@ -115,9 +115,6 @@ export function OrganisationSettingsPage() {
     canInOrganisation(context, 'admin.organisation.settings', o.id),
   )
   const [picked, setPicked] = useState<string>('')
-  useEffect(() => {
-    if (!picked && editable[0]) setPicked(editable[0].id)
-  }, [picked, editable])
   const org = editable.find((o) => o.id === picked) ?? editable[0]
 
   return (
