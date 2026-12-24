@@ -165,6 +165,12 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
       { label: 'Course builder', to: '/admin/course-builder', icon: Blocks, permission: 'learning.manage' },
       { label: 'Programmes', to: '/admin/programmes', icon: GraduationCap, permission: 'learning.manage' },
       {
+        label: 'Programme assignments',
+        to: '/admin/programme-assignments',
+        icon: Users,
+        permission: 'programme.assign',
+      },
+      {
         label: 'Schedule and pathways',
         to: '/admin/schedule',
         icon: CalendarDays,

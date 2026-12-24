@@ -358,6 +358,19 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="programme.assign" />,
+                    children: [
+                      {
+                        path: 'programme-assignments',
+                        lazy: page(
+                          () => import('@/pages/admin/ProgrammeAssignmentsPage'),
+                          'ProgrammeAssignmentsPage',
+                        ),
+                        handle: crumb('Programme assignments'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
                       {

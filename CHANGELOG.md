@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.69.0 — Programme Administrator limited to assigned programmes (24 Dec 2026)
+
+- Migration `20270158000100` (NOT yet applied to stdp-dev). Proposed design PD-01.13; answers given by the Project Authority.
+- New table `programme_assignments` (status and history kept, nothing deleted), new sensitive right `programme.assign` (Super Administrator only) and a **Programme assignments** screen (`/admin/programme-assignments`) to assign and end programmes.
+- A right held through any role other than Programme Administrator stays unrestricted. A Programme Administrator now acts only on assigned programmes (or ones they created, assigned automatically): enrolments, progress, results, exam chapters and question bank, course materials, schedules and bookings, remedial plans, nominations, faculty allocation, programme and course edits. 34 database functions and about 30 row policies were made programme-aware from their latest definitions; the Programme Administrator still sees every programme in lists.
+- Not tied to one programme and unchanged: partnerships, faculty applications and tiers. Learning pathways and their steps now need an unrestricted right (Super, Group and Learning Administrator).
+- Tests: DB test 81 (assignment rules, acting inside and outside an assignment, auto-assignment on create, ending, other roles unrestricted, audit); unit test for the screen. All earlier database tests still pass.
+
 ## 0.68.0 — Know Yourself, the applicant discovery questionnaire (24 Dec 2026)
 
 - New module **Know Yourself** (START.AD, from the "Know Your Applicant" handover). Migration `20270157000100` (applied to stdp-dev on 24 Dec 2026 after the Project Authority's yes; PR #127 merged): version namespace `AD36` with version `AD36-V1` published, 8 sections, 36 questions and 225 answer options with their codes (AD01 to AD08). Tables are reached only through functions.

@@ -4327,6 +4327,68 @@ export type Database = {
         }
         Relationships: []
       }
+      programme_assignments: {
+        Row: {
+          assigned_at: string
+          assigned_by: string | null
+          created_at: string
+          created_by: string | null
+          ended_at: string | null
+          ended_by: string | null
+          id: string
+          programme_id: string
+          source: string
+          status: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          assigned_at?: string
+          assigned_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          programme_id: string
+          source?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          assigned_at?: string
+          assigned_by?: string | null
+          created_at?: string
+          created_by?: string | null
+          ended_at?: string | null
+          ended_by?: string | null
+          id?: string
+          programme_id?: string
+          source?: string
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'programme_assignments_programme_id_fkey'
+            columns: ['programme_id']
+            referencedRelation: 'programmes'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'programme_assignments_user_id_fkey'
+            columns: ['user_id']
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       programme_fees: {
         Row: {
           amount: number
@@ -6547,6 +6609,10 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      assign_programme: {
+        Args: { p_programme: string; p_user: string }
+        Returns: string
+      }
       assign_remedial_plan: {
         Args: {
           p_chapter: string
@@ -7178,6 +7244,7 @@ export type Database = {
         Args: { p_id: string; p_reason: string }
         Returns: undefined
       }
+      end_programme_assignment: { Args: { p_id: string }; Returns: undefined }
       exam_answer_key: {
         Args: { p_assessment_id: string }
         Returns: {
@@ -7720,6 +7787,16 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string[]
       }
+      my_programme_assignments: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assigned_at: string
+          programme_id: string
+          programme_name: string
+          source: string
+          unrestricted: boolean
+        }[]
+      }
       my_progress: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -7850,6 +7927,19 @@ export type Database = {
         Returns: {
           kind: string
           recipients: number
+        }[]
+      }
+      programme_admin_overview: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assigned_at: string
+          assignment_id: string
+          full_name: string
+          programme_id: string
+          programme_name: string
+          source: string
+          stdp_id: string
+          user_id: string
         }[]
       }
       programme_delete_impact: { Args: { p_programme: string }; Returns: Json }
