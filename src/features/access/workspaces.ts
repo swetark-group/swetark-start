@@ -99,6 +99,13 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'admin.organisations.read',
       },
       {
+        label: 'Organisation settings',
+        to: '/admin/organisation-settings',
+        icon: Building2,
+        permission: 'admin.organisation.settings',
+        description: 'Name, country and contact details of your organisation.',
+      },
+      {
         label: 'Master data',
         to: '/admin/master-data',
         icon: Database,

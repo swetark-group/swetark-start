@@ -3186,6 +3186,9 @@ export type Database = {
       }
       organisations: {
         Row: {
+          address: string | null
+          contact_email: string | null
+          contact_phone: string | null
           country_code: string | null
           created_at: string
           created_by: string | null
@@ -3199,9 +3202,13 @@ export type Database = {
           status: Database['public']['Enums']['record_status']
           updated_at: string
           updated_by: string | null
+          website: string | null
         }
         ComputedFields: never
         Insert: {
+          address?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
           country_code?: string | null
           created_at?: string
           created_by?: string | null
@@ -3215,8 +3222,12 @@ export type Database = {
           status?: Database['public']['Enums']['record_status']
           updated_at?: string
           updated_by?: string | null
+          website?: string | null
         }
         Update: {
+          address?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
           country_code?: string | null
           created_at?: string
           created_by?: string | null
@@ -3230,6 +3241,7 @@ export type Database = {
           status?: Database['public']['Enums']['record_status']
           updated_at?: string
           updated_by?: string | null
+          website?: string | null
         }
         Relationships: [
           {
@@ -8390,6 +8402,19 @@ export type Database = {
           skills_required: number
           skills_verified: number
         }[]
+      }
+      update_organisation_details: {
+        Args: {
+          p_address: string
+          p_contact_email: string
+          p_contact_phone: string
+          p_country_code: string
+          p_legal_name: string
+          p_name: string
+          p_organisation_id: string
+          p_website: string
+        }
+        Returns: undefined
       }
       upi_trial_admin_orders: { Args: { p_status?: string }; Returns: Json }
       upi_trial_approve: { Args: { p_order: string }; Returns: Json }

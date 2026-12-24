@@ -347,6 +347,19 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
+                    element: <RequirePermission permission="admin.organisation.settings" />,
+                    children: [
+                      {
+                        path: 'organisation-settings',
+                        lazy: page(
+                          () => import('@/pages/admin/OrganisationSettingsPage'),
+                          'OrganisationSettingsPage',
+                        ),
+                        handle: crumb('Organisation settings'),
+                      },
+                    ],
+                  },
+                  {
                     element: <RequirePermission permission="admin.organisations.read" />,
                     children: [
                       {
