@@ -69,7 +69,8 @@ export function PrivacyPage() {
       <h2>Why</h2>
       <p>
         To run your learning, assessment and certification, to verify the information you give, to bill for
-        paid courses, and to keep the platform secure and auditable.
+        paid courses, and to keep the platform secure and auditable. Your Know Yourself answers, education and
+        skills are also used to suggest courses to you; a suggestion never decides what you may join.
       </p>
 
       <h2>Who can see it</h2>

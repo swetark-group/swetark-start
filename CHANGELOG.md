@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.76.0 — 2026-12-25 — Wider skills list and course suggestions
+
+- 785 more skills in 21 new fields (`supabase/ops/extended_skill_catalogue.sql`); search box in My passport; skill lists no longer stop at 1,000.
+- "Suggested for you" on the participant dashboard and Courses page (proposed design PD-18.2): fixed rules over Know Yourself answers, education, skills and the skills a course teaches.
+
 ## 0.75.0 — 2026-12-25 — Profile pop-up can be closed
 
 - "Complete your profile" can now be closed (Project Authority's instruction). Enrolment and payment still need a complete profile.

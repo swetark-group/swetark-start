@@ -1,3 +1,4 @@
+import { allRows } from '@/lib/all-rows'
 import { requireSupabase } from '@/lib/supabase'
 import type { Database } from '@/types/database.types'
 import type { MasterDataStatus } from '@/features/masterdata/lifecycle'
@@ -27,14 +28,14 @@ export async function listRules(): Promise<TransitionRule[]> {
 }
 
 export async function listRecords(typeId: string): Promise<MasterDataRecord[]> {
-  const { data, error } = await requireSupabase()
-    .from('master_data_records')
-    .select(RECORD_COLUMNS)
-    .eq('type_id', typeId)
-    .order('identifier')
-    .limit(1000)
-  if (error) throw error
-  return data
+  return allRows<MasterDataRecord>((from, to) =>
+    requireSupabase()
+      .from('master_data_records')
+      .select(RECORD_COLUMNS)
+      .eq('type_id', typeId)
+      .order('identifier')
+      .range(from, to),
+  )
 }
 
 export async function listAliases(recordId: string): Promise<MasterDataAlias[]> {

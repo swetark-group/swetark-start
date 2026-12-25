@@ -12,6 +12,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
 import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
+import { SuggestedCourses } from '@/features/matching/SuggestedCourses'
 import { myProfileMissing } from '@/services/profile'
 import { PartnerCodeCard } from '@/features/partners/PartnerCodeCard'
 import { myFreeProgrammes } from '@/services/partner-students'
@@ -77,6 +78,7 @@ export function CoursesPage() {
         </Alert>
       )}
       <PartnerCodeCard />
+      <SuggestedCourses />
       {programmes.isError ? (
         <ErrorState error={programmes.error} onRetry={() => programmes.refetch()} />
       ) : programmes.isPending ? (

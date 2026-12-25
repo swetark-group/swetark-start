@@ -37,3 +37,18 @@ export function fieldOfSkill(records: SkillRecord[]): Map<string, string> {
   }
   return out
 }
+
+/** Skills whose name contains what was typed (names that start with it first), across every field. */
+export function searchSkills(fields: SkillField[], text: string, exclude: Set<string | null>, limit = 8) {
+  const q = text.trim().toLowerCase()
+  if (q.length < 2) return []
+  return fields
+    .flatMap((f) => f.skills.map((s) => ({ id: s.id, name: s.name, fieldId: f.id, field: f.name })))
+    .filter((s) => !exclude.has(s.id) && s.name.toLowerCase().includes(q))
+    .sort(
+      (a, b) =>
+        Number(!a.name.toLowerCase().startsWith(q)) - Number(!b.name.toLowerCase().startsWith(q)) ||
+        a.name.localeCompare(b.name),
+    )
+    .slice(0, limit)
+}
