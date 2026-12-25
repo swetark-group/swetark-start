@@ -16,7 +16,6 @@ import {
   X,
 } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
-import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { Button } from '@/components/ui/button'
 import { Reveal } from '@/features/home/Reveal'
 import { SocialLinks } from '@/features/home/SocialLinks'
@@ -497,9 +496,6 @@ export function HomePage() {
         <Contact />
       </main>
       <Footer />
-      <div className="fixed right-3 bottom-3 z-30 hidden sm:block">
-        <EnvironmentBadge />
-      </div>
     </div>
   )
 }

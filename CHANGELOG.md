@@ -4,9 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.74.2 — 2026-12-25 — Privacy wording and public Home page
+
+- Privacy policy now covers the optional Know Yourself questionnaire.
+- The "Development" label no longer shows on the public Home page.
+
 ## 0.74.1 — 2026-12-25 — Certificate signature title
 
 - The default certificate picture now reads "Executive Chairman & Group CEO", matching the Home page (Project Authority's instruction).
+- New CEO photograph on the Home page (#142).
 
 ## 0.74.0 — 2026-12-24 — PDF downloads; staff menus tidied
 
