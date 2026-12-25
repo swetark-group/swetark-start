@@ -31,7 +31,7 @@ export function WorkspaceSwitcher() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="h-9 max-w-[16rem] justify-between gap-2 px-2.5"
+          className="h-9 max-w-[16rem] min-w-0 shrink justify-between gap-2 px-2.5"
           aria-label="Switch workspace"
           disabled={!many}
         >

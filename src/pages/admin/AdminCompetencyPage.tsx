@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
+import { SkillSelect } from '@/features/passport/SkillSelect'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
@@ -251,19 +252,13 @@ export function AdminCompetencyPage() {
                 {manage && (
                   <div className="grid gap-3 sm:grid-cols-[1fr_10rem_6rem_auto] sm:items-end">
                     <FormField label="Add skill">
-                      <NativeSelect
+                      <SkillSelect
+                        skills={(skills.data ?? []).filter(
+                          (s) => !(requirements.data ?? []).some((r) => r.skill_id === s.id),
+                        )}
                         value={req.skill}
-                        onChange={(e) => setReq({ ...req, skill: e.target.value })}
-                      >
-                        <option value="">Select…</option>
-                        {(skills.data ?? [])
-                          .filter((s) => !(requirements.data ?? []).some((r) => r.skill_id === s.id))
-                          .map((s) => (
-                            <option key={s.id} value={s.id}>
-                              {s.name}
-                            </option>
-                          ))}
-                      </NativeSelect>
+                        onChange={(skill) => setReq({ ...req, skill })}
+                      />
                     </FormField>
                     <FormField label="Level">
                       <NativeSelect
