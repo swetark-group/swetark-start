@@ -13,7 +13,7 @@ const ACCENT_ON_DARK = 'text-[#ff8a4c]'
  * The full form of the name with the first letter of each word that spells S-T-A-R-T highlighted
  * (Swetark, Talent, Advancement, Recruitment, Transformation).
  */
-function FullForm({ accent = ACCENT }: { accent?: string }) {
+export function FullForm({ accent = ACCENT }: { accent?: string }) {
   return (
     <>
       {BRAND_FULL_NAME.split(' ').map((word, i) =>
