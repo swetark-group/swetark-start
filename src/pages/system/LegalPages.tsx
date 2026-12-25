@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BrandMark } from '@/components/common/BrandMark'
 
-const UPDATED = '23 December 2026'
+const UPDATED = '25 December 2026'
 
 function LegalShell({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -62,6 +62,7 @@ export function PrivacyPage() {
           Payments: invoices, and for UPI payments the amount, name and transaction reference you provide, and
           the payment screenshot you upload.
         </li>
+        <li>Your answers to the optional Know Yourself questionnaire, if you choose to fill it in.</li>
         <li>Notifications sent to you, and a record of administrative actions (an audit trail).</li>
       </ul>
 
@@ -79,6 +80,10 @@ export function PrivacyPage() {
           completed, not your documents or scores.
         </li>
         <li>An employer sees only what you choose to share for a specific opportunity.</li>
+        <li>
+          Know Yourself answers can be read by Swetark staff and management whose role allows it, and
+          downloaded only by senior administrators.
+        </li>
         <li>
           Anyone with a certificate code can check that the certificate is genuine. That check shows the
           certificate details, not your passport.
