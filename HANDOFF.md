@@ -589,3 +589,5 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - 0.73.0: My competency gaps restored for participants with programme suggestions. Needs at least one active competency framework (none on stdp-dev on 24 Dec 2026) and programmes mapped to skills.
 
 - 0.74.0: certificate and passport PDF download (`src/lib/dom-pdf.ts`, html-to-image + jsPDF), checked with synthetic data only. Sidebar "Related modules" removed. Open: the default certificate picture says "Chairman & Group CEO"; the Home page says "Executive Chairman & Group CEO".
+
+- 25 Dec 2026 (stdp-dev data, approved by the Project Authority): 5 active competency frameworks (JR-ACCOUNTS-EXEC, JR-FINANCIAL-ANALYST, JR-COMPLIANCE-OFFICER, JR-BUSINESS-ANALYST, JR-DATA-ANALYST; 24 requirements, weight 1) and 8 GPFP programme skills at level 1 (level chosen by Claude, not in the approved draft; skills based on chapter titles). GIFT CITY has none. PRs #141 and #142 merged.
