@@ -1,3 +1,4 @@
+import { allRows } from '@/lib/all-rows'
 import { requireSupabase } from '@/lib/supabase'
 
 export async function listProgrammes() {
@@ -117,6 +118,18 @@ export async function listProgrammeSkills(programmeId: string) {
     .eq('status', 'active')
   if (error) throw error
   return data
+}
+
+/** The skills every visible course teaches, for course suggestions. */
+export async function listAllProgrammeSkills() {
+  return allRows((from, to) =>
+    requireSupabase()
+      .from('programme_skills')
+      .select('programme_id, skill_id')
+      .eq('status', 'active')
+      .order('id')
+      .range(from, to),
+  )
 }
 
 export async function addProgrammeSkill(programmeId: string, skillId: string, level: number) {

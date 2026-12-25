@@ -1,3 +1,4 @@
+import { allRows } from '@/lib/all-rows'
 import { requireSupabase } from '@/lib/supabase'
 import type { Database } from '@/types/database.types'
 import type { EntryKind, AvailabilityStatus, VerificationLevel } from '@/features/passport/labels'
@@ -88,15 +89,16 @@ export async function listApprovedRecords(typeCode: 'skill' | 'industry' | 'job_
     .eq('code', typeCode)
     .single()
   if (typeError) throw typeError
-  const { data, error } = await supabase
-    .from('master_data_records')
-    .select('id, identifier, name, parent_id')
-    .eq('type_id', type.id)
-    .in('status', ['approved', 'active'])
-    .order('name')
-    .limit(1000)
-  if (error) throw error
-  return data
+  return allRows((from, to) =>
+    supabase
+      .from('master_data_records')
+      .select('id, identifier, name, parent_id')
+      .eq('type_id', type.id)
+      .in('status', ['approved', 'active'])
+      .order('name')
+      .order('id')
+      .range(from, to),
+  )
 }
 
 export async function claimSkill(skillId: string, note?: string): Promise<void> {

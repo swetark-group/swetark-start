@@ -19,7 +19,7 @@ import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
 import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
-import { fieldOfSkill, groupSkills } from '@/features/passport/skills'
+import { fieldOfSkill, groupSkills, searchSkills } from '@/features/passport/skills'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
 import { SKILL_LEVELS } from '@/features/competency/levels'
 import { setSkillLevel } from '@/services/competency'
@@ -45,6 +45,7 @@ export function PassportPage() {
   const [fieldId, setFieldId] = useState('')
   const [skillId, setSkillId] = useState('')
   const [skillNote, setSkillNote] = useState('')
+  const [skillSearch, setSkillSearch] = useState('')
 
   const entries = useQuery({
     queryKey: ['passport', 'entries', userId],
@@ -74,6 +75,7 @@ export function PassportPage() {
       setSkillId('')
       setFieldId('')
       setSkillNote('')
+      setSkillSearch('')
       void refresh()
     },
     onError: (e) => toast.error(toUserMessage(e)),
@@ -294,6 +296,42 @@ export function PassportPage() {
                 ))}
               </ul>
             )}
+            <div className="grid max-w-3xl gap-2">
+              <FormField label="Find a skill">
+                <Input
+                  type="search"
+                  value={skillSearch}
+                  placeholder="Type at least 2 letters, for example Excel"
+                  onChange={(e) => setSkillSearch(e.target.value)}
+                />
+              </FormField>
+              {skillSearch.trim().length >= 2 && (
+                <ul className="flex flex-wrap gap-2" aria-label="Matching skills">
+                  {searchSkills(skillFields, skillSearch, claimed).map((m) => (
+                    <li key={m.id}>
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="h-auto max-w-full shrink py-1.5 text-left whitespace-normal"
+                        variant={skillId === m.id ? 'default' : 'outline'}
+                        aria-pressed={skillId === m.id}
+                        onClick={() => {
+                          setFieldId(m.fieldId)
+                          setSkillId(m.id)
+                        }}
+                      >
+                        {m.name} <span className="opacity-70">· {m.field}</span>
+                      </Button>
+                    </li>
+                  ))}
+                  {searchSkills(skillFields, skillSearch, claimed).length === 0 && (
+                    <li className="text-sm text-muted-foreground">
+                      No matching skill that you have not added.
+                    </li>
+                  )}
+                </ul>
+              )}
+            </div>
             <div className="grid max-w-3xl gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
               <FormField label="Field">
                 <NativeSelect
