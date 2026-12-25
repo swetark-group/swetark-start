@@ -7952,6 +7952,14 @@ export type Database = {
           participant_id: string
         }[]
       }
+      programme_first_steps: {
+        Args: { p_framework_id: string }
+        Returns: {
+          programme_id: string
+          programme_name: string
+          skill_names: string[]
+        }[]
+      }
       programme_progress: {
         Args: { p_programme_id: string }
         Returns: {
