@@ -1,25 +1,23 @@
 import { effectsEnabled } from '@/features/effects/effects-preference'
 
-const KEY = 'stdp.intro'
+/** Lasts until the page is reloaded, so moving around inside the app never replays the animation. */
+let played = false
 
 /**
- * The opening animation plays once per visit, on the home page only. It is left out for people who ask for reduced
- * motion or have switched effects off, and for links that point at a section (for example /#contact).
+ * The opening animation plays every time the main address is opened, for everyone, signed in or not. It is left out
+ * for people who ask for reduced motion or have switched effects off, and for links that point at a section (for
+ * example /#contact).
  */
 export function shouldPlayIntro(): boolean {
   try {
-    if (window.location.hash || window.sessionStorage.getItem(KEY)) return false
+    if (played || window.location.hash) return false
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && effectsEnabled()
   } catch {
-    // no storage or no media queries: go straight to the page
+    // no media queries: go straight to the page
     return false
   }
 }
 
 export function rememberIntro() {
-  try {
-    window.sessionStorage.setItem(KEY, 'seen')
-  } catch {
-    // it will simply play again next time
-  }
+  played = true
 }
