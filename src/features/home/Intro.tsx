@@ -28,7 +28,7 @@ const FADE = 600
 /** Start anyway if a picture is slow or missing. */
 const LOAD_WAIT = 1500
 
-/** `slide`: the logo travels to its place on the page. `fade`: the person skipped, so go straight there. */
+/** `slide`: the logo travels to its place on the page. `fade`: there is no page logo to travel to. */
 export type IntroExit = 'slide' | 'fade'
 
 /** The moves that carry the symbol and the name onto the page's own logo (`[data-home-logo] img`, a 1400 x 402 image). */
@@ -46,7 +46,7 @@ function flight(symbol: HTMLElement | null, word: HTMLElement | null) {
 
 /**
  * Opening animation of the home page: the symbol assembles itself, the name follows, then the logo slides into its
- * place as the page appears. A tap, the Skip button or the Escape key goes straight to the page.
+ * place as the page appears. It always plays to the end.
  */
 export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void; onDone: () => void }) {
   const [loaded, setLoaded] = useState(0)
@@ -63,13 +63,10 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
 
   useEffect(() => {
     const wait = window.setTimeout(() => setWaited(true), LOAD_WAIT)
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setLeaving((now) => now ?? 'fade')
-    window.addEventListener('keydown', onKey)
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
       window.clearTimeout(wait)
-      window.removeEventListener('keydown', onKey)
       document.body.style.overflow = overflow
     }
   }, [])
@@ -92,14 +89,12 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
   }, [leaving])
 
   const count = () => setLoaded((n) => n + 1)
-  const skip = () => setLeaving((now) => now ?? 'fade')
 
   return (
     <div
-      role="dialog"
+      role="region"
       aria-label="START introduction"
       data-testid="intro"
-      onClick={skip}
       className={cn(
         'fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden px-6 text-center text-sidebar-foreground',
         ready && 'intro-run',
@@ -144,13 +139,6 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
           {BRAND_TAGLINE}.
         </p>
       </div>
-      <button
-        type="button"
-        onClick={skip}
-        className="intro-aside absolute right-4 bottom-4 rounded-full border border-white/30 px-4 py-2 text-xs font-medium hover:bg-white/10"
-      >
-        Skip intro
-      </button>
     </div>
   )
 }

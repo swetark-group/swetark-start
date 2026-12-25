@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**25 Dec 2026 — Intro always plays to the end (branch `feature/intro-always`):** the Project Authority asked for it to show for everyone and to have no skip option (button, tap and Escape removed). The app's effects switch no longer stops it; the device's reduced-motion setting still does (CLAUDE.md), as do section links. Total length about 5 seconds, on every load of `/`.
+
 **25 Dec 2026 — Intro for everyone (#151, live):** asked for by the Project Authority (it did not show in their normal Chrome window, where they are signed in). Plays on every load of `/`, signed in or not; not on moving around inside the app. Still left out for reduced motion (CLAUDE.md), effects off and section links. The signed-in path is covered by a routing unit test, not yet seen on the live site. #150 (logo slides into place) is live. After publishing: the connected Chrome had the app effects switched off (saved in that browser), so the intro did not play there; it has NOT yet been seen playing on the live site.
 
 **25 Dec 2026 — Intro logo slides into place (branch `feature/intro-logo-slide`):** asked for by the Project Authority: at the end of the opening animation the logo moves to its place on the Home page while the page appears; skipping still just fades. Checked in local renders (desktop and phone, landing position matches) and by e2e tests; NOT yet seen on the live site.

@@ -96,22 +96,24 @@ test.describe('single-URL application shell', () => {
 })
 
 test.describe('home page', () => {
-  test('the opening animation plays on every opening and can be skipped', async ({ page }) => {
+  test('the opening animation plays on every opening, cannot be skipped and ends by itself', async ({
+    page,
+  }) => {
+    // The app's effects switch does not turn the opening off.
+    await page.addInitScript("window.localStorage.setItem('stdp.effects', 'off')")
     await page.goto('/')
     const intro = page.getByTestId('intro')
     await expect(intro).toBeVisible()
-    await page.getByRole('button', { name: 'Skip intro' }).click()
-    await expect(intro).toHaveCount(0)
-    await page.reload()
+    await expect(intro.getByRole('button')).toHaveCount(0)
+    await page.keyboard.press('Escape')
+    await intro.click()
+    await page.waitForTimeout(1500)
     await expect(intro).toBeVisible()
-  })
-
-  test('the opening animation ends by itself', async ({ page }) => {
-    await page.goto('/')
-    await expect(page.getByTestId('intro')).toBeVisible()
-    await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 10_000 })
+    await expect(intro).toHaveCount(0, { timeout: 10_000 })
     // The page's own logo takes over from the one that travelled to it.
     await expect(page.locator('[data-home-logo] img')).toBeVisible()
+    await page.reload()
+    await expect(intro).toBeVisible()
   })
 
   test('there is no opening animation when reduced motion is asked for', async ({ page }) => {
