@@ -96,6 +96,30 @@ test.describe('single-URL application shell', () => {
 })
 
 test.describe('home page', () => {
+  test('the opening animation plays once, can be skipped, and leads to the page', async ({ page }) => {
+    await page.goto('/')
+    const intro = page.getByTestId('intro')
+    await expect(intro).toBeVisible()
+    await page.getByRole('button', { name: 'Skip intro' }).click()
+    await expect(intro).toHaveCount(0)
+    await page.reload()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(intro).toHaveCount(0)
+  })
+
+  test('the opening animation ends by itself', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByTestId('intro')).toBeVisible()
+    await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 10_000 })
+  })
+
+  test('there is no opening animation when reduced motion is asked for', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByTestId('intro')).toHaveCount(0)
+  })
+
   test('the main address opens the home page with its sections; the buttons lead to sign-in and sign-up', async ({
     page,
   }) => {

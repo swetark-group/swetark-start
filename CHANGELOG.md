@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.78.0 — 2026-12-25 — Opening animation on the Home page
+
+- The logo assembles (book, steps, star), then the name, full form and tagline, then the Home page appears.
+- Plays once per visit; tap, Skip or Escape ends it; left out for reduced motion, effects off and section links.
+
 ## 0.77.1 — 2026-12-25 — Phone top bar and long skill lists
 
 - Signed-in screens no longer scroll sideways on phones (top bar).

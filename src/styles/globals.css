@@ -269,6 +269,132 @@
   }
 }
 
+/* Opening animation of the home page: the logo assembles, the name follows, then the overlay fades. */
+.intro-part {
+  opacity: 0;
+}
+.intro-run .intro-book {
+  transform-origin: 39% 80%;
+  animation: intro-book 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.intro-run .intro-step {
+  animation: intro-step 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.intro-run .intro-path {
+  animation: intro-path 650ms ease-in-out 1100ms both;
+}
+.intro-run .intro-star {
+  transform-origin: 86.2% 16.4%;
+  animation: intro-star 800ms cubic-bezier(0.34, 1.4, 0.64, 1) 1500ms both;
+}
+.intro-glow {
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgb(255 138 76 / 0.75), rgb(255 138 76 / 0) 65%);
+}
+.intro-run .intro-glow {
+  animation: intro-glow 900ms ease-out 2150ms both;
+}
+.intro-run .intro-word {
+  animation: intro-word 800ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
+}
+.intro-run .intro-line {
+  animation-name: intro-line;
+  animation-duration: 500ms;
+  animation-fill-mode: both;
+}
+.intro-leave {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 600ms ease,
+    transform 600ms ease;
+}
+.intro-hold .home-rise {
+  animation-play-state: paused;
+}
+@keyframes intro-book {
+  from {
+    opacity: 0;
+    transform: scale(0.15, 0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-step {
+  from {
+    opacity: 0;
+    transform: translateY(22%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-path {
+  from {
+    opacity: 1;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes intro-star {
+  from {
+    opacity: 0;
+    transform: translate(-30%, 58%) scale(0.2) rotate(-216deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-glow {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateY(12px);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes intro-line {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes home-rise {
   from {
     opacity: 0;

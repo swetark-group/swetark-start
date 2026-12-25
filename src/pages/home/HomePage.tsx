@@ -17,6 +17,8 @@ import {
 } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { Button } from '@/components/ui/button'
+import { Intro } from '@/features/home/Intro'
+import { rememberIntro, shouldPlayIntro } from '@/features/home/intro-state'
 import { Reveal } from '@/features/home/Reveal'
 import { SocialLinks } from '@/features/home/SocialLinks'
 import { HOME } from '@/content/home'
@@ -485,17 +487,30 @@ function Footer() {
  * workspace). Wording lives in `src/content/home.ts`.
  */
 export function HomePage() {
+  // 'play' holds the page still behind the opening animation; 'leave' lets it move while the animation fades.
+  const [intro, setIntro] = useState<'play' | 'leave' | 'done'>(() => (shouldPlayIntro() ? 'play' : 'done'))
   return (
-    <div className="min-h-svh bg-background">
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Vision />
-        <CeoMessage />
-        <Contact />
-      </main>
-      <Footer />
+    <div className={cn('min-h-svh bg-background', intro === 'play' && 'intro-hold')}>
+      {intro !== 'done' && (
+        <Intro
+          onLeave={() => setIntro('leave')}
+          onDone={() => {
+            rememberIntro()
+            setIntro('done')
+          }}
+        />
+      )}
+      <div inert={intro === 'play'}>
+        <Header />
+        <main>
+          <Hero />
+          <About />
+          <Vision />
+          <CeoMessage />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }
