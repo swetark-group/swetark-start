@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.74.1 — 2026-12-25 — Certificate signature title
+
+- The default certificate picture now reads "Executive Chairman & Group CEO", matching the Home page (Project Authority's instruction).
+
 ## 0.74.0 — 2026-12-24 — PDF downloads; staff menus tidied
 
 - "Download PDF" on the certificate and passport pages (made in the browser; Print is still there).
