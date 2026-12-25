@@ -68,4 +68,15 @@ select tests.authenticate_as('faculty@stdp.test');
 select tests.ok((select string_agg(programme_name || ':' || skills_covered, ',') from public.programme_suggestions((select id from public.competency_frameworks where code = 'FW-L'))) = 'Data analytics:1',
   'suggestions list published programmes covering missing skills');
 reset role;
+
+-- first steps: the programme teaches skill B below the level the framework needs
+select tests.authenticate_as('superadmin@stdp.test');
+select tests.lives(format($$insert into public.programme_skills (programme_id, skill_id, level) select id, '%s', 1 from public.programmes where code = 'PRG-DATA'$$, tests.md_id('Learn skill B')), 'the programme starts skill B at level 1');
+reset role;
+select tests.authenticate_as('faculty@stdp.test');
+select tests.ok((select string_agg(programme_name || ':' || array_to_string(skill_names, '+'), ',') from public.programme_first_steps((select id from public.competency_frameworks where code = 'FW-L'))) = 'Data analytics:Learn skill B',
+  'a lower level is listed as a first step');
+select tests.ok((select string_agg(programme_name || ':' || skills_covered, ',') from public.programme_suggestions((select id from public.competency_frameworks where code = 'FW-L'))) = 'Data analytics:1',
+  'and is not counted as closing the gap');
+reset role;
 rollback;

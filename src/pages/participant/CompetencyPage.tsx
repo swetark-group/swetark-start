@@ -11,7 +11,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { FormField } from '@/components/common/FormField'
 import { GAP_LABEL, GAP_TONE, levelLabel, readiness, type GapStatus } from '@/features/competency/levels'
 import { getGaps, listFrameworks } from '@/services/competency'
-import { getSuggestions } from '@/services/learning'
+import { getFirstSteps, getSuggestions } from '@/services/learning'
 
 export function CompetencyPage() {
   const [fw, setFw] = useState('')
@@ -24,6 +24,12 @@ export function CompetencyPage() {
     queryFn: () => getSuggestions(id),
     enabled: !!id,
   })
+  const firstSteps = useQuery({
+    queryKey: ['learning', 'first-steps', id],
+    queryFn: () => getFirstSteps(id),
+    enabled: !!id,
+  })
+  const starters = firstSteps.data ?? []
   const r = readiness((gaps.data ?? []).map((g) => ({ weight: g.weight, gap_status: g.gap_status })))
 
   return (
@@ -104,7 +110,9 @@ export function CompetencyPage() {
                   ) : suggestions.isError ? (
                     <ErrorState error={suggestions.error} onRetry={() => suggestions.refetch()} />
                   ) : suggestions.data.length === 0 ? (
-                    <p className="text-muted-foreground">No published programme covers your current gaps.</p>
+                    <p className="text-muted-foreground">
+                      No published programme reaches the level needed for your current gaps.
+                    </p>
                   ) : (
                     suggestions.data.map((s) => (
                       <div
@@ -115,6 +123,20 @@ export function CompetencyPage() {
                         <span className="text-muted-foreground">covers {s.skills_covered} gap skill(s)</span>
                       </div>
                     ))
+                  )}
+                  {starters.length > 0 && (
+                    <div className="grid gap-2">
+                      <p className="font-medium">A first step</p>
+                      <p className="text-muted-foreground">
+                        These start you on a skill. The gap stays open until you reach the level needed.
+                      </p>
+                      {starters.map((s) => (
+                        <div key={s.programme_id} className="border-b pb-2">
+                          <p>{s.programme_name}</p>
+                          <p className="text-muted-foreground">Starts: {s.skill_names.join(', ')}</p>
+                        </div>
+                      ))}
+                    </div>
                   )}
                   <Link className="w-fit underline" to="/participant/courses">
                     Go to courses

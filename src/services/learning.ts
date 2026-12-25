@@ -201,6 +201,15 @@ export async function getSuggestions(frameworkId: string) {
   return data
 }
 
+/** Courses that teach a missing skill below the level the role needs. */
+export async function getFirstSteps(frameworkId: string) {
+  const { data, error } = await requireSupabase().rpc('programme_first_steps', {
+    p_framework_id: frameworkId,
+  })
+  if (error) throw error
+  return data
+}
+
 // ---- assessment and certification (Phase 07)
 export async function listAssessments() {
   const { data, error } = await requireSupabase()

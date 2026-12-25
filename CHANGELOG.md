@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.77.0 — 2026-12-25 — First-step courses in My competency gaps
+
+- Courses that teach a missing skill below the level a job role needs are now listed as "A first step" (migration 20270159000100, proposed design PD-04.5). The gap stays open.
+
 ## 0.76.0 — 2026-12-25 — Wider skills list and course suggestions
 
 - 785 more skills in 21 new fields (`supabase/ops/extended_skill_catalogue.sql`); search box in My passport; skill lists no longer stop at 1,000.
