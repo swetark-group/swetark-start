@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.78.1 — 2026-12-25 — Intro logo slides into place
+
+- At the end of the opening animation the logo moves to its place on the Home page while the page appears.
+
 ## 0.78.0 — 2026-12-25 — Opening animation on the Home page
 
 - The logo assembles (book, steps, star), then the name, full form and tagline, then the Home page appears.

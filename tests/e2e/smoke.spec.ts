@@ -111,6 +111,8 @@ test.describe('home page', () => {
     await page.goto('/')
     await expect(page.getByTestId('intro')).toBeVisible()
     await expect(page.getByTestId('intro')).toHaveCount(0, { timeout: 10_000 })
+    // The page's own logo takes over from the one that travelled to it.
+    await expect(page.locator('[data-home-logo] img')).toBeVisible()
   })
 
   test('there is no opening animation when reduced motion is asked for', async ({ page }) => {
