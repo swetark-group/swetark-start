@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.78.3 — 2026-12-25 — Intro always plays to the end
+
+- The opening animation no longer has a skip option and plays even when the app's effects switch is off.
+
 ## 0.78.2 — 2026-12-25 — Intro for everyone, every time
 
 - The opening animation plays each time the main address is opened, including for signed-in people, who then go to their workspace.
