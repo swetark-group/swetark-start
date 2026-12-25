@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProfileCompletionDialog } from './ProfileCompletionDialog'
@@ -52,12 +52,18 @@ beforeEach(() => {
 })
 
 describe('ProfileCompletionDialog', () => {
-  it('opens first for a learner with an incomplete profile and cannot be closed', async () => {
+  it('opens first for a learner with an incomplete profile', async () => {
     show()
     expect(await screen.findByRole('dialog', { name: 'Complete your profile' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Close' })).toBeNull()
     expect(screen.getByText('Education (optional)')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Add an institute' })).toBeInTheDocument()
+  })
+
+  it.each(['Close', 'Do it later'])('can be closed with %s', async (name) => {
+    show()
+    await screen.findByRole('dialog')
+    fireEvent.click(screen.getByRole('button', { name }))
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   })
 
   it('also opens for a student', async () => {
