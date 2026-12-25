@@ -587,3 +587,5 @@ Nine migrations (0007–0009, added 12 Dec 2026, are summarised in `CHANGELOG.md
 - Social links (0.72.3): LinkedIn, Instagram, YouTube in `src/content/home.ts` (`contact.social`). WhatsApp and X still waiting for links.
 
 - 0.73.0: My competency gaps restored for participants with programme suggestions. Needs at least one active competency framework (none on stdp-dev on 24 Dec 2026) and programmes mapped to skills.
+
+- 0.74.0: certificate and passport PDF download (`src/lib/dom-pdf.ts`, html-to-image + jsPDF), checked with synthetic data only. Sidebar "Related modules" removed. Open: the default certificate picture says "Chairman & Group CEO"; the Home page says "Executive Chairman & Group CEO".

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
+import { DownloadPdfButton } from '@/components/common/DownloadPdfButton'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Button } from '@/components/ui/button'
@@ -42,13 +43,20 @@ export function CertificatePage() {
       <div className="print:hidden">
         <PageHeader
           title="Certificate"
-          description="Use Print, then choose Save as PDF in the print dialog."
+          description="Download the certificate as a PDF, or print it."
           actions={
             <>
               <Button variant="outline" asChild>
                 <Link to="/participant/certification">Back</Link>
               </Button>
-              <Button onClick={() => window.print()}>Print / save as PDF</Button>
+              <Button variant="outline" onClick={() => window.print()}>
+                Print
+              </Button>
+              <DownloadPdfButton
+                targetId="certificate"
+                filename={`START-certificate-${c.certificate_number}.pdf`}
+                layout="page"
+              />
             </>
           }
         />
