@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.75.0 — 2026-12-25 — Profile pop-up can be closed
+
+- "Complete your profile" can now be closed (Project Authority's instruction). Enrolment and payment still need a complete profile.
+
 ## 0.74.2 — 2026-12-25 — Privacy wording and public Home page
 
 - Privacy policy now covers the optional Know Yourself questionnaire.
