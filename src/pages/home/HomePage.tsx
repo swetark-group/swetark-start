@@ -17,7 +17,7 @@ import {
 } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { Button } from '@/components/ui/button'
-import { Intro } from '@/features/home/Intro'
+import { Intro, type IntroExit } from '@/features/home/Intro'
 import { rememberIntro, shouldPlayIntro } from '@/features/home/intro-state'
 import { Reveal } from '@/features/home/Reveal'
 import { SocialLinks } from '@/features/home/SocialLinks'
@@ -122,7 +122,8 @@ function Header() {
   )
 }
 
-function Hero() {
+/** `still`: the opening animation delivers the logo to this spot, so the logo must not move on its own. */
+function Hero({ still }: { still: boolean }) {
   return (
     <section
       id="top"
@@ -139,7 +140,7 @@ function Hero() {
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <div className="home-rise">
+          <div className={still ? undefined : 'home-rise'} data-home-logo>
             <BrandMark inverted large className="mx-0 max-w-md text-left [&>*]:mx-0 [&_img]:mx-0" />
           </div>
           <h1
@@ -487,13 +488,20 @@ function Footer() {
  * workspace). Wording lives in `src/content/home.ts`.
  */
 export function HomePage() {
-  // 'play' holds the page still behind the opening animation; 'leave' lets it move while the animation fades.
-  const [intro, setIntro] = useState<'play' | 'leave' | 'done'>(() => (shouldPlayIntro() ? 'play' : 'done'))
+  // 'play' holds the page still behind the opening animation; 'slide' and 'fade' are its two ways of handing over.
+  const [played] = useState(shouldPlayIntro)
+  const [intro, setIntro] = useState<'play' | IntroExit | 'done'>(played ? 'play' : 'done')
   return (
-    <div className={cn('min-h-svh bg-background', intro === 'play' && 'intro-hold')}>
+    <div
+      className={cn(
+        'min-h-svh bg-background',
+        intro === 'play' && 'intro-hold',
+        (intro === 'play' || intro === 'slide') && 'intro-waiting',
+      )}
+    >
       {intro !== 'done' && (
         <Intro
-          onLeave={() => setIntro('leave')}
+          onLeave={setIntro}
           onDone={() => {
             rememberIntro()
             setIntro('done')
@@ -503,7 +511,7 @@ export function HomePage() {
       <div inert={intro === 'play'}>
         <Header />
         <main>
-          <Hero />
+          <Hero still={played} />
           <About />
           <Vision />
           <CeoMessage />
