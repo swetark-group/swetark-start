@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.78.2 — 2026-12-25 — Intro for everyone, every time
+
+- The opening animation plays each time the main address is opened, including for signed-in people, who then go to their workspace.
+
 ## 0.78.1 — 2026-12-25 — Intro logo slides into place
 
 - At the end of the opening animation the logo moves to its place on the Home page while the page appears.

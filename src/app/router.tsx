@@ -11,6 +11,7 @@ import { getWorkspace, type WorkspaceKey } from '@/features/access/workspaces'
 import { AuthLayout } from '@/layouts/AuthLayout'
 import type { RouteHandle } from '@/layouts/Breadcrumbs'
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage'
+import { HomeEntry } from '@/features/home/HomeEntry'
 import { HomePage } from '@/pages/home/HomePage'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
@@ -63,7 +64,7 @@ export const routes: RouteObject[] = [
       { path: 'terms', element: <TermsPage /> },
       // The Home page: what anyone sees first. People who are already signed in go straight to their workspace.
       {
-        element: <RedirectIfAuthenticated />,
+        element: <HomeEntry />,
         children: [{ index: true, element: <HomePage /> }],
       },
       {

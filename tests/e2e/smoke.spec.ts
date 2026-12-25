@@ -96,15 +96,14 @@ test.describe('single-URL application shell', () => {
 })
 
 test.describe('home page', () => {
-  test('the opening animation plays once, can be skipped, and leads to the page', async ({ page }) => {
+  test('the opening animation plays on every opening and can be skipped', async ({ page }) => {
     await page.goto('/')
     const intro = page.getByTestId('intro')
     await expect(intro).toBeVisible()
     await page.getByRole('button', { name: 'Skip intro' }).click()
     await expect(intro).toHaveCount(0)
     await page.reload()
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-    await expect(intro).toHaveCount(0)
+    await expect(intro).toBeVisible()
   })
 
   test('the opening animation ends by itself', async ({ page }) => {

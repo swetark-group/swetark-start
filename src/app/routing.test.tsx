@@ -105,6 +105,20 @@ describe('route protection', () => {
     },
   )
 
+  it('plays the opening animation for a signed-in person, once per page load, then opens their workspace', async () => {
+    vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+    signIn(makeContext([participantMembership]))
+    const router = renderAt('/')
+    expect(await screen.findByRole('dialog', { name: 'START introduction' })).toBeInTheDocument()
+    expect(router.state.location.pathname).toBe('/')
+    await userEvent.click(screen.getByRole('button', { name: 'Skip intro' }))
+    await waitFor(() => expect(router.state.location.pathname).not.toBe('/'))
+    expect(screen.queryByRole('dialog', { name: 'START introduction' })).not.toBeInTheDocument()
+    await act(() => router.navigate('/'))
+    expect(screen.queryByRole('dialog', { name: 'START introduction' })).not.toBeInTheDocument()
+    vi.unstubAllGlobals()
+  })
+
   it('opens the home page at the main address, with its sections and the sign-in and sign-up buttons', async () => {
     const router = renderAt('/')
     expect(
