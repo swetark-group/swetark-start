@@ -8,6 +8,7 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 - Signed-in screens no longer scroll sideways on phones (top bar).
 - Staff skill drop-downs are grouped by field and have a filter box.
+- Brought the 17 small library updates from #119 up to date.
 
 ## 0.77.0 — 2026-12-25 — First-step courses in My competency gaps
 
