@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
+import { SkillSelect } from '@/features/passport/SkillSelect'
 import { Skeleton } from '@/components/ui/skeleton'
 import { InterviewControls } from '@/features/employment/InterviewControls'
 import { useAccess } from '@/features/access/AccessProvider'
@@ -285,18 +286,12 @@ export function EmployerOpportunitiesPage() {
                 }}
               >
                 <FormField label="Skill">
-                  <NativeSelect
+                  <SkillSelect
+                    skills={skills.data ?? []}
                     value={skill.id}
-                    onChange={(e) => setSkill({ ...skill, id: e.target.value })}
+                    onChange={(id) => setSkill({ ...skill, id })}
                     required
-                  >
-                    <option value="">Choose…</option>
-                    {(skills.data ?? []).map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </NativeSelect>
+                  />
                 </FormField>
                 <FormField label="Level">
                   <NativeSelect

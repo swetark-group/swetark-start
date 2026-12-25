@@ -92,8 +92,10 @@ export function AppLayout() {
           <div className="hidden min-w-0 flex-1 md:block">
             <Breadcrumbs />
           </div>
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <EnvironmentBadge />
+          <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <span className="hidden sm:inline-flex">
+              <EnvironmentBadge />
+            </span>
             <EffectsToggle />
             <WorkspaceSwitcher />
             <NotificationCentre />

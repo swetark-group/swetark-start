@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.77.1 — 2026-12-25 — Phone top bar and long skill lists
+
+- Signed-in screens no longer scroll sideways on phones (top bar).
+- Staff skill drop-downs are grouped by field and have a filter box.
+
 ## 0.77.0 — 2026-12-25 — First-step courses in My competency gaps
 
 - Courses that teach a missing skill below the level a job role needs are now listed as "A first step" (migration 20270159000100, proposed design PD-04.5). The gap stays open.

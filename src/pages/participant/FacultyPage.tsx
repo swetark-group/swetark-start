@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { NativeSelect } from '@/components/ui/native-select'
+import { SkillSelect } from '@/features/passport/SkillSelect'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { useAuth } from '@/features/auth/AuthProvider'
@@ -178,14 +179,7 @@ export function FacultyPage() {
                 }}
               >
                 <FormField label="Add skill (approved only)">
-                  <NativeSelect value={skill} onChange={(e) => setSkill(e.target.value)} required>
-                    <option value="">Choose…</option>
-                    {(skills.data ?? []).map((s) => (
-                      <option key={s.id} value={s.id}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </NativeSelect>
+                  <SkillSelect skills={skills.data ?? []} value={skill} onChange={setSkill} required />
                 </FormField>
                 <Button type="submit" disabled={addS.isPending}>
                   Add
