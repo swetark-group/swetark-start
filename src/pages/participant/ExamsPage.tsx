@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
+import { ExamSections } from '@/features/exam/ExamSections'
 import { attemptState, formatOpensAt } from '@/features/exam/attempt-limits'
 import { myExamLimits, myExams, type MyExam } from '@/services/exam'
 
@@ -34,6 +35,7 @@ export function ExamsPage() {
         title="My exams"
         description="Online multiple-choice exams for programmes you are enrolled in (open book). The final exam is built for you from the question bank, and a new attempt gives a new set of questions. Your answers are saved as you go and the result is calculated automatically when you submit. Proposed designs PD-08.2 and PD-08.4."
       />
+      <ExamSections />
       {course && courseName && <CourseFilterNote name={courseName} path="/participant/exams" />}
       {exams.isPending ? (
         <Skeleton className="h-32" />

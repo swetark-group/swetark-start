@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { FileText, Loader2, Pencil, Plus, Trash2 } from 'lucide-react'
-import { Link } from 'react-router'
+import { Upload, FileText, Loader2, Pencil, Plus, Trash2 } from 'lucide-react'
+import { Link, useLocation } from 'react-router'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { MoreMenu } from '@/components/common/MoreMenu'
@@ -36,6 +36,8 @@ import {
   type PassportEntry,
 } from '@/services/passport'
 
+const showDocuments = () => document.getElementById('documents')?.scrollIntoView?.({ behavior: 'smooth' })
+
 export function PassportPage() {
   const { context } = useAccess()
   const userId = context!.profile!.id
@@ -59,6 +61,11 @@ export function PassportPage() {
   })
   const documents = useQuery({ queryKey: ['my-documents', userId], queryFn: () => listMyDocuments(userId) })
   const refresh = () => qc.invalidateQueries({ queryKey: ['passport'] })
+  // Links that used to open "My documents" land on the documents part of this page.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#documents' && !entries.isPending) showDocuments()
+  }, [hash, entries.isPending])
 
   const withdraw = useMutation({
     mutationFn: withdrawEntry,
@@ -114,9 +121,14 @@ export function PassportPage() {
         title="My Skill Passport"
         description="Your education, experience, qualifications, documents, skills and availability. Everything is labelled as self-declared until someone with authority verifies it, field by field. Edits create revisions; earlier versions stay on record."
         actions={
-          <Button variant="outline" asChild>
-            <Link to="/participant/passport/print">Printable version</Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={showDocuments}>
+              <Upload aria-hidden /> Upload documents
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/participant/passport/print">Printable version</Link>
+            </Button>
+          </div>
         }
       />
       <div className="grid gap-6">
@@ -212,7 +224,9 @@ export function PassportPage() {
           })
         )}
 
-        <DocumentsPanel />
+        <div id="documents" className="scroll-mt-20">
+          <DocumentsPanel />
+        </div>
 
         <Card>
           <CardHeader>

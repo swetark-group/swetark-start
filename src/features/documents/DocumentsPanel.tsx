@@ -37,9 +37,8 @@ import { listMyEntries } from '@/services/passport'
 import { DOCUMENT_GROUPS, groupOf, type DocumentGroup } from './categories'
 
 /**
- * The person's documents in the six categories, with the upload form and the link to the Skill Passport. It is the
- * same component on My documents and on My Skill Passport, and both read the same records, so the two always show the
- * same documents. A document of a category that has a passport section can be added to the passport in one click; a
+ * The person's documents in the six categories, with the upload form and the link to the Skill Passport.
+ * It is part of My Skill Passport. A document of a category that has a passport section can be added to the passport in one click; a
  * passport entry shows the document it uses.
  */
 export function DocumentsPanel() {
@@ -84,8 +83,8 @@ export function DocumentsPanel() {
         </h2>
         <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
           <Lock className="size-3.5" aria-hidden /> Private, access-controlled store · PDF, JPEG, PNG or WebP
-          · maximum 10 MB · verification is recorded by authorised verifiers only, never by you. These are the
-          same documents on My documents and on your Skill Passport.
+          · maximum 10 MB · verification is recorded by authorised verifiers only, never by you. These are
+          part of your Skill Passport.
         </p>
       </div>
       {DOCUMENT_GROUPS.map((g) => {

@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.79.0 — 2026-12-26 — Shorter participant menu
+
+- My profile is no longer in the side menu (top-right menu only).
+- My documents is part of My passport, with an Upload documents button.
+- Learning plan page removed; trainer-assigned practice moved to Mock tests.
+- Mock tests and Final exam are two sections of My exams.
+
 ## 0.78.4 — 2026-12-26 — Home page sections as boxes
 
 - About Us, Vision, CEO message and Contact Us sit in matching rounded boxes on one continuous background; the first box overlaps the top section. Colours and wording unchanged.

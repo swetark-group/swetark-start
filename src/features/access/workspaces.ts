@@ -2,7 +2,6 @@ import {
   FileSpreadsheet,
   Mail,
   CalendarDays,
-  Sparkles,
   Award,
   BadgeCheck,
   BarChart3,
@@ -59,6 +58,8 @@ export interface NavItem {
   /** Permission required in the active organisation (optional). */
   permission?: string
   end?: boolean
+  /** Further paths that also mark this item as the current one. */
+  also?: string[]
   /** One line shown on the workspace dashboard. */
   description?: string
 }
@@ -219,9 +220,10 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
     homePath: '/participant',
     icon: UserRound,
     implemented: true,
+    // My profile is reached from the top-right menu, documents live inside My passport, and there is no
+    // Learning plan page (Project Authority, 26 Dec 2026).
     nav: [
       { label: 'My dashboard', to: '/participant', icon: LayoutDashboard, end: true },
-      { label: 'My profile', to: '/account/profile', icon: UserRound },
       {
         label: 'Know Yourself',
         to: '/participant/know-yourself',
@@ -270,30 +272,14 @@ export const WORKSPACES: readonly WorkspaceDefinition[] = [
         permission: 'learning.enrol',
       },
       {
+        // Two sections on one menu item: Mock tests and Final exam (Project Authority, 26 Dec 2026).
         label: 'My exams',
-        to: '/participant/exams',
-        icon: ClipboardCheck,
-        permission: 'learning.enrol',
-      },
-      {
-        label: 'Mock tests',
         to: '/participant/mock-tests',
+        also: ['/participant/exams'],
         icon: ClipboardCheck,
         permission: 'learning.enrol',
       },
       // 'Study assistant' (/participant/assistant) is hidden until the AI keys are added (Project Authority, 14 Dec 2026).
-      {
-        label: 'Learning plan',
-        to: '/participant/learning-plan',
-        icon: Sparkles,
-        permission: 'learning.enrol',
-      },
-      {
-        label: 'My documents',
-        to: '/participant/documents',
-        icon: FileText,
-        permission: 'documents.self.manage',
-      },
     ],
     // Related modules are not shown to participants and students (Project Authority, 22 Dec 2026).
     plannedModules: [],
