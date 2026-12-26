@@ -4,6 +4,7 @@ import QRCode from 'qrcode'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
+import { CertificateTabs } from '@/features/certification/CertificateTabs'
 import { ErrorState } from '@/components/common/States'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -300,10 +301,11 @@ export function AdminCertificateDesignsPage() {
   return (
     <>
       <PageHeader
-        title="Certificate designs"
+        title="Certificate design"
         description="The picture every certificate is drawn on. The app writes the participant's name, the course name and the date on it. Pick one default design, or give a course its own. Proposed design PD-09.7."
         actions={<Button onClick={() => setEditing('new')}>New design</Button>}
       />
+      <CertificateTabs />
       {designs.isError && <ErrorState error={designs.error} onRetry={() => designs.refetch()} />}
       {designs.isPending && <Skeleton className="h-40 w-full" />}
       <div className="grid gap-6">

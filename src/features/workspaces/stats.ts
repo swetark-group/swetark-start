@@ -266,14 +266,14 @@ export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
       key: 'enrolments_active',
       label: 'Active enrolments',
       hint: 'Learners currently enrolled',
-      to: '/admin/enrolments',
+      to: '/admin/programmes',
       count: () => n(requireSupabase().from('enrolments').select('id', head).eq('status', 'active')),
     },
     {
       key: 'enrolments_completed',
       label: 'Completed enrolments',
       hint: 'Finished a programme',
-      to: '/admin/enrolments',
+      to: '/admin/programmes',
       count: () => n(requireSupabase().from('enrolments').select('id', head).eq('status', 'completed')),
     },
     {
@@ -289,13 +289,6 @@ export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
             .eq('status', 'scheduled')
             .gte('starts_at', new Date().toISOString()),
         ),
-    },
-    {
-      key: 'remedial_assigned',
-      label: 'Open remedial plans',
-      hint: 'Assigned and not yet done',
-      to: '/admin/remedial-plans',
-      count: () => n(requireSupabase().from('remedial_plans').select('id', head).eq('status', 'assigned')),
     },
   ],
   faculty: [
@@ -328,14 +321,14 @@ export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
       key: 'results_recorded',
       label: 'Current results recorded',
       hint: 'Latest result per learner and assessment',
-      to: '/admin/assessments',
+      to: '/admin/programmes',
       count: () => n(requireSupabase().from('assessment_results').select('id', head).eq('is_current', true)),
     },
     {
       key: 'results_passed',
       label: 'Current results passed',
       hint: 'Outcome pass',
-      to: '/admin/assessments',
+      to: '/admin/programmes',
       count: () =>
         n(
           requireSupabase()
@@ -349,7 +342,7 @@ export const WORKSPACE_STATS: Partial<Record<WorkspaceKey, StatDef[]>> = {
       key: 'results_failed',
       label: 'Current results not passed',
       hint: 'Outcome fail',
-      to: '/admin/assessments',
+      to: '/admin/programmes',
       count: () =>
         n(
           requireSupabase()

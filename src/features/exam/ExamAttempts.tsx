@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { EmptyState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -13,6 +14,8 @@ type Props = {
   titles: Map<string, string>
   who: (participantId: string) => string
   canVoid: boolean
+  /** Show only attempts at the exams named in `titles` (one programme's). */
+  onlyTitled?: boolean
 }
 
 const STATUS_LABEL: Record<string, string> = {
@@ -22,7 +25,7 @@ const STATUS_LABEL: Record<string, string> = {
 }
 
 /** Online-exam attempts: who sat what, the marks, and a void action that allows a retake. */
-export function ExamAttempts({ titles, who, canVoid }: Props) {
+export function ExamAttempts({ titles, who, canVoid, onlyTitled }: Props) {
   const qc = useQueryClient()
   const [voiding, setVoiding] = useState<string | null>(null)
   const [reason, setReason] = useState('')
@@ -38,8 +41,14 @@ export function ExamAttempts({ titles, who, canVoid }: Props) {
     },
     onError: (e) => toast.error(toUserMessage(e)),
   })
-  const rows = attempts.data ?? []
-  if (!attempts.isLoading && rows.length === 0) return null
+  const rows = (attempts.data ?? []).filter((a) => !onlyTitled || titles.has(a.assessment_id))
+  if (!attempts.isLoading && rows.length === 0)
+    return onlyTitled ? (
+      <EmptyState
+        title="No one has attempted this exam yet"
+        description="Results appear here by themselves."
+      />
+    ) : null
 
   return (
     <Card className="mt-6">

@@ -39,13 +39,16 @@ export function ChapterBank({
   programmes,
   assessments,
   canManage,
+  programmeId,
 }: {
   programmes: P[]
   assessments: A[]
   canManage: boolean
+  /** Set when shown inside one programme: the programme is then not asked for. */
+  programmeId?: string
 }) {
   const qc = useQueryClient()
-  const [programme, setProgramme] = useState('')
+  const [programme, setProgramme] = useState(programmeId ?? '')
   const [title, setTitle] = useState('')
   const [chapter, setChapter] = useState('')
   const [text, setText] = useState('')
@@ -138,23 +141,25 @@ export function ChapterBank({
           book. Upload Excel (.xlsx), CSV, Word or PDF; every question has a level (Basic, Intermediate or
           Hard).
         </p>
-        <FormField label="Programme">
-          <NativeSelect
-            value={programme}
-            onChange={(e) => {
-              setProgramme(e.target.value)
-              setChapter('')
-              setShowKey(false)
-            }}
-          >
-            <option value="">Choose…</option>
-            {programmes.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </NativeSelect>
-        </FormField>
+        {!programmeId && (
+          <FormField label="Programme">
+            <NativeSelect
+              value={programme}
+              onChange={(e) => {
+                setProgramme(e.target.value)
+                setChapter('')
+                setShowKey(false)
+              }}
+            >
+              <option value="">Choose…</option>
+              {programmes.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name}
+                </option>
+              ))}
+            </NativeSelect>
+          </FormField>
+        )}
         {programme && (
           <>
             <p className="text-sm">

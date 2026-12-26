@@ -1,6 +1,6 @@
 # Module Development Register
 
-**Updated:** 23 December 2026 (M02–M10, M12 and M15 set to Developed: features built and machine-tested; not accepted for production; gaps in the table at the end remain). Earlier: 16 December 2026 — all migrations through 20270117 are applied to `stdp-dev` and the site is on GitHub Pages. Everything below is built under proposed designs (not approved numbered decisions). No module is complete; see "Remaining gaps" at the end.
+**Updated:** 26 December 2026: screens regrouped on the Project Authority's instruction (CHANGELOG 0.91.0); no module status changes. Before that, 23 December 2026 (M02–M10, M12 and M15 set to Developed: features built and machine-tested; not accepted for production; gaps in the table at the end remain). Earlier: 16 December 2026 — all migrations through 20270117 are applied to `stdp-dev` and the site is on GitHub Pages. Everything below is built under proposed designs (not approved numbered decisions). No module is complete; see "Remaining gaps" at the end.
 **Rule:** a module or feature is never marked complete because a screen or navigation item exists. "Tested" below means automated tests were actually executed in this session; "Deployed" is used only after a verified live URL.
 Keep in sync with `src/modules/registry.ts`.
 

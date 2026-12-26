@@ -30,15 +30,6 @@ export const LEVEL_LABEL: Record<VerificationLevel, string> = {
   swetark_verified: 'Swetark-verified',
 }
 
-export const FIELD_LABEL: Record<string, string> = {
-  claim: 'Overall claim',
-  title: 'Title',
-  issuer: 'Issuer',
-  dates: 'Dates',
-  document: 'Document',
-}
-export const ENTRY_FIELDS = ['claim', 'title', 'issuer', 'dates', 'document'] as const
-
 export const EMPLOYMENT_TYPES = [
   { value: 'full_time', label: 'Full time' },
   { value: 'part_time', label: 'Part time' },
@@ -72,6 +63,19 @@ export function fieldBadge(v: VerificationLike | undefined): {
   if (v.outcome === 'rejected')
     return { text: `Not verified (${LEVEL_LABEL[v.level]} check)`, tone: 'destructive' }
   return { text: LEVEL_LABEL[v.level], tone: 'success' }
+}
+
+/**
+ * One decision per item (Project Authority, 26 Dec 2026): the latest "overall" decision. Items checked before that,
+ * field by field, show a rejection if there was one, else the latest check.
+ */
+export function itemDecision<T extends VerificationLike & { verified_at: string | null }>(
+  list: T[],
+): T | undefined {
+  const latest = [...list].sort((a, b) => (b.verified_at ?? '').localeCompare(a.verified_at ?? ''))
+  return (
+    latest.find((v) => v.field_name === 'claim') ?? latest.find((v) => v.outcome === 'rejected') ?? latest[0]
+  )
 }
 
 /** An external certification or qualification is "valid" until its end date passes. */

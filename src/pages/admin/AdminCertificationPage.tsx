@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
+import { CertificateTabs } from '@/features/certification/CertificateTabs'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -34,7 +35,7 @@ export function AdminCertificationPage() {
   const certs = useQuery({ queryKey: ['cert', 'list'], queryFn: listCertificates })
   const enrolments = useQuery({
     queryKey: ['learning', 'enrolments'],
-    queryFn: listEnrolments,
+    queryFn: () => listEnrolments(),
     enabled: manage,
   })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
@@ -79,9 +80,10 @@ export function AdminCertificationPage() {
   return (
     <>
       <PageHeader
-        title="Certification"
+        title="Certificates"
         description="A certificate is issued only when every course is complete and every published assessment is passed. You cannot certify yourself. Proposed design PD-09."
       />
+      <CertificateTabs />
       {manage && (
         <Card className="mb-6">
           <CardHeader>

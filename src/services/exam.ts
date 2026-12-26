@@ -443,6 +443,12 @@ export async function uploadChapterMaterial(programmeId: string, chapterId: stri
   if (error) throw error
 }
 
+/** The participant opened this chapter's PDF; it then counts in their progress. */
+export async function recordChapterOpened(chapterId: string) {
+  const { error } = await requireSupabase().rpc('record_chapter_opened', { p_chapter_id: chapterId })
+  if (error) throw error
+}
+
 export async function materialUrl(path: string): Promise<string> {
   const { data, error } = await requireSupabase().storage.from(MATERIAL_BUCKET).createSignedUrl(path, 300)
   if (error) throw error

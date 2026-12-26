@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { availabilityLabel, fieldBadge, formatDateRange, validity } from './labels'
+import { availabilityLabel, fieldBadge, formatDateRange, itemDecision, validity } from './labels'
 
 describe('passport labels', () => {
   it('shows the notice period only for "after notice period"', () => {
@@ -16,6 +16,22 @@ describe('passport labels', () => {
     expect(fieldBadge({ field_name: 'claim', level: 'document_verified', outcome: 'rejected' }).tone).toBe(
       'destructive',
     )
+  })
+  it('gives one decision per item: the overall one, else a rejection, else the latest check', () => {
+    const v = (field_name: string, outcome: 'verified' | 'rejected', verified_at: string) => ({
+      field_name,
+      outcome,
+      verified_at,
+      level: 'swetark_verified' as const,
+    })
+    expect(itemDecision([])).toBeUndefined()
+    expect(
+      itemDecision([v('title', 'rejected', '2'), v('claim', 'verified', '1'), v('claim', 'rejected', '0')]),
+    ).toMatchObject({ field_name: 'claim', outcome: 'verified' })
+    expect(itemDecision([v('title', 'verified', '2'), v('issuer', 'rejected', '1')])?.outcome).toBe(
+      'rejected',
+    )
+    expect(itemDecision([v('title', 'verified', '1'), v('dates', 'verified', '2')])?.field_name).toBe('dates')
   })
   it('judges validity by the end date', () => {
     const today = new Date('2026-12-13T10:00:00Z')

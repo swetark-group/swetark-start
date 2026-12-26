@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { FormField } from '@/components/common/FormField'
-import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -15,8 +14,11 @@ import { checkIdCard, myStudentRequests, myStudentStatus, requestStudentStatus }
 
 const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' } as const
 
-/** Ask for student status. Courses marked "free for students" are free once an administrator approves (proposed design PD-13.8). */
-export function StudentStatusPage() {
+/**
+ * Student status, part of My profile. Courses marked "free for students" are free once an administrator approves
+ * (proposed design PD-13.8).
+ */
+export function StudentStatusSection() {
   const qc = useQueryClient()
   const { user } = useAuth()
   const requests = useQuery({
@@ -46,11 +48,15 @@ export function StudentStatusPage() {
     onError: (e) => toast.error(toUserMessage(e)),
   })
   return (
-    <>
-      <PageHeader
-        title="Student status"
-        description="Courses marked free for students are free only for people an administrator has approved as students. If your university is a partner, you do not need this: sign in with your university e-mail address or enter your partner code on the Courses page."
-      />
+    <section id="student-status" aria-labelledby="student-status-heading" className="mt-8 scroll-mt-20">
+      <h2 id="student-status-heading" className="text-base font-semibold">
+        Student status
+      </h2>
+      <p className="mt-1 mb-3 max-w-3xl text-sm text-muted-foreground">
+        Courses marked free for students are free only for people an administrator has approved as students.
+        If your university is a partner, you do not need this: sign in with your university e-mail address or
+        enter your partner code on the Courses page.
+      </p>
       {isStudent && (
         <Card className="mb-6">
           <CardContent className="pt-6 text-sm">
@@ -125,6 +131,6 @@ export function StudentStatusPage() {
           </CardContent>
         </Card>
       )}
-    </>
+    </section>
   )
 }

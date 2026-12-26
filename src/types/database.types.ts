@@ -1042,6 +1042,51 @@ export type Database = {
           },
         ]
       }
+      chapter_opens: {
+        Row: {
+          chapter_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          updated_at: string
+          updated_by: string | null
+          user_id: string
+        }
+        Insert: {
+          chapter_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          updated_at?: string
+          updated_by?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'chapter_opens_chapter_id_fkey'
+            columns: ['chapter_id']
+            isOneToOne: false
+            referencedRelation: 'exam_chapters'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'chapter_opens_user_id_fkey'
+            columns: ['user_id']
+            isOneToOne: false
+            referencedRelation: 'profiles'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       competency_frameworks: {
         Row: {
           code: string
@@ -7841,6 +7886,16 @@ export type Database = {
           programme_name: string
         }[]
       }
+      my_study_progress: {
+        Args: never
+        Returns: {
+          chapters_opened: number
+          chapters_total: number
+          enrolment_id: string
+          passed: boolean
+          percent: number
+        }[]
+      }
       my_weak_chapters: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -7983,6 +8038,16 @@ export type Database = {
           taken_on: string
         }[]
       }
+      programme_study_progress: {
+        Args: { p_programme_id: string }
+        Returns: {
+          chapters_opened: number
+          chapters_total: number
+          enrolment_id: string
+          passed: boolean
+          percent: number
+        }[]
+      }
       programme_suggestions: {
         Args: { p_framework_id: string }
         Returns: {
@@ -8054,6 +8119,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      record_chapter_opened: { Args: { p_chapter_id: string }; Returns: undefined }
       record_course_progress: {
         Args: {
           p_course_id: string

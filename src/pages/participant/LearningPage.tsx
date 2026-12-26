@@ -17,7 +17,7 @@ import { courseLink } from '@/features/learning/course-filter'
 import { OwnFeesNotice } from '@/features/commercial/OwnFeesNotice'
 import { myActivityStreak } from '@/services/exam'
 import { ScheduleCards } from '@/features/learning/ScheduleCards'
-import { myProgress } from '@/services/progress'
+import { myProgress, myStudyProgress } from '@/services/progress'
 import {
   listCourseProgress,
   listCourses,
@@ -55,6 +55,7 @@ export function LearningPage() {
   })
   const streak = useQuery({ queryKey: ['mock', 'streak'], queryFn: myActivityStreak })
   const mineProgress = useQuery({ queryKey: ['progress', 'mine'], queryFn: myProgress })
+  const study = useQuery({ queryKey: ['learning', 'study-progress', 'mine'], queryFn: myStudyProgress })
   const refresh = () => qc.invalidateQueries({ queryKey: ['learning'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
   const withdraw = useMutation({
@@ -119,6 +120,7 @@ export function LearningPage() {
                     e.status === 'active'
                       ? mineProgress.data?.find((x) => x.enrolment_id === e.id)
                       : undefined
+                  const read = study.data?.find((x) => x.enrolment_id === e.id)
                   const code = programmes.data?.find((p) => p.id === e.programme_id)?.code
                   return (
                     <Tile
@@ -157,9 +159,12 @@ export function LearningPage() {
                               />
                             </div>
                             <p className="text-xs">
-                              <strong className="text-foreground">{pr.percent}%</strong> · {pr.courses_done}/
-                              {pr.courses_total} courses · {pr.assessments_passed}/{pr.assessments_total}{' '}
-                              assessments · {pr.milestones_reached}/{pr.milestones_total} milestones
+                              <strong className="text-foreground">{pr.percent}%</strong> ·{' '}
+                              {read && read.chapters_total > 0
+                                ? `${read.chapters_opened} of ${read.chapters_total} chapters opened`
+                                : `${pr.courses_done}/${pr.courses_total} courses`}{' '}
+                              · {pr.assessments_passed}/{pr.assessments_total} assessments ·{' '}
+                              {pr.milestones_reached}/{pr.milestones_total} milestones
                             </p>
                           </>
                         ) : (

@@ -4,6 +4,28 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.91.0 — 2026-12-26 — Simpler menus, tiles and one screen per programme
+
+Asked for by the Project Authority.
+
+Participant:
+
+- Study material opens as a tile per course; choosing one shows a tile per chapter with its PDF.
+- My passport shows its sections as tiles. Details and the document are entered in one window. Employment availability is removed from the screen.
+- Student status is part of My profile. Certificates is a new menu item; a certificate opens as the full picture with the marks in tiles. The "Verify a certificate number" box is removed (the public check page and QR code stay).
+
+Administration:
+
+- Organisations: each row has Settings and Form partnership. The separate Organisation settings and Partnerships menu items are gone.
+- Programmes: opening a programme shows Participants and progress, Assessment, Chapters and set-up and Assign admin. The Enrolments, Assessments, Programme assignments and Remedial plans screens are gone.
+- Passport review is by participant, with one "Verified by" choice per item instead of one per field.
+- Certificates and Certificate design are two tabs of one menu item.
+- Invitations and Orphan uploads are removed from the screens (database functions kept). Approvals is renamed Role approvals.
+
+Progress: moves by itself. A chapter counts when its PDF is opened; passing the final exam shows 100%. Programmes with no chapter PDF keep the earlier calculation. Earlier openings were not recorded, so counting starts when this goes live.
+
+Database: migration 20270161000100 (`chapter_opens`, progress functions). Apply it before or with publishing.
+
 ## 0.90.0 — 2026-12-26 — Live guide on the real buttons
 
 - The first-time tour of cards is replaced by a live guide that rings the real button on the screen and shows one step at a time. Visitors start at "Step 1" (Create an account or Sign in). After sign-in a student is taken through profile, Know Yourself, My passport, joining a course, learning and exams; staff are shown their own menu items.

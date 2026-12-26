@@ -1,11 +1,13 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
 import { StudyMaterialPage } from './StudyMaterialPage'
 
+const opened = vi.hoisted(() => vi.fn().mockResolvedValue(undefined))
 vi.mock('@/services/exam', () => ({
-  materialUrl: vi.fn(),
+  materialUrl: vi.fn().mockResolvedValue('https://example.test/a.pdf'),
+  recordChapterOpened: opened,
   myStudyMaterial: vi.fn().mockResolvedValue([
     {
       programme_id: 'p1',
@@ -38,15 +40,23 @@ function show(url: string) {
 }
 
 describe('StudyMaterialPage', () => {
-  it('shows only the chosen course when opened from one course', async () => {
+  it('shows a tile for each course first, not the chapters', async () => {
+    show('/participant/study-material')
+    expect(await screen.findByRole('link', { name: /GIFT CITY/ })).toHaveAttribute(
+      'href',
+      '/participant/study-material?course=p2',
+    )
+    expect(screen.getByRole('link', { name: /GC/ })).toBeInTheDocument()
+    expect(screen.queryByText('GIFT chapter')).toBeNull()
+  })
+  it('shows the chapters of the chosen course and counts an opened PDF', async () => {
+    const tab = vi.spyOn(window, 'open').mockReturnValue(null)
     show('/participant/study-material?course=p2')
     expect(await screen.findByText('GIFT chapter')).toBeInTheDocument()
     expect(screen.queryByText('GC chapter')).toBeNull()
-    expect(screen.getByText(/Show all my courses/)).toBeInTheDocument()
-  })
-  it('shows every enrolled course when opened from the menu', async () => {
-    show('/participant/study-material')
-    expect(await screen.findByText('GIFT chapter')).toBeInTheDocument()
-    expect(screen.getByText('GC chapter')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Open PDF' }))
+    await waitFor(() => expect(opened).toHaveBeenCalledWith('c2'))
+    expect(tab).toHaveBeenCalled()
+    expect(screen.getByRole('link', { name: /All courses/ })).toBeInTheDocument()
   })
 })
