@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -138,7 +138,7 @@ function Hero({ still }: { still: boolean }) {
         aria-hidden
         className="fx-float pointer-events-none absolute -bottom-48 -left-24 size-[30rem] rounded-full bg-amber/20 blur-3xl [animation-delay:-3s] [animation-duration:10s]"
       />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-28 md:pt-24 md:pb-36 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <div className={still ? undefined : 'home-rise'} data-home-logo>
             <BrandMark inverted large className="mx-0 max-w-md text-left [&>*]:mx-0 [&_img]:mx-0" />
@@ -208,60 +208,73 @@ function Hero({ still }: { still: boolean }) {
   )
 }
 
-function About() {
+/**
+ * One rounded box per section, all the same shape and spacing, on one continuous page background, so that sections of
+ * different colours read as one flow rather than as separate bands.
+ */
+function Tile({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
   return (
-    <section id="about" className="scroll-mt-20 bg-background py-16 md:py-24" aria-labelledby="about-title">
-      <div className="mx-auto max-w-6xl px-5">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-widest text-primary uppercase">{HOME.about.intro}</p>
-          <h2 id="about-title" className="mt-2 text-3xl font-bold text-navy sm:text-4xl">
-            {HOME.about.heading}
-          </h2>
-          <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-        </Reveal>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="grid gap-5 text-base leading-relaxed text-foreground/90">
-            {HOME.about.paragraphs.map((p, i) => (
-              <Reveal key={i} delay={i * 100}>
-                <p>{p}</p>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal delay={150}>
-            <div className="rounded-2xl border bg-card p-6 shadow-sm transition-shadow hover:shadow-lg">
-              <p className="text-sm font-semibold text-navy">Where we work</p>
-              <ul className="mt-4 grid gap-4">
-                {HOME.contact.offices.map((o) => (
-                  <li key={o.label} className="flex items-start gap-3 text-sm">
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
-                    <span>
-                      <strong className="block text-navy">{o.label}</strong>
-                      <span className="text-muted-foreground">{o.name}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
+    <section id={id} className="scroll-mt-20 px-3 sm:px-5" aria-labelledby={`${id}-title`}>
+      <div
+        className={cn(
+          'relative mx-auto max-w-6xl overflow-hidden rounded-3xl border px-5 py-10 shadow-xl shadow-navy/10 sm:px-10 sm:py-14',
+          className,
+        )}
+      >
+        {children}
       </div>
     </section>
+  )
+}
+
+function About() {
+  return (
+    <Tile id="about" className="bg-card">
+      <Reveal>
+        <p className="text-sm font-semibold tracking-widest text-primary uppercase">{HOME.about.intro}</p>
+        <h2 id="about-title" className="mt-2 text-3xl font-bold text-navy sm:text-4xl">
+          {HOME.about.heading}
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
+      </Reveal>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="grid gap-5 text-base leading-relaxed text-foreground/90">
+          {HOME.about.paragraphs.map((p, i) => (
+            <Reveal key={i} delay={i * 100}>
+              <p>{p}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={150}>
+          <div className="rounded-2xl border bg-secondary/40 p-6 shadow-sm transition-shadow hover:shadow-lg">
+            <p className="text-sm font-semibold text-navy">Where we work</p>
+            <ul className="mt-4 grid gap-4">
+              {HOME.contact.offices.map((o) => (
+                <li key={o.label} className="flex items-start gap-3 text-sm">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
+                  <span>
+                    <strong className="block text-navy">{o.label}</strong>
+                    <span className="text-muted-foreground">{o.name}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </div>
+    </Tile>
   )
 }
 
 function Vision() {
   const v = HOME.vision
   return (
-    <section
-      id="vision"
-      className="sidebar-surface relative scroll-mt-20 overflow-hidden bg-sidebar py-16 text-sidebar-foreground md:py-24"
-      aria-labelledby="vision-title"
-    >
+    <Tile id="vision" className="sidebar-surface border-transparent bg-sidebar text-sidebar-foreground">
       <div
         aria-hidden
         className="fx-float pointer-events-none absolute -top-32 -left-24 size-[26rem] rounded-full bg-violet/25 blur-3xl"
       />
-      <div className="relative mx-auto max-w-4xl px-5">
+      <div className="relative mx-auto max-w-4xl">
         <Reveal>
           <p className="text-sm font-semibold tracking-widest text-sidebar-highlight uppercase">{v.intro}</p>
           <h2 id="vision-title" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
@@ -279,128 +292,120 @@ function Vision() {
           </div>
         </Reveal>
       </div>
-    </section>
+    </Tile>
   )
 }
 
 function CeoMessage() {
   const c = HOME.ceo
   return (
-    <section id="ceo" className="scroll-mt-20 bg-secondary/60 py-16 md:py-24" aria-labelledby="ceo-title">
-      <div className="mx-auto max-w-6xl px-5">
-        <Reveal>
-          <h2 id="ceo-title" className="text-3xl font-bold text-navy sm:text-4xl">
-            {c.heading}
-          </h2>
-          <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-        </Reveal>
-        <div className="mt-10 grid items-center gap-10 md:grid-cols-[18rem_1fr]">
-          <Reveal className="mx-auto md:mx-0">
-            <figure className="text-center">
-              {CEO_PHOTO ? (
-                <div className="relative mx-auto aspect-[4/5] w-60 overflow-hidden bg-linear-to-b from-[#1b466b] to-navy rounded-2xl shadow-lg ring-4 ring-white md:w-72">
-                  <div
-                    aria-hidden
-                    className="fx-float absolute -top-10 -right-10 size-44 rounded-full bg-amber/40 blur-3xl"
-                  />
-                  <img
-                    src={CEO_PHOTO}
-                    alt={`${c.name}, ${c.title}`}
-                    className="absolute inset-x-0 bottom-0 h-full w-full object-contain object-bottom"
-                  />
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-linear-to-t from-navy/80 to-transparent"
-                  />
-                </div>
-              ) : (
+    <Tile id="ceo" className="bg-secondary">
+      <Reveal>
+        <h2 id="ceo-title" className="text-3xl font-bold text-navy sm:text-4xl">
+          {c.heading}
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
+      </Reveal>
+      <div className="mt-10 grid items-center gap-10 md:grid-cols-[18rem_1fr]">
+        <Reveal className="mx-auto md:mx-0">
+          <figure className="text-center">
+            {CEO_PHOTO ? (
+              <div className="relative mx-auto aspect-[4/5] w-60 overflow-hidden bg-linear-to-b from-[#1b466b] to-navy rounded-2xl shadow-lg ring-4 ring-white md:w-72">
                 <div
-                  role="img"
-                  aria-label={c.name}
-                  className="brand-gradient mx-auto grid aspect-[4/5] w-60 place-items-center rounded-2xl text-6xl font-bold text-white shadow-lg ring-4 ring-white md:w-72"
-                >
-                  {c.initials}
-                </div>
-              )}
-              <figcaption className="mt-4">
-                <p className="text-lg font-bold text-navy">{c.name}</p>
-                <p className="text-sm text-muted-foreground">{c.title}</p>
-              </figcaption>
-            </figure>
-          </Reveal>
-          <Reveal delay={120}>
-            <blockquote className="relative rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
-              <Quote className="absolute -top-4 left-6 size-8 fill-amber text-amber" aria-hidden />
-              <div className="grid gap-4 text-base leading-relaxed">
-                {c.message.map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+                  aria-hidden
+                  className="fx-float absolute -top-10 -right-10 size-44 rounded-full bg-amber/40 blur-3xl"
+                />
+                <img
+                  src={CEO_PHOTO}
+                  alt={`${c.name}, ${c.title}`}
+                  className="absolute inset-x-0 bottom-0 h-full w-full object-contain object-bottom"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-linear-to-t from-navy/80 to-transparent"
+                />
               </div>
-              <footer className="mt-5">
-                <p className="font-semibold text-navy">{c.name}</p>
-                <p className="text-sm text-muted-foreground">{c.title}</p>
-              </footer>
-            </blockquote>
-          </Reveal>
-        </div>
+            ) : (
+              <div
+                role="img"
+                aria-label={c.name}
+                className="brand-gradient mx-auto grid aspect-[4/5] w-60 place-items-center rounded-2xl text-6xl font-bold text-white shadow-lg ring-4 ring-white md:w-72"
+              >
+                {c.initials}
+              </div>
+            )}
+            <figcaption className="mt-4">
+              <p className="text-lg font-bold text-navy">{c.name}</p>
+              <p className="text-sm text-muted-foreground">{c.title}</p>
+            </figcaption>
+          </figure>
+        </Reveal>
+        <Reveal delay={120}>
+          <blockquote className="relative rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
+            <Quote className="absolute -top-4 left-6 size-8 fill-amber text-amber" aria-hidden />
+            <div className="grid gap-4 text-base leading-relaxed">
+              {c.message.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <footer className="mt-5">
+              <p className="font-semibold text-navy">{c.name}</p>
+              <p className="text-sm text-muted-foreground">{c.title}</p>
+            </footer>
+          </blockquote>
+        </Reveal>
       </div>
-    </section>
+    </Tile>
   )
 }
 
 function Contact() {
   const c = HOME.contact
   return (
-    <section
-      id="contact"
-      className="scroll-mt-20 bg-background py-16 md:py-24"
-      aria-labelledby="contact-title"
-    >
-      <div className="mx-auto max-w-6xl px-5">
+    <Tile id="contact" className="bg-card">
+      <Reveal>
+        <h2 id="contact-title" className="text-3xl font-bold text-navy sm:text-4xl">
+          {c.heading}
+        </h2>
+        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
+      </Reveal>
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <Reveal>
-          <h2 id="contact-title" className="text-3xl font-bold text-navy sm:text-4xl">
-            {c.heading}
-          </h2>
-          <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
+          <div className="h-full rounded-2xl border bg-secondary/40 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+            <p className="mb-4 font-bold text-navy">Reach us</p>
+            <a
+              href={`mailto:${c.email}`}
+              className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
+            >
+              <Mail className="size-4 shrink-0" aria-hidden /> {c.email}
+            </a>
+            <a
+              href={`tel:${c.phone}`}
+              className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
+            >
+              <Phone className="size-4 shrink-0" aria-hidden /> {c.phoneDisplay}
+            </a>
+            <p className="mt-5 mb-2 text-sm font-semibold text-navy">Follow us</p>
+            <SocialLinks links={c.social} />
+          </div>
         </Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Reveal>
-            <div className="h-full rounded-2xl border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <p className="mb-4 font-bold text-navy">Reach us</p>
-              <a
-                href={`mailto:${c.email}`}
-                className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
-              >
-                <Mail className="size-4 shrink-0" aria-hidden /> {c.email}
-              </a>
-              <a
-                href={`tel:${c.phone}`}
-                className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
-              >
-                <Phone className="size-4 shrink-0" aria-hidden /> {c.phoneDisplay}
-              </a>
-              <p className="mt-5 mb-2 text-sm font-semibold text-navy">Follow us</p>
-              <SocialLinks links={c.social} />
-            </div>
-          </Reveal>
-          {c.offices.map((o, i) => (
-            <Reveal key={o.label} delay={(i + 1) * 110}>
-              <address className="h-full rounded-2xl border bg-card p-6 text-sm leading-relaxed not-italic shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <p className="mb-1 flex items-center gap-2 font-bold text-navy">
-                  <MapPin className="size-4 text-amber" aria-hidden /> {o.label}
+        {c.offices.map((o, i) => (
+          <Reveal key={o.label} delay={(i + 1) * 110}>
+            <address className="h-full rounded-2xl border bg-secondary/40 p-6 text-sm leading-relaxed not-italic shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <p className="mb-1 flex items-center gap-2 font-bold text-navy">
+                <MapPin className="size-4 text-amber" aria-hidden /> {o.label}
+              </p>
+              <p className="font-medium">{o.name}</p>
+              {o.lines.map((l) => (
+                <p key={l} className="text-muted-foreground">
+                  {l}
                 </p>
-                <p className="font-medium">{o.name}</p>
-                {o.lines.map((l) => (
-                  <p key={l} className="text-muted-foreground">
-                    {l}
-                  </p>
-                ))}
-              </address>
-            </Reveal>
-          ))}
-        </div>
+              ))}
+            </address>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Tile>
   )
 }
 
@@ -512,10 +517,13 @@ export function HomePage() {
         <Header />
         <main>
           <Hero still={played} />
-          <About />
-          <Vision />
-          <CeoMessage />
-          <Contact />
+          {/* The first box rides up over the top section, so the dark colour hands over smoothly. */}
+          <div className="relative z-10 -mt-14 grid grid-cols-1 gap-6 pb-10 md:-mt-20 md:gap-8 md:pb-14">
+            <About />
+            <Vision />
+            <CeoMessage />
+            <Contact />
+          </div>
         </main>
         <Footer />
       </div>

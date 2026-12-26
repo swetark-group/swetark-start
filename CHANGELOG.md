@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.78.4 — 2026-12-26 — Home page sections as boxes
+
+- About Us, Vision, CEO message and Contact Us sit in matching rounded boxes on one continuous background; the first box overlaps the top section. Colours and wording unchanged.
+
 ## 0.78.3 — 2026-12-25 — Intro always plays to the end
 
 - The opening animation no longer has a skip option and plays even when the app's effects switch is off.
