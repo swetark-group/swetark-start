@@ -9,6 +9,10 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { ENTRY_KINDS, fieldBadge, formatDateRange, type VerificationLike } from '@/features/passport/labels'
 import { DOCUMENT_GROUPS, groupOf } from '@/features/documents/categories'
 import { fieldOfSkill } from '@/features/passport/skills'
+import { useStartCertificates } from '@/features/passport/useStartCertificates'
+import { verifyUrlFor } from '@/features/certification/links'
+import { envResult } from '@/lib/env'
+import { formatDate } from '@/lib/utils'
 import { generatedOn, groupSkillsByProvenance } from '@/features/passport/print-utils'
 import { listMyDocuments } from '@/services/documents'
 import {
@@ -38,8 +42,17 @@ export function PassportPrintPage() {
     queryKey: ['passport', 'verifications', userId],
     queryFn: () => listCurrentVerifications([userId]),
   })
+  const certificates = useStartCertificates(userId)
+  const siteUrl = envResult.ok ? envResult.env.appUrl : window.location.origin
+  if (certificates.isError) return <ErrorState error={certificates.error} onRetry={certificates.retry} />
   if (entries.isError) return <ErrorState error={entries.error} onRetry={() => entries.refetch()} />
-  if (identity.isPending || entries.isPending || skills.isPending || verifs.isPending)
+  if (
+    identity.isPending ||
+    entries.isPending ||
+    skills.isPending ||
+    verifs.isPending ||
+    certificates.isPending
+  )
     return <Skeleton className="h-64" />
   const skillName = new Map((catalogue.data ?? []).map((s) => [s.id, s.name]))
   const fieldName = fieldOfSkill(catalogue.data ?? [])
@@ -74,6 +87,21 @@ export function PassportPrintPage() {
           {identity.data?.full_name ?? 'Participant'} · {identity.data?.stdp_id}
         </p>
         <p className="text-xs text-slate-500">Generated {generatedOn()} from the START platform.</p>
+        {certificates.list.length > 0 && (
+          <section className="mt-5">
+            <h3 className="border-b font-semibold">START certificates</h3>
+            {certificates.list.map((c) => (
+              <p key={c.id} className="mt-2">
+                <strong>{c.courseName}</strong> — certificate {c.certificate_number}, issued{' '}
+                {formatDate(c.issued_at)}
+                {c.valid_until ? `, valid until ${formatDate(c.valid_until)}` : ''} <em>[issued by START]</em>
+                <span className="block text-xs break-all text-slate-500">
+                  Check it at {verifyUrlFor(siteUrl, c.verify_code)}
+                </span>
+              </p>
+            ))}
+          </section>
+        )}
         {ENTRY_KINDS.map((k) => {
           const list = current.filter((e) => e.kind === k.value)
           if (list.length === 0) return null

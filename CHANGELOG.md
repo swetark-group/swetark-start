@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.89.0 — 2026-12-26 — START certificates appear in My passport
+
+- My passport has a "START certificates" section listing the person's own certificates with a link to view or download each, and the printable passport includes them with their check address. They are read from the certificate register, so new ones appear at once and revoked ones are left out. No database change.
+
 ## 0.88.0 — 2026-12-26 — First-time user tour
 
 - The first time an account signs in, a step-by-step tour shows how to use the app (cards with Back, Next and Skip tour). Student and staff accounts see the steps that apply to them. It can be replayed from the picture menu ("Take the tour"). The profile form opens after the tour.
