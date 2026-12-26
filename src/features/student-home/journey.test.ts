@@ -7,11 +7,13 @@ const fresh: JourneyFacts = {
   passportItems: 0,
   coursesJoined: 0,
   coursesWaiting: 0,
-  mockTestsDone: 0,
-  certificates: 0,
 }
 
 describe('learner journey', () => {
+  it('ends at joining a course', () => {
+    expect(journeySteps(fresh).map((s) => s.key)).toEqual(['profile', 'discover', 'passport', 'course'])
+  })
+
   it('points at the first required step still to do, not the optional one', () => {
     const steps = journeySteps(fresh)
     expect(steps.filter((s) => s.done).map((s) => s.key)).toEqual(['profile'])
@@ -23,15 +25,13 @@ describe('learner journey', () => {
       ...fresh,
       passportItems: 2,
       coursesJoined: 1,
-      mockTestsDone: 3,
-      certificates: 1,
     })
     expect(nextStep(steps)?.key).toBe('discover')
   })
 
   it('claims nothing when a record cannot be read, and counts a request as not yet joined', () => {
-    const steps = journeySteps({ ...fresh, mockTestsDone: null, coursesWaiting: 1 })
-    expect(steps.find((s) => s.key === 'practise')?.done).toBeNull()
+    const steps = journeySteps({ ...fresh, passportItems: null, coursesWaiting: 1 })
+    expect(steps.find((s) => s.key === 'passport')?.done).toBeNull()
     expect(steps.find((s) => s.key === 'course')).toMatchObject({
       done: false,
       status: '1 request waiting for approval',

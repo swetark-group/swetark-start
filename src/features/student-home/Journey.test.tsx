@@ -10,8 +10,6 @@ const steps = journeySteps({
   passportItems: 0,
   coursesJoined: 0,
   coursesWaiting: 0,
-  mockTestsDone: 0,
-  certificates: 0,
 })
 
 describe('Journey', () => {

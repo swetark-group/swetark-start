@@ -1,16 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
-import {
-  ArrowRight,
-  Award,
-  BadgeCheck,
-  BookOpen,
-  Check,
-  ClipboardCheck,
-  Compass,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArrowRight, BadgeCheck, BookOpen, Check, Compass, UserRound, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { JourneyStep, StepKey } from './journey'
@@ -20,11 +10,9 @@ const ICONS: Record<StepKey, LucideIcon> = {
   discover: Compass,
   passport: BadgeCheck,
   course: BookOpen,
-  practise: ClipboardCheck,
-  certificate: Award,
 }
 
-/** The steps from joining to certificate. Choosing a step shows where the person stands and takes them there. */
+/** The steps from joining to their first course. Choosing a step shows where the person stands and takes them there. */
 export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneyStep | undefined }) {
   const [picked, setPicked] = useState<StepKey | null>(null)
   const open = steps.find((s) => s.key === picked) ?? next ?? steps[0]
@@ -36,7 +24,7 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
         Your journey
       </h2>
       <p className="text-sm text-muted-foreground">Tap a step to see where you stand.</p>
-      <ol className="stagger mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+      <ol className="stagger mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {steps.map((s, i) => {
           const Icon = ICONS[s.key]
           return (
