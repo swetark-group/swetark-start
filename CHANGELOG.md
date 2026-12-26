@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.82.0 — 2026-12-26 — Home page on phones: text arrives as you scroll
+
+- Phones only (narrower than 768px, or a phone held sideways): the content of each section appears word by word and card by card as far as the visitor has scrolled, and goes again on the way back. The logo travels to the top left as before.
+- Tablets and laptops keep the one-section-at-a-time effect of 0.81.0.
+
 ## 0.81.0 — 2026-12-26 — Home page: one section at a time
 
 - The home page is one screen. On scroll, swipe, key, menu or arrow the logo travels to the top left and the next section arrives on the same dark background.
