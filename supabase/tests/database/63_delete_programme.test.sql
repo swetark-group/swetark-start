@@ -36,6 +36,9 @@ insert into public.upi_trial_orders (student_id, student_name, state_code, progr
   values (current_setting('t.pid')::uuid, 'Test Student', '24', current_setting('t.used')::uuid, 'Course with a student', 100000, 'paid', '123456789012', current_setting('t.enrolment')::uuid),
          (current_setting('t.pid')::uuid, 'Test Student', '24', current_setting('t.used')::uuid, 'Course with a student', 100000, 'pending_review', '123456789013', null);
 
+-- someone administers the course
+insert into public.programme_assignments (user_id, programme_id) values (current_setting('t.pid')::uuid, current_setting('t.used')::uuid);
+
 select tests.authenticate_as('superadmin@stdp.test');
 select tests.ok((select (i->>'enrolments')::int = 1 and (i->>'certificates')::int = 1 and (i->>'assessment_results')::int = 1
                     and (i->>'exam_attempts')::int = 1 and (i->>'sessions')::int = 1 and (i->>'chapters')::int = 1
@@ -59,6 +62,15 @@ select tests.ok((select status = 'rejected' from public.upi_trial_orders where u
 select tests.ok((select status = 'paid' from public.upi_trial_orders where utr = '123456789012'), 'a paid order stays paid');
 select tests.ok((select count(*) >= 1 from public.audit_events where table_name = 'certificates' and action = 'DELETE'), 'the deleted certificate is in the audit trail');
 select tests.ok((select count(*) >= 1 from public.audit_events where table_name = 'programmes' and action = 'DELETE'), 'the delete is in the audit trail');
+
+select tests.ok((select count(*) = 1 from public.programme_assignments
+                  where user_id = current_setting('t.pid')::uuid and programme_id is null and status = 'ended' and ended_at is not null),
+                'the Programme Administrator assignment is ended and kept as history');
+-- guard: a table added later that points at a course must be handled by delete_programme too
+select tests.ok(not exists (select 1 from pg_constraint c join pg_class t on t.oid = c.conrelid
+                             where c.contype = 'f' and c.confrelid = 'public.programmes'::regclass
+                               and position('public.' || t.relname in (select prosrc from pg_proc where proname = 'delete_programme')) = 0),
+                'delete_programme deals with every table that points at a course');
 
 -- an empty course still deletes
 select tests.authenticate_as('superadmin@stdp.test');

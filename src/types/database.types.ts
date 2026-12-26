@@ -4336,7 +4336,7 @@ export type Database = {
           ended_at: string | null
           ended_by: string | null
           id: string
-          programme_id: string
+          programme_id: string | null
           source: string
           status: string
           updated_at: string
@@ -4352,7 +4352,7 @@ export type Database = {
           ended_at?: string | null
           ended_by?: string | null
           id?: string
-          programme_id: string
+          programme_id?: string | null
           source?: string
           status?: string
           updated_at?: string
@@ -4367,7 +4367,7 @@ export type Database = {
           ended_at?: string | null
           ended_by?: string | null
           id?: string
-          programme_id?: string
+          programme_id?: string | null
           source?: string
           status?: string
           updated_at?: string

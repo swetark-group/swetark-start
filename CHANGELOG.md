@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.84.0 — 2026-12-26 — Delete course works when a course has a Programme Administrator
+
+- Delete course failed with "some other record still points to it" for a course that had ever had a Programme Administrator. The assignment is now ended and kept as history, and the course is deleted (migration 20270160000100).
+
 ## 0.83.0 — 2026-12-26 — Smoother opening animation and phone scrolling
 
 - The opening animation shows only the logo and the name; the full form and tagline stay on the home page.
