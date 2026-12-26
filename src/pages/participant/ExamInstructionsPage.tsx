@@ -8,9 +8,6 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { attemptState, formatOpensAt } from '@/features/exam/attempt-limits'
-import { formatRemaining } from '@/features/exam/format-time'
-import { examReadSeconds } from '@/features/exam/instructions-config'
-import { clearReadingStart, useReadingCountdown } from '@/features/exam/use-reading-countdown'
 import { toUserMessage } from '@/lib/utils'
 import { myExamLimits, myExams, startExam } from '@/services/exam'
 
@@ -18,7 +15,7 @@ const SWATCH = 'mt-0.5 inline-block size-3.5 shrink-0 rounded-sm border'
 
 /**
  * Shown when a student chooses Begin exam. The exam itself, and its clock, only start when the student presses
- * Start exam, which works once the reading time has passed (proposed design PD-08.8).
+ * Start exam, which works once they have ticked that they read the instructions (proposed design PD-08.8).
  */
 export function ExamInstructionsPage() {
   const { assessmentId = '' } = useParams()
@@ -26,13 +23,10 @@ export function ExamInstructionsPage() {
   const qc = useQueryClient()
   const exams = useQuery({ queryKey: ['exam', 'mine'], queryFn: myExams })
   const limits = useQuery({ queryKey: ['exam', 'limits'], queryFn: myExamLimits })
-  const readKey = `stdp-exam-read-${assessmentId}`
-  const left = useReadingCountdown(readKey, examReadSeconds())
   const [understood, setUnderstood] = useState(false)
   const start = useMutation({
     mutationFn: () => startExam(assessmentId),
     onSuccess: (attempt) => {
-      clearReadingStart(readKey)
       void qc.invalidateQueries({ queryKey: ['exam'] })
       void nav(`/participant/exams/${attempt.id}`, { replace: true })
     },
@@ -54,7 +48,6 @@ export function ExamInstructionsPage() {
       : lim && state === 'waiting' && lim.next_attempt_at
         ? `Your next attempt opens on ${formatOpensAt(lim.next_attempt_at)}.`
         : null
-  const ready = left === 0
   const eachMark = exam.question_count > 0 ? exam.max_score / exam.question_count : 0
 
   return (
@@ -195,15 +188,13 @@ export function ExamInstructionsPage() {
               </p>
             )}
             <p role="status" className="text-sm text-muted-foreground">
-              {!ready
-                ? `You can start the exam in ${formatRemaining(left)}. Your exam clock has not started.`
-                : understood
-                  ? 'You can now start the exam.'
-                  : 'Tick the box above to confirm you have read the instructions, then press Start exam.'}
+              {understood
+                ? 'You can now start the exam.'
+                : 'Tick the box above to confirm you have read the instructions, then press Start exam.'}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
-                disabled={!ready || !understood || !!blockedMessage || start.isPending}
+                disabled={!understood || !!blockedMessage || start.isPending}
                 onClick={() => start.mutate()}
               >
                 Start exam
