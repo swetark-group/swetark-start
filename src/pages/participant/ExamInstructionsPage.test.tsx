@@ -1,10 +1,9 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter, Route, Routes } from 'react-router'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ExamInstructionsPage } from './ExamInstructionsPage'
 
-vi.mock('@/features/exam/instructions-config', () => ({ examReadSeconds: () => 300 }))
 const limitsMock = vi.hoisted(() => vi.fn())
 vi.mock('@/services/exam', () => ({
   startExam: vi.fn(),
@@ -62,32 +61,14 @@ describe('ExamInstructionsPage', () => {
         next_attempt_at: '2020-01-01T00:00:00Z',
       },
     ])
-    window.localStorage.clear()
-    vi.useFakeTimers({ shouldAdvanceTime: true })
-  })
-  afterEach(() => {
-    vi.useRealTimers()
   })
 
-  it('shows the instructions, and keeps Start exam disabled until five minutes have passed', async () => {
+  it('shows the instructions, and lets the person start as soon as they tick that they read them', async () => {
     show('a1')
     expect(await screen.findByText(/100 questions/)).toBeTruthy()
     expect(screen.getByText(/100 minutes/)).toBeTruthy()
     expect(screen.getByText(/top right corner/)).toBeTruthy()
     expect(screen.getByText(/marked the question for review without answering it/)).toBeTruthy()
-    const start = screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement
-    expect(start.disabled).toBe(true)
-    expect(screen.getByRole('status').textContent).toContain('5:00')
-
-    await act(async () => {
-      vi.advanceTimersByTime(299_000)
-    })
-    expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(true)
-
-    await act(async () => {
-      vi.advanceTimersByTime(2_000)
-    })
-    // The reading time is over, but the student must also confirm they have read the instructions.
     expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByLabelText(/I have read and understood/))
     expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(false)
@@ -113,14 +94,6 @@ describe('ExamInstructionsPage', () => {
     expect(screen.getByText(/10, 5 and 1 minutes/)).toBeTruthy()
   })
 
-  it('does not restart the wait when the page is opened again', async () => {
-    window.localStorage.setItem('stdp-exam-read-a1', String(Date.now() - 301_000))
-    show('a1')
-    await screen.findByText(/100 questions/)
-    fireEvent.click(screen.getByLabelText(/I have read and understood/))
-    expect((screen.getByRole('button', { name: 'Start exam' }) as HTMLButtonElement).disabled).toBe(false)
-  })
-
   it('says there is no time limit and omits the timer instruction when the exam is untimed', async () => {
     show('a2')
     expect(await screen.findByText(/no time limit/)).toBeTruthy()
@@ -140,7 +113,6 @@ describe('ExamInstructionsPage', () => {
         next_attempt_at: '2020-01-01T00:00:00Z',
       },
     ])
-    window.localStorage.setItem('stdp-exam-read-a1', String(Date.now() - 301_000))
     show('a1')
     expect(await screen.findByText(/used all 3 attempts/)).toBeTruthy()
     fireEvent.click(screen.getByLabelText(/I have read and understood/))
@@ -158,7 +130,6 @@ describe('ExamInstructionsPage', () => {
         next_attempt_at: '2999-01-01T00:00:00Z',
       },
     ])
-    window.localStorage.setItem('stdp-exam-read-a1', String(Date.now() - 301_000))
     show('a1')
     expect(await screen.findByText(/Your next attempt opens on/)).toBeTruthy()
     fireEvent.click(screen.getByLabelText(/I have read and understood/))

@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.87.0 — 2026-12-26 — No five-minute wait before the final exam
+
+- Start exam works as soon as the instructions box is ticked (Project Authority's instruction). The exam's own time limit is unchanged.
+
 ## 0.86.0 — 2026-12-26 — Student journey has four steps
 
 - "Practise" and "Earn a certificate" are removed from "Your journey" on the student home page (Project Authority's instruction). Mock tests, final exams and certificates themselves are unchanged.

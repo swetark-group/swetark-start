@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**26 Dec 2026 — Five-minute wait before the final exam removed (this branch).** On the Project Authority's instruction (PD-08.8 updated). It was a screen-only wait; no database change. #161 is merged and published.
+
 **26 Dec 2026 — Journey cut to four steps (this branch).** On the Project Authority's instruction "Practise" and "Earn a certificate" left the student journey; those pages are unchanged. The entry below (#160) is merged and published.
 
 **26 Dec 2026 — Student pages show only the person's own records (#160, live).** The Project Authority reported one course appearing three times for kamlesh.wicasa@gmail.com: that account holds Super Administrator, RLS lets it read everyone's rows, and the student pages did not filter by person. They now call `listMy*` functions (`own-records.test.ts` guards this). Also: after the entry below, the restored GPFP was replaced by a new course (18 chapters) whose code was `START`; on his instruction the code was changed to `GPFP` on stdp-dev. **To tell him / confirm:** that account's Super Administrator role lets it see and delete everything.
