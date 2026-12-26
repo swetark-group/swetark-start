@@ -35,7 +35,7 @@ select
   '00000000-0000-0000-0000-000000000000', id, 'authenticated', 'authenticated', email,
   extensions.crypt('Stdp-Local-Dev-2026!', extensions.gen_salt('bf')), now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
-  jsonb_build_object('full_name', full_name), now(), now(), '', '', '', ''
+  jsonb_build_object('full_name', full_name, 'tour_seen', true), now(), now(), '', '', '', ''
 from people;
 
 insert into auth.identities (id, provider_id, user_id, identity_data, provider, last_sign_in_at, created_at, updated_at)
