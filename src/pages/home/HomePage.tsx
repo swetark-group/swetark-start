@@ -1,26 +1,26 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, type Ref } from 'react'
 import { Link } from 'react-router'
 import {
-  ArrowRight,
+  ArrowDown,
   BadgeCheck,
   GraduationCap,
   LineChart,
   LogIn,
-  Mail,
-  MapPin,
   Menu,
-  Phone,
-  Quote,
   ShieldCheck,
   UserPlus,
   X,
 } from 'lucide-react'
+import icon from '@/assets/swetark-start-icon.png'
+import logo from '@/assets/swetark-start-logo.png'
 import { BrandMark } from '@/components/common/BrandMark'
 import { Button } from '@/components/ui/button'
 import { Intro, type IntroExit } from '@/features/home/Intro'
 import { rememberIntro, shouldPlayIntro } from '@/features/home/intro-state'
-import { Reveal } from '@/features/home/Reveal'
 import { SocialLinks } from '@/features/home/SocialLinks'
+import { useDeck } from '@/features/home/useDeck'
+import { useFitPanels } from '@/features/home/useFitPanels'
+import { useLogoFlight } from '@/features/home/useLogoFlight'
 import { HOME } from '@/content/home'
 import { BRAND_SANSKRIT } from '@/lib/brand'
 import { cn } from '@/lib/utils'
@@ -33,6 +33,9 @@ const NAV = [
   { href: '#ceo', label: 'CEO Message' },
   { href: '#contact', label: 'Contact Us' },
 ]
+/** The sections in the order they are shown: the first screen, then the ones in the menu. */
+const IDS = ['top', 'about', 'vision', 'ceo', 'contact'] as const
+const NAMES = ['Home', ...NAV.map((n) => n.label)]
 
 /** Optional photo of the CEO: put a file named ceo.jpg, ceo.png or ceo.webp in src/assets and it appears. */
 const photos = import.meta.glob('/src/assets/ceo.{jpg,jpeg,png,webp}', {
@@ -44,32 +47,53 @@ const CEO_PHOTO = Object.values(photos)[0]
 
 const YEAR = new Date().getFullYear()
 
-function Header() {
-  const [scrolled, setScrolled] = useState(false)
+function Header({
+  at,
+  go,
+  homeLink,
+}: {
+  at: number
+  go: (i: number) => void
+  homeLink: Ref<HTMLAnchorElement>
+}) {
   const [open, setOpen] = useState(false)
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
+  const show = (i: number) => (e: MouseEvent) => {
+    e.preventDefault()
+    setOpen(false)
+    go(i)
+  }
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 border-b backdrop-blur-md transition-shadow duration-300',
-        scrolled ? 'border-border bg-white/90 shadow-md' : 'border-transparent bg-white/75',
+        'relative z-40 shrink-0 border-b backdrop-blur-md transition-shadow duration-300',
+        at > 0 ? 'border-border bg-white/90 shadow-md' : 'border-transparent bg-white/75',
       )}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-        <a href="#top" aria-label="START home" className="shrink-0">
-          <BrandMark compact />
+        {/* The small mark on the first screen; the full logo lands here once the visitor moves on. */}
+        <a
+          ref={homeLink}
+          href="#top"
+          aria-label="START home"
+          onClick={show(0)}
+          className="relative flex h-12 shrink-0 items-center"
+        >
+          <img data-logo="icon" src={icon} alt="" className="h-10 w-auto transition-opacity duration-500" />
+          <img
+            data-logo="full"
+            src={logo}
+            alt=""
+            className="invisible absolute top-1/2 left-0 h-auto w-24 max-w-none -translate-y-1/2 max-[359px]:w-20 sm:w-40"
+          />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-1 md:flex">
-          {NAV.map((n) => (
+        <nav aria-label="Sections" className="hidden items-center gap-1 lg:flex">
+          {NAV.map((n, i) => (
             <a
               key={n.href}
               href={n.href}
-              className="rounded-md px-3 py-2 text-sm font-medium text-navy transition-colors hover:bg-secondary hover:text-primary"
+              onClick={show(i + 1)}
+              aria-current={at === i + 1 ? 'true' : undefined}
+              className="rounded-md px-3 py-2 text-sm font-medium text-navy transition-colors hover:bg-secondary hover:text-primary aria-[current]:text-primary"
             >
               {n.label}
             </a>
@@ -85,7 +109,7 @@ function Header() {
           <Button
             variant="outline"
             size="icon"
-            className="md:hidden"
+            className="lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -95,107 +119,98 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Sections" className="border-t bg-white px-5 py-2 md:hidden">
-          {[...NAV, { href: '/login', label: 'Sign in' }].map((n) =>
-            n.href.startsWith('#') ? (
-              <a
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-3 text-sm font-medium text-navy"
-              >
-                {n.label}
-              </a>
-            ) : (
-              <Link
-                key={n.href}
-                to={n.href}
-                className="block rounded-md px-3 py-3 text-sm font-medium text-navy"
-              >
-                {n.label}
-              </Link>
-            ),
-          )}
+        <nav
+          aria-label="Sections"
+          className="absolute inset-x-0 top-full border-b bg-white px-5 py-2 lg:hidden"
+        >
+          {NAV.map((n, i) => (
+            <a
+              key={n.href}
+              href={n.href}
+              onClick={show(i + 1)}
+              className="block rounded-md px-3 py-3 text-sm font-medium text-navy"
+            >
+              {n.label}
+            </a>
+          ))}
+          <Link to="/login" className="block rounded-md px-3 py-3 text-sm font-medium text-navy">
+            Sign in
+          </Link>
         </nav>
       )}
     </header>
   )
 }
 
+/** Position of a piece in the order of arrival (or leaving). */
+const order = (n: number) => ({ '--n': n }) as CSSProperties
+
 /** `still`: the opening animation delivers the logo to this spot, so the logo must not move on its own. */
 function Hero({ still }: { still: boolean }) {
   return (
-    <section
-      id="top"
-      className="sidebar-surface relative overflow-hidden bg-sidebar text-sidebar-foreground"
-      aria-labelledby="home-title"
-    >
-      <div
-        aria-hidden
-        className="fx-float pointer-events-none absolute -top-40 -right-32 size-[34rem] rounded-full bg-violet/30 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="fx-float pointer-events-none absolute -bottom-48 -left-24 size-[30rem] rounded-full bg-amber/20 blur-3xl [animation-delay:-3s] [animation-duration:10s]"
-      />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-28 md:pt-24 md:pb-36 lg:grid-cols-[1.1fr_0.9fr]">
+    <div>
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pt-16 pb-16 md:pt-24 md:pb-6 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <div className={still ? undefined : 'home-rise'} data-home-logo>
             <BrandMark inverted large className="mx-0 max-w-md text-left [&>*]:mx-0 [&_img]:mx-0" />
           </div>
-          <h1
-            id="home-title"
-            className="home-rise mt-10 text-3xl leading-tight font-bold text-balance sm:text-4xl lg:text-5xl [animation-delay:120ms]"
-          >
-            {HOME.hero.headline}
-          </h1>
-          <p className="home-rise mt-5 max-w-xl text-base text-sidebar-muted sm:text-lg [animation-delay:220ms]">
-            {HOME.hero.sub}
-          </p>
-          <div className="home-rise mt-8 flex flex-wrap gap-3 [animation-delay:320ms]">
-            <Button
-              asChild
-              size="lg"
-              className="bg-amber bg-none font-semibold text-navy hover:bg-amber/90 hover:brightness-100"
+          <div className="deck-out">
+            <h1
+              id="home-title"
+              className="home-rise mt-10 text-3xl leading-tight font-bold text-balance sm:text-4xl lg:text-5xl [animation-delay:120ms]"
             >
-              <Link to="/register">
-                <UserPlus aria-hidden /> Create an account
+              {HOME.hero.headline}
+            </h1>
+            <p className="home-rise mt-5 max-w-xl text-base text-sidebar-muted sm:text-lg [animation-delay:220ms]">
+              {HOME.hero.sub}
+            </p>
+            <div className="home-rise mt-8 flex flex-wrap gap-3 [animation-delay:320ms]">
+              <Button
+                asChild
+                size="lg"
+                className="bg-amber bg-none font-semibold text-navy hover:bg-amber/90 hover:brightness-100"
+              >
+                <Link to="/register">
+                  <UserPlus aria-hidden /> Create an account
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white"
+              >
+                <Link to="/login">
+                  <LogIn aria-hidden /> Sign in
+                </Link>
+              </Button>
+            </div>
+            <p className="home-rise mt-6 text-xs text-sidebar-muted [animation-delay:400ms]">
+              Student of a partner university?{' '}
+              <Link to="/register/student" className="font-semibold text-white underline underline-offset-4">
+                Register with your university e-mail
               </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white/40 bg-white/5 text-white hover:bg-white/15 hover:text-white"
-            >
-              <Link to="/login">
-                <LogIn aria-hidden /> Sign in
-              </Link>
-            </Button>
+            </p>
           </div>
-          <p className="home-rise mt-6 text-xs text-sidebar-muted [animation-delay:400ms]">
-            Student of a partner university?{' '}
-            <Link to="/register/student" className="font-semibold text-white underline underline-offset-4">
-              Register with your university e-mail
-            </Link>
-          </p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1" aria-label="What START offers">
           {HOME.features.map((f, i) => {
             const Icon = ICONS[f.icon]
             return (
-              <li key={f.title} className="home-rise" style={{ animationDelay: `${300 + i * 110}ms` }}>
-                <div
-                  className="fx-float rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm"
-                  style={{ animationDelay: `${-i * 1.4}s` }}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/15 text-sidebar-highlight">
-                      <Icon className="size-5" aria-hidden />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-white">{f.title}</p>
-                      <p className="mt-0.5 text-sm text-sidebar-muted">{f.text}</p>
+              <li key={f.title} className="deck-out deck-out-right" style={order(i)}>
+                <div className="home-rise" style={{ animationDelay: `${300 + i * 110}ms` }}>
+                  <div
+                    className="fx-float rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm"
+                    style={{ animationDelay: `${-i * 1.4}s` }}
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/15 text-sidebar-highlight">
+                        <Icon className="size-5" aria-hidden />
+                      </span>
+                      <div>
+                        <p className="font-semibold text-white">{f.title}</p>
+                        <p className="mt-0.5 text-sm text-sidebar-muted">{f.text}</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -204,284 +219,217 @@ function Hero({ still }: { still: boolean }) {
           })}
         </ul>
       </div>
+    </div>
+  )
+}
+
+/** One screenful. It scrolls inside itself only when the screen is too small for its text. */
+function Panel({
+  i,
+  at,
+  labelledBy,
+  className,
+  children,
+}: {
+  i: number
+  at: number
+  labelledBy: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <section
+      id={IDS[i]}
+      data-panel={i}
+      aria-labelledby={labelledBy}
+      inert={at !== i}
+      className={cn('deck-panel', at === i && 'deck-on', i < at && 'deck-before')}
+    >
+      <div data-scroller className="deck-scroller">
+        <div data-fit className={cn('flex min-h-full flex-col', className)}>
+          {children}
+        </div>
+      </div>
     </section>
   )
 }
 
-/**
- * One rounded box per section, all the same shape and spacing, on one continuous page background, so that sections of
- * different colours read as one flow rather than as separate bands.
- */
-function Tile({ id, className, children }: { id: string; className?: string; children: ReactNode }) {
+const SECTION = 'deck-section justify-center pt-7 pb-16'
+const WRAP = 'mx-auto w-full max-w-[1152px] px-5'
+const GLASS = 'rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm'
+
+function Heading({ id, eyebrow, title }: { id: string; eyebrow?: string; title: string }) {
   return (
-    <section id={id} className="scroll-mt-20 px-3 sm:px-5" aria-labelledby={`${id}-title`}>
-      <div
-        className={cn(
-          'relative mx-auto max-w-6xl overflow-hidden rounded-3xl border px-5 py-10 shadow-xl shadow-navy/10 sm:px-10 sm:py-14',
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </section>
+    <div>
+      {eyebrow && (
+        <p
+          className="deck-a text-sm font-semibold tracking-widest text-sidebar-highlight uppercase"
+          style={order(0)}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <h2 id={id} className="deck-a mt-1 text-3xl font-bold text-white sm:text-4xl" style={order(1)}>
+        {title}
+      </h2>
+      <div aria-hidden className="deck-a deck-line mt-3 h-1 w-16 rounded-full bg-amber" style={order(2)} />
+    </div>
   )
 }
 
 function About() {
   return (
-    <Tile id="about" className="bg-card">
-      <Reveal>
-        <p className="text-sm font-semibold tracking-widest text-primary uppercase">{HOME.about.intro}</p>
-        <h2 id="about-title" className="mt-2 text-3xl font-bold text-navy sm:text-4xl">
-          {HOME.about.heading}
-        </h2>
-        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-      </Reveal>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        <div className="grid gap-5 text-base leading-relaxed text-foreground/90">
+    <div className={WRAP}>
+      <Heading id="about-title" eyebrow={HOME.about.intro} title={HOME.about.heading} />
+      <div className="deck-cols mt-7 grid items-start gap-8 min-[900px]:grid-cols-[1.35fr_0.65fr] min-[900px]:gap-12">
+        <div className="deck-text grid gap-4 text-base leading-relaxed text-sidebar-muted">
           {HOME.about.paragraphs.map((p, i) => (
-            <Reveal key={i} delay={i * 100}>
-              <p>{p}</p>
-            </Reveal>
+            <p key={i} className="deck-a" style={order(3 + i)}>
+              {p}
+            </p>
           ))}
         </div>
-        <Reveal delay={150}>
-          <div className="rounded-2xl border bg-secondary/40 p-6 shadow-sm transition-shadow hover:shadow-lg">
-            <p className="text-sm font-semibold text-navy">Where we work</p>
-            <ul className="mt-4 grid gap-4">
-              {HOME.contact.offices.map((o) => (
-                <li key={o.label} className="flex items-start gap-3 text-sm">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-amber" aria-hidden />
-                  <span>
-                    <strong className="block text-navy">{o.label}</strong>
-                    <span className="text-muted-foreground">{o.name}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
+        <aside className="deck-a deck-from-right" style={order(4)}>
+          <div className={GLASS}>
+            <p className="font-semibold text-white">Where we work</p>
+            {HOME.contact.offices.map((o) => (
+              <p key={o.label} className="mt-4 text-sm">
+                <strong className="block text-white">{o.label}</strong>
+                <span className="text-sidebar-muted">{o.name}</span>
+              </p>
+            ))}
           </div>
-        </Reveal>
+        </aside>
       </div>
-    </Tile>
+    </div>
   )
 }
 
 function Vision() {
   const v = HOME.vision
   return (
-    <Tile id="vision" className="sidebar-surface border-transparent bg-sidebar text-sidebar-foreground">
-      <div
-        aria-hidden
-        className="fx-float pointer-events-none absolute -top-32 -left-24 size-[26rem] rounded-full bg-violet/25 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-4xl">
-        <Reveal>
-          <p className="text-sm font-semibold tracking-widest text-sidebar-highlight uppercase">{v.intro}</p>
-          <h2 id="vision-title" className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-            {v.heading}
-          </h2>
-          <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-        </Reveal>
-        <Reveal delay={100}>
-          <p className="mt-8 text-lg leading-relaxed text-balance sm:text-xl">{v.text}</p>
-        </Reveal>
-        <Reveal delay={200}>
-          <div className="mt-8 flex items-start gap-3 rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
-            <GraduationCap className="mt-0.5 size-6 shrink-0 text-sidebar-highlight" aria-hidden />
-            <p className="text-base leading-relaxed">{v.students}</p>
-          </div>
-        </Reveal>
+    <div className="mx-auto w-full max-w-4xl px-5">
+      <Heading id="vision-title" eyebrow={v.intro} title={v.heading} />
+      <p className="my-7 text-lg leading-relaxed text-white sm:text-2xl">
+        {/* the statement builds up word by word */}
+        {v.text.split(' ').map((word, i) => (
+          <span key={i}>
+            <span className="deck-a deck-word" style={order(3 + i * 0.22)}>
+              {word}
+            </span>{' '}
+          </span>
+        ))}
+      </p>
+      <div className="deck-a" style={order(16)}>
+        <div className={cn(GLASS, 'leading-relaxed')}>{v.students}</div>
       </div>
-    </Tile>
+    </div>
   )
 }
 
 function CeoMessage() {
   const c = HOME.ceo
   return (
-    <Tile id="ceo" className="bg-secondary">
-      <Reveal>
-        <h2 id="ceo-title" className="text-3xl font-bold text-navy sm:text-4xl">
-          {c.heading}
-        </h2>
-        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-      </Reveal>
-      <div className="mt-10 grid items-center gap-10 md:grid-cols-[18rem_1fr]">
-        <Reveal className="mx-auto md:mx-0">
-          <figure className="text-center">
-            {CEO_PHOTO ? (
-              <div className="relative mx-auto aspect-[4/5] w-60 overflow-hidden bg-linear-to-b from-[#1b466b] to-navy rounded-2xl shadow-lg ring-4 ring-white md:w-72">
-                <div
-                  aria-hidden
-                  className="fx-float absolute -top-10 -right-10 size-44 rounded-full bg-amber/40 blur-3xl"
-                />
-                <img
-                  src={CEO_PHOTO}
-                  alt={`${c.name}, ${c.title}`}
-                  className="absolute inset-x-0 bottom-0 h-full w-full object-contain object-bottom"
-                />
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-linear-to-t from-navy/80 to-transparent"
-                />
-              </div>
-            ) : (
-              <div
-                role="img"
-                aria-label={c.name}
-                className="brand-gradient mx-auto grid aspect-[4/5] w-60 place-items-center rounded-2xl text-6xl font-bold text-white shadow-lg ring-4 ring-white md:w-72"
-              >
-                {c.initials}
-              </div>
-            )}
-            <figcaption className="mt-4">
-              <p className="text-lg font-bold text-navy">{c.name}</p>
-              <p className="text-sm text-muted-foreground">{c.title}</p>
-            </figcaption>
-          </figure>
-        </Reveal>
-        <Reveal delay={120}>
-          <blockquote className="relative rounded-2xl border bg-card p-6 shadow-sm sm:p-8">
-            <Quote className="absolute -top-4 left-6 size-8 fill-amber text-amber" aria-hidden />
-            <div className="grid gap-4 text-base leading-relaxed">
-              {c.message.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
+    <div className={WRAP}>
+      <Heading id="ceo-title" title={c.heading} />
+      <div className="deck-cols mt-7 grid items-center gap-6 min-[900px]:grid-cols-[17rem_1fr] min-[900px]:gap-10">
+        <figure
+          className="deck-a deck-from-left mx-auto w-56 text-center min-[900px]:w-full"
+          style={order(3)}
+        >
+          {CEO_PHOTO ? (
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-[3px] border-white/80 bg-linear-to-b from-[#1b466b] to-navy">
+              <img
+                src={CEO_PHOTO}
+                alt={`${c.name}, ${c.title}`}
+                className="absolute inset-0 h-full w-full object-contain object-bottom"
+              />
             </div>
-            <footer className="mt-5">
-              <p className="font-semibold text-navy">{c.name}</p>
-              <p className="text-sm text-muted-foreground">{c.title}</p>
-            </footer>
-          </blockquote>
-        </Reveal>
+          ) : (
+            <div
+              role="img"
+              aria-label={c.name}
+              className="brand-gradient grid aspect-[4/5] place-items-center rounded-2xl text-6xl font-bold text-white"
+            >
+              {c.initials}
+            </div>
+          )}
+          <figcaption className="mt-3">
+            <p className="font-bold text-white">{c.name}</p>
+            <p className="text-sm text-sidebar-muted">{c.title}</p>
+          </figcaption>
+        </figure>
+        <blockquote className="deck-a deck-from-right" style={order(5)}>
+          <div className={cn(GLASS, 'deck-quote grid gap-3 text-[15.5px] leading-relaxed')}>
+            {c.message.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </div>
+        </blockquote>
       </div>
-    </Tile>
+    </div>
   )
 }
 
 function Contact() {
   const c = HOME.contact
   return (
-    <Tile id="contact" className="bg-card">
-      <Reveal>
-        <h2 id="contact-title" className="text-3xl font-bold text-navy sm:text-4xl">
-          {c.heading}
-        </h2>
-        <div className="mt-3 h-1 w-16 rounded-full bg-amber" aria-hidden />
-      </Reveal>
-      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Reveal>
-          <div className="h-full rounded-2xl border bg-secondary/40 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <p className="mb-4 font-bold text-navy">Reach us</p>
-            <a
-              href={`mailto:${c.email}`}
-              className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
-            >
-              <Mail className="size-4 shrink-0" aria-hidden /> {c.email}
+    <div className={WRAP}>
+      <Heading id="contact-title" title={c.heading} />
+      <div className="deck-cols mt-7 grid gap-5 min-[900px]:grid-cols-3">
+        <div className="deck-a" style={order(3)}>
+          <div className={cn(GLASS, 'h-full text-sm')}>
+            <p className="mb-2 font-semibold text-white">Reach us</p>
+            <a href={`mailto:${c.email}`} className="block py-1.5 text-white hover:underline">
+              {c.email}
             </a>
-            <a
-              href={`tel:${c.phone}`}
-              className="flex items-center gap-3 py-2 text-sm font-medium text-primary hover:underline"
-            >
-              <Phone className="size-4 shrink-0" aria-hidden /> {c.phoneDisplay}
+            <a href={`tel:${c.phone}`} className="block py-1.5 text-white hover:underline">
+              {c.phoneDisplay}
             </a>
-            <p className="mt-5 mb-2 text-sm font-semibold text-navy">Follow us</p>
-            <SocialLinks links={c.social} />
+            <p className="mt-4 mb-2 font-semibold text-white">Follow us</p>
+            <SocialLinks links={c.social} dark />
           </div>
-        </Reveal>
+        </div>
         {c.offices.map((o, i) => (
-          <Reveal key={o.label} delay={(i + 1) * 110}>
-            <address className="h-full rounded-2xl border bg-secondary/40 p-6 text-sm leading-relaxed not-italic shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <p className="mb-1 flex items-center gap-2 font-bold text-navy">
-                <MapPin className="size-4 text-amber" aria-hidden /> {o.label}
-              </p>
+          <div key={o.label} className="deck-a" style={order(4 + i)}>
+            <address className={cn(GLASS, 'h-full text-sm leading-relaxed not-italic')}>
+              <p className="font-semibold text-white">{o.label}</p>
               <p className="font-medium">{o.name}</p>
               {o.lines.map((l) => (
-                <p key={l} className="text-muted-foreground">
+                <p key={l} className="text-sidebar-muted">
                   {l}
                 </p>
               ))}
             </address>
-          </Reveal>
+          </div>
         ))}
       </div>
-    </Tile>
+    </div>
   )
 }
 
-function Footer() {
-  const c = HOME.contact
+/** Shown along the bottom of the last section. */
+function Footer({ shown }: { shown: boolean }) {
   return (
-    <footer className="sidebar-surface relative bg-sidebar text-sidebar-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.2fr_1fr_1fr_0.8fr]">
-        <div>
-          <BrandMark inverted lockup className="max-w-xs [&>*]:mx-0 [&_img]:mx-0 text-left" />
-        </div>
-        {c.offices.map((o) => (
-          <address key={o.label} className="text-sm leading-relaxed not-italic">
-            <p className="font-semibold text-white">{o.label}</p>
-            <p className="mt-1 text-sidebar-muted">{o.name}</p>
-            {o.lines.map((l) => (
-              <p key={l} className="text-sidebar-muted">
-                {l}
-              </p>
-            ))}
-          </address>
-        ))}
-        <div className="text-sm">
-          <p className="font-semibold text-white">Links</p>
-          <ul className="mt-1 grid gap-1.5 text-sidebar-muted">
-            <li>
-              <Link to="/privacy" className="hover:text-white hover:underline">
-                Privacy policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/terms" className="hover:text-white hover:underline">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link to="/login" className="hover:text-white hover:underline">
-                Sign in
-              </Link>
-            </li>
-            <li>
-              <Link to="/register" className="hover:text-white hover:underline">
-                Create an account
-              </Link>
-            </li>
-            <li>
-              <a href={`mailto:${c.email}`} className="hover:text-white hover:underline">
-                {c.email}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${c.phone}`} className="hover:text-white hover:underline">
-                {c.phoneDisplay}
-              </a>
-            </li>
-          </ul>
-          <SocialLinks links={c.social} dark className="mt-4" />
-        </div>
-      </div>
-      <div className="border-t border-sidebar-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 text-xs text-sidebar-muted">
-          <p>© {YEAR} Swetark Group. All rights reserved.</p>
-          <p lang="sa" title="Krutsnam vishwam vyapnuhi" className="text-base font-bold text-amber">
-            {BRAND_SANSKRIT}
-          </p>
-          <div className="flex items-center gap-4">
-            <Link to="/privacy" className="hover:text-white hover:underline">
-              Privacy policy
-            </Link>
-            <Link to="/terms" className="hover:text-white hover:underline">
-              Terms
-            </Link>
-            <a href="#top" className="inline-flex items-center gap-1 hover:text-white">
-              Back to top <ArrowRight className="size-3 -rotate-90" aria-hidden />
-            </a>
-          </div>
+    <footer
+      inert={!shown}
+      className={cn(
+        'absolute inset-x-0 bottom-0 z-10 border-t border-white/15 bg-sidebar/80 backdrop-blur-sm transition-all duration-500',
+        shown ? 'visible opacity-100 delay-700' : 'invisible translate-y-full opacity-0',
+      )}
+    >
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 text-xs text-sidebar-muted">
+        <p>© {YEAR} Swetark Group. All rights reserved.</p>
+        <p lang="sa" title="Krutsnam vishwam vyapnuhi" className="text-base font-bold text-amber">
+          {BRAND_SANSKRIT}
+        </p>
+        <div className="flex items-center gap-4">
+          <Link to="/privacy" className="hover:text-white hover:underline">
+            Privacy policy
+          </Link>
+          <Link to="/terms" className="hover:text-white hover:underline">
+            Terms
+          </Link>
         </div>
       </div>
     </footer>
@@ -491,15 +439,24 @@ function Footer() {
 /**
  * The first page anyone sees when they open the START link. Signed-in people never see it (they go straight to their
  * workspace). Wording lives in `src/content/home.ts`.
+ *
+ * The page is one screen tall. Moving on (wheel, swipe, keys, menu or arrow) sends the logo to the top left and brings
+ * the next section in on the same dark background (design approved by the Project Authority, 26 Dec 2026).
  */
 export function HomePage() {
   // 'play' holds the page still behind the opening animation; 'slide' and 'fade' are its two ways of handing over.
   const [played] = useState(shouldPlayIntro)
   const [intro, setIntro] = useState<'play' | IntroExit | 'done'>(played ? 'play' : 'done')
+  const stage = useRef<HTMLDivElement>(null)
+  const homeLink = useRef<HTMLAnchorElement>(null)
+  const { at, go } = useDeck(IDS, intro === 'done', stage)
+  useFitPanels(stage)
+  useLogoFlight(at > 0, stage, homeLink)
+  const last = IDS.length - 1
   return (
     <div
       className={cn(
-        'min-h-svh bg-background',
+        'h-svh overflow-hidden bg-background',
         intro === 'play' && 'intro-hold',
         (intro === 'play' || intro === 'slide') && 'intro-waiting',
       )}
@@ -513,19 +470,47 @@ export function HomePage() {
           }}
         />
       )}
-      <div inert={intro === 'play'}>
-        <Header />
-        <main>
-          <Hero still={played} />
-          {/* The first box rides up over the top section, so the dark colour hands over smoothly. */}
-          <div className="relative z-10 -mt-14 grid grid-cols-1 gap-6 pb-10 md:-mt-20 md:gap-8 md:pb-14">
-            <About />
-            <Vision />
-            <CeoMessage />
-            <Contact />
+      <div inert={intro === 'play'} className="flex h-full flex-col">
+        <Header at={at} go={go} homeLink={homeLink} />
+        <div ref={stage} className="relative min-h-0 flex-1 overflow-hidden text-sidebar-foreground">
+          <div aria-hidden className="sidebar-surface absolute inset-0 overflow-hidden bg-sidebar">
+            <div className="fx-float pointer-events-none absolute -top-40 -right-32 size-[34rem] rounded-full bg-violet/30 blur-3xl" />
+            <div className="fx-float pointer-events-none absolute -bottom-48 -left-24 size-[30rem] rounded-full bg-amber/20 blur-3xl [animation-delay:-3s] [animation-duration:10s]" />
           </div>
-        </main>
-        <Footer />
+          <div
+            aria-hidden
+            className="absolute top-0 left-0 z-10 h-[3px] bg-amber transition-[width] duration-700"
+            style={{ width: `${(at / last) * 100}%` }}
+          />
+          <main>
+            <Panel i={0} at={at} labelledBy="home-title">
+              <Hero still={played} />
+            </Panel>
+            <Panel i={1} at={at} labelledBy="about-title" className={SECTION}>
+              <About />
+            </Panel>
+            <Panel i={2} at={at} labelledBy="vision-title" className={SECTION}>
+              <Vision />
+            </Panel>
+            <Panel i={3} at={at} labelledBy="ceo-title" className={SECTION}>
+              <CeoMessage />
+            </Panel>
+            <Panel i={4} at={at} labelledBy="contact-title" className={cn(SECTION, 'pb-28')}>
+              <Contact />
+            </Panel>
+          </main>
+          <Footer shown={at === last} />
+          {at < last && (
+            <button
+              type="button"
+              aria-label={`Next: ${NAMES[at + 1]}`}
+              onClick={() => go(at + 1)}
+              className="deck-next absolute right-3 bottom-3 z-20 grid size-10 cursor-pointer place-items-center rounded-full border border-white/35 bg-navy/70 text-white hover:bg-white/20 min-[900px]:right-auto min-[900px]:left-1/2 min-[900px]:-translate-x-1/2"
+            >
+              <ArrowDown className="size-5" aria-hidden />
+            </button>
+          )}
+        </div>
       </div>
     </div>
   )
