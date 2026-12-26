@@ -15,13 +15,13 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { JourneyStep, StepKey } from './journey'
 
-const LOOK: Record<StepKey, { icon: LucideIcon; tile: string; icon_bg: string }> = {
-  profile: { icon: UserRound, tile: 'border-sky-200 bg-sky-50', icon_bg: 'bg-sky-600' },
-  discover: { icon: Compass, tile: 'border-violet-200 bg-violet-50', icon_bg: 'bg-violet-600' },
-  passport: { icon: BadgeCheck, tile: 'border-teal-200 bg-teal-50', icon_bg: 'bg-teal-600' },
-  course: { icon: BookOpen, tile: 'border-amber-200 bg-amber-50', icon_bg: 'bg-amber-600' },
-  practise: { icon: ClipboardCheck, tile: 'border-rose-200 bg-rose-50', icon_bg: 'bg-rose-600' },
-  certificate: { icon: Award, tile: 'border-emerald-200 bg-emerald-50', icon_bg: 'bg-emerald-600' },
+const ICONS: Record<StepKey, LucideIcon> = {
+  profile: UserRound,
+  discover: Compass,
+  passport: BadgeCheck,
+  course: BookOpen,
+  practise: ClipboardCheck,
+  certificate: Award,
 }
 
 /** The steps from joining to certificate. Choosing a step shows where the person stands and takes them there. */
@@ -29,7 +29,7 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
   const [picked, setPicked] = useState<StepKey | null>(null)
   const open = steps.find((s) => s.key === picked) ?? next ?? steps[0]
   if (!open) return null
-  const OpenIcon = LOOK[open.key].icon
+  const OpenIcon = ICONS[open.key]
   return (
     <section aria-labelledby="journey-title" className="mb-6">
       <h2 id="journey-title" className="text-xl font-bold text-navy">
@@ -38,7 +38,7 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
       <p className="text-sm text-muted-foreground">Tap a step to see where you stand.</p>
       <ol className="stagger mt-3 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         {steps.map((s, i) => {
-          const { icon: Icon, tile, icon_bg } = LOOK[s.key]
+          const Icon = ICONS[s.key]
           return (
             <li key={s.key}>
               <button
@@ -46,18 +46,12 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
                 aria-pressed={s.key === open.key}
                 onClick={() => setPicked(s.key)}
                 className={cn(
-                  'group relative flex h-full w-full flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-ring',
-                  tile,
-                  s.key === open.key ? 'shadow-lg ring-2 ring-primary/60' : 'shadow-sm',
+                  'group flex h-full w-full flex-col items-start gap-2 rounded-xl border bg-card p-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring',
+                  s.key === open.key ? 'border-primary shadow-md' : 'shadow-sm',
                 )}
               >
                 <span className="flex w-full items-center justify-between">
-                  <span
-                    className={cn(
-                      'grid size-10 place-items-center rounded-xl text-white transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6',
-                      icon_bg,
-                    )}
-                  >
+                  <span className="grid size-9 place-items-center rounded-lg bg-primary/10 text-primary transition-transform duration-200 group-hover:scale-105">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   {s.done ? (
@@ -66,7 +60,7 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
                       <span className="sr-only">Done</span>
                     </span>
                   ) : (
-                    <span className="relative grid size-6 place-items-center rounded-full bg-white text-xs font-bold text-navy">
+                    <span className="relative grid size-6 place-items-center rounded-full bg-muted text-xs font-bold text-navy">
                       {s.key === next?.key && (
                         <span
                           aria-hidden
@@ -87,18 +81,10 @@ export function Journey({ steps, next }: { steps: JourneyStep[]; next: JourneySt
       <div
         key={open.key}
         aria-live="polite"
-        className={cn(
-          'fx-page-enter mt-3 flex flex-wrap items-center gap-4 rounded-2xl border-2 p-4 sm:p-5',
-          LOOK[open.key].tile,
-        )}
+        className="fx-page-enter mt-3 flex flex-wrap items-center gap-4 rounded-xl border bg-card p-4 shadow-sm"
       >
-        <span
-          className={cn(
-            'grid size-12 shrink-0 place-items-center rounded-2xl text-white',
-            LOOK[open.key].icon_bg,
-          )}
-        >
-          <OpenIcon className="size-6" aria-hidden />
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          <OpenIcon className="size-5" aria-hidden />
         </span>
         <div className="min-w-0 flex-1 basis-56">
           <p className="font-semibold text-navy">{open.status}</p>

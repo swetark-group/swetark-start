@@ -45,7 +45,7 @@ export function ParticipantDashboardPage() {
         streakDays={journey.streak ? journey.streak.current_streak : null}
       />
       {journey.loading ? (
-        <Skeleton className="mb-6 h-48 w-full rounded-2xl" />
+        <Skeleton className="mb-6 h-48 w-full" />
       ) : (
         <Journey steps={journey.steps} next={next} />
       )}
@@ -54,7 +54,7 @@ export function ParticipantDashboardPage() {
       <SuggestedCourses />
 
       <div className="stagger grid gap-6 lg:grid-cols-3">
-        <Card className="border-t-4 border-t-sky-500 lg:col-span-2">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <IdCard className="size-4 text-muted-foreground" aria-hidden /> Professional identity
@@ -100,7 +100,7 @@ export function ParticipantDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card className="border-t-4 border-t-amber-500">
+        <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="size-4 text-muted-foreground" aria-hidden /> My documents
