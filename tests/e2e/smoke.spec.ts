@@ -123,16 +123,28 @@ test.describe('home page', () => {
     await expect(page.getByTestId('intro')).toHaveCount(0)
   })
 
+  test('a link to a section opens straight on it', async ({ page }) => {
+    await page.goto('/#vision')
+    await expect(page.getByRole('heading', { name: 'Our Vision' })).toBeVisible()
+    await expect(page.getByTestId('intro')).toHaveCount(0)
+  })
+
   test('the main address opens the home page with its sections; the buttons lead to sign-in and sign-up', async ({
     page,
   }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Global Professional Excellence')
-    await expect(page.getByRole('heading', { name: 'About Us' })).toBeAttached()
-    await expect(page.getByRole('heading', { name: 'Contact Us' })).toBeAttached()
-    await expect(
-      page.getByRole('contentinfo').getByRole('link', { name: 'Privacy policy' }).first(),
-    ).toBeAttached()
+    // One section at a time: the next one comes in place of the first screen, and the logo moves to the header.
+    await page.getByRole('button', { name: 'Next: About Us' }).click()
+    await expect(page.getByRole('heading', { name: 'About Us' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
+    await expect(page.locator('header [data-logo="full"]')).toBeVisible()
+    await page.keyboard.press('End')
+    await expect(page.getByRole('heading', { name: 'Contact Us' })).toBeVisible()
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Privacy policy' })).toBeVisible()
+    await page.getByRole('link', { name: 'START home' }).click()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('[data-home-logo] img')).toBeVisible()
     await page.getByRole('main').getByRole('link', { name: 'Sign in' }).first().click()
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
     await page.goto('/')

@@ -142,20 +142,9 @@
   .fx-float {
     animation: fx-float 7s ease-in-out infinite;
   }
-  /* Home page: content that rises in on load, and sections that fade in when scrolled to. */
+  /* Home page: content that rises in on load. */
   .home-rise {
     animation: home-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition:
-      opacity 650ms ease,
-      transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal[data-shown='true'] {
-    opacity: 1;
-    transform: none;
   }
   /* Staggered entrance: put `stagger` on a grid or list and its children rise in one after another. */
   .stagger > * {
@@ -472,14 +461,136 @@ html[data-effects='off'] .fx-underline,
 html[data-effects='off'] .fx-shimmer {
   animation: none;
 }
-html[data-effects='off'] .reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
 html[data-effects='off'] .cursor-fx,
 html[data-effects='off'] .fx-beacon {
   display: none;
+}
+
+/*
+ * Home page: one screen whose sections change in place. Text leaves quickly and arrives rising into focus, one piece
+ * after another (--n), after the logo has set off.
+ */
+.deck-panel {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 1s;
+}
+.deck-panel.deck-on {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s;
+}
+.deck-scroller {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.deck-a {
+  opacity: 0;
+  transform: translateY(46px);
+  filter: blur(8px);
+  transition:
+    opacity 350ms ease,
+    transform 450ms ease,
+    filter 350ms ease;
+}
+.deck-before .deck-a {
+  transform: translateY(-46px);
+}
+.deck-a.deck-from-left {
+  transform: translateX(-80px);
+}
+.deck-a.deck-from-right {
+  transform: translateX(80px);
+}
+.deck-a.deck-word {
+  display: inline-block;
+  transform: translateY(18px);
+}
+.deck-a.deck-line {
+  transform: scaleX(0);
+  transform-origin: left;
+  filter: none;
+}
+.deck-on .deck-a {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 700ms ease,
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 700ms ease;
+  transition-delay: calc(450ms + var(--n, 0) * 90ms);
+}
+/* The first screen: its words leave to the left and its four tiles to the right. */
+.deck-out {
+  transition:
+    opacity 500ms ease,
+    transform 600ms cubic-bezier(0.6, 0, 0.3, 1),
+    filter 500ms ease;
+  transition-delay: calc(450ms + var(--n, 0) * 100ms);
+}
+.deck-panel:not(.deck-on) .deck-out {
+  opacity: 0;
+  transform: translateX(-90px);
+  filter: blur(6px);
+  transition-delay: calc(var(--n, 0) * 70ms);
+}
+.deck-panel:not(.deck-on) .deck-out-right {
+  transform: translateX(120px);
+}
+.deck-panel [data-home-logo] :is(p, div[aria-hidden]) {
+  transition: opacity 400ms ease 450ms;
+}
+.deck-panel:not(.deck-on) [data-home-logo] :is(p, div[aria-hidden]) {
+  opacity: 0;
+  transition-delay: 0s;
+}
+/* The travelling logo. */
+.home-flyer {
+  position: fixed;
+  z-index: 50;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.home-flyer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .deck-section {
+    padding-block: 16px 52px;
+  }
+  .deck-cols {
+    margin-top: 18px;
+  }
+  .deck-text {
+    gap: 12px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .deck-quote {
+    gap: 9px;
+    padding: 20px;
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-panel,
+  .deck-a,
+  .deck-on .deck-a,
+  .deck-out,
+  .deck-panel:not(.deck-on) .deck-out,
+  .deck-panel [data-home-logo] :is(p, div[aria-hidden]) {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
 }
 
 @layer base {

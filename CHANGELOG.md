@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.81.0 — 2026-12-26 — Home page: one section at a time
+
+- The home page is one screen. On scroll, swipe, key, menu or arrow the logo travels to the top left and the next section arrives on the same dark background.
+- The long footer is replaced by a thin strip under Contact Us; `#section` links still open on their section.
+- On phones a long section scrolls within itself before the next one comes.
+
 ## 0.80.0 — 2026-12-26 — Student dashboard with a journey
 
 - One soft tint behind the participant pages; white cards with a single accent colour (kept simple at the Project Authority's request).
