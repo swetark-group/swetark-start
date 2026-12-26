@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { toUserMessage } from '@/lib/utils'
-import { listCourses, listEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
+import { listCourses, listMyEnrolments, listProgrammes, requestEnrolment } from '@/services/learning'
 import { SuggestedCourses } from '@/features/matching/SuggestedCourses'
 import { myProfileMissing } from '@/services/profile'
 import { PartnerCodeCard } from '@/features/partners/PartnerCodeCard'
@@ -33,7 +33,11 @@ export function CoursesPage() {
     enabled: !!user,
   })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
-  const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
+  const enrolments = useQuery({
+    queryKey: ['learning', 'enrolments', 'mine', user?.id],
+    queryFn: () => listMyEnrolments(user!.id),
+    enabled: !!user,
+  })
   const courses = useQuery({
     queryKey: ['learning', 'all-courses', (programmes.data ?? []).length],
     queryFn: async () => (await Promise.all((programmes.data ?? []).map((p) => listCourses(p.id)))).flat(),

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
@@ -16,11 +17,11 @@ import { toUserMessage } from '@/lib/utils'
 import {
   applyToOpportunity,
   grantConsent,
-  listApplications,
+  listMyApplications,
   listEmployers,
   listMyConsents,
   deleteSavedSearch,
-  listInterviews,
+  listMyInterviews,
   listOpportunities,
   listSavedSearches,
   saveSearch,
@@ -34,11 +35,20 @@ export function OpportunitiesPage() {
   const qc = useQueryClient()
   const [employer, setEmployer] = useState('')
   const [q, setQ] = useState({ keyword: '', mode: '', type: '', name: '' })
-  const interviews = useQuery({ queryKey: ['employment', 'interviews'], queryFn: listInterviews })
+  const { user } = useAuth()
+  const interviews = useQuery({
+    queryKey: ['employment', 'interviews', 'mine', user?.id],
+    queryFn: () => listMyInterviews(user!.id),
+    enabled: !!user,
+  })
   const myInterviews = (interviews.data ?? []).filter((i) => i.status === 'scheduled')
   const searches = useQuery({ queryKey: ['employment', 'searches'], queryFn: listSavedSearches })
   const opps = useQuery({ queryKey: ['employment', 'opps'], queryFn: listOpportunities })
-  const apps = useQuery({ queryKey: ['employment', 'apps'], queryFn: listApplications })
+  const apps = useQuery({
+    queryKey: ['employment', 'apps', 'mine', user?.id],
+    queryFn: () => listMyApplications(user!.id),
+    enabled: !!user,
+  })
   const consents = useQuery({ queryKey: ['employment', 'consents'], queryFn: listMyConsents })
   const employers = useQuery({ queryKey: ['employment', 'employers'], queryFn: listEmployers })
   const empName = new Map((employers.data ?? []).map((e) => [e.id, e.name]))

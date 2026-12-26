@@ -158,6 +158,20 @@ export async function listEnrolments() {
   if (error) throw error
   return data
 }
+
+/** The signed-in person's own enrolments: an administrator can read everyone's, and must not see them as theirs. */
+export async function listMyEnrolments(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('enrolments')
+    .select(
+      'id, programme_id, participant_id, status, requested_at, decided_at, decision_reason, completed_at',
+    )
+    .eq('participant_id', userId)
+    .order('requested_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data
+}
 export type Enrolment = Awaited<ReturnType<typeof listEnrolments>>[number]
 
 export async function requestEnrolment(programmeId: string) {
@@ -245,6 +259,19 @@ export async function listAssessmentResults() {
   if (error) throw error
   return data
 }
+
+/** The signed-in person's own results: an administrator can read everyone's, and must not see them as theirs. */
+export async function listMyAssessmentResults(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('assessment_results')
+    .select('id, assessment_id, enrolment_id, participant_id, score, outcome, notes, is_current, recorded_at')
+    .eq('participant_id', userId)
+    .eq('is_current', true)
+    .order('recorded_at', { ascending: false })
+    .limit(500)
+  if (error) throw error
+  return data
+}
 export async function recordAssessmentResult(
   assessmentId: string,
   enrolmentId: string,
@@ -265,6 +292,19 @@ export async function listCertificates() {
     .select(
       'id, certificate_number, verify_code, participant_id, enrolment_id, programme_id, status, issued_at, valid_until, revoke_reason',
     )
+    .order('issued_at', { ascending: false })
+  if (error) throw error
+  return data
+}
+
+/** The signed-in person's own certificates: an administrator can read everyone's, and must not see them as theirs. */
+export async function listMyCertificates(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('certificates')
+    .select(
+      'id, certificate_number, verify_code, participant_id, enrolment_id, programme_id, status, issued_at, valid_until, revoke_reason',
+    )
+    .eq('participant_id', userId)
     .order('issued_at', { ascending: false })
   if (error) throw error
   return data

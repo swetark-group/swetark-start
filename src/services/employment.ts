@@ -74,6 +74,18 @@ export async function listApplications() {
   if (error) throw error
   return data
 }
+
+/** The signed-in person's own applications: an administrator can read everyone's, and must not see them as theirs. */
+export async function listMyApplications(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('applications')
+    .select('id, opportunity_id, participant_id, status, applied_at, decision_note')
+    .eq('participant_id', userId)
+    .order('applied_at', { ascending: false })
+    .limit(500)
+  if (error) throw error
+  return data
+}
 export async function applyToOpportunity(id: string) {
   const { error } = await requireSupabase().rpc('apply_to_opportunity', { p_opportunity_id: id })
   if (error) throw error
@@ -158,6 +170,17 @@ export async function listInterviews() {
   const { data, error } = await requireSupabase()
     .from('interviews')
     .select('id, application_id, participant_id, starts_at, ends_at, location, note, status')
+    .order('starts_at')
+  if (error) throw error
+  return data
+}
+
+/** The signed-in person's own interviews: an administrator can read everyone's, and must not see them as theirs. */
+export async function listMyInterviews(userId: string) {
+  const { data, error } = await requireSupabase()
+    .from('interviews')
+    .select('id, application_id, participant_id, starts_at, ends_at, location, note, status')
+    .eq('participant_id', userId)
     .order('starts_at')
   if (error) throw error
   return data
