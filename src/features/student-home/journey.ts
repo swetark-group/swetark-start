@@ -10,11 +10,9 @@ export interface JourneyFacts {
   passportItems: number | null
   coursesJoined: number | null
   coursesWaiting: number
-  mockTestsDone: number | null
-  certificates: number | null
 }
 
-export type StepKey = 'profile' | 'discover' | 'passport' | 'course' | 'practise' | 'certificate'
+export type StepKey = 'profile' | 'discover' | 'passport' | 'course'
 
 export interface JourneyStep {
   key: StepKey
@@ -87,34 +85,6 @@ export function journeySteps(f: JourneyFacts): JourneyStep[] {
       why: 'Learn the skills you are missing, with study material and practice.',
       to: f.coursesJoined ? '/participant/learning' : '/participant/courses',
       action: f.coursesJoined ? 'Go to my learning' : 'Browse courses',
-    },
-    {
-      key: 'practise',
-      title: 'Practise',
-      done: f.mockTestsDone === null ? null : f.mockTestsDone > 0,
-      status:
-        f.mockTestsDone === null
-          ? UNKNOWN
-          : f.mockTestsDone > 0
-            ? `${count(f.mockTestsDone, 'mock test')} completed`
-            : 'No mock test yet',
-      why: 'Mock tests are unlimited and never count against you. Use them to find weak chapters.',
-      to: '/participant/mock-tests',
-      action: 'Take a mock test',
-    },
-    {
-      key: 'certificate',
-      title: 'Earn a certificate',
-      done: f.certificates === null ? null : f.certificates > 0,
-      status:
-        f.certificates === null
-          ? UNKNOWN
-          : f.certificates > 0
-            ? `${count(f.certificates, 'certificate')} earned`
-            : 'Pass a final exam to earn one',
-      why: 'Passing the final exam of a course issues your certificate.',
-      to: f.certificates ? '/participant/certification' : '/participant/exams',
-      action: f.certificates ? 'See my certificates' : 'See final exams',
     },
   ]
 }

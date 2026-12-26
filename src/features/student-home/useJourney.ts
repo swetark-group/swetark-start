@@ -1,8 +1,8 @@
 import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { useAccess } from '@/features/access/AccessProvider'
 import { getMyProgress } from '@/services/applicant-discovery'
-import { myActivityStreak, myMockTests } from '@/services/exam'
-import { listMyCertificates, listMyEnrolments } from '@/services/learning'
+import { myActivityStreak } from '@/services/exam'
+import { listMyEnrolments } from '@/services/learning'
 import { listMyEntries, listMySkills } from '@/services/passport'
 import { myProfileMissing } from '@/services/profile'
 import { journeySteps, type StepKey } from './journey'
@@ -38,12 +38,6 @@ export function useJourney() {
     queryFn: () => listMyEnrolments(userId),
     enabled: learn,
   })
-  const mocks = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests, enabled: learn })
-  const certificates = useQuery({
-    queryKey: ['cert', 'mine', userId],
-    queryFn: () => listMyCertificates(userId),
-    enabled: learn,
-  })
   const streak = useQuery({ queryKey: ['mock', 'streak'], queryFn: myActivityStreak, enabled: learn })
 
   const published = questions.data?.published ? questions.data : null
@@ -55,8 +49,6 @@ export function useJourney() {
     discover: !discover || (questions.data !== undefined && !published),
     passport: !passport,
     course: !learn,
-    practise: !learn,
-    certificate: !learn,
   }
   const steps = journeySteps({
     profileMissing: read(missing, (m) => m.length),
@@ -67,16 +59,9 @@ export function useJourney() {
         : null,
     coursesJoined: joined,
     coursesWaiting: mine.filter((e) => e.status === 'requested').length,
-    mockTestsDone: read(mocks, (m) => m.filter((t) => t.status === 'submitted').length),
-    certificates: read(
-      certificates,
-      (c) => c.filter((x) => x.participant_id === userId && x.status !== 'revoked').length,
-    ),
   }).filter((s) => !hidden[s.key])
 
   // Disabled queries stay "pending", so wait only for the ones that are switched on.
-  const loading = [missing, questions, entries, skills, enrolments, mocks, certificates].some(
-    (q) => q.isLoading,
-  )
+  const loading = [missing, questions, entries, skills, enrolments].some((q) => q.isLoading)
   return { steps, loading, streak: streak.data ?? null }
 }

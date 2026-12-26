@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.86.0 — 2026-12-26 — Student journey has four steps
+
+- "Practise" and "Earn a certificate" are removed from "Your journey" on the student home page (Project Authority's instruction). Mock tests, final exams and certificates themselves are unchanged.
+
 ## 0.85.0 — 2026-12-26 — Student pages show only your own records
 
 - An administrator saw other students' courses on "My learning" as their own (one course appeared once for every enrolled student). The student pages for courses, learning, certificates, invoices and quotations, job applications, interviews and student-status requests now ask only for the signed-in person's records. Administration, finance and employer pages are unchanged.
