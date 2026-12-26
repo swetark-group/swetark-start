@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.88.0 — 2026-12-26 — First-time user tour
+
+- The first time an account signs in, a step-by-step tour shows how to use the app (cards with Back, Next and Skip tour). Student and staff accounts see the steps that apply to them. It can be replayed from the picture menu ("Take the tour"). The profile form opens after the tour.
+- Whether an account has seen the tour is kept on the account (auth user metadata), so there is no database change. Existing accounts see it once too.
+
 ## 0.87.0 — 2026-12-26 — No five-minute wait before the final exam
 
 - Start exam works as soon as the instructions box is ticked (Project Authority's instruction). The exam's own time limit is unchanged.

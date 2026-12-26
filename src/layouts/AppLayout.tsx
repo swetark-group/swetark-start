@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { EffectsToggle } from '@/features/effects/EffectsToggle'
 import { PartnerDomainClaim } from '@/features/partners/PartnerDomainClaim'
 import { ProfileCompletionDialog } from '@/features/profile/ProfileCompletionDialog'
+import { UserTour } from '@/features/tour/UserTour'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -43,6 +44,7 @@ export function AppLayout() {
   return (
     <div className="flex min-h-svh">
       <PartnerDomainClaim />
+      <UserTour />
       <ProfileCompletionDialog />
       <a
         href="#main"

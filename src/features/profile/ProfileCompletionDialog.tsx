@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useAccess } from '@/features/access/AccessProvider'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { useTour } from '@/features/tour/TourProvider'
 import { myProfileMissing } from '@/services/profile'
 import { isLearner } from './learner'
 import { ProfileDetailsForm } from './ProfileDetailsForm'
@@ -24,7 +25,9 @@ export function ProfileCompletionDialog() {
     enabled: learner && !!context?.profile,
   })
   const [dismissed, setDismissed] = useState(false)
-  const open = learner && !dismissed && (missing.data?.length ?? 0) > 0
+  // A new person sees the tour first, then this form.
+  const touring = useTour().open
+  const open = !touring && learner && !dismissed && (missing.data?.length ?? 0) > 0
   return (
     <Dialog open={open} onOpenChange={(next) => setDismissed(!next)}>
       <DialogContent

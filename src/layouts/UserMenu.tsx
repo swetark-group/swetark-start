@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router'
-import { Bell, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react'
+import { Bell, CircleHelp, LogOut, Settings, ShieldCheck, UserRound } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useProfilePhoto } from '@/features/profile/useProfilePhoto'
 import { Button } from '@/components/ui/button'
@@ -13,12 +13,14 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { useAccess } from '@/features/access/AccessProvider'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { useTour } from '@/features/tour/TourProvider'
 import { initials } from '@/lib/utils'
 
 export function UserMenu() {
   const { signOut } = useAuth()
   const { context, activeMembership } = useAccess()
   const navigate = useNavigate()
+  const tour = useTour()
   const profile = context?.profile
   const photo = useProfilePhoto(profile?.avatar_path)
   return (
@@ -68,6 +70,9 @@ export function UserMenu() {
           <Link to="/account/security">
             <ShieldCheck aria-hidden /> Security
           </Link>
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={tour.start}>
+          <CircleHelp aria-hidden /> Take the tour
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem

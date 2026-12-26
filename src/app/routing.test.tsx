@@ -84,7 +84,11 @@ function renderAt(path: string) {
 }
 
 function signIn(access: AccessContext) {
-  mock.state.session = { access_token: 'synthetic', user: { id: access.profile!.id } }
+  // These pages are tested for someone who has already seen the first-time tour.
+  mock.state.session = {
+    access_token: 'synthetic',
+    user: { id: access.profile!.id, user_metadata: { tour_seen: true } },
+  }
   mock.state.access = access
 }
 
