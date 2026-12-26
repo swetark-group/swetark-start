@@ -105,6 +105,8 @@ test.describe('home page', () => {
     const intro = page.getByTestId('intro')
     await expect(intro).toBeVisible()
     await expect(intro.getByRole('button')).toHaveCount(0)
+    // the full form and the tagline belong to the home page, not to the animation
+    await expect(intro).not.toContainText(/Talent|Professional/)
     await page.keyboard.press('Escape')
     await intro.click()
     await page.waitForTimeout(1500)

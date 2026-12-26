@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import book from '@/assets/intro-book.png'
 import path from '@/assets/intro-path.png'
 import star from '@/assets/intro-star.png'
@@ -6,8 +6,6 @@ import step1 from '@/assets/intro-step1.png'
 import step2 from '@/assets/intro-step2.png'
 import step3 from '@/assets/intro-step3.png'
 import wordmark from '@/assets/intro-wordmark.png'
-import { FullForm } from '@/components/common/BrandMark'
-import { BRAND_TAGLINE } from '@/lib/brand'
 import { cn } from '@/lib/utils'
 
 /** The pieces of the logo's symbol (cut from the supplied artwork, each on the full canvas), in the order they arrive. */
@@ -16,17 +14,17 @@ const PIECES = [
   { src: step1, className: 'intro-step [animation-delay:450ms]' },
   { src: step2, className: 'intro-step [animation-delay:650ms]' },
   { src: step3, className: 'intro-step [animation-delay:850ms]' },
-  { src: path, className: 'intro-path' },
+  { src: path, className: 'intro-path overflow-hidden' },
   { src: star, className: 'intro-star' },
 ]
 const IMAGES = PIECES.length + 1
 
 /** When the intro hands over to the page, and how long the hand-over takes (match the times in globals.css). */
-const LEAVE_AFTER = 4300
+const LEAVE_AFTER = 3600
 const SLIDE = 900
 const FADE = 600
 /** Start anyway if a picture is slow or missing. */
-const LOAD_WAIT = 1500
+const LOAD_WAIT = 3000
 
 /** `slide`: the logo travels to its place on the page. `fade`: there is no page logo to travel to. */
 export type IntroExit = 'slide' | 'fade'
@@ -88,7 +86,13 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
     return () => window.clearTimeout(t)
   }, [leaving])
 
-  const count = () => setLoaded((n) => n + 1)
+  // decoded, not just downloaded: a picture decoded in the middle of the animation makes it jump
+  const count = (e: SyntheticEvent<HTMLImageElement>) => {
+    const done = () => setLoaded((n) => n + 1)
+    const decoded = e.currentTarget.decode?.()
+    if (decoded) void decoded.then(done, done)
+    else done()
+  }
 
   return (
     <div
@@ -109,13 +113,9 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
         aria-hidden
       >
         {PIECES.map((p) => (
-          <img
-            key={p.src}
-            src={p.src}
-            alt=""
-            onLoad={count}
-            className={cn('intro-part absolute inset-0 size-full', p.className)}
-          />
+          <span key={p.src} className={cn('intro-part absolute inset-0 block', p.className)}>
+            <img src={p.src} alt="" onLoad={count} className="block size-full" />
+          </span>
         ))}
         <span className="intro-part intro-glow absolute top-[16.4%] left-[86.2%] size-[55%] rounded-full" />
       </div>
@@ -124,20 +124,11 @@ export function Intro({ onLeave, onDone }: { onLeave: (exit: IntroExit) => void;
         className="intro-fly relative mt-6 w-[min(76vw,24rem,56vh)]"
         style={{ transform: to?.word }}
       >
-        <img
-          src={wordmark}
-          alt="Swetark START"
-          onLoad={count}
-          className="intro-part intro-word block h-auto w-full"
-        />
-      </div>
-      <div className="intro-aside relative">
-        <p className="intro-part intro-line mx-auto mt-5 max-w-md text-sm font-bold text-balance text-sidebar-accent-foreground sm:text-base [animation-delay:3100ms]">
-          <FullForm accent="text-[#ff8a4c]" />
-        </p>
-        <p className="intro-part intro-line mt-2 text-sm font-semibold text-balance text-[#5fe0d4] italic [animation-delay:3400ms]">
-          {BRAND_TAGLINE}.
-        </p>
+        <div className="intro-part intro-word">
+          <span className="block overflow-hidden">
+            <img src={wordmark} alt="Swetark START" onLoad={count} className="block h-auto w-full" />
+          </span>
+        </div>
       </div>
     </div>
   )

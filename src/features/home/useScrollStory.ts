@@ -1,177 +1,185 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
-import { buildStory, share, type Story } from './story'
+import { BLOCK_LENGTH, revealStart, share, WORD_LENGTH } from './story'
 
-const LOGO_DISTANCE = 440
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const reduced = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 const all = (root: Element | null | undefined, selector: string) => [
   ...(root?.querySelectorAll<HTMLElement>(selector) ?? []),
 ]
+/** Distance from the top (or left) of the page as laid out, whatever an element is currently being moved by. */
+function place(element: HTMLElement) {
+  let top = 0
+  let left = 0
+  for (let e: HTMLElement | null = element; e; e = e.offsetParent as HTMLElement | null) {
+    top += e.offsetTop
+    left += e.offsetLeft
+  }
+  return { top, left }
+}
 
 interface Refs {
-  stage: RefObject<HTMLElement | null>
+  root: RefObject<HTMLElement | null>
   homeLink: RefObject<HTMLElement | null>
-  spacer: RefObject<HTMLElement | null>
+  progress: RefObject<HTMLElement | null>
+}
+
+interface Piece {
+  element: HTMLElement
+  word: boolean
+  start: number
+  length: number
+  shown: number
 }
 
 /**
- * Measures the page, then paints it from the scrolled distance. The browser does the scrolling, so touch behaves as it
- * does anywhere else.
+ * The page scrolls as any page does, moved by the phone itself, so it stays smooth. This only fades each piece in as it
+ * rises into the screen, carries the logo to the top left and sends the first screen's words and tiles aside. It writes
+ * only what has changed and measures nothing while the finger is moving.
  */
-export function useScrollStory(ids: readonly string[], { stage, homeLink, spacer }: Refs) {
+export function useScrollStory(ids: readonly string[], { root, homeLink, progress }: Refs) {
   const [at, setAt] = useState(0)
   const [atEnd, setAtEnd] = useState(false)
-  const plan = useRef<Story | null>(null)
+  const headerHeight = useRef(0)
 
-  const go = useCallback((i: number) => {
-    const top = i > 0 ? (plan.current?.sections[i - 1]?.full ?? 0) : 0
-    window.scrollTo({ top, behavior: reduced() ? 'auto' : 'smooth' })
-  }, [])
+  const go = useCallback(
+    (i: number) => {
+      const section = root.current?.querySelector<HTMLElement>(`[data-panel='${i}']`)
+      const top = i > 0 && section ? place(section).top - headerHeight.current : 0
+      window.scrollTo({ top, behavior: reduced() ? 'auto' : 'smooth' })
+    },
+    [root],
+  )
 
   useLayoutEffect(() => {
-    const root = stage.current
+    const main = root.current
     const link = homeLink.current
-    const room = spacer.current
-    if (!root || !link || !room) return
+    const bar = progress.current
+    if (!main || !link || !bar) return
     const header = link.closest('header')!
     const find = <T extends HTMLElement>(from: Element, selector: string) => from.querySelector<T>(selector)!
-    const panels = all(root, '[data-panel]')
-    const scrollers = panels.map((p) => find(p, '[data-scroller]'))
+    const panels = all(main, '[data-panel]')
     const hero = panels[0]!
     const icon = find(link, '[data-logo="icon"]')
     const full = find(link, '[data-logo="full"]')
     const light = find(full, '[data-shade="light"]')
     const dark = find(full, '[data-shade="dark"]')
     const big = find(hero, '[data-home-logo] img')
-    const texts = all(hero, '.deck-out:not(.deck-out-right)')
     const words = all(hero, '[data-home-logo] p, [data-home-logo] div[aria-hidden]')
-    const tiles = all(hero, '.deck-out-right')
-    const sections = panels.slice(1).map((p) => all(p, '.deck-a:not([data-words]), .story-w'))
-    const progress = find(root, '[data-progress]')
+    const exits = all(hero, '.deck-out').map((element) => ({
+      element,
+      side: element.classList.contains('deck-out-right') ? 1 : -1,
+      from: 0,
+      length: 1,
+      shown: -1,
+    }))
+    const pieces: Piece[] = panels.slice(1).flatMap((panel) =>
+      all(panel, '.deck-a:not([data-words]), .story-w').map((element) => {
+        const word = element.classList.contains('story-w')
+        return { element, word, start: 0, length: word ? WORD_LENGTH : BLOCK_LENGTH, shown: -1 }
+      }),
+    )
 
-    let logoFrom = big.getBoundingClientRect()
-    let slot = full.getBoundingClientRect()
-    let shown = 0
+    let slot = { left: 0, top: 0, width: 0, height: 0 }
+    let home = { left: 0, top: 0, width: 0 }
+    let distance = 1
+    let most = 0
+    let tops: number[] = []
     let frame = 0
-    let width = window.innerWidth
-    let height = window.innerHeight
+    let flight = -1
 
     const draw = () => {
-      const story = plan.current!
-      const y = shown
+      frame = 0
+      const y = Math.max(0, window.scrollY)
+      const still = reduced()
       // the logo travels to the top left, turning dark as it reaches the white bar
-      const t = share(y / LOGO_DISTANCE)
-      const flying = t > 0.002
-      const rest = 1 - ease(t)
-      const dy = (logoFrom.top - slot.top) * rest
-      const scale = slot.width ? 1 + (logoFrom.width / slot.width - 1) * rest : 1
-      full.style.visibility = flying ? 'visible' : 'hidden'
-      full.style.transform = `translate(${(logoFrom.left - slot.left) * rest}px, ${dy}px) scale(${scale})`
-      big.style.visibility = flying ? 'hidden' : ''
-      icon.style.opacity = String(1 - share(t * 1.6))
-      const inBar = share((header.offsetHeight + 14 - (slot.top + dy)) / 44)
-      light.style.opacity = String(1 - inBar)
-      dark.style.opacity = String(inBar)
-      // first screen
-      const gone = share((y - story.hero.out) / (story.hero.end - story.hero.out))
-      hero.style.visibility = gone < 1 ? 'visible' : 'hidden'
-      hero.inert = gone > 0.5
-      scrollers[0]!.style.transform = `translateY(${-Math.min(y, story.hero.extra)}px)`
-      const leaving = share(gone * 1.5)
-      for (const e of [...texts, ...words]) {
-        e.style.opacity = String(1 - leaving)
-        if (!words.includes(e)) e.style.transform = `translateX(${-110 * leaving}px)`
+      const t = still ? (y > distance / 2 ? 1 : 0) : share(y / distance)
+      if (!(t === 1 && flight === 1) && !(t === 0 && flight === 0)) {
+        flight = t
+        const flying = t > 0.002
+        const e = ease(t)
+        const x = (home.left - slot.left) * (1 - e)
+        const top = (home.top - y) * (1 - e) + slot.top * e
+        const scale = slot.width ? 1 + (home.width / slot.width - 1) * (1 - e) : 1
+        full.style.visibility = flying ? 'visible' : 'hidden'
+        full.style.transform = `translate3d(${x}px, ${top - slot.top}px, 0) scale(${scale})`
+        big.style.visibility = flying ? 'hidden' : ''
+        icon.style.opacity = String(1 - share(t * 8))
+        // dark where it is over the white bar, light where it is still over the background: never washed out
+        const cut = Math.max(0, Math.min(slot.height, (headerHeight.current - top) / scale))
+        light.style.opacity = '1'
+        light.style.clipPath = `inset(${cut}px 0 0 0)`
+        dark.style.clipPath = `inset(0 0 ${slot.height - cut}px 0)`
+        for (const word of words) word.style.opacity = String(1 - share(t * 1.4))
       }
-      tiles.forEach((e, i) => {
-        const q = share(gone * 1.9 - i * 0.22)
-        e.style.opacity = String(1 - q)
-        e.style.transform = `translateX(${150 * q}px)`
-      })
+      // the first screen leaves to both sides as it goes off the top
+      for (const exit of exits) {
+        const q = still ? 0 : share((y - exit.from) / exit.length)
+        if (q === exit.shown) continue
+        exit.shown = q
+        exit.element.style.opacity = String(1 - q)
+        exit.element.style.transform = `translate3d(${exit.side * 90 * q}px, 0, 0)`
+      }
       // the sections, piece by piece
-      let current = 0
-      story.sections.forEach((section, i) => {
-        const panel = panels[i + 1]!
-        const leave = section.end === Infinity ? 0 : share((y - section.out) / (section.end - section.out))
-        const on = y > section.enter && leave < 1
-        panel.style.visibility = on ? 'visible' : 'hidden'
-        panel.inert = !on
-        if (y >= section.enter) current = i + 1
-        if (!on) return
-        panel.style.opacity = String(1 - leave)
-        let lift = 0
-        section.pieces.forEach((piece, j) => {
-          const e = sections[i]![j]!
-          const q = share((y - piece.start) / piece.length)
-          if (q > 0) lift = Math.max(lift, piece.from + (piece.lift - piece.from) * q)
-          e.style.opacity = String(q)
-          if (e.classList.contains('story-w')) {
-            if (e.classList.contains('story-rise')) e.style.transform = `translateY(${14 * (1 - q)}px)`
-            return
-          }
-          e.style.filter = q < 1 ? `blur(${7 * (1 - q)}px)` : 'none'
-          e.style.transform = e.classList.contains('deck-line')
-            ? `scaleX(${q})`
-            : e.classList.contains('deck-from-left')
-              ? `translateX(${-90 * (1 - q)}px)`
-              : e.classList.contains('deck-from-right')
-                ? `translateX(${90 * (1 - q)}px)`
-                : `translateY(${44 * (1 - q)}px)`
-        })
-        scrollers[i + 1]!.style.transform = `translateY(${-lift - 50 * leave}px)`
-      })
-      progress.style.width = `${story.total ? (y / story.total) * 100 : 0}%`
-      setAt(current)
-      setAtEnd(y > story.total - 20)
+      for (const piece of pieces) {
+        const q = still ? 1 : Math.round(share((y - piece.start) / piece.length) * 50) / 50
+        if (q === piece.shown) continue
+        piece.shown = q
+        const { element } = piece
+        element.style.opacity = String(q)
+        if (piece.word) {
+          if (element.classList.contains('story-rise'))
+            element.style.transform = `translate3d(0, ${12 * (1 - q)}px, 0)`
+          continue
+        }
+        element.style.transform = element.classList.contains('deck-line')
+          ? `scaleX(${q})`
+          : element.classList.contains('deck-from-left')
+            ? `translate3d(${-48 * (1 - q)}px, 0, 0)`
+            : element.classList.contains('deck-from-right')
+              ? `translate3d(${48 * (1 - q)}px, 0, 0)`
+              : `translate3d(0, ${32 * (1 - q)}px, 0)`
+      }
+      bar.style.transform = `scaleX(${most ? share(y / most) : 0})`
+      setAt(tops.reduce((current, top, i) => (top <= y + window.innerHeight / 2 ? i : current), 0))
+      setAtEnd(y > most - 20)
     }
 
-    const layout = () => {
-      Object.assign(root.style, {
-        top: `${header.offsetHeight}px`,
-        height: `calc(100svh - ${header.offsetHeight}px)`,
-      })
-      // measure with everything where it comes to rest
-      for (const e of [...scrollers, ...texts, ...tiles, full, ...sections.flat()]) e.style.transform = 'none'
-      const view = root.clientHeight
-      logoFrom = big.getBoundingClientRect()
+    const measure = () => {
+      headerHeight.current = header.offsetHeight
+      Object.assign(main.style, { paddingTop: `${header.offsetHeight}px` })
+      Object.assign(bar.style, { top: `${header.offsetHeight}px` })
+      const view = window.innerHeight
+      most = Math.max(0, document.documentElement.scrollHeight - view)
+      tops = panels.map((panel) => place(panel).top)
       full.style.transform = ''
       slot = full.getBoundingClientRect()
-      plan.current = buildStory(
-        view,
-        find(hero, '[data-fit]').getBoundingClientRect().height,
-        panels.slice(1).map((panel, i) => {
-          const top = panel.getBoundingClientRect().top
-          return {
-            height: find(panel, '[data-fit]').getBoundingClientRect().height,
-            pieces: sections[i]!.map((e) => ({
-              word: e.classList.contains('story-w'),
-              // a card that holds words only has to show its first line: its words then pull the section up
-              bottom: (e.querySelector('.story-w') ?? e).getBoundingClientRect().bottom - top,
-            })),
-          }
-        }),
-      )
-      Object.assign(room.style, { height: `calc(100lvh + ${plan.current.total}px)` })
-      shown = Math.min(window.scrollY, plan.current.total)
+      home = { ...place(big), width: big.offsetWidth }
+      distance = Math.max(120, home.top - slot.top + 40)
+      for (const exit of exits) {
+        exit.from = place(exit.element).top - headerHeight.current - 8
+        exit.length = Math.max(120, exit.element.offsetHeight * 0.9)
+        exit.shown = -1
+      }
+      for (const piece of pieces) {
+        const { element } = piece
+        let { top, left } = place(element)
+        // words on one line arrive from left to right, not all at once
+        const line = piece.word ? element.closest('p') : null
+        if (line?.offsetWidth) {
+          left -= place(line).left
+          top += share(left / line.offsetWidth) * element.offsetHeight * 1.4
+        }
+        // a short screen (a phone held sideways) has less room to finish appearing in
+        piece.length = Math.min(piece.word ? WORD_LENGTH : BLOCK_LENGTH, view * 0.15)
+        piece.start = revealStart(top, view, most, piece.length)
+        piece.shown = -1
+      }
+      flight = -1
       draw()
     }
 
-    // a short glide towards where the finger has got to
-    const tick = () => {
-      const target = Math.min(window.scrollY, plan.current!.total)
-      const gap = target - shown
-      shown = reduced() || Math.abs(gap) < 0.6 ? target : shown + gap * 0.16
-      draw()
-      frame = shown !== target ? window.requestAnimationFrame(tick) : 0
-    }
     const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(tick)
-    }
-    const onResize = () => {
-      // the address bar coming and going changes the height a little; that must not restart the story
-      if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 130) return
-      width = window.innerWidth
-      height = window.innerHeight
-      layout()
+      if (!frame) frame = window.requestAnimationFrame(draw)
     }
     const onHash = () => {
       const i = ids.indexOf(window.location.hash.slice(1))
@@ -181,25 +189,25 @@ export function useScrollStory(ids: readonly string[], { stage, homeLink, spacer
     const restore = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
     window.scrollTo?.({ top: 0 })
-    layout()
+    measure()
     onHash()
     let live = true
-    void document.fonts?.ready.then(() => live && layout())
-    root.addEventListener('load', layout, true)
+    void document.fonts?.ready.then(() => live && measure())
+    // text reflowing, pictures arriving and the phone being turned all change where things are
+    const watch = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => measure())
+    watch?.observe(main)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
     window.addEventListener('hashchange', onHash)
     return () => {
       live = false
       if (frame) window.cancelAnimationFrame(frame)
-      root.removeEventListener('load', layout, true)
+      watch?.disconnect()
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
       window.removeEventListener('hashchange', onHash)
       window.history.scrollRestoration = restore
       big.style.visibility = ''
     }
-  }, [ids, stage, homeLink, spacer, go])
+  }, [ids, root, homeLink, progress, go])
 
   // leaving for another page must not carry this page's scroll position with it
   useEffect(() => () => window.scrollTo?.({ top: 0 }), [])
