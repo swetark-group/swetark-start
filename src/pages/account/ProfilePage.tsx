@@ -1,14 +1,6 @@
-import { Link } from 'react-router'
-import {
-  BadgeCheck,
-  Bell,
-  FileText,
-  GraduationCap,
-  KeyRound,
-  Mail,
-  Phone,
-  type LucideIcon,
-} from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, useLocation } from 'react-router'
+import { BadgeCheck, Bell, FileText, KeyRound, Mail, Phone, type LucideIcon } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { RecordStatusBadge } from '@/components/common/StatusBadge'
 import { Badge } from '@/components/ui/badge'
@@ -17,6 +9,7 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { ProfileDetailsForm } from '@/features/profile/ProfileDetailsForm'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useProfilePhoto } from '@/features/profile/useProfilePhoto'
+import { StudentStatusSection } from '@/features/students/StudentStatusSection'
 import { TileGrid } from '@/components/common/Tile'
 import { formatDateTime, initials } from '@/lib/utils'
 
@@ -41,13 +34,6 @@ const SECTIONS: {
     icon: FileText,
     permission: 'documents.self.manage',
   },
-  {
-    to: '/participant/student-status',
-    label: 'Student status',
-    text: 'Send your ID card to be recognised as a student.',
-    icon: GraduationCap,
-    permission: 'learning.enrol',
-  },
   { to: '/notifications', label: 'Notifications', text: 'Messages and reminders for you.', icon: Bell },
   {
     to: '/account/security',
@@ -62,6 +48,12 @@ export function ProfilePage() {
   const profile = context!.profile!
   const photo = useProfilePhoto(profile.avatar_path)
   const sections = SECTIONS.filter((x) => !x.permission || can(x.permission))
+  // Old links to "Student status" land on that part of this page.
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#student-status')
+      document.getElementById('student-status')?.scrollIntoView?.({ behavior: 'smooth' })
+  }, [hash])
   return (
     <>
       <PageHeader
@@ -139,6 +131,8 @@ export function ProfilePage() {
           </CardContent>
         </Card>
       </div>
+
+      {can('learning.enrol') && <StudentStatusSection />}
 
       <h2 className="mt-8 mb-3 text-base font-semibold">The rest of your profile</h2>
       <TileGrid>

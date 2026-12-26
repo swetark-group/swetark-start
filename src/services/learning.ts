@@ -147,14 +147,14 @@ export async function removeProgrammeSkill(id: string) {
   if (error) throw error
 }
 
-export async function listEnrolments() {
-  const { data, error } = await requireSupabase()
+export async function listEnrolments(programmeId?: string) {
+  let query = requireSupabase()
     .from('enrolments')
     .select(
       'id, programme_id, participant_id, status, requested_at, decided_at, decision_reason, completed_at',
     )
-    .order('requested_at', { ascending: false })
-    .limit(300)
+  if (programmeId) query = query.eq('programme_id', programmeId)
+  const { data, error } = await query.order('requested_at', { ascending: false }).limit(300)
   if (error) throw error
   return data
 }

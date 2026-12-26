@@ -59,21 +59,37 @@ export async function uploadDocument(input: {
   })
   if (uploadError) throw uploadError
 
-  const { error } = await sb.from('documents').insert({
-    organisation_id: input.organisationId,
-    owner_id: input.userId,
-    bucket_id: PARTICIPANT_BUCKET,
-    object_path: path,
-    category: input.category,
-    title: input.title,
-    original_filename: input.file.name.slice(0, 255),
-    mime_type: input.file.type,
-    size_bytes: input.file.size,
-  })
+  const { data, error } = await sb
+    .from('documents')
+    .insert({
+      organisation_id: input.organisationId,
+      owner_id: input.userId,
+      bucket_id: PARTICIPANT_BUCKET,
+      object_path: path,
+      category: input.category,
+      title: input.title,
+      original_filename: input.file.name.slice(0, 255),
+      mime_type: input.file.type,
+      size_bytes: input.file.size,
+    })
+    .select('id')
+    .single()
   if (error) throw error
+  return data.id
 }
 
 /** Short-lived signed URL for an authorised download (60 seconds). */
+/** The documents with these ids that the caller is allowed to read (a reviewer sees what the database permits). */
+export async function listDocumentsByIds(ids: string[]) {
+  if (ids.length === 0) return []
+  const { data, error } = await requireSupabase()
+    .from('documents')
+    .select('id, original_filename, verification_status, object_path, bucket_id')
+    .in('id', ids)
+  if (error) throw error
+  return data
+}
+
 export async function getDownloadUrl(bucket: string, path: string): Promise<string> {
   const { data, error } = await requireSupabase()
     .storage.from(bucket)

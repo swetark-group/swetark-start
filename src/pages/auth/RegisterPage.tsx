@@ -66,8 +66,9 @@ export function RegisterPage({ student = false }: { student?: boolean }) {
       {student && (
         <p className="mt-1 text-sm text-muted-foreground">
           Courses marked free for students are free for approved students. Create your account here, sign in,
-          then open Student status in the menu and send your school, course and ID card. An administrator
-          checks them before your courses become free. Signing up with Google takes you straight to that page.
+          then open My profile (your picture, top right), go to Student status and send your school, course
+          and ID card. An administrator checks them before your courses become free. Signing up with Google
+          takes you straight to that page.
         </p>
       )}
       <p className="mt-1 text-sm text-muted-foreground">

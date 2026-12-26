@@ -31,7 +31,7 @@ export function CertificateView(p: CertificateViewProps) {
       <section
         id="certificate"
         aria-label={`Certificate ${p.number}`}
-        className="relative mx-auto w-full max-w-4xl bg-white shadow-sm print:shadow-none"
+        className="relative mx-auto w-full max-w-[max(20rem,calc((100dvh-13rem)*1.414))] bg-white shadow-sm print:shadow-none"
         style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
       >
         <CertificateCanvas
@@ -66,7 +66,7 @@ export function CertificateView(p: CertificateViewProps) {
     <section
       id="certificate"
       aria-label={`Certificate ${p.number}`}
-      className="mx-auto aspect-[1.414/1] w-full max-w-4xl border-8 border-double border-slate-700 bg-white p-8 text-center text-slate-900"
+      className="mx-auto aspect-[1.414/1] w-full max-w-[max(20rem,calc((100dvh-13rem)*1.414))] border-8 border-double border-slate-700 bg-white p-8 text-center text-slate-900"
     >
       <p className="text-2xl font-bold tracking-[0.3em] text-slate-700 uppercase">START</p>
       <p className="mt-1 text-xs text-slate-500">

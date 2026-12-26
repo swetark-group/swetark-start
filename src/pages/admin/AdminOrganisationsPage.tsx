@@ -1,28 +1,52 @@
 import { useQuery } from '@tanstack/react-query'
-import { Building2 } from 'lucide-react'
+import { Building2, Handshake, Settings } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router'
 import { useAccess } from '@/features/access/AccessProvider'
+import { canInOrganisation } from '@/features/access/access-utils'
+import { NominationsReview } from '@/features/partner/NominationsReview'
+import { OrganisationPartnership } from '@/features/partnerships/OrganisationPartnership'
 import { NewOrganisationForm } from '@/features/organisations/NewOrganisationForm'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { RecordStatusBadge } from '@/components/common/StatusBadge'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { listOrganisations } from '@/services/admin'
+import { listPartnerships } from '@/services/faculty'
 import { formatDateTime } from '@/lib/utils'
 
 export function AdminOrganisationsPage() {
-  const { can } = useAccess()
+  const { can, context } = useAccess()
   const q = useQuery({ queryKey: ['organisations'], queryFn: listOrganisations })
   const names = new Map((q.data ?? []).map((o) => [o.id, o.name]))
+  const partnerships = useQuery({
+    queryKey: ['partnerships'],
+    queryFn: listPartnerships,
+    enabled: can('partnerships.read'),
+  })
+  const partnerStatus = new Map<string, string>()
+  for (const p of partnerships.data ?? [])
+    if (!partnerStatus.has(p.organisation_id) || p.status === 'active')
+      partnerStatus.set(p.organisation_id, p.status)
+  const [params] = useSearchParams()
+  const partner = q.data?.find((o) => o.id === params.get('partner'))
 
   return (
     <>
       <PageHeader
         title="Organisations"
-        description="Organisations you are permitted to see. Organisation codes are permanent identifiers. Add a partner university or other organisation here, then link it under Partnerships."
+        description="Organisations you are permitted to see, with each one’s settings and partnership. Organisation codes are permanent identifiers."
       />
+      {partner && (
+        <OrganisationPartnership
+          key={partner.id}
+          organisationId={partner.id}
+          organisationName={partner.name}
+        />
+      )}
       {can('admin.organisations.manage') && <NewOrganisationForm />}
       <Card className="py-0">
         <CardContent className="px-0">
@@ -51,6 +75,7 @@ export function AdminOrganisationsPage() {
                   <TableHead className="hidden sm:table-cell">Country</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="hidden lg:table-cell">Created</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -76,6 +101,39 @@ export function AdminOrganisationsPage() {
                     <TableCell className="hidden text-muted-foreground lg:table-cell">
                       {formatDateTime(o.created_at)}
                     </TableCell>
+                    <TableCell>
+                      <span className="flex flex-wrap items-center gap-2">
+                        {canInOrganisation(context, 'admin.organisation.settings', o.id) && (
+                          <Button size="sm" variant="outline" asChild>
+                            <Link
+                              to={`/admin/organisation-settings?org=${o.id}`}
+                              aria-label={`Settings of ${o.name}`}
+                            >
+                              <Settings aria-hidden /> Settings
+                            </Link>
+                          </Button>
+                        )}
+                        {!o.is_root &&
+                          (partnerStatus.has(o.id) || can('partnerships.manage')) &&
+                          can('partnerships.read') && (
+                            <Button size="sm" variant="outline" asChild>
+                              <Link
+                                to={`/admin/organisations?partner=${o.id}`}
+                                aria-label={
+                                  partnerStatus.has(o.id)
+                                    ? `Partnership with ${o.name} (${partnerStatus.get(o.id)})`
+                                    : `Form partnership with ${o.name}`
+                                }
+                              >
+                                <Handshake aria-hidden />
+                                {partnerStatus.has(o.id)
+                                  ? `Partnership: ${partnerStatus.get(o.id)}`
+                                  : 'Form partnership'}
+                              </Link>
+                            </Button>
+                          )}
+                      </span>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -83,6 +141,7 @@ export function AdminOrganisationsPage() {
           )}
         </CardContent>
       </Card>
+      {can('partnerships.read') && <NominationsReview />}
     </>
   )
 }

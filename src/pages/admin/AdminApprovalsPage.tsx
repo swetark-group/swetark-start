@@ -73,7 +73,7 @@ export function AdminApprovalsPage() {
   return (
     <>
       <PageHeader
-        title="Approvals"
+        title="Role approvals"
         description="Privileged organisation roles are granted only after a platform administrator approves a justified request. Nobody can approve a request they raised, or a role for themselves."
         actions={
           canRequest && (

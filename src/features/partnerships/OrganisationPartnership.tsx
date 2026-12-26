@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
 import { FormField } from '@/components/common/FormField'
-import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -13,7 +12,6 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useAccess } from '@/features/access/AccessProvider'
 import { toUserMessage } from '@/lib/utils'
-import { listOrganisations } from '@/services/admin'
 import {
   PARTNERSHIP_LABEL,
   createPartnership,
@@ -24,18 +22,24 @@ import {
   unlinkPartnershipProgramme,
   type PartnershipType,
 } from '@/services/faculty'
-import { NominationsReview } from '@/features/partner/NominationsReview'
 import { PartnerStudentsPanel } from '@/features/partners/PartnerStudentsPanel'
 import { listProgrammes } from '@/services/learning'
 import { CONTRIBUTION_LABEL, setContribution, type Contribution } from '@/services/partner'
 
-export function AdminPartnershipsPage() {
+/** One organisation's partnership: form it, activate or end it, and link programmes and students to it. */
+export function OrganisationPartnership({
+  organisationId,
+  organisationName,
+}: {
+  organisationId: string
+  organisationName: string
+}) {
   const { can } = useAccess()
   const manage = can('partnerships.manage')
   const qc = useQueryClient()
-  const [selected, setSelected] = useState<string | null>(null)
+  const [picked, setSelected] = useState<string | null>(null)
   const [form, setForm] = useState({
-    organisation_id: '',
+    organisation_id: organisationId,
     partnership_type: 'university' as PartnershipType,
     starts_on: '',
     ends_on: '',
@@ -43,14 +47,15 @@ export function AdminPartnershipsPage() {
   })
   const [programme, setProgramme] = useState('')
   const partnerships = useQuery({ queryKey: ['partnerships'], queryFn: listPartnerships })
-  const orgs = useQuery({ queryKey: ['organisations'], queryFn: listOrganisations })
+  const own = (partnerships.data ?? []).filter((p) => p.organisation_id === organisationId)
+  // One partnership is the usual case, so it is opened straight away.
+  const selected = picked ?? own[0]?.id ?? null
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
   const links = useQuery({
     queryKey: ['partnerships', 'links', selected],
     queryFn: () => listPartnershipProgrammes(selected!),
     enabled: !!selected,
   })
-  const orgName = new Map((orgs.data ?? []).map((o) => [o.id, o.name]))
   const progName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
   const refresh = () => qc.invalidateQueries({ queryKey: ['partnerships'] })
   const fail = (e: unknown) => toast.error(toUserMessage(e))
@@ -73,92 +78,23 @@ export function AdminPartnershipsPage() {
   })
 
   return (
-    <>
-      <PageHeader
-        title="Partnerships"
-        description="University, professional-body, corporate and knowledge-alliance partners, linked to programmes. Proposed design PD-07."
-      />
-      {manage && (
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle>New partnership</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form
-              className="grid gap-3 sm:grid-cols-2"
-              onSubmit={(e) => {
-                e.preventDefault()
-                create.mutate()
-              }}
-            >
-              <FormField label="Partner organisation">
-                <NativeSelect
-                  value={form.organisation_id}
-                  onChange={(e) => setForm({ ...form, organisation_id: e.target.value })}
-                  required
-                >
-                  <option value="">Choose…</option>
-                  {(orgs.data ?? []).map((o) => (
-                    <option key={o.id} value={o.id}>
-                      {o.name}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </FormField>
-              <FormField label="Type">
-                <NativeSelect
-                  value={form.partnership_type}
-                  onChange={(e) => setForm({ ...form, partnership_type: e.target.value as PartnershipType })}
-                >
-                  {Object.entries(PARTNERSHIP_LABEL).map(([v, l]) => (
-                    <option key={v} value={v}>
-                      {l}
-                    </option>
-                  ))}
-                </NativeSelect>
-              </FormField>
-              <FormField label="Starts">
-                <Input
-                  type="date"
-                  value={form.starts_on}
-                  onChange={(e) => setForm({ ...form, starts_on: e.target.value })}
-                />
-              </FormField>
-              <FormField label="Ends">
-                <Input
-                  type="date"
-                  value={form.ends_on}
-                  onChange={(e) => setForm({ ...form, ends_on: e.target.value })}
-                />
-              </FormField>
-              <div className="sm:col-span-2">
-                <FormField label="Summary">
-                  <Input
-                    value={form.summary}
-                    onChange={(e) => setForm({ ...form, summary: e.target.value })}
-                  />
-                </FormField>
-              </div>
-              <Button type="submit" className="sm:col-span-2" disabled={create.isPending}>
-                Create partnership
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-      )}
+    <section aria-label={`Partnership with ${organisationName}`} className="mb-6">
+      <h2 className="mb-3 text-base font-semibold">Partnership with {organisationName}</h2>
       {partnerships.isError ? (
         <ErrorState error={partnerships.error} onRetry={() => partnerships.refetch()} />
       ) : partnerships.isPending ? (
         <Skeleton className="h-32" />
-      ) : partnerships.data.length === 0 ? (
-        <EmptyState title="No partnerships" description="Partnerships you may see appear here." />
+      ) : own.length === 0 ? (
+        <EmptyState
+          title="No partnership yet"
+          description="Partnerships with this organisation appear here."
+        />
       ) : (
         <Card>
           <CardContent className="p-0">
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Partner</TableHead>
                   <TableHead>Type</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Term</TableHead>
@@ -166,9 +102,8 @@ export function AdminPartnershipsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {partnerships.data.map((p) => (
+                {own.map((p) => (
                   <TableRow key={p.id}>
-                    <TableCell>{orgName.get(p.organisation_id) ?? 'Organisation'}</TableCell>
                     <TableCell>{PARTNERSHIP_LABEL[p.partnership_type]}</TableCell>
                     <TableCell>
                       <Badge variant="outline">{p.status}</Badge>
@@ -273,7 +208,67 @@ export function AdminPartnershipsPage() {
           className="mt-6"
         />
       )}
-      <NominationsReview />
-    </>
+      {manage && (
+        <details className="mt-6" open={!partnerships.isPending && !own.some((p) => p.status !== 'ended')}>
+          <summary className="mb-3 cursor-pointer text-sm font-medium">
+            {own.length > 0 ? 'Form another partnership' : 'Form partnership'}
+          </summary>
+          <Card>
+            <CardHeader>
+              <CardTitle>Form partnership</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form
+                className="grid gap-3 sm:grid-cols-2"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  create.mutate()
+                }}
+              >
+                <FormField label="Type">
+                  <NativeSelect
+                    value={form.partnership_type}
+                    onChange={(e) =>
+                      setForm({ ...form, partnership_type: e.target.value as PartnershipType })
+                    }
+                  >
+                    {Object.entries(PARTNERSHIP_LABEL).map(([v, l]) => (
+                      <option key={v} value={v}>
+                        {l}
+                      </option>
+                    ))}
+                  </NativeSelect>
+                </FormField>
+                <FormField label="Starts">
+                  <Input
+                    type="date"
+                    value={form.starts_on}
+                    onChange={(e) => setForm({ ...form, starts_on: e.target.value })}
+                  />
+                </FormField>
+                <FormField label="Ends">
+                  <Input
+                    type="date"
+                    value={form.ends_on}
+                    onChange={(e) => setForm({ ...form, ends_on: e.target.value })}
+                  />
+                </FormField>
+                <div className="sm:col-span-2">
+                  <FormField label="Summary">
+                    <Input
+                      value={form.summary}
+                      onChange={(e) => setForm({ ...form, summary: e.target.value })}
+                    />
+                  </FormField>
+                </div>
+                <Button type="submit" className="sm:col-span-2" disabled={create.isPending}>
+                  Create partnership
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </details>
+      )}
+    </section>
   )
 }

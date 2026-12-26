@@ -167,7 +167,7 @@ test.describe('@supabase full flow', () => {
     await page.goto('/participant/learning')
     await expect(page.getByText(name).first()).toBeVisible()
     await page.locator(`a[href*="study-material?course=${programmeId}"]`).click()
-    await expect(page.getByText(/Showing only/)).toBeVisible()
+    await expect(page.getByRole('heading', { name })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Whole course' })).toBeVisible()
 
     // Mock test.
@@ -197,7 +197,6 @@ test.describe('@supabase full flow', () => {
 
     // The certificate was issued without any administrator step and opens with its design.
     await page.goto(`/participant/certification?course=${programmeId}`)
-    await page.getByRole('link', { name: 'View / print' }).click()
     await expect(page.getByTestId('certificate-canvas')).toBeVisible()
     await expect(page.getByText(name).first()).toBeVisible()
   })

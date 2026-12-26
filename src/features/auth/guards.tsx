@@ -127,10 +127,10 @@ export function RequireAnyWorkspace({ workspaces }: { workspaces: WorkspaceKey[]
   return <LoadingScreen label="Switching workspace…" />
 }
 
-/** Permission check within the active organisation. */
-export function RequirePermission({ permission }: { permission: string }) {
+/** Permission check within the active organisation. A list means any one of them is enough. */
+export function RequirePermission({ permission }: { permission: string | string[] }) {
   const { activeMembership } = useAccess()
-  if (!membershipHasPermission(activeMembership, permission)) {
+  if (![permission].flat().some((p) => membershipHasPermission(activeMembership, p))) {
     return <AccessDeniedPage detail="Your role in this organisation does not include this function." />
   }
   return <Outlet />

@@ -108,3 +108,18 @@ export async function programmeProgressHistory(programmeId: string) {
   if (error) throw error
   return data ?? []
 }
+
+/** Progress worked out from the study material opened (Project Authority, 26 Dec 2026). */
+export async function myStudyProgress() {
+  const { data, error } = await requireSupabase().rpc('my_study_progress')
+  if (error) throw error
+  return data
+}
+
+export async function programmeStudyProgress(programmeId: string) {
+  const { data, error } = await requireSupabase().rpc('programme_study_progress', {
+    p_programme_id: programmeId,
+  })
+  if (error) throw error
+  return data
+}

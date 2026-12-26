@@ -149,42 +149,18 @@ export const routes: RouteObject[] = [
                       },
                     ],
                   },
-                  {
-                    element: <RequirePermission permission="admin.memberships.manage" />,
-                    children: [
-                      {
-                        path: 'invitations',
-                        lazy: page(
-                          () => import('@/pages/admin/AdminInvitationsPage'),
-                          'AdminInvitationsPage',
-                        ),
-                        handle: crumb('Invitations'),
-                      },
-                    ],
-                  },
+                  { path: 'invitations', element: <Navigate to="/admin/people" replace /> },
                   {
                     element: <RequirePermission permission="admin.roles.assign" />,
                     children: [
                       {
                         path: 'approvals',
                         lazy: page(() => import('@/pages/admin/AdminApprovalsPage'), 'AdminApprovalsPage'),
-                        handle: crumb('Approvals'),
+                        handle: crumb('Role approvals'),
                       },
                     ],
                   },
-                  {
-                    element: <RequirePermission permission="admin.storage.cleanup" />,
-                    children: [
-                      {
-                        path: 'storage-cleanup',
-                        lazy: page(
-                          () => import('@/pages/admin/AdminStorageCleanupPage'),
-                          'AdminStorageCleanupPage',
-                        ),
-                        handle: crumb('Orphan uploads'),
-                      },
-                    ],
-                  },
+                  { path: 'storage-cleanup', element: <Navigate to="/admin" replace /> },
                   {
                     element: <RequirePermission permission="admin.roles.assign" />,
                     children: [
@@ -199,13 +175,27 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
-                    element: <RequirePermission permission="learning.manage" />,
+                    element: (
+                      <RequirePermission
+                        permission={[
+                          'learning.manage',
+                          'learning.enrolments.manage',
+                          'assessment.record',
+                          'assessment.manage',
+                        ]}
+                      />
+                    ),
                     children: [
                       {
                         path: 'programmes',
                         lazy: page(() => import('@/pages/admin/AdminLearningPage'), 'AdminLearningPage'),
                         handle: crumb('Programmes'),
                       },
+                    ],
+                  },
+                  {
+                    element: <RequirePermission permission="learning.manage" />,
+                    children: [
                       {
                         path: 'course-builder',
                         lazy: page(() => import('@/pages/admin/CourseBuilderPage'), 'CourseBuilderPage'),
@@ -218,21 +208,8 @@ export const routes: RouteObject[] = [
                       },
                     ],
                   },
-                  {
-                    element: <RequirePermission permission="learning.enrolments.manage" />,
-                    children: [
-                      {
-                        path: 'enrolments',
-                        lazy: page(() => import('@/pages/admin/AdminEnrolmentsPage'), 'AdminEnrolmentsPage'),
-                        handle: crumb('Enrolments'),
-                      },
-                      {
-                        path: 'remedial-plans',
-                        lazy: page(() => import('@/pages/admin/RemedialPlansPage'), 'RemedialPlansPage'),
-                        handle: crumb('Remedial plans'),
-                      },
-                    ],
-                  },
+                  { path: 'enrolments', element: <Navigate to="/admin/programmes" replace /> },
+                  { path: 'remedial-plans', element: <Navigate to="/admin/programmes" replace /> },
                   {
                     element: <RequirePermission permission="faculty.manage" />,
                     children: [
@@ -243,29 +220,8 @@ export const routes: RouteObject[] = [
                       },
                     ],
                   },
-                  {
-                    element: <RequirePermission permission="partnerships.read" />,
-                    children: [
-                      {
-                        path: 'partnerships',
-                        lazy: page(
-                          () => import('@/pages/admin/AdminPartnershipsPage'),
-                          'AdminPartnershipsPage',
-                        ),
-                        handle: crumb('Partnerships'),
-                      },
-                    ],
-                  },
-                  {
-                    element: <RequirePermission permission="assessment.record" />,
-                    children: [
-                      {
-                        path: 'assessments',
-                        lazy: page(() => import('@/pages/admin/AdminAssessmentPage'), 'AdminAssessmentPage'),
-                        handle: crumb('Assessments'),
-                      },
-                    ],
-                  },
+                  { path: 'partnerships', element: <Navigate to="/admin/organisations" replace /> },
+                  { path: 'assessments', element: <Navigate to="/admin/programmes" replace /> },
                   {
                     element: <RequirePermission permission="certification.design.manage" />,
                     children: [
@@ -288,7 +244,7 @@ export const routes: RouteObject[] = [
                           () => import('@/pages/admin/AdminCertificationPage'),
                           'AdminCertificationPage',
                         ),
-                        handle: crumb('Certification'),
+                        handle: crumb('Certificates'),
                       },
                     ],
                   },
@@ -363,19 +319,7 @@ export const routes: RouteObject[] = [
                       },
                     ],
                   },
-                  {
-                    element: <RequirePermission permission="programme.assign" />,
-                    children: [
-                      {
-                        path: 'programme-assignments',
-                        lazy: page(
-                          () => import('@/pages/admin/ProgrammeAssignmentsPage'),
-                          'ProgrammeAssignmentsPage',
-                        ),
-                        handle: crumb('Programme assignments'),
-                      },
-                    ],
-                  },
+                  { path: 'programme-assignments', element: <Navigate to="/admin/programmes" replace /> },
                   {
                     element: <RequirePermission permission="competency.manage" />,
                     children: [
@@ -410,7 +354,9 @@ export const routes: RouteObject[] = [
                     ],
                   },
                   {
-                    element: <RequirePermission permission="admin.organisations.read" />,
+                    element: (
+                      <RequirePermission permission={['admin.organisations.read', 'partnerships.read']} />
+                    ),
                     children: [
                       {
                         path: 'organisations',
@@ -672,7 +618,7 @@ export const routes: RouteObject[] = [
                           () => import('@/pages/participant/CertificationPage'),
                           'CertificationPage',
                         ),
-                        handle: crumb('Certification'),
+                        handle: crumb('Certificates'),
                       },
                       {
                         path: 'certification/:certificateId',
@@ -702,11 +648,7 @@ export const routes: RouteObject[] = [
                       },
                       {
                         path: 'student-status',
-                        lazy: page(
-                          () => import('@/pages/participant/StudentStatusPage'),
-                          'StudentStatusPage',
-                        ),
-                        handle: crumb('Student status'),
+                        element: <Navigate to="/account/profile#student-status" replace />,
                       },
                       {
                         path: 'study-material',

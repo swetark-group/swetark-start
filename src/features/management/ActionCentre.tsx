@@ -5,7 +5,7 @@ const ACTIONS = [
   {
     metric: 'Enrolment requests waiting',
     label: 'enrolment requests are waiting for a decision',
-    to: '/admin/enrolments',
+    to: '/admin/programmes',
   },
   { metric: 'Overdue invoices', label: 'invoices are overdue', to: '/finance/invoices' },
   {

@@ -61,10 +61,10 @@ describe('staff workspaces', () => {
     expect(workspacesForMembership(m).map((w) => w.key)).toEqual(['learning'])
     const labels = visibleNav(getWorkspace('learning')!, m).map((n) => n.label)
     expect(labels).toEqual(
-      expect.arrayContaining(['Dashboard', 'Programmes', 'Course builder', 'Enrolments', 'People']),
+      expect.arrayContaining(['Dashboard', 'Programmes', 'Course builder', 'Progress', 'People']),
     )
     expect(labels).not.toContain('Faculty')
-    expect(labels).not.toContain('Partnerships')
+    expect(labels).not.toContain('Organisations')
   })
 
   it('a verification officer gets passport review and nothing from learning', () => {

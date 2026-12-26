@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Loader2 } from 'lucide-react'
 import { toast } from 'sonner'
+import { Link, useSearchParams } from 'react-router'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
@@ -107,6 +108,10 @@ function DetailsForm({ org }: { org: OrganisationDetails }) {
   )
 }
 
+const can = (context: ReturnType<typeof useAccess>['context']) =>
+  !!context?.platform_permissions.includes('admin.organisations.read') ||
+  !!context?.memberships?.some((m) => m.permissions.includes('admin.organisations.read'))
+
 /** Organisation Administrators edit their own organisation; platform administrators can pick any organisation. */
 export function OrganisationSettingsPage() {
   const { context } = useAccess()
@@ -114,7 +119,8 @@ export function OrganisationSettingsPage() {
   const editable = (q.data ?? []).filter((o) =>
     canInOrganisation(context, 'admin.organisation.settings', o.id),
   )
-  const [picked, setPicked] = useState<string>('')
+  const [params] = useSearchParams()
+  const [picked, setPicked] = useState<string>(params.get('org') ?? '')
   const org = editable.find((o) => o.id === picked) ?? editable[0]
 
   return (
@@ -122,6 +128,13 @@ export function OrganisationSettingsPage() {
       <PageHeader
         title="Organisation settings"
         description="Name, country and contact details of your organisation. The organisation code, type and status are not changed here. Every change is recorded in the audit trail."
+        actions={
+          can(context) ? (
+            <Button variant="outline" asChild>
+              <Link to="/admin/organisations">All organisations</Link>
+            </Button>
+          ) : undefined
+        }
       />
       {q.isPending ? (
         <Skeleton className="h-64 max-w-3xl" />
