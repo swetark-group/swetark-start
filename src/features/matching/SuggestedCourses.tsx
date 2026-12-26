@@ -82,7 +82,7 @@ export function SuggestedCourses() {
   )
 
   return (
-    <Card className="mb-4">
+    <Card className="mb-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Sparkles aria-hidden className="size-4" /> Suggested for you

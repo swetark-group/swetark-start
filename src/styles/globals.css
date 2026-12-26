@@ -126,6 +126,10 @@
   .brand-gradient {
     background-image: var(--gradient-brand);
   }
+  /* One soft tint behind the participant pages; cards stay white on top of it. */
+  .student-canvas {
+    background-color: oklch(0.975 0.012 200);
+  }
   .sidebar-surface {
     background-image: var(--gradient-sidebar);
   }
@@ -473,7 +477,8 @@ html[data-effects='off'] .reveal {
   transform: none;
   transition: none;
 }
-html[data-effects='off'] .cursor-fx {
+html[data-effects='off'] .cursor-fx,
+html[data-effects='off'] .fx-beacon {
   display: none;
 }
 
