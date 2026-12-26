@@ -230,6 +230,13 @@ test.describe('authentication pages', () => {
     await expect(page.getByText('Passwords do not match')).toBeVisible()
   })
 
+  test('the step 1 guide never covers the sign-in form or its links', async ({ page }) => {
+    await page.goto('/login')
+    const guide = page.getByRole('region', { name: 'App guide' })
+    await expect(guide).toBeVisible()
+    await expect(guide).toHaveCSS('position', 'static')
+  })
+
   test('navigation between auth pages', async ({ page }) => {
     await page.goto('/login')
     await page.getByRole('link', { name: 'Create an account' }).click()

@@ -6,7 +6,8 @@ import { Button } from '@/components/ui/button'
 import { EffectsToggle } from '@/features/effects/EffectsToggle'
 import { PartnerDomainClaim } from '@/features/partners/PartnerDomainClaim'
 import { ProfileCompletionDialog } from '@/features/profile/ProfileCompletionDialog'
-import { UserTour } from '@/features/tour/UserTour'
+import { LiveGuide } from '@/features/tour/LiveGuide'
+import { useTour } from '@/features/tour/TourProvider'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from './Breadcrumbs'
@@ -29,6 +30,7 @@ export function AppLayout() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { pathname } = useLocation()
+  const guiding = useTour().open
 
   const toggle = () => {
     setCollapsed((c) => {
@@ -44,7 +46,7 @@ export function AppLayout() {
   return (
     <div className="flex min-h-svh">
       <PartnerDomainClaim />
-      <UserTour />
+      <LiveGuide />
       <ProfileCompletionDialog />
       <a
         href="#main"
@@ -116,6 +118,8 @@ export function AppLayout() {
           <div key={pathname} className="fx-page-enter mx-auto w-full max-w-7xl">
             <Outlet />
           </div>
+          {/* Room to scroll past the guide card, so it never hides the last button on a page. */}
+          {guiding && <div aria-hidden className="h-48" />}
         </main>
       </div>
     </div>

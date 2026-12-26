@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Intro, type IntroExit } from '@/features/home/Intro'
 import { rememberIntro, shouldPlayIntro } from '@/features/home/intro-state'
 import { usePhone } from '@/features/home/usePhone'
+import { VisitorGuide } from '@/features/tour/VisitorGuide'
 import { cn } from '@/lib/utils'
 import { DeckHome } from './DeckHome'
 import { StoryHome } from './StoryHome'
@@ -35,6 +36,7 @@ export function HomePage() {
           }}
         />
       )}
+      {intro === 'done' && <VisitorGuide page="home" />}
       <div inert={intro === 'play'}>
         {phone ? <StoryHome played={played} /> : <DeckHome played={played} ready={intro === 'done'} />}
       </div>
