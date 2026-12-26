@@ -23,3 +23,22 @@ export function rememberTourSeen(user: User) {
   // A failed save only means the tour may be offered once more on another device.
   void supabase?.auth.updateUser({ data: { tour_seen: true } }).catch(() => undefined)
 }
+
+const stepKey = (userId: string) => `stdp.tour.step.${userId}`
+
+/** Where this browser got to, so reloading the page does not start the guide over. */
+export function savedGuideStep(userId: string): number {
+  try {
+    return Math.max(0, Math.floor(Number(window.localStorage.getItem(stepKey(userId))) || 0))
+  } catch {
+    return 0
+  }
+}
+
+export function rememberGuideStep(userId: string, step: number) {
+  try {
+    window.localStorage.setItem(stepKey(userId), String(step))
+  } catch {
+    // storage unavailable: a reload starts from the first step
+  }
+}

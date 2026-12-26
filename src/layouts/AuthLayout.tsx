@@ -1,7 +1,8 @@
-import { Link, Outlet } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 import { ArrowLeft, BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
+import { VisitorGuide } from '@/features/tour/VisitorGuide'
 import { BRAND_SANSKRIT } from '@/lib/brand'
 
 const points = [
@@ -14,6 +15,8 @@ const points = [
 const YEAR = new Date().getFullYear()
 
 export function AuthLayout() {
+  const { pathname } = useLocation()
+  const guide = pathname === '/login' ? 'login' : pathname === '/register' ? 'register' : null
   return (
     <div className="grid min-h-svh lg:grid-cols-[clamp(22rem,32vw,30rem)_minmax(0,1fr)]">
       <aside className="sidebar-surface relative hidden overflow-hidden bg-sidebar p-8 text-sidebar-foreground lg:flex lg:flex-col">
@@ -54,6 +57,7 @@ export function AuthLayout() {
           <EnvironmentBadge />
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
+          {guide && <VisitorGuide key={guide} page={guide} />}
           <div className="auth-card fx-page-enter rounded-2xl border border-border/70 p-6 sm:p-8 [&>div>h1]:text-balance">
             <Outlet />
           </div>

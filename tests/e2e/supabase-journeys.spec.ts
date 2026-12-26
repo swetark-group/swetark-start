@@ -10,6 +10,8 @@ import { expect, test, type Page } from '@playwright/test'
 const PASSWORD = 'Stdp-Local-Dev-2026!'
 
 async function signIn(page: Page, email: string) {
+  // Returning users: the new visitor's pointer to "Sign in" is not shown to them.
+  await page.addInitScript({ content: "window.localStorage.setItem('stdp.guide.visitor', 'off')" })
   await page.goto('/login')
   await page.getByLabel('E-mail address').fill(email)
   await page.getByLabel('Password').fill(PASSWORD)

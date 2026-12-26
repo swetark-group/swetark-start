@@ -34,7 +34,7 @@ export function GoogleButton({
     // On success the browser leaves for Google, so there is nothing more to do here.
   }
   return (
-    <div className="grid gap-3">
+    <div className="grid gap-3" data-guide="google">
       <Button type="button" variant="outline" className="w-full" disabled={busy} onClick={() => void go()}>
         {busy && <Loader2 className="animate-spin" aria-hidden />}
         {mode === 'signin' ? 'Sign in with Google' : 'Sign up with Google'}

@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.90.0 — 2026-12-26 — Live guide on the real buttons
+
+- The first-time tour of cards is replaced by a live guide that rings the real button on the screen and shows one step at a time. Visitors start at "Step 1" (Create an account or Sign in). After sign-in a student is taken through profile, Know Yourself, My passport, joining a course, learning and exams; staff are shown their own menu items.
+- On the sign-in and register pages the guide is part of the page, above the form, so it covers nothing.
+- A step moves on by itself once its record exists (for example the profile is saved or a course is joined). Every step can be skipped and the guide can be ended; "Take the tour" in the picture menu starts it again. While a form field is being typed in, the card shrinks to a "Show guide" button.
+- Where an account or visitor has ended the guide, and the step reached, are remembered as before (account metadata and the browser). No database change.
+
 ## 0.89.0 — 2026-12-26 — START certificates appear in My passport
 
 - My passport has a "START certificates" section listing the person's own certificates with a link to view or download each, and the printable passport includes them with their check address. They are read from the certificate register, so new ones appear at once and revoked ones are left out. No database change.
