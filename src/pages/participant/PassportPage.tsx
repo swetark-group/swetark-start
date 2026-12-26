@@ -19,6 +19,7 @@ import { AvailabilityCard } from '@/features/passport/AvailabilityCard'
 import { EntryDialog } from '@/features/passport/EntryDialog'
 import { ENTRY_KINDS, formatDateRange, validity, type EntryKind } from '@/features/passport/labels'
 import { PreferencesCard } from '@/features/passport/PreferencesCard'
+import { StartCertificates } from '@/features/passport/StartCertificates'
 import { fieldOfSkill, groupSkills, searchSkills } from '@/features/passport/skills'
 import { VerificationBadges } from '@/features/passport/VerificationBadges'
 import { SKILL_LEVELS } from '@/features/competency/levels'
@@ -132,6 +133,7 @@ export function PassportPage() {
         }
       />
       <div className="grid gap-6">
+        <StartCertificates userId={userId} />
         <AvailabilityCard userId={userId} />
 
         {entries.isError ? (

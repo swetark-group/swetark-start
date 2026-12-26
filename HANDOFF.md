@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**26 Dec 2026 — START certificates in My passport (this branch; not yet merged).** Asked for by the Project Authority. Read-only from `certificates` (`useStartCertificates`); nothing is copied into passport entries. Note: deleting a course also erases its certificates (approved behaviour of `delete_programme`), so they leave the passport too. #163 (first-time tour) is merged and published.
+
 **26 Dec 2026 — First-time tour (this branch; not yet merged).** Asked for by the Project Authority: `src/features/tour/` (auth `user_metadata.tour_seen`, seeded test accounts carry it). A user manual PDF was made and sent to him in chat (not in the repository). #162 (no wait before the final exam) is merged and published. Noted while writing the manual: START has no e-mail sender of its own, so e-mail sign-up confirmation may not reach outsiders; Google sign-in is the reliable route.
 
 **26 Dec 2026 — Five-minute wait before the final exam removed (this branch).** On the Project Authority's instruction (PD-08.8 updated). It was a screen-only wait; no database change. #161 is merged and published.
