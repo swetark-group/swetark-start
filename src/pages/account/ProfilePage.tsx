@@ -35,7 +35,7 @@ const SECTIONS: {
     permission: 'passport.self.manage',
   },
   {
-    to: '/participant/documents',
+    to: '/participant/passport#documents',
     label: 'My documents',
     text: 'Certificates, ID and CV, stored privately.',
     icon: FileText,

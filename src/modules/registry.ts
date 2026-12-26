@@ -241,7 +241,7 @@ export const MODULES: readonly StdpModule[] = [
     status: 'Awaiting Approval',
     summary: 'Capability gaps, recommendations, remedial learning and personalised pathways.',
     delivered: [
-      'Learning plan (PD-11.1, built on your instruction; not an approved numbered decision): chapters you are weak in (under 60% over at least 5 questions) from your own exam and mock-test answers, with one-click practice',
+      'The Learning plan page (PD-11.1, proposed) was removed from the app on 26 Dec 2026 on the Project Authority’s instruction; trainer-assigned practice shows under My exams, Mock tests. Database functions are kept.',
       'Practise my mistakes (PD-11.3, proposed): a mock test of questions whose latest answer was wrong',
       'Skill gaps against a competency framework with the published programmes that close them',
       'Per-chapter result on every drawn exam',

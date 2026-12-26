@@ -694,11 +694,7 @@ export const routes: RouteObject[] = [
                         lazy: page(() => import('@/pages/participant/AssistantPage'), 'AssistantPage'),
                         handle: crumb('Study assistant'),
                       },
-                      {
-                        path: 'learning-plan',
-                        lazy: page(() => import('@/pages/participant/LearningPlanPage'), 'LearningPlanPage'),
-                        handle: crumb('Learning plan'),
-                      },
+                      { path: 'learning-plan', element: <Navigate to="/participant/mock-tests" replace /> },
                       {
                         path: 'courses',
                         lazy: page(() => import('@/pages/participant/CoursesPage'), 'CoursesPage'),
@@ -811,8 +807,7 @@ export const routes: RouteObject[] = [
                     children: [
                       {
                         path: 'documents',
-                        lazy: page(() => import('@/pages/participant/DocumentsPage'), 'DocumentsPage'),
-                        handle: crumb('My documents'),
+                        element: <Navigate to="/participant/passport#documents" replace />,
                       },
                     ],
                   },

@@ -119,7 +119,7 @@ export function ParticipantDashboardPage() {
               </dl>
             )}
             <Button asChild size="sm" className="mt-5 w-full">
-              <Link to="/participant/documents">
+              <Link to="/participant/passport#documents">
                 Manage documents <ArrowRight aria-hidden />
               </Link>
             </Button>

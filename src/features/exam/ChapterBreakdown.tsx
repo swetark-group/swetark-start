@@ -27,10 +27,10 @@ export function ChapterBreakdown({ attemptId }: { attemptId: string }) {
         ))}
         <p className="text-xs text-muted-foreground">
           Chapters under 60% are worth revising.{' '}
-          <Link className="underline" to="/participant/learning-plan">
-            Open your learning plan
-          </Link>{' '}
-          to practise them.
+          <Link className="underline" to="/participant/mock-tests">
+            Practise them in Mock tests
+          </Link>
+          .
         </p>
       </CardContent>
     </Card>

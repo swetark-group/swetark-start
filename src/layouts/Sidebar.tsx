@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { Blocks, UserRound } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
 import { useAccess } from '@/features/access/AccessProvider'
@@ -24,6 +24,8 @@ export function SidebarContent({
   onNavigate?: () => void
 }) {
   const { activeWorkspace, activeMembership } = useAccess()
+  const { pathname } = useLocation()
+  const isAlso = (paths?: string[]) => !!paths?.some((x) => pathname === x || pathname.startsWith(`${x}/`))
   const nav = activeWorkspace ? visibleNav(activeWorkspace, activeMembership) : []
   // Participants and students do not see the module register (Project Authority, 22 Dec 2026).
   const showModules = activeWorkspace?.key !== 'participant'
@@ -65,7 +67,11 @@ export function SidebarContent({
                   <NavLink
                     to={item.to}
                     end={item.end}
-                    className={itemClass(collapsed)}
+                    className={({ isActive }) =>
+                      itemClass(collapsed)({
+                        isActive: isActive || isAlso('also' in item ? item.also : undefined),
+                      })
+                    }
                     onClick={onNavigate}
                     title={collapsed ? item.label : undefined}
                   >

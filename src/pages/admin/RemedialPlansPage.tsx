@@ -49,7 +49,7 @@ export function RemedialPlansPage() {
     <>
       <PageHeader
         title="Remedial plans"
-        description="Assign a participant a chapter to practise, with a note and an optional due date. They see it on their learning plan and mark it done. Proposed design PD-11.2."
+        description="Assign a participant a chapter to practise, with a note and an optional due date. They see it under My exams, Mock tests, and mark it done. Proposed design PD-11.2."
       />
       <Card className="mb-6">
         <CardHeader>

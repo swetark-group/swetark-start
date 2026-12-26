@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**26 Dec 2026 — Shorter participant menu (branch `feature/participant-menu`):** Project Authority's instruction. My profile only in the top-right menu; My documents inside My passport (Upload documents button; the old address redirects there); Learning plan page removed (old address, used by "practice assigned" notices, opens Mock tests); My exams has two sections, Mock tests and Final exam. Judgement call, reported to the Project Authority: trainer-assigned practice (PD-11.2) moved to Mock tests so it is not lost; "Chapters to revise" and the plan's skill-gap list are gone (gaps remain under My competency gaps). No database change. NOT yet seen on the live site.
+
 **26 Dec 2026 — Home sections as boxes (#153, live):** asked for by the Project Authority so the sections flow instead of reading as separate bands. Layout only. Checked in local renders at desktop and phone width and by e2e tests. Seen on the live site on desktop: the intro plays (effects switch off in that browser) and the boxes show.
 
 **25 Dec 2026 — Intro always plays to the end (#152, live):** the Project Authority asked for it to show for everyone and to have no skip option (button, tap and Escape removed). The app's effects switch no longer stops it; the device's reduced-motion setting still does (CLAUDE.md), as do section links. Total length about 5 seconds, on every load of `/`. Publish succeeded; NOT yet seen playing on the live site (the connected Chrome was unreachable).

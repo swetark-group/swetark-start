@@ -117,7 +117,7 @@ export function EntryDialog({
         </FormField>
         <FormField
           label="Supporting document (optional)"
-          description="Documents you add under Documents on this page (or on My documents) appear here."
+          description="Documents you add under Documents on this page appear here."
         >
           <NativeSelect value={v.document_id} onChange={set('document_id')}>
             <option value="">None</option>

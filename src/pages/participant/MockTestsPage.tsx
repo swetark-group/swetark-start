@@ -12,6 +12,8 @@ import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
+import { AssignedPractice } from '@/features/exam/AssignedPractice'
+import { ExamSections } from '@/features/exam/ExamSections'
 import { ExamTimer } from '@/features/exam/ExamTimer'
 import { questionMark } from '@/features/exam/question-mark'
 import { QuestionPalette } from '@/features/exam/QuestionPalette'
@@ -79,9 +81,11 @@ export function MockTestsPage() {
   return (
     <>
       <PageHeader
-        title="Mock tests"
+        title="My exams"
         description="Practise with questions from one or more chapters. Mock tests use Basic and Intermediate questions only (the final exam also has harder ones), are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
       />
+      <ExamSections />
+      <AssignedPractice />
       {course && shown[0] && (
         <CourseFilterNote name={shown[0].programme_name} path="/participant/mock-tests" />
       )}
