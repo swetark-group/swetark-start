@@ -1,0 +1,106 @@
+-- Delete course failed for a course that had a Programme Administrator: programme_assignments (20270158) points at the course
+-- and delete_programme (20270140) did not know about it. The assignment is ended and kept as history (who, when, by whom);
+-- only its link to the deleted course is cleared. Nothing else about deleting a course changes.
+
+alter table public.programme_assignments alter column programme_id drop not null;
+alter table public.programme_assignments
+  add constraint programme_assignments_active_has_programme check (status = 'ended' or programme_id is not null);
+
+create or replace function public.delete_programme(p_programme uuid)
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_prog public.programmes;
+begin
+  if auth.uid() is null or not private.current_account_active() then raise exception 'Authentication required' using errcode = '42501'; end if;
+  if not coalesce(private.has_permission('platform.administer', null), false) then
+    raise exception 'Only a Super Administrator can delete courses' using errcode = '42501';
+  end if;
+  select * into v_prog from public.programmes where id = p_programme for update;
+  if v_prog.id is null then raise exception 'Course not found' using errcode = 'P0002'; end if;
+
+  -- money first: drafts go, every other invoice is kept and just loses the link to the enrolment
+  delete from public.invoice_lines
+   where invoice_id in (select i.id from public.invoices i join public.enrolments e on e.id = i.enrolment_id
+                         where e.programme_id = p_programme and i.status = 'draft');
+  delete from public.invoices
+   where status = 'draft' and enrolment_id in (select id from public.enrolments where programme_id = p_programme);
+  update public.invoices set enrolment_id = null
+   where enrolment_id in (select id from public.enrolments where programme_id = p_programme);
+
+  -- UPI payments: keep the orders and GST invoices, detach them from the course
+  if to_regclass('public.upi_trial_orders') is not null then
+    execute $q$update public.upi_trial_orders set status = 'rejected', reject_reason = 'The course was deleted', decided_at = now()
+               where programme_id = $1 and status = 'pending_review'$q$ using p_programme;
+    execute $q$update public.upi_trial_orders set status = 'expired' where programme_id = $1 and status = 'awaiting_payment'$q$ using p_programme;
+    execute $q$update public.upi_trial_orders set programme_id = null, enrolment_id = null where programme_id = $1$q$ using p_programme;
+    execute $q$delete from public.upi_trial_prices where programme_id = $1$q$ using p_programme;
+  end if;
+
+  -- what students did
+  delete from public.exam_answers
+   where attempt_id in (select x.id from public.exam_attempts x join public.assessments a on a.id = x.assessment_id where a.programme_id = p_programme);
+  delete from public.exam_attempt_questions
+   where attempt_id in (select x.id from public.exam_attempts x join public.assessments a on a.id = x.assessment_id where a.programme_id = p_programme);
+  delete from public.exam_attempts
+   where assessment_id in (select id from public.assessments where programme_id = p_programme);
+  delete from public.assessment_results
+   where assessment_id in (select id from public.assessments where programme_id = p_programme);
+  delete from public.certificate_skills
+   where certificate_id in (select id from public.certificates where programme_id = p_programme);
+  delete from public.certificates where programme_id = p_programme;
+  delete from public.milestone_achievements
+   where enrolment_id in (select id from public.enrolments where programme_id = p_programme)
+      or milestone_id in (select id from public.programme_milestones where programme_id = p_programme);
+  delete from public.session_bookings
+   where enrolment_id in (select id from public.enrolments where programme_id = p_programme)
+      or session_id in (select s.id from public.course_sessions s join public.courses c on c.id = s.course_id where c.programme_id = p_programme);
+  delete from public.session_waitlist
+   where enrolment_id in (select id from public.enrolments where programme_id = p_programme)
+      or session_id in (select s.id from public.course_sessions s join public.courses c on c.id = s.course_id where c.programme_id = p_programme);
+  delete from public.session_reminders
+   where session_id in (select s.id from public.course_sessions s join public.courses c on c.id = s.course_id where c.programme_id = p_programme);
+  delete from public.course_progress
+   where enrolment_id in (select id from public.enrolments where programme_id = p_programme)
+      or course_id in (select id from public.courses where programme_id = p_programme);
+  -- progress snapshots are append-only history; lift that guard only for this delete
+  alter table public.progress_snapshots disable trigger progress_snapshots_immutable;
+  delete from public.progress_snapshots where programme_id = p_programme;
+  alter table public.progress_snapshots enable trigger progress_snapshots_immutable;
+  delete from public.remedial_plans where chapter_id in (select id from public.exam_chapters where programme_id = p_programme);
+  delete from public.enrolments where programme_id = p_programme;
+
+  -- the course itself
+  delete from public.mock_test_questions where mock_id in (select id from public.mock_tests where programme_id = p_programme);
+  delete from public.mock_tests where programme_id = p_programme;
+  delete from public.assessment_options
+   where question_id in (select q.id from public.assessment_questions q
+                          where q.assessment_id in (select id from public.assessments where programme_id = p_programme)
+                             or q.chapter_id in (select id from public.exam_chapters where programme_id = p_programme));
+  delete from public.assessment_questions
+   where assessment_id in (select id from public.assessments where programme_id = p_programme)
+      or chapter_id in (select id from public.exam_chapters where programme_id = p_programme);
+  delete from public.exam_chapters where programme_id = p_programme;
+  delete from public.programme_milestones where programme_id = p_programme or course_id in (select id from public.courses where programme_id = p_programme);
+  delete from public.assessments where programme_id = p_programme;
+  delete from public.course_sessions where course_id in (select id from public.courses where programme_id = p_programme);
+  delete from public.faculty_allocations where course_id in (select id from public.courses where programme_id = p_programme);
+  delete from public.kpi_targets where programme_id = p_programme;
+  delete from public.partner_nominations where programme_id = p_programme;
+  delete from public.partnership_programmes where programme_id = p_programme;
+  delete from public.pathway_steps where programme_id = p_programme;
+  delete from public.progress_policies where programme_id = p_programme;
+  delete from public.programme_fees where programme_id = p_programme;
+  delete from public.programme_skills where programme_id = p_programme;
+  -- Programme Administrators of this course: ended and kept, without the link
+  update public.programme_assignments
+     set status = 'ended', ended_at = coalesce(ended_at, now()), ended_by = coalesce(ended_by, auth.uid()), programme_id = null
+   where programme_id = p_programme;
+  delete from public.courses where programme_id = p_programme;
+  delete from public.programmes where id = p_programme;
+exception when foreign_key_violation then
+  raise exception 'The course could not be deleted because some other record still points to it. Nothing was deleted. Details: %', sqlerrm
+    using errcode = '23514';
+end;
+$$;
+
+revoke execute on function public.delete_programme(uuid), public.programme_delete_impact(uuid) from public, anon;
+grant execute on function public.delete_programme(uuid), public.programme_delete_impact(uuid) to authenticated;
