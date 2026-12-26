@@ -4,6 +4,11 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.80.0 — 2026-12-26 — Brighter student dashboard
+
+- Light colour behind the participant pages.
+- Dashboard: greeting with progress ring and next step, a tappable six-step journey built from the person's own records, learning streak.
+
 ## 0.79.0 — 2026-12-26 — Shorter participant menu
 
 - My profile is no longer in the side menu (top-right menu only).

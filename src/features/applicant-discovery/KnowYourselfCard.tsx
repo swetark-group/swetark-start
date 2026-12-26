@@ -30,7 +30,7 @@ export function KnowYourselfCard() {
   const complete = p.percent >= 100
   const started = p.answered > 0
   return (
-    <Card className="mb-6 border-primary/40" data-testid="know-yourself-card">
+    <Card className="mb-6 border-t-4 border-primary/40 border-t-violet-500" data-testid="know-yourself-card">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Compass className="size-5 text-primary" aria-hidden /> {MODULE_NAME}

@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router'
 import { ArrowRight, BadgeCheck, Clock, FileText, IdCard, UserRound } from 'lucide-react'
-import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
 import { ImplementationStatusBadge, RecordStatusBadge } from '@/components/common/StatusBadge'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +10,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { useAccess } from '@/features/access/AccessProvider'
 import { KnowYourselfCard } from '@/features/applicant-discovery/KnowYourselfCard'
 import { SuggestedCourses } from '@/features/matching/SuggestedCourses'
+import { Journey } from '@/features/student-home/Journey'
+import { nextStep } from '@/features/student-home/journey'
+import { StudentHero } from '@/features/student-home/StudentHero'
+import { useJourney } from '@/features/student-home/useJourney'
 import { listMyDocuments } from '@/services/documents'
 import { getModule } from '@/modules/registry'
 import { formatDateTime } from '@/lib/utils'
@@ -28,21 +31,30 @@ export function ParticipantDashboardPage() {
   const awaiting = activeDocs.filter(
     (d) => d.verification_status === 'submitted' || d.verification_status === 'under_review',
   ).length
-  const firstName = profile.full_name.split(' ')[0]
+  const firstName = profile.full_name.split(' ')[0] ?? profile.full_name
+  const journey = useJourney()
+  const next = journey.loading ? undefined : nextStep(journey.steps)
   const comingModules = (activeWorkspace?.plannedModules ?? []).map(getModule).filter((m) => !!m)
 
   return (
     <>
-      <PageHeader
-        title={`Welcome, ${firstName}`}
-        description="Your START participant workspace. Features appear here as each programme phase is delivered."
+      <StudentHero
+        firstName={firstName}
+        steps={journey.loading ? [] : journey.steps}
+        next={next}
+        streakDays={journey.streak ? journey.streak.current_streak : null}
       />
+      {journey.loading ? (
+        <Skeleton className="mb-6 h-48 w-full rounded-2xl" />
+      ) : (
+        <Journey steps={journey.steps} next={next} />
+      )}
 
       <KnowYourselfCard />
       <SuggestedCourses />
 
       <div className="stagger grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="border-t-4 border-t-sky-500 lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <IdCard className="size-4 text-muted-foreground" aria-hidden /> Professional identity
@@ -88,7 +100,7 @@ export function ParticipantDashboardPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-t-4 border-t-amber-500">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <FileText className="size-4 text-muted-foreground" aria-hidden /> My documents
