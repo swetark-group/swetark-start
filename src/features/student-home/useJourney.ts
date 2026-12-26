@@ -2,7 +2,7 @@ import { useQuery, type UseQueryResult } from '@tanstack/react-query'
 import { useAccess } from '@/features/access/AccessProvider'
 import { getMyProgress } from '@/services/applicant-discovery'
 import { myActivityStreak, myMockTests } from '@/services/exam'
-import { listCertificates, listEnrolments } from '@/services/learning'
+import { listMyCertificates, listMyEnrolments } from '@/services/learning'
 import { listMyEntries, listMySkills } from '@/services/passport'
 import { myProfileMissing } from '@/services/profile'
 import { journeySteps, type StepKey } from './journey'
@@ -34,14 +34,14 @@ export function useJourney() {
     enabled: passport,
   })
   const enrolments = useQuery({
-    queryKey: ['learning', 'enrolments'],
-    queryFn: listEnrolments,
+    queryKey: ['learning', 'enrolments', 'mine', userId],
+    queryFn: () => listMyEnrolments(userId),
     enabled: learn,
   })
   const mocks = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests, enabled: learn })
   const certificates = useQuery({
-    queryKey: ['cert', 'list'],
-    queryFn: listCertificates,
+    queryKey: ['cert', 'mine', userId],
+    queryFn: () => listMyCertificates(userId),
     enabled: learn,
   })
   const streak = useQuery({ queryKey: ['mock', 'streak'], queryFn: myActivityStreak, enabled: learn })

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'sonner'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
@@ -17,7 +18,12 @@ const VARIANT = { pending: 'info', approved: 'success', rejected: 'destructive' 
 /** Ask for student status. Courses marked "free for students" are free once an administrator approves (proposed design PD-13.8). */
 export function StudentStatusPage() {
   const qc = useQueryClient()
-  const requests = useQuery({ queryKey: ['student-requests', 'mine'], queryFn: myStudentRequests })
+  const { user } = useAuth()
+  const requests = useQuery({
+    queryKey: ['student-requests', 'mine', user?.id],
+    queryFn: () => myStudentRequests(user!.id),
+    enabled: !!user,
+  })
   const [institution, setInstitution] = useState('')
   const [course, setCourse] = useState('')
   const [idCard, setIdCard] = useState<File | null>(null)

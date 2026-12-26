@@ -6,7 +6,7 @@ import { useAccess } from '@/features/access/AccessProvider'
 import { fieldOfSkill } from '@/features/passport/skills'
 import { isLearner } from '@/features/profile/learner'
 import { getMyQuestionnaire } from '@/services/applicant-discovery'
-import { listAllProgrammeSkills, listEnrolments, listProgrammes } from '@/services/learning'
+import { listAllProgrammeSkills, listMyEnrolments, listProgrammes } from '@/services/learning'
 import { listApprovedRecords, listMyEntries, listMySkills } from '@/services/passport'
 import { hasSignals, suggestCourses, type MatchPerson } from './match'
 
@@ -23,7 +23,11 @@ export function SuggestedCourses() {
     queryFn: listAllProgrammeSkills,
     enabled,
   })
-  const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments, enabled })
+  const enrolments = useQuery({
+    queryKey: ['learning', 'enrolments', 'mine', userId],
+    queryFn: () => listMyEnrolments(userId!),
+    enabled,
+  })
   const catalogue = useQuery({
     queryKey: ['approved', 'skill'],
     queryFn: () => listApprovedRecords('skill'),

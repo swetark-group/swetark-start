@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useQuery } from '@tanstack/react-query'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { FormField } from '@/components/common/FormField'
 import { PageHeader } from '@/components/common/PageHeader'
 import { ErrorState } from '@/components/common/States'
@@ -14,9 +15,9 @@ import { useCourseFilter } from '@/features/learning/course-filter'
 import { levelLabel } from '@/features/competency/levels'
 import {
   getMyCompetencyStatus,
-  listAssessmentResults,
+  listMyAssessmentResults,
   listAssessments,
-  listCertificates,
+  listMyCertificates,
   listProgrammes,
   verifyCertificate,
 } from '@/services/learning'
@@ -31,8 +32,17 @@ export function CertificationPage() {
   }, [params])
   const course = useCourseFilter()
   const status = useQuery({ queryKey: ['cert', 'status'], queryFn: getMyCompetencyStatus })
-  const certs = useQuery({ queryKey: ['cert', 'list'], queryFn: listCertificates })
-  const results = useQuery({ queryKey: ['assessment', 'results'], queryFn: listAssessmentResults })
+  const { user } = useAuth()
+  const certs = useQuery({
+    queryKey: ['cert', 'mine', user?.id],
+    queryFn: () => listMyCertificates(user!.id),
+    enabled: !!user,
+  })
+  const results = useQuery({
+    queryKey: ['assessment', 'results', 'mine', user?.id],
+    queryFn: () => listMyAssessmentResults(user!.id),
+    enabled: !!user,
+  })
   const assessments = useQuery({ queryKey: ['assessment', 'list'], queryFn: listAssessments })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
   const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))

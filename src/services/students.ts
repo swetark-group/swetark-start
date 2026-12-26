@@ -46,10 +46,11 @@ export async function requestStudentStatus(i: { institution: string; course: str
 }
 
 /** The signed-in person's own requests, newest first. */
-export async function myStudentRequests() {
+export async function myStudentRequests(userId: string) {
   const { data, error } = await requireSupabase()
     .from('student_requests')
     .select('id, institution, course, status, decision_note, created_at, decided_at, id_card_removed_at')
+    .eq('user_id', userId)
     .order('created_at', { ascending: false })
   if (error) throw error
   return data

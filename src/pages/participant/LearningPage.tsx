@@ -21,7 +21,7 @@ import { myProgress } from '@/services/progress'
 import {
   listCourseProgress,
   listCourses,
-  listEnrolments,
+  listMyEnrolments,
   listProgrammes,
   withdrawEnrolment,
 } from '@/services/learning'
@@ -37,7 +37,11 @@ export function LearningPage() {
   const { user } = useAuth()
   const qc = useQueryClient()
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
-  const enrolments = useQuery({ queryKey: ['learning', 'enrolments'], queryFn: listEnrolments })
+  const enrolments = useQuery({
+    queryKey: ['learning', 'enrolments', 'mine', user?.id],
+    queryFn: () => listMyEnrolments(user!.id),
+    enabled: !!user,
+  })
   const activeIds = (enrolments.data ?? []).filter((e) => e.status === 'active').map((e) => e.id)
   const progress = useQuery({
     queryKey: ['learning', 'progress', activeIds.join(',')],

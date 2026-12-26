@@ -7,16 +7,26 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { toast } from 'sonner'
 import { useQueryClient } from '@tanstack/react-query'
+import { useAuth } from '@/features/auth/AuthProvider'
 import { Button } from '@/components/ui/button'
 import { toUserMessage } from '@/lib/utils'
-import { decideQuotation, listInvoices, listPayments, listQuotations } from '@/services/commercial'
+import { decideQuotation, listMyInvoices, listMyQuotations, listPayments } from '@/services/commercial'
 import { onlinePaymentsEnabled, payInvoiceOnline } from '@/services/payments'
 import { useMutation } from '@tanstack/react-query'
 
 export function MyInvoicesPage() {
-  const invoices = useQuery({ queryKey: ['commercial', 'invoices'], queryFn: listInvoices })
+  const { user } = useAuth()
+  const invoices = useQuery({
+    queryKey: ['commercial', 'invoices', 'mine', user?.id],
+    queryFn: () => listMyInvoices(user!.id),
+    enabled: !!user,
+  })
   const payments = useQuery({ queryKey: ['commercial', 'payments'], queryFn: listPayments })
-  const quotes = useQuery({ queryKey: ['commercial', 'quotations'], queryFn: listQuotations })
+  const quotes = useQuery({
+    queryKey: ['commercial', 'quotations', 'mine', user?.id],
+    queryFn: () => listMyQuotations(user!.id),
+    enabled: !!user,
+  })
   const qc = useQueryClient()
   const online = useQuery({ queryKey: ['payments', 'enabled'], queryFn: onlinePaymentsEnabled })
   const pay = useMutation({
