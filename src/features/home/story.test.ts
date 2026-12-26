@@ -1,32 +1,23 @@
 import { describe, expect, it } from 'vitest'
-import { buildStory, type SectionSize } from './story'
+import { BLOCK_LENGTH, revealStart, share, WORD_LENGTH } from './story'
 
-const words = (n: number, bottom = 300): SectionSize => ({
-  height: 600,
-  pieces: Array.from({ length: n }, () => ({ word: true, bottom })),
-})
-
-describe('phone home page timeline', () => {
-  it('brings the words in one after another, not the whole section at once', () => {
-    const [first] = buildStory(700, 700, [words(50)]).sections
-    const starts = first!.pieces.map((p) => p.start)
-    expect(starts).toEqual([...starts].sort((a, b) => a - b))
-    expect(new Set(starts).size).toBe(50)
-    expect(starts[49]! - starts[0]!).toBeGreaterThan(150)
+describe('the phone home page', () => {
+  it('starts a piece only once it has risen into the screen', () => {
+    const start = revealStart(2000, 800, 5000, WORD_LENGTH)
+    expect(start).toBeGreaterThan(2000 - 800)
+    expect(start).toBeLessThan(2000 - 400)
+    expect(share((start - 1 - start) / WORD_LENGTH)).toBe(0)
+    expect(share((start + WORD_LENGTH - start) / WORD_LENGTH)).toBe(1)
   })
 
-  it('moves a section up as far as its last piece needs on a short screen', () => {
-    const tall: SectionSize = { height: 1500, pieces: [{ word: false, bottom: 1460 }] }
-    const [only] = buildStory(700, 700, [tall]).sections
-    expect(only!.pieces[0]!.lift).toBe(800)
+  it('shows lower text later than higher text', () => {
+    expect(revealStart(2100, 800, 5000, BLOCK_LENGTH)).toBeGreaterThan(
+      revealStart(2000, 800, 5000, BLOCK_LENGTH),
+    )
   })
 
-  it('lets one section leave before the next is read, and keeps the last', () => {
-    const story = buildStory(700, 1200, [words(20), words(20)])
-    const [a, b] = story.sections
-    expect(story.hero.extra).toBe(500)
-    expect(b!.enter).toBeGreaterThan(a!.out)
-    expect(b!.end).toBe(Infinity)
-    expect(story.total).toBeGreaterThan(b!.pieces[19]!.start)
+  it('completes even the last line of the page before the end of the scroll', () => {
+    const start = revealStart(5700, 800, 5000, BLOCK_LENGTH)
+    expect(start + BLOCK_LENGTH).toBeLessThan(5000)
   })
 })

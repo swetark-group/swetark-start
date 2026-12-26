@@ -265,6 +265,7 @@
 /* Opening animation of the home page: the logo assembles, the name follows, then the overlay fades. */
 .intro-part {
   opacity: 0;
+  will-change: transform, opacity;
 }
 .intro-run .intro-book {
   transform-origin: 39% 80%;
@@ -273,8 +274,12 @@
 .intro-run .intro-step {
   animation: intro-step 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
+/* the two curves are uncovered by a window sliding one way while the picture inside slides the other */
 .intro-run .intro-path {
-  animation: intro-path 650ms ease-in-out 1100ms both;
+  animation: intro-rise 650ms ease-in-out 1100ms both;
+}
+.intro-run .intro-path > img {
+  animation: intro-sink 650ms ease-in-out 1100ms both;
 }
 .intro-run .intro-star {
   transform-origin: 86.2% 16.4%;
@@ -290,10 +295,11 @@
 .intro-run .intro-word {
   animation: intro-word 800ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
 }
-.intro-run .intro-line {
-  animation-name: intro-line;
-  animation-duration: 500ms;
-  animation-fill-mode: both;
+.intro-run .intro-word > span {
+  animation: intro-wipe 800ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
+}
+.intro-run .intro-word img {
+  animation: intro-unwipe 800ms cubic-bezier(0.22, 1, 0.36, 1) 2300ms both;
 }
 /* Hand-over to the page: the logo slides into its place while the background clears. */
 .intro-leave {
@@ -301,6 +307,7 @@
 }
 .intro-fly {
   transform-origin: 0 0;
+  will-change: transform;
 }
 .intro-slide .intro-fly {
   transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1);
@@ -308,10 +315,6 @@
 .intro-slide .intro-bg {
   opacity: 0;
   transition: opacity 900ms cubic-bezier(0.55, 0, 0.9, 0.55);
-}
-.intro-slide .intro-aside {
-  opacity: 0;
-  transition: opacity 300ms ease;
 }
 .intro-fade {
   opacity: 0;
@@ -344,14 +347,22 @@
     transform: none;
   }
 }
-@keyframes intro-path {
+@keyframes intro-rise {
   from {
     opacity: 1;
-    clip-path: inset(100% 0 0 0);
+    transform: translateY(100%);
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
+    transform: none;
+  }
+}
+@keyframes intro-sink {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: none;
   }
 }
 @keyframes intro-star {
@@ -383,7 +394,6 @@
 @keyframes intro-word {
   from {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
     transform: translateY(12px);
   }
   20% {
@@ -391,17 +401,22 @@
   }
   to {
     opacity: 1;
-    clip-path: inset(0 0 0 0);
     transform: none;
   }
 }
-@keyframes intro-line {
+@keyframes intro-wipe {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    transform: translateX(-100%);
   }
   to {
-    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes intro-unwipe {
+  from {
+    transform: translateX(100%);
+  }
+  to {
     transform: none;
   }
 }
@@ -593,28 +608,27 @@ html[data-effects='off'] .fx-beacon {
   }
 }
 
-/* Phones: the script paints every piece from the scrolled distance, so nothing here runs on a timer. */
-.story-panel {
-  position: absolute;
-  inset: 0;
-}
-.story-panel:not([data-panel='0']) {
-  visibility: hidden;
-}
+/*
+ * Phones: an ordinary scrolling page. The script fades pieces in as they rise; the short transition takes the steps out
+ * of a fast finger. Blurs and endless movement are left out, because they make phones stutter.
+ */
 .story .deck-a,
 .story .story-w {
   opacity: 0;
-  transition: none;
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms ease-out;
+}
+.story .deck-a {
+  filter: none;
 }
 .story .story-w {
   transform: none;
-  filter: none;
 }
 /* a paragraph is not itself a piece: its words are */
 .story .deck-a[data-words] {
   opacity: 1;
   transform: none;
-  filter: none;
 }
 .story .story-rise {
   display: inline-block;
@@ -623,8 +637,33 @@ html[data-effects='off'] .fx-beacon {
 .story [data-home-logo] :is(p, div[aria-hidden]) {
   transition: none;
 }
-.story .home-rise {
+.story .home-rise,
+.story .fx-float {
   animation: none;
+}
+.story header,
+.story .backdrop-blur-sm {
+  backdrop-filter: none;
+}
+.story header {
+  background-color: white;
+}
+/* gone as soon as the travelling logo sets off, so the two are never seen together */
+.story [data-logo='icon'] {
+  transition: none;
+}
+.story-glow {
+  background:
+    radial-gradient(
+      28rem 28rem at 100% 0%,
+      color-mix(in oklab, var(--color-violet) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      26rem 26rem at 0% 100%,
+      color-mix(in oklab, var(--color-amber) 16%, transparent),
+      transparent 70%
+    );
 }
 
 @layer base {

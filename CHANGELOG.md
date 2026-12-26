@@ -4,6 +4,12 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.83.0 — 2026-12-26 — Smoother opening animation and phone scrolling
+
+- The opening animation shows only the logo and the name; the full form and tagline stay on the home page.
+- Phones: the page now scrolls natively (moved by the phone itself) instead of being repainted in place by script; text still appears as far as the visitor scrolls. A new section now scrolls up into view rather than fading in on the spot.
+- Blur effects and endlessly moving shapes are switched off on the phone home page, and the opening animation uses only movement and fading.
+
 ## 0.82.0 — 2026-12-26 — Home page on phones: text arrives as you scroll
 
 - Phones only (narrower than 768px, or a phone held sideways): the content of each section appears word by word and card by card as far as the visitor has scrolled, and goes again on the way back. The logo travels to the top left as before.
