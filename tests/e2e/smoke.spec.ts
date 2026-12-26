@@ -129,12 +129,12 @@ test.describe('home page', () => {
     await expect(page.getByTestId('intro')).toHaveCount(0)
   })
 
-  test('the main address opens the home page with its sections; the buttons lead to sign-in and sign-up', async ({
+  test('on a laptop the sections come one at a time and the logo moves to the header', async ({
     page,
+    isMobile,
   }) => {
-    await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Global Professional Excellence')
-    // One section at a time: the next one comes in place of the first screen, and the logo moves to the header.
+    test.skip(isMobile, 'phones have their own layout')
+    await page.goto('/#top')
     await page.getByRole('button', { name: 'Next: About Us' }).click()
     await expect(page.getByRole('heading', { name: 'About Us' })).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toBeHidden()
@@ -145,6 +145,62 @@ test.describe('home page', () => {
     await page.getByRole('link', { name: 'START home' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.locator('[data-home-logo] img')).toBeVisible()
+  })
+
+  test('on a phone the text appears as far as the visitor has scrolled, and goes again on the way back', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, 'laptops have their own layout')
+    await page.goto('/#top')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    const shownWords = () =>
+      page
+        .locator('#about .story-w')
+        .evaluateAll(
+          (all) =>
+            all.filter((e) => Number(e.getAttribute('style')?.match(/opacity: ([\d.]+)/)?.[1] ?? 0) > 0.95)
+              .length,
+        )
+    const total = await page.locator('#about .story-w').count()
+    // scroll a little at a time until the first words of About Us arrive: only some of them, not the whole section
+    await expect(async () => {
+      await page.mouse.wheel(0, 120)
+      await page.waitForTimeout(250)
+      expect(await shownWords()).toBeGreaterThan(0)
+    }).toPass({ timeout: 15_000, intervals: [50] })
+    expect(await shownWords()).toBeLessThan(total)
+    await expect(page.locator('header [data-logo="full"]')).toBeVisible()
+    // in the long message the words that are arriving must be on screen, not already scrolled away above it
+    const message = page.locator('blockquote .story-w')
+    const lines = await message.count()
+    const arrived = () =>
+      message.evaluateAll(
+        (all) =>
+          all.filter((e) => Number(e.getAttribute('style')?.match(/opacity: ([\d.]+)/)?.[1] ?? 0) > 0.95)
+            .length,
+      )
+    await expect(async () => {
+      await page.mouse.wheel(0, 150)
+      await page.waitForTimeout(200)
+      expect(await arrived()).toBeGreaterThan(10)
+    }).toPass({ timeout: 40_000, intervals: [50] })
+    expect(await arrived()).toBeLessThan(lines)
+    await expect(message.nth((await arrived()) - 1)).toBeInViewport()
+    await page.mouse.wheel(0, 30_000)
+    await expect(page.getByRole('heading', { name: 'Contact Us' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Privacy policy' })).toBeVisible()
+    await page.mouse.wheel(0, -60_000)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.locator('[data-home-logo] img')).toBeVisible()
+    await expect.poll(shownWords).toBe(0)
+  })
+
+  test('the main address opens the home page with its sections; the buttons lead to sign-in and sign-up', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Global Professional Excellence')
     await page.getByRole('main').getByRole('link', { name: 'Sign in' }).first().click()
     await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
     await page.goto('/')

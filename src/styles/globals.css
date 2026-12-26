@@ -593,6 +593,40 @@ html[data-effects='off'] .fx-beacon {
   }
 }
 
+/* Phones: the script paints every piece from the scrolled distance, so nothing here runs on a timer. */
+.story-panel {
+  position: absolute;
+  inset: 0;
+}
+.story-panel:not([data-panel='0']) {
+  visibility: hidden;
+}
+.story .deck-a,
+.story .story-w {
+  opacity: 0;
+  transition: none;
+}
+.story .story-w {
+  transform: none;
+  filter: none;
+}
+/* a paragraph is not itself a piece: its words are */
+.story .deck-a[data-words] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.story .story-rise {
+  display: inline-block;
+}
+.story .deck-out,
+.story [data-home-logo] :is(p, div[aria-hidden]) {
+  transition: none;
+}
+.story .home-rise {
+  animation: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
