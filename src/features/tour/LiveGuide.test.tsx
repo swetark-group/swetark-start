@@ -34,6 +34,7 @@ const nothingYet: JourneyFacts = {
   coursesWaiting: 0,
 }
 
+const onMenu = vi.fn()
 function App() {
   const navigate = useNavigate()
   const { start } = useTour()
@@ -43,7 +44,7 @@ function App() {
         <button onClick={() => void navigate('/account/profile')}>Go to profile</button>
         <button onClick={start}>Take the tour</button>
       </main>
-      <LiveGuide />
+      <LiveGuide onMenu={onMenu} />
     </>
   )
 }
@@ -62,24 +63,30 @@ describe('live guide', () => {
     auth.user = { id: 'u1', user_metadata: {} }
     facts.value = { ...nothingYet }
     updateUser.mockClear()
+    onMenu.mockClear()
   })
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+  const press = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
+  const phone = () => vi.stubGlobal('matchMedia', () => ({ matches: true }))
 
   it('says what to press, then what to do there, and moves on by itself once it is done', async () => {
     const view = render(tree())
-    expect(guide()?.textContent).toContain('Step 2 of 8')
+    expect(guide()?.textContent).toContain('Step 1 of 6')
     expect(guide()?.textContent).toContain('to open My profile')
     fireEvent.click(screen.getByRole('button', { name: 'Go to profile' }))
     expect(guide()?.textContent).toContain('Fill in your details and press Save')
     facts.value = { ...nothingYet, profileMissing: 0 }
     await act(async () => view.rerender(tree()))
-    expect(guide()?.textContent).toContain('Step 3 of 8')
+    expect(guide()?.textContent).toContain('Step 2 of 6')
     expect(guide()?.textContent).toContain('Press Know Yourself in the menu')
   })
 
-  it('lets a step be skipped, remembers the place, and stays closed once ended', () => {
+  it('moves on with Next, remembers the place, and stays closed once ended with the cross', () => {
     const first = render(tree())
-    fireEvent.click(screen.getByRole('button', { name: 'Skip step' }))
+    press('Next')
     expect(guide()?.textContent).toContain('Know yourself')
     first.unmount()
     render(tree())
@@ -87,6 +94,42 @@ describe('live guide', () => {
     fireEvent.click(screen.getByRole('button', { name: 'End guide' }))
     expect(guide()).toBeNull()
     expect(updateUser).toHaveBeenCalledWith({ data: { tour_seen: true } })
+  })
+
+  it('goes back with Previous, which the first step does not offer', () => {
+    render(tree())
+    expect(screen.queryByRole('button', { name: 'Previous' })).toBeNull()
+    press('Next')
+    press('Previous')
+    expect(guide()?.textContent).toContain('Step 1 of 6')
+  })
+
+  it('does not count the closing card as a step', () => {
+    render(tree())
+    for (let i = 0; i < 6; i++) press('Next')
+    expect(guide()?.textContent).toContain('All done')
+    press('Finish')
+    expect(guide()).toBeNull()
+  })
+
+  it('opens the menu by itself on a phone when a step points into it, and closes it otherwise', () => {
+    phone()
+    render(tree())
+    expect(onMenu).toHaveBeenLastCalledWith(false) // the profile step is at the top right, not in the menu
+    press('Next')
+    expect(onMenu).toHaveBeenLastCalledWith(true)
+    press('Previous')
+    expect(onMenu).toHaveBeenLastCalledWith(false)
+    press('Next')
+    press('End guide')
+    expect(onMenu).toHaveBeenLastCalledWith(false)
+  })
+
+  it('never opens the menu on a wide screen', () => {
+    render(tree())
+    press('Next')
+    press('Next')
+    expect(onMenu).not.toHaveBeenCalledWith(true)
   })
 
   it('shrinks out of the way while a form is being filled in', () => {
@@ -108,7 +151,7 @@ describe('live guide', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Take the tour' }))
     expect(guide()?.textContent).toContain('Complete your profile')
     expect(guide()?.textContent).toContain('Already done')
-    expect(screen.getByRole('button', { name: 'Next step' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Next' })).toBeTruthy()
   })
 
   it('leaves out what a student cannot use, and walks staff through their own menu', () => {

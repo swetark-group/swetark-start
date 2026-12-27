@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
 import { Coach } from './Coach'
 import { rememberVisitorGuideOver, visitorGuideOver } from './visitor'
 
@@ -21,7 +20,7 @@ const PAGES = {
   },
 }
 
-/** Step 1 of the guide, before there is an account to remember anything on. */
+/** The start of step 1, before there is an account to remember anything on. */
 export function VisitorGuide({ page }: { page: keyof typeof PAGES }) {
   const [off, setOff] = useState(visitorGuideOver)
   // On the home page the card steps aside as soon as the visitor scrolls to read.
@@ -44,18 +43,11 @@ export function VisitorGuide({ page }: { page: keyof typeof PAGES }) {
       inline={page !== 'home'}
       label="Step 1"
       title={title}
-      actions={
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={() => {
-            rememberVisitorGuideOver()
-            setOff(true)
-          }}
-        >
-          Close guide
-        </Button>
-      }
+      closeLabel="Close guide"
+      onClose={() => {
+        rememberVisitorGuideOver()
+        setOff(true)
+      }}
     >
       {text}
     </Coach>

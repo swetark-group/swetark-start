@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { XIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { placeCard, type Box } from './place-card'
 
@@ -65,6 +66,8 @@ export function Coach({
   title,
   children,
   actions,
+  onClose,
+  closeLabel = 'End guide',
 }: {
   /** CSS selectors, best first. The first one on screen is ringed. */
   targets: string[]
@@ -77,7 +80,10 @@ export function Coach({
   label: string
   title: string
   children: ReactNode
-  actions: ReactNode
+  actions?: ReactNode
+  /** The small cross at the top of the card. */
+  onClose: () => void
+  closeLabel?: string
 }) {
   const { box, blocked } = useTarget(targets)
   const card = useRef<HTMLDivElement>(null)
@@ -110,6 +116,7 @@ export function Coach({
     return createPortal(
       <button
         type="button"
+        data-guide-card
         onClick={() => setTypingFor(null)}
         className="pointer-events-auto fixed right-3 bottom-3 z-[55] rounded-full border-2 border-primary/40 bg-card px-4 py-2 text-sm font-semibold text-navy shadow-xl focus-visible:ring-2 focus-visible:ring-ring"
       >
@@ -123,6 +130,7 @@ export function Coach({
       ref={card}
       role="region"
       aria-label="App guide"
+      data-guide-card
       className={cn(
         'rounded-xl border-2 border-primary/40 bg-card p-4 text-left',
         inline
@@ -132,12 +140,23 @@ export function Coach({
       )}
       style={inline ? undefined : (at ?? { left: 0, top: 0 })}
     >
-      <div aria-live="polite">
-        <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{label}</p>
-        <p className="mt-0.5 font-semibold text-navy">{title}</p>
-        <p className="mt-1 text-sm leading-snug text-muted-foreground">{children}</p>
+      <div className="relative">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={closeLabel}
+          title={closeLabel}
+          className="absolute -top-2 -right-2 rounded-full p-1.5 text-muted-foreground hover:bg-muted hover:text-navy focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+        >
+          <XIcon className="size-4" aria-hidden />
+        </button>
+        <div aria-live="polite" className="pr-7">
+          <p className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">{label}</p>
+          <p className="mt-0.5 font-semibold text-navy">{title}</p>
+          <p className="mt-1 text-sm leading-snug text-muted-foreground">{children}</p>
+        </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">{actions}</div>
+      {actions && <div className="mt-3 flex flex-wrap items-center justify-between gap-2">{actions}</div>}
     </div>
   )
   const marks = createPortal(

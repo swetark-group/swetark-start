@@ -33,7 +33,6 @@ select tests.authenticate_as('participant@stdp.test');
 select tests.ok((select count(*) from public.opportunities) = 1, 'participants see open opportunities');
 select tests.ok((select count(*) from public.talent_consents) = 0, 'no consent has been given yet');
 select tests.throws($$select * from public.talent_candidates((select id from public.opportunities limit 1))$$, 'a participant cannot search talent', '42501');
-select tests.lives($$select public.set_my_availability('open_to_opportunities', null, null)$$, 'the participant states availability');
 select tests.lives(format($$select public.claim_skill('%s', null)$$, tests.md_id('Employer skill E')), 'and claims skill E');
 select tests.lives($$select public.set_skill_level((select id from public.passport_skills where status = 'current' limit 1), 4::smallint)$$, 'at level 4 (self-declared)');
 reset role;
@@ -49,7 +48,8 @@ select tests.lives($$select public.grant_talent_consent(current_setting('test.em
 reset role;
 
 select tests.authenticate_as('verifier@stdp.test');
-select tests.ok((select count(*) from public.talent_candidates((select id from public.opportunities limit 1))) = 1, 'the consented, available participant appears');
+select tests.ok((select count(*) from public.talent_candidates((select id from public.opportunities limit 1))) = 1, 'the consented participant appears without having stated availability');
+select tests.ok((select availability is null and not availability_stale from public.talent_candidates((select id from public.opportunities limit 1))), 'and nothing is claimed about their availability');
 select tests.ok((select skills_met || '/' || skills_required || ' ' || skills_verified || ' ' || match_percent from public.talent_candidates((select id from public.opportunities limit 1))) = '1/1 0 100', 'matched on self-declared level 4 ≥ 3, not counted as verified');
 select tests.ok((select candidate_level from public.candidate_match_detail((select id from public.opportunities limit 1), tests.user_id('participant@stdp.test'))) = 4, 'the detail shows only the required skill');
 select tests.ok(not private.has_permission('passport.read', current_setting('test.emp')::uuid) and not private.has_permission('documents.read', current_setting('test.emp')::uuid), 'the recruiter role in the employer organisation grants no passport or document access there');

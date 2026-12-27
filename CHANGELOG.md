@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.92.0 — 2026-12-27 — Guide on phones; employer list without availability
+
+Reported or approved by the Project Authority.
+
+- Live guide: numbering starts at "Step 1 of 6" after sign-in (it showed "Step 2 of 8"); on phones the menu opens by itself and each step rings its own menu item; "Previous" and "Next" replace "End guide" and "Skip step"; a small cross at the top of the card closes it.
+- Employers see consented candidates who have no availability record. The reminder to reconfirm availability, and its count on the management overview, are stopped. Needs migration 20270162000100.
+
 ## 0.91.0 — 2026-12-26 — Simpler menus, tiles and one screen per programme
 
 Asked for by the Project Authority.

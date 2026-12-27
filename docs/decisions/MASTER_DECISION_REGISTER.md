@@ -110,6 +110,9 @@ Instructions of 26 Dec 2026 (menus and screens; details in CHANGELOG 0.91.0):
 | PA-26-03 | Passport review by participant with one "Verified by" choice per item (changes the field-by-field screen; earlier field decisions are kept).                                                            |
 | PA-26-04 | Enrolment, progress, assessment and administrator assignment inside each programme; certificates and certificate design together.                                                                       |
 | PA-26-05 | A chapter counts towards progress when its PDF is opened (changes PD-05.3: progress is no longer only recorded by an administrator).                                                                    |
+| PA-27-01 | Employers see consented candidates who have no availability record. Someone recorded as unavailable stays hidden; consent is still required (follows PA-26 removal of the availability card).           |
+| PA-27-02 | The availability reconfirmation reminder, and its count on the management overview, are no longer produced (changes how 6.4–6.6 and 6.8 operate; records and history are kept).                         |
+| PA-27-03 | Live guide: numbering starts at step 1 after sign-in; on phones it opens the menu itself; Previous and Next buttons; a small cross ends it.                                                             |
 
 ---
 

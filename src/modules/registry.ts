@@ -82,7 +82,7 @@ export const MODULES: readonly StdpModule[] = [
       'Self-registration with default participant membership',
       'Basic profile editing',
       'Private document upload and verification status',
-      'Availability (with reconfirmation and a stale marker) and employment preferences, with history (decisions 6.4–6.6, 6.8)',
+      'Availability and employment-preference records with history (decisions 6.4–6.6, 6.8); the availability card and reconfirmation reminder were removed on the Project Authority’s instruction (26–27 Dec 2026)',
       'Know Yourself (START.AD, PD-18.1, proposed): optional 8-section, 36-question applicant discovery questionnaire with its own version namespace (AD36), autosave, skip and resume, completion shown on the dashboard, administrator view, filters, similar-interest groups, logged export and controlled version management. Self-declared; no eligibility, matching, course allocation or remuneration is built from it. Not yet tried by the Project Authority.',
     ],
     decisionSources: ['Handover 01 §6.4–6.7', 'Know Your Applicant handover (24 Dec 2026)'],
@@ -260,7 +260,7 @@ export const MODULES: readonly StdpModule[] = [
     summary: 'Employers, opportunities, talent search, candidate matching, applications and placements.',
     delivered: [
       'Employer opportunities with required skills; applications (applied, shortlisted, offered, placed, rejected, withdrawn)',
-      "Per-employer consent to share a passport summary (withdrawable, history kept); consented, available candidates matched on the employer's own required skills only",
+      "Per-employer consent to share a passport summary (withdrawable, history kept); consented candidates (except any recorded as unavailable) matched on the employer's own required skills only",
       'Not yet: built under proposed design PD-12 (not an approved numbered decision); job-board syndication is not built; interview scheduling is built (PD-12.2); saved searches are keyword, mode and type filters only (PD-12.1)',
     ],
     decisionSources: ['Handover 01 §6.4–6.6', 'Proposed design PD-12'],
@@ -294,7 +294,7 @@ export const MODULES: readonly StdpModule[] = [
     summary:
       'AI assistants and automation, always subject to validation and human approval for consequential decisions.',
     delivered: [
-      'Administrator-run in-app reminders (stale availability, overdue invoices, expiring certificates, waiting enrolment requests) with a 7-day cool-down and a run log',
+      'Administrator-run in-app reminders (overdue invoices, expiring certificates, waiting enrolment requests) with a 7-day cool-down and a run log',
       'Study assistant (Claude or ChatGPT) through a server-side function: only the question is sent, 30 a day per person, off during a live exam, no questions or answers stored. Shows "not switched on" until API keys are added; NOT yet tested with a live provider',
       'Not yet: no AI decisions about people (assessment, verification, certification stay human); SMS and WhatsApp providers not chosen; nothing runs in the background',
     ],

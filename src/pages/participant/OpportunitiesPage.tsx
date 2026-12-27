@@ -273,9 +273,9 @@ export function OpportunitiesPage() {
             <CardContent className="grid gap-3 text-sm">
               <Alert>
                 <AlertDescription>
-                  Consent is per employer. A consented employer sees your name, availability and your level on
-                  the skills its own opportunity requires — never your documents, preferences or contact
-                  details. Withdraw it at any time; the history is kept.
+                  Consent is per employer. A consented employer sees your name and your level on the skills
+                  its own opportunity requires — never your documents, preferences or contact details.
+                  Withdraw it at any time; the history is kept.
                 </AlertDescription>
               </Alert>
               {activeConsents.length === 0 && (

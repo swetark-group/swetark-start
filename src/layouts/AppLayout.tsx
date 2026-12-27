@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
@@ -29,6 +29,12 @@ function readCollapsed() {
 export function AppLayout() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
+  // True while the menu on screen was opened by the guide. It is then not modal, so the guide card stays usable.
+  const [openedByGuide, setOpenedByGuide] = useState(false)
+  const guideMenu = useCallback((open: boolean) => {
+    setOpenedByGuide((was) => open || was)
+    setMobileOpen(open)
+  }, [])
   const { pathname } = useLocation()
   const guiding = useTour().open
 
@@ -46,7 +52,7 @@ export function AppLayout() {
   return (
     <div className="flex min-h-svh">
       <PartnerDomainClaim />
-      <LiveGuide />
+      <LiveGuide onMenu={guideMenu} />
       <ProfileCompletionDialog />
       <a
         href="#main"
@@ -64,8 +70,15 @@ export function AppLayout() {
         <SidebarContent collapsed={collapsed} />
       </aside>
 
-      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
-        <SheetContent side="left" className="border-sidebar-border bg-sidebar p-0">
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen} modal={!openedByGuide}>
+        <SheetContent
+          side="left"
+          className="border-sidebar-border bg-sidebar p-0"
+          // Pressing Previous, Next or the cross on the guide card is not a tap "outside" the menu.
+          onInteractOutside={(e) => {
+            if (e.target instanceof Element && e.target.closest('[data-guide-card]')) e.preventDefault()
+          }}
+        >
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">START workspace navigation</SheetDescription>
           <SidebarContent onNavigate={() => setMobileOpen(false)} />
@@ -78,7 +91,10 @@ export function AppLayout() {
             variant="ghost"
             size="icon"
             className="lg:hidden"
-            onClick={() => setMobileOpen(true)}
+            onClick={() => {
+              setOpenedByGuide(false)
+              setMobileOpen(true)
+            }}
             aria-label="Open navigation"
           >
             <Menu aria-hidden />
