@@ -364,15 +364,12 @@ export function EmployerOpportunitiesPage() {
               {talent.isError ? (
                 <ErrorState error={talent.error} onRetry={() => talent.refetch()} />
               ) : (talent.data ?? []).length === 0 ? (
-                <p className="text-muted-foreground">No consented, available candidates.</p>
+                <p className="text-muted-foreground">No candidates have shared their details with you yet.</p>
               ) : (
                 (talent.data ?? []).map((c) => (
                   <div key={c.participant_id} className="grid gap-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span>
-                        {c.full_name} · {c.availability.replaceAll('_', ' ')}
-                        {c.availability_stale ? ' (availability not recently confirmed)' : ''}
-                      </span>
+                      <span>{c.full_name}</span>
                       <span className="flex items-center gap-2">
                         {c.skills_met}/{c.skills_required} skills met · {c.skills_verified} verified
                         <Button

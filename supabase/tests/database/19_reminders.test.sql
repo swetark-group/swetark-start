@@ -25,7 +25,7 @@ select tests.throws($$select * from public.run_reminders()$$, 'an organisation a
 reset role;
 
 select tests.authenticate_as('superadmin@stdp.test');
-select tests.ok((select string_agg(kind || ':' || recipients, ',' order by kind) from public.preview_reminders()) like 'availability_stale:1,certificate_expiring:1,enrolment_pending:%,invoice_overdue:1', 'the preview counts what is due, from recorded facts');
+select tests.ok((select string_agg(kind || ':' || recipients, ',' order by kind) from public.preview_reminders()) like 'certificate_expiring:1,enrolment_pending:%,invoice_overdue:1', 'the preview counts what is due, from recorded facts');
 select tests.ok((select count(*) from public.notifications where kind like 'reminder.%') = 0, 'a preview sends nothing');
 select tests.lives($$select * from public.run_reminders()$$, 'an administrator runs the reminders');
 select tests.ok((select count(*) from public.reminder_runs) = 1, 'the run is logged');
@@ -37,7 +37,7 @@ select tests.throws($$update public.reminder_runs set counts = '{}'$$, 'the run 
 reset role;
 
 select tests.authenticate_as('participant@stdp.test');
-select tests.ok(exists (select 1 from public.notifications where kind = 'reminder.invoice_overdue') and exists (select 1 from public.notifications where kind = 'reminder.availability_stale'), 'the participant received in-app reminders');
+select tests.ok(exists (select 1 from public.notifications where kind = 'reminder.invoice_overdue') and not exists (select 1 from public.notifications where kind = 'reminder.availability_stale'), 'the participant received in-app reminders, and none about availability');
 select tests.ok((select count(*) from public.notifications where kind = 'reminder.invoice_overdue') = 1, 'and received exactly one despite the repeat run');
 select tests.ok((select count(*) from public.reminder_runs) = 0, 'and cannot read the run history');
 reset role;

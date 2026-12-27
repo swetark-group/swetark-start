@@ -17,7 +17,8 @@ export interface GuideStep {
 }
 
 const link = (path: string) => `nav a[href$="${path}"]`
-const MENU = 'button[aria-label="Open navigation"]'
+/** The button that opens the menu on a phone or small tablet. */
+export const MENU = 'button[aria-label="Open navigation"]'
 const menuStep = (path: string) => [link(path), MENU]
 
 const FINISH: GuideStep = {
@@ -88,7 +89,7 @@ export function studentSteps(journey: JourneyStep[], canEnrol: boolean): GuideSt
       key: 'exams',
       title: 'Practise, then take the final exam',
       press: 'Press My exams in the menu.',
-      there: 'Try a mock test first. Pass the final exam and your certificate appears in My passport.',
+      there: 'Try a mock test first. Pass the final exam and your certificate appears under Certificates.',
       path: '/participant/mock-tests',
       targets: menuStep('/participant/mock-tests'),
     },

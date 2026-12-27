@@ -8,11 +8,6 @@ const ACTIONS = [
     to: '/admin/programmes',
   },
   { metric: 'Overdue invoices', label: 'invoices are overdue', to: '/finance/invoices' },
-  {
-    metric: 'Availability not recently reconfirmed',
-    label: 'people have not reconfirmed their availability',
-    to: '',
-  },
 ]
 
 /** Things that need someone's attention, counted from recorded data. Only counts above zero are listed. */
