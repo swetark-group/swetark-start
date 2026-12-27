@@ -113,6 +113,7 @@ Instructions of 26 Dec 2026 (menus and screens; details in CHANGELOG 0.91.0):
 | PA-27-01 | Employers see consented candidates who have no availability record. Someone recorded as unavailable stays hidden; consent is still required (follows PA-26 removal of the availability card).           |
 | PA-27-02 | The availability reconfirmation reminder, and its count on the management overview, are no longer produced (changes how 6.4–6.6 and 6.8 operate; records and history are kept).                         |
 | PA-27-03 | Live guide: numbering starts at step 1 after sign-in; on phones it opens the menu itself; Previous and Next buttons; a small cross ends it.                                                             |
+| PA-27-04 | Contact address on the Privacy policy and Terms of use is automation@swetark.com (replaces the address given on 23 Dec 2026).                                                                           |
 
 ---
 

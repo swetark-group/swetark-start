@@ -12,7 +12,7 @@ describe('legal pages', () => {
     )
     expect(screen.getByRole('heading', { name: 'Privacy policy', level: 1 })).toBeInTheDocument()
     expect(screen.queryByRole('note')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'teamscspl2@swetark.com' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'automation@swetark.com' })).toBeInTheDocument()
     expect(screen.getByText(/deleted 6 months after your request is decided/i)).toBeInTheDocument()
   })
   it('terms page renders', () => {
