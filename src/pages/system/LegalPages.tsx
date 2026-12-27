@@ -117,8 +117,8 @@ export function PrivacyPage() {
       <h2>Contact</h2>
       <p>
         For privacy requests, write to{' '}
-        <a href="mailto:teamscspl2@swetark.com" className="underline">
-          teamscspl2@swetark.com
+        <a href="mailto:automation@swetark.com" className="underline">
+          automation@swetark.com
         </a>
         .
       </p>
@@ -182,8 +182,8 @@ export function TermsPage() {
       <h2>Contact</h2>
       <p>
         Questions about these terms: write to{' '}
-        <a href="mailto:teamscspl2@swetark.com" className="underline">
-          teamscspl2@swetark.com
+        <a href="mailto:automation@swetark.com" className="underline">
+          automation@swetark.com
         </a>
         .
       </p>

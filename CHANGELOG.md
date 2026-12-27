@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.92.1 — 2026-12-27 — Contact address
+
+On the Project Authority's instruction, the Privacy policy and Terms of use give automation@swetark.com as the contact address, replacing the earlier one.
+
 ## 0.92.0 — 2026-12-27 — Guide on phones; employer list without availability
 
 Reported or approved by the Project Authority.
