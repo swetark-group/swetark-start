@@ -14,6 +14,8 @@ export interface CertificateViewProps {
   verifyUrl: string
   /** The chosen design. Without one, the plain built-in layout is used. */
   design?: { imageUrl: string; width: number; height: number; layout: DesignLayout }
+  /** A small picture in a list: not the printable certificate, so it carries no id for Download PDF. */
+  preview?: boolean
 }
 
 export function CertificateView(p: CertificateViewProps) {
@@ -29,7 +31,7 @@ export function CertificateView(p: CertificateViewProps) {
   if (p.design) {
     return (
       <section
-        id="certificate"
+        id={p.preview ? undefined : 'certificate'}
         aria-label={`Certificate ${p.number}`}
         className="relative mx-auto w-full max-w-[max(20rem,calc((100dvh-13rem)*1.414))] bg-white shadow-sm print:shadow-none"
         style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact' }}
@@ -54,7 +56,7 @@ export function CertificateView(p: CertificateViewProps) {
         {!valid && (
           <p
             role="status"
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 -rotate-12 text-center text-5xl font-bold tracking-widest text-red-700/60 uppercase"
+            className={`absolute inset-x-0 top-1/2 -translate-y-1/2 -rotate-12 text-center ${p.preview ? 'text-xl' : 'text-5xl'} font-bold tracking-widest text-red-700/60 uppercase`}
           >
             Not valid · {p.status}
           </p>

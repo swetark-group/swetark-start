@@ -121,6 +121,7 @@ Instructions of 26 Dec 2026 (menus and screens; details in CHANGELOG 0.91.0):
 | PA-30-05 | The administrator can give a course any programme code (up to 30 characters) and change it later; no two courses may share one.                                                                                             |
 | PA-30-06 | There is no limit on the number of MCQs that can be uploaded.                                                                                                                                                               |
 | PA-30-07 | Students and participants are not shown the mix of question levels (Basic, Intermediate, Hard); the papers are built the same way.                                                                                          |
+| PA-30-08 | The Certificates section shows each earned certificate as a picture under the course name; a course not yet passed shows no certificate.                                                                                    |
 
 ---
 

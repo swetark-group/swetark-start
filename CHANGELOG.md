@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.95.0 — 2026-12-30 — Certificates shown as pictures
+
+Asked for by the Project Authority (PA-30-08).
+
+- The Certificates page shows each earned certificate as a picture under the course name. Courses not yet passed show none (his choice).
+- A course name longer than 52 characters is written smaller on the certificate, so it stays on one line and does not cover the design's text.
+- No database change.
+
 ## 0.94.1 — 2026-12-30 — Question level mix hidden from participants
 
 Asked for by the Project Authority (PA-30-07).

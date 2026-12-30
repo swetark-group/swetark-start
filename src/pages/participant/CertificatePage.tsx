@@ -9,9 +9,9 @@ import { CertificateView } from '@/features/certification/CertificateView'
 import { verifyUrlFor } from '@/features/certification/links'
 import { ResultTiles } from '@/features/certification/ResultTiles'
 import { useMyResults } from '@/features/certification/useMyResults'
+import { useProgrammeDesign } from '@/features/certification/useProgrammeDesign'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { envResult } from '@/lib/env'
-import { designForProgramme, designImageUrl } from '@/services/certificate-designs'
 import { listCertificates, listProgrammes } from '@/services/learning'
 import { getMyProfileName } from '@/services/profile'
 
@@ -27,14 +27,7 @@ export function CertificatePage() {
   })
   const results = useMyResults(user?.id)
   const programmeId = certs.data?.find((x) => x.id === certificateId)?.programme_id
-  const design = useQuery({
-    queryKey: ['cert', 'design', programmeId],
-    queryFn: async () => {
-      const d = await designForProgramme(programmeId!)
-      return d ? { design: d, imageUrl: await designImageUrl(d.image_path) } : null
-    },
-    enabled: !!programmeId,
-  })
+  const design = useProgrammeDesign(programmeId)
   if (certs.isError) return <ErrorState error={certs.error} onRetry={() => certs.refetch()} />
   if (certs.isPending || programmes.isPending || name.isPending || (!!programmeId && design.isPending))
     return <Skeleton className="h-64" />
@@ -67,16 +60,7 @@ export function CertificatePage() {
         issuedAt={c.issued_at}
         validUntil={c.valid_until}
         status={c.status}
-        design={
-          design.data
-            ? {
-                imageUrl: design.data.imageUrl,
-                width: design.data.design.image_width,
-                height: design.data.design.image_height,
-                layout: design.data.design.layout,
-              }
-            : undefined
-        }
+        design={design.data ?? undefined}
         verifyUrl={verifyUrlFor(envResult.ok ? envResult.env.appUrl : window.location.origin, c.verify_code)}
       />
       <div className="mt-6 print:hidden">

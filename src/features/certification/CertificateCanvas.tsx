@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { fitSize } from './fit-size'
 import type { DesignLayout, FieldKey, FieldLayout } from '@/services/certificate-designs'
 
 export interface CanvasText {
@@ -79,7 +80,16 @@ export function CertificateCanvas({
       <span style={{ ...place(layout.name), fontStyle: 'italic', fontWeight: 600, ...mark('name') }}>
         {text.name}
       </span>
-      <span style={{ ...place(layout.course), fontStyle: 'italic', ...mark('course') }}>{text.course}</span>
+      <span
+        style={{
+          ...place({ ...layout.course, size: fitSize(layout.course.size, text.course) }),
+          fontStyle: 'italic',
+          width: 'max-content',
+          ...mark('course'),
+        }}
+      >
+        {text.course}
+      </span>
       <span style={{ ...place(layout.date), letterSpacing: '0.04em', ...mark('date') }}>{text.date}</span>
       {layout.number && text.number && (
         <span style={{ ...place(layout.number), letterSpacing: '0.05em', ...mark('number') }}>
