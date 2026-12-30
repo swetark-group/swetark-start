@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.95.2 — 2026-12-30 — Star button and Development label removed
+
+Asked for by the Project Authority.
+
+- The star (motion effects) button and the "Development" label are gone from the top bar and the sign-in pages.
+- Page animations now follow the device's reduced-motion setting only.
+- The site still uses the development database; only the label is removed.
+
 ## 0.95.1 — 2026-12-30 — Cursor effect removed
 
 Asked for by the Project Authority.

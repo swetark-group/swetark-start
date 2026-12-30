@@ -1,7 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router'
 import { ArrowLeft, BadgeCheck, GraduationCap, LineChart, ShieldCheck } from 'lucide-react'
 import { BrandMark } from '@/components/common/BrandMark'
-import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { VisitorGuide } from '@/features/tour/VisitorGuide'
 import { BRAND_SANSKRIT } from '@/lib/brand'
 
@@ -54,7 +53,6 @@ export function AuthLayout() {
             <ArrowLeft className="size-4" aria-hidden /> Home
           </Link>
           <BrandMark className="w-full lg:hidden" large />
-          <EnvironmentBadge />
         </div>
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8">
           {guide && <VisitorGuide key={guide} page={guide} />}
