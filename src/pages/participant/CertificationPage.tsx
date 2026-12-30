@@ -1,22 +1,23 @@
 import { useQuery } from '@tanstack/react-query'
-import { Award } from 'lucide-react'
-import { Link, Navigate } from 'react-router'
+import { Navigate } from 'react-router'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState, ErrorState } from '@/components/common/States'
-import { Tile, TileGrid } from '@/components/common/Tile'
-import { Badge } from '@/components/ui/badge'
+import { TileGrid } from '@/components/common/Tile'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useAuth } from '@/features/auth/AuthProvider'
+import { CertificateTile } from '@/features/certification/CertificateTile'
 import { ResultTiles } from '@/features/certification/ResultTiles'
 import { useMyResults } from '@/features/certification/useMyResults'
 import { CourseFilterNote } from '@/features/learning/CourseFilterNote'
 import { useCourseFilter } from '@/features/learning/course-filter'
 import { listMyCertificates, listProgrammes } from '@/services/learning'
+import { getMyProfileName } from '@/services/profile'
 
 const PATH = '/participant/certification'
 
 /**
- * Certificates: a tile for each one; it opens the certificate itself with the marks. Opened from one course, the
+ * Certificates: a tile for each one earned, with the course name and a picture of the certificate (PA-30-08); it
+ * opens the certificate itself with the marks. Opened from one course, the
  * certificate of that course is shown straight away, or its marks if there is no certificate yet.
  */
 export function CertificationPage() {
@@ -28,11 +29,16 @@ export function CertificationPage() {
     enabled: !!user,
   })
   const programmes = useQuery({ queryKey: ['learning', 'programmes'], queryFn: listProgrammes })
+  const name = useQuery({
+    queryKey: ['profile', 'name', user?.id],
+    queryFn: () => getMyProfileName(user!.id),
+    enabled: !!user,
+  })
   const results = useMyResults(user?.id)
   const pName = new Map((programmes.data ?? []).map((p) => [p.id, p.name]))
 
   if (certs.isError) return <ErrorState error={certs.error} onRetry={() => certs.refetch()} />
-  if (certs.isPending || results.isPending) return <Skeleton className="h-64" />
+  if (certs.isPending || results.isPending || name.isPending) return <Skeleton className="h-64" />
 
   const mine = certs.data.filter((c) => !course || c.programme_id === course)
   const myResults = results.list.filter((r) => !course || r.programmeId === course)
@@ -52,25 +58,13 @@ export function CertificationPage() {
         ) : (
           <TileGrid>
             {mine.map((c) => (
-              <Link
+              <CertificateTile
                 key={c.id}
                 to={`${PATH}/${c.id}`}
-                className="grid rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
-              >
-                <Tile
-                  seed={c.programme_id}
-                  icon={Award}
-                  label={c.certificate_number}
-                  title={pName.get(c.programme_id) ?? 'Certificate'}
-                  badge={
-                    <Badge variant="outline" className="bg-white/90 text-foreground">
-                      {c.status}
-                    </Badge>
-                  }
-                >
-                  <p>Issued {new Date(c.issued_at).toLocaleDateString('en-GB')}</p>
-                </Tile>
-              </Link>
+                holderName={name.data ?? 'Participant'}
+                programmeName={pName.get(c.programme_id) ?? 'Certificate'}
+                certificate={c}
+              />
             ))}
           </TileGrid>
         )}

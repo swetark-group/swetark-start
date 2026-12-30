@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**30 Dec 2026 — Certificates as pictures (branch `feat/certificate-pictures`; NOT live: needs a yes to merge).** PA-30-08, CHANGELOG 0.95.0. No database change. Checked in a local render with made-up data at desktop and phone width; not tried on the live site. Only GPFP had an issued certificate on stdp-dev (read-only count).
+
 **30 Dec 2026 — Question level mix hidden from participants (#178, merged and published; not tried on the live site).** PA-30-07, CHANGELOG 0.94.1. No database change. Read-only count on stdp-dev after the upload: GPFP 1,800 questions in 18 chapters, GIFTIFSC 2,013, DPEO 1,508. Offered, not yet answered: remove the internal "Proposed design PD-…" notes from participant pages.
 
 **30 Dec 2026 — Any course code; no MCQ limit (#176, merged and published; not tried on the live site).** With the Project Authority's yes, migration 20270164000100 was APPLIED to stdp-dev (version fixed; checked: new code rule and unique index present, signed-in users may update the code, anon may not). Publish and CI succeeded. PA-30-05/06. Read-only check of stdp-dev before the change: GPFP, GIFTIFSC and DPEO each have their book and cover and NO questions (their uploads hit the old 1,000 limit). Database timing on a throwaway Postgres: about 0.8 s per 250 questions at 6,000 in one chapter. Note: a question whose text is already in the same chapter is skipped, which matters now that a whole book is one chapter. A mock test still takes at most 200 questions and a final exam at most 500.

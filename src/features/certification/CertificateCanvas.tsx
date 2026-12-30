@@ -11,6 +11,9 @@ export interface CanvasText {
 
 const SERIF = '"Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif'
 
+/** A long course name is written smaller so that it stays on one line and clear of the design's own text. */
+export const fitSize = (size: number, text: string) => size * Math.min(1, 52 / Math.max(1, text.length))
+
 function place(f: FieldLayout): CSSProperties {
   return {
     position: 'absolute',
@@ -79,7 +82,16 @@ export function CertificateCanvas({
       <span style={{ ...place(layout.name), fontStyle: 'italic', fontWeight: 600, ...mark('name') }}>
         {text.name}
       </span>
-      <span style={{ ...place(layout.course), fontStyle: 'italic', ...mark('course') }}>{text.course}</span>
+      <span
+        style={{
+          ...place({ ...layout.course, size: fitSize(layout.course.size, text.course) }),
+          fontStyle: 'italic',
+          width: 'max-content',
+          ...mark('course'),
+        }}
+      >
+        {text.course}
+      </span>
       <span style={{ ...place(layout.date), letterSpacing: '0.04em', ...mark('date') }}>{text.date}</span>
       {layout.number && text.number && (
         <span style={{ ...place(layout.number), letterSpacing: '0.05em', ...mark('number') }}>
