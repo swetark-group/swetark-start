@@ -275,8 +275,9 @@ function AddChapter({
       const done: string[] = ['chapter created']
       try {
         if (file) {
-          await uploadChapterMaterial(programmeId, id, file)
+          const { coverSaved } = await uploadChapterMaterial(programmeId, id, file, { cover: whole })
           done.push('PDF uploaded')
+          if (whole) done.push(coverSaved ? 'cover taken from page 1' : 'no cover could be made from page 1')
         }
         if (parsed && parsed.questions.length > 0) {
           const r = await importChapterQuestions(id, parsed.questions)
@@ -354,10 +355,17 @@ function ChapterCard({
     },
     onError: fail,
   })
+  const coverPath = chapter.material_cover_path
+  const cover = useQuery({
+    queryKey: ['exam', 'cover', coverPath],
+    queryFn: () => materialUrl(coverPath!),
+    enabled: whole && !!coverPath,
+  })
   const upload = useMutation({
-    mutationFn: () => uploadChapterMaterial(chapter.programme_id, chapter.id, pdf!),
-    onSuccess: () => {
-      toast.success('Study material saved')
+    mutationFn: () => uploadChapterMaterial(chapter.programme_id, chapter.id, pdf!, { cover: whole }),
+    onSuccess: ({ coverSaved }) => {
+      if (whole && !coverSaved) toast.warning('The book is saved, but no cover could be made from page 1')
+      else toast.success(whole ? 'Book and cover saved' : 'Study material saved')
       setPdf(null)
       onChanged()
     },
@@ -424,6 +432,17 @@ function ChapterCard({
             <span className="text-muted-foreground">none uploaded yet</span>
           )}
         </p>
+        {whole && chapter.material_path && (
+          <div>
+            {cover.data ? (
+              <img src={cover.data} alt="Cover shown to students" className="max-h-48 rounded-md border" />
+            ) : (
+              !coverPath && (
+                <p className="text-muted-foreground">No cover yet: upload the book again to make one.</p>
+              )
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap items-end gap-2">
           <FormField
             label={chapter.material_path ? 'Replace the PDF' : 'Upload the PDF'}

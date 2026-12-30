@@ -14,8 +14,9 @@ import { materialUrl, myStudyMaterial, recordChapterOpened } from '@/services/ex
 const PATH = '/participant/study-material'
 
 /**
- * Chapter PDFs of the courses the signed-in person is enrolled in (proposed design PD-08.5): a tile per course,
- * and after choosing one, a tile per chapter. Opening a PDF counts that chapter in the course progress.
+ * Study material of the courses the signed-in person is enrolled in (proposed design PD-08.5, PD-08.10). A course
+ * with chapters: a tile per course, then a tile per chapter PDF. A course without chapters: its name, the cover of
+ * its book and the button that opens the book. Opening a PDF counts in the course progress.
  */
 export function StudyMaterialPage() {
   const course = useCourseFilter()
@@ -28,6 +29,7 @@ export function StudyMaterialPage() {
     byProgramme.set(r.programme_id, g)
   }
   const chosen = course ? byProgramme.get(course) : undefined
+  const isBook = (rows: NonNullable<typeof q.data>) => rows.length === 1 && rows[0]!.whole_course
 
   const open = async (chapterId: string, path: string) => {
     try {
@@ -51,7 +53,11 @@ export function StudyMaterialPage() {
       <PageHeader
         title={chosen ? chosen.name : 'Study material'}
         description={
-          chosen ? 'Chapter by chapter. Open a PDF to read it.' : 'Choose a course to see its chapters.'
+          !chosen
+            ? 'Your courses and their study material.'
+            : isBook(chosen.rows)
+              ? 'Open the book to read it.'
+              : 'Chapter by chapter. Open a PDF to read it.'
         }
         actions={
           course ? (
@@ -73,23 +79,32 @@ export function StudyMaterialPage() {
       )}
       {!course && (
         <TileGrid>
-          {[...byProgramme.entries()].map(([id, g]) => (
-            <Link
-              key={id}
-              to={courseLink(PATH, id)}
-              className="grid rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
-            >
-              <Tile seed={id} icon={BookOpen} title={g.name}>
-                <p>
-                  {g.rows.length} chapter{g.rows.length === 1 ? '' : 's'} ·{' '}
-                  {g.rows.filter((r) => r.material_path).length} with PDF
-                </p>
-              </Tile>
-            </Link>
-          ))}
+          {[...byProgramme.entries()].map(([id, g]) =>
+            isBook(g.rows) ? (
+              <BookTile key={id} name={g.name} book={g.rows[0]!} onOpen={(c, path) => void open(c, path)} />
+            ) : (
+              <Link
+                key={id}
+                to={courseLink(PATH, id)}
+                className="grid rounded-xl focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
+              >
+                <Tile seed={id} icon={BookOpen} title={g.name}>
+                  <p>
+                    {g.rows.length} chapter{g.rows.length === 1 ? '' : 's'} ·{' '}
+                    {g.rows.filter((r) => r.material_path).length} with PDF
+                  </p>
+                </Tile>
+              </Link>
+            ),
+          )}
         </TileGrid>
       )}
-      {chosen && (
+      {chosen && isBook(chosen.rows) && (
+        <TileGrid>
+          <BookTile name={chosen.name} book={chosen.rows[0]!} onOpen={(c, path) => void open(c, path)} />
+        </TileGrid>
+      )}
+      {chosen && !isBook(chosen.rows) && (
         <TileGrid>
           {chosen.rows.map((r) => (
             <Tile
@@ -112,5 +127,63 @@ export function StudyMaterialPage() {
         </TileGrid>
       )}
     </>
+  )
+}
+
+type Material = Awaited<ReturnType<typeof myStudyMaterial>>[number]
+
+/** A course without chapters: the course name, then the cover page of its book. */
+function BookTile({
+  name,
+  book,
+  onOpen,
+}: {
+  name: string
+  book: Material
+  onOpen: (chapterId: string, path: string) => void
+}) {
+  const cover = useQuery({
+    queryKey: ['study-material', 'cover', book.cover_path],
+    queryFn: () => materialUrl(book.cover_path!),
+    enabled: !!book.cover_path,
+    // The signed link lasts five minutes.
+    staleTime: 4 * 60 * 1000,
+  })
+  const path = book.material_path
+  const picture = cover.data ? (
+    <img src={cover.data} alt={`Cover of ${name}`} className="max-h-96 w-full rounded-md object-contain" />
+  ) : (
+    <span className="grid aspect-[3/4] max-h-96 w-full place-items-center rounded-md bg-muted">
+      <BookOpen className="size-12" aria-hidden />
+    </span>
+  )
+  return (
+    <Tile
+      seed={book.programme_id}
+      icon={BookOpen}
+      title={name}
+      footer={
+        path ? (
+          <Button size="sm" onClick={() => onOpen(book.chapter_id, path)}>
+            Open book
+          </Button>
+        ) : (
+          <span className="text-sm text-muted-foreground">Book not added yet</span>
+        )
+      }
+    >
+      {path ? (
+        <button
+          type="button"
+          aria-label={`Open the book of ${name}`}
+          className="rounded-md focus-visible:ring-[3px] focus-visible:ring-ring/40 focus-visible:outline-none"
+          onClick={() => onOpen(book.chapter_id, path)}
+        >
+          {picture}
+        </button>
+      ) : (
+        picture
+      )}
+    </Tile>
   )
 }

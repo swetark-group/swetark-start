@@ -27,17 +27,23 @@ import {
   myMockTests,
   saveMockAnswer,
   setMockTestTimer,
+  startFullMockTest,
   startMockTest,
   startMockTestFromMistakes,
   submitMockTest,
 } from '@/services/exam'
 
-/** Mock tests: practice papers from chosen chapters. Never recorded as an assessment result (proposed design PD-08.4). */
+/**
+ * Mock tests: practice papers from chosen chapters, or a full mock of the whole course. A course without chapters
+ * has only the full one. Never recorded as an assessment result (proposed design PD-08.4, PD-08.10).
+ */
 export function MockTestsPage() {
   const nav = useNavigate()
   const course = useCourseFilter()
   const qc = useQueryClient()
   const [picked, setPicked] = useState<Set<string>>(new Set())
+  /** The course chosen for a full mock; chapter ticks and a full mock exclude each other. */
+  const [full, setFull] = useState<string | null>(null)
   const [count, setCount] = useState('100')
   const [mistakesOnly, setMistakesOnly] = useState(false)
   const [timed, setTimed] = useState(false)
@@ -46,9 +52,12 @@ export function MockTestsPage() {
   const tests = useQuery({ queryKey: ['mock', 'list'], queryFn: myMockTests })
   const start = useMutation({
     mutationFn: async () => {
+      const ids = full ? selected.map((c) => c.chapter_id) : [...picked]
       const id = await (mistakesOnly
-        ? startMockTestFromMistakes([...picked], Number(count))
-        : startMockTest([...picked], Number(count)))
+        ? startMockTestFromMistakes(ids, Number(count))
+        : full
+          ? startFullMockTest(full, Number(count))
+          : startMockTest(ids, Number(count)))
       if (timed) {
         try {
           await setMockTestTimer(id, Number(minutes || count))
@@ -65,14 +74,16 @@ export function MockTestsPage() {
     onError: (e) => toast.error(toUserMessage(e)),
   })
   const shown = (chapters.data ?? []).filter((c) => !course || c.programme_id === course)
-  const shownTitles = new Set(shown.map((c) => c.chapter_title))
-  const shownTests = (tests.data ?? []).filter(
-    (t) => !course || (t.chapter_titles ?? []).some((x) => shownTitles.has(x)),
-  )
+  const shownTests = (tests.data ?? []).filter((t) => !course || t.programme_id === course)
   const programmeOfPicked = (chapters.data ?? []).find((c) => picked.has(c.chapter_id))?.programme_id
-  const available = (chapters.data ?? [])
-    .filter((c) => picked.has(c.chapter_id))
-    .reduce((s, c) => s + c.question_count, 0)
+  const selected = (chapters.data ?? []).filter((c) =>
+    full ? c.programme_id === full : picked.has(c.chapter_id),
+  )
+  // A full mock draws on every level; chapter mocks and the mistakes list leave Hard questions out.
+  const available = selected.reduce(
+    (s, c) => s + (full && !mistakesOnly ? c.full_count : c.question_count),
+    0,
+  )
 
   if (chapters.isError) return <ErrorState error={chapters.error} onRetry={() => chapters.refetch()} />
   const byProgramme = new Map<string, NonNullable<typeof chapters.data>>()
@@ -82,7 +93,7 @@ export function MockTestsPage() {
     <>
       <PageHeader
         title="My exams"
-        description="Practise with questions from one or more chapters. Mock tests use Basic and Intermediate questions only (the final exam also has harder ones), are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
+        description="Practise chapter by chapter (Basic and Intermediate questions) or take a full mock of the whole course (30% Basic, 60% Intermediate, 10% Hard). Mock tests are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
       />
       <ExamSections />
       <AssignedPractice />
@@ -102,38 +113,64 @@ export function MockTestsPage() {
             <CardTitle>Create a mock test</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4">
-            {[...byProgramme.entries()].map(([name, list]) => (
-              <fieldset key={name} className="grid gap-1 text-sm">
-                <legend className="mb-1 font-medium">{name}</legend>
-                {list.map((c) => (
-                  <label key={c.chapter_id} className="flex items-center gap-2">
+            {[...byProgramme.entries()].map(([name, list]) => {
+              const programme = list[0]!.programme_id
+              const whole = list[0]!.whole_course
+              const total = list.reduce((n, c) => n + c.full_count, 0)
+              return (
+                <fieldset key={programme} className="grid gap-1 text-sm">
+                  <legend className="mb-1 font-medium">{name}</legend>
+                  <label className="flex items-start gap-2">
                     <input
                       type="checkbox"
-                      checked={picked.has(c.chapter_id)}
-                      disabled={
-                        c.question_count === 0 ||
-                        (programmeOfPicked !== undefined && programmeOfPicked !== c.programme_id)
-                      }
+                      className="mt-1"
+                      checked={full === programme}
+                      disabled={total === 0}
                       onChange={(e) => {
-                        const next = new Set(picked)
-                        if (e.target.checked) next.add(c.chapter_id)
-                        else next.delete(c.chapter_id)
-                        setPicked(next)
+                        setFull(e.target.checked ? programme : null)
+                        setPicked(new Set())
                       }}
                     />
-                    {c.chapter_title}{' '}
-                    <span className="text-muted-foreground">({c.question_count} questions)</span>
+                    <span>
+                      {whole ? 'Mock test: whole syllabus' : 'Full mock test: all chapters'}{' '}
+                      <span className="text-muted-foreground">({total} questions)</span>
+                      <span className="block text-xs text-muted-foreground">
+                        30% Basic, 60% Intermediate, 10% Hard
+                      </span>
+                    </span>
                   </label>
-                ))}
-              </fieldset>
-            ))}
+                  {!whole &&
+                    list.map((c) => (
+                      <label key={c.chapter_id} className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={picked.has(c.chapter_id)}
+                          disabled={
+                            c.question_count === 0 ||
+                            (programmeOfPicked !== undefined && programmeOfPicked !== c.programme_id)
+                          }
+                          onChange={(e) => {
+                            const next = new Set(picked)
+                            if (e.target.checked) next.add(c.chapter_id)
+                            else next.delete(c.chapter_id)
+                            setPicked(next)
+                            setFull(null)
+                          }}
+                        />
+                        {c.chapter_title}{' '}
+                        <span className="text-muted-foreground">({c.question_count} questions)</span>
+                      </label>
+                    ))}
+                </fieldset>
+              )
+            })}
             <div className="max-w-xs">
               <FormField
                 label="Number of questions"
                 description={
-                  picked.size
-                    ? `${available} available in the chosen chapter(s)`
-                    : 'Choose at least one chapter'
+                  selected.length
+                    ? `${available} available in what you chose`
+                    : 'Choose a full mock or at least one chapter'
                 }
               >
                 <Input
@@ -192,7 +229,7 @@ export function MockTestsPage() {
               </span>
             </label>
             <div>
-              <Button disabled={picked.size === 0 || start.isPending} onClick={() => start.mutate()}>
+              <Button disabled={selected.length === 0 || start.isPending} onClick={() => start.mutate()}>
                 Start mock test
               </Button>
             </div>
@@ -208,7 +245,8 @@ export function MockTestsPage() {
             {shownTests.map((t) => (
               <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
                 <span>
-                  {new Date(t.started_at).toLocaleDateString()} · {(t.chapter_titles ?? []).join(', ')} ·{' '}
+                  {new Date(t.started_at).toLocaleDateString()} ·{' '}
+                  {t.is_full ? `Full mock: ${t.programme_name}` : (t.chapter_titles ?? []).join(', ')} ·{' '}
                   {t.question_count} questions
                 </span>
                 <span className="flex items-center gap-2">

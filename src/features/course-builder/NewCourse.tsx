@@ -132,8 +132,20 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
         const chapterId = await createChapter(programmeId, r.title.trim())
         say(`${label}: ${hasChapters ? 'created' : 'set up'}`)
         if (r.file) {
-          await uploadChapterMaterial(programmeId, chapterId, r.file)
+          const { coverSaved } = await uploadChapterMaterial(programmeId, chapterId, r.file, {
+            cover: !hasChapters,
+          })
           say(`${label}: PDF uploaded`)
+          // The screen moves to the new course when saved, so a missing cover is also shown as a notice.
+          if (!hasChapters && !coverSaved)
+            toast.warning('The book is saved, but no cover could be made from page 1')
+          if (!hasChapters)
+            say(
+              coverSaved
+                ? 'Cover taken from page 1 of the book'
+                : 'The cover could not be made from page 1; students see the course name without a picture',
+              coverSaved,
+            )
         }
         const parsed = parseQuestionText(r.csv)
         if (parsed && parsed.questions.length > 0) {
@@ -265,7 +277,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
                 checked={hasChapters}
                 onChange={() => setHasChapters(true)}
               />
-              Yes, it has chapters (a PDF and MCQs for each)
+              Yes, it has chapters (a PDF, MCQs and mock tests chapter-wise)
             </label>
             <label className="flex items-center gap-2">
               <input
@@ -274,7 +286,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
                 checked={!hasChapters}
                 onChange={() => setHasChapters(false)}
               />
-              No chapters: one PDF and one set of MCQs for the whole course
+              No chapters: one book, one set of MCQs and one mock test for the whole syllabus
             </label>
           </fieldset>
           {hasChapters && (
@@ -292,7 +304,12 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
                   <Input value={r.title} onChange={(e) => setRow(i, { title: e.target.value })} />
                 </FormField>
               )}
-              <FormField label="Study material (PDF, up to 25 MB)">
+              <FormField
+                label={hasChapters ? 'Study material (PDF, up to 50 MB)' : 'The book (PDF, up to 50 MB)'}
+                description={
+                  hasChapters ? undefined : 'Page 1 of the book is shown to students as its cover.'
+                }
+              >
                 <input
                   type="file"
                   accept="application/pdf,.pdf"

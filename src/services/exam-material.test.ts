@@ -16,12 +16,13 @@ describe('study material helpers', () => {
   it('a replacement gets a new path', () => {
     expect(buildMaterialPath('p', 'c', 'a.pdf', 1)).not.toBe(buildMaterialPath('p', 'c', 'a.pdf', 2))
   })
-  it('accepts only a non-empty PDF up to 25 MB', () => {
+  it('accepts only a non-empty PDF up to 50 MB', () => {
     const pdf = (size: number, name = 'a.pdf', type = 'application/pdf') =>
       ({ name, type, size }) as unknown as File
     expect(checkMaterialFile(pdf(1000))).toBeNull()
     expect(checkMaterialFile(pdf(0))).toMatch(/empty/)
-    expect(checkMaterialFile(pdf(26 * 1024 * 1024))).toMatch(/25 MB/)
+    expect(checkMaterialFile(pdf(40 * 1024 * 1024))).toBeNull()
+    expect(checkMaterialFile(pdf(51 * 1024 * 1024))).toMatch(/50 MB/)
     expect(checkMaterialFile(pdf(10, 'a.docx', 'application/msword'))).toMatch(/PDF/)
   })
 })

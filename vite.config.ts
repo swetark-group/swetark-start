@@ -1,14 +1,28 @@
 /// <reference types="vitest/config" />
+import { readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
+
+/** pdf.js loads its picture decoders by fixed file names, so copy them into the build unrenamed. */
+function pdfjsWasm(): Plugin {
+  const dir = fileURLToPath(new URL('./node_modules/pdfjs-dist/wasm/', import.meta.url))
+  return {
+    name: 'pdfjs-wasm',
+    apply: 'build',
+    generateBundle() {
+      for (const name of readdirSync(dir))
+        this.emitFile({ type: 'asset', fileName: `pdfjs-wasm/${name}`, source: readFileSync(dir + name) })
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   // '/' normally; '/<repository>/' when published on GitHub Pages (set by the Pages workflow).
   base: process.env.VITE_BASE || '/',
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), pdfjsWasm()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -161,7 +161,9 @@ export function LearningPage() {
                             <p className="text-xs">
                               <strong className="text-foreground">{pr.percent}%</strong> ·{' '}
                               {read && read.chapters_total > 0
-                                ? `${read.chapters_opened} of ${read.chapters_total} chapters opened`
+                                ? read.chapters_total === 1
+                                  ? `Study material ${read.chapters_opened ? 'opened' : 'not opened yet'}`
+                                  : `${read.chapters_opened} of ${read.chapters_total} chapters opened`
                                 : `${pr.courses_done}/${pr.courses_total} courses`}{' '}
                               · {pr.assessments_passed}/{pr.assessments_total} assessments ·{' '}
                               {pr.milestones_reached}/{pr.milestones_total} milestones

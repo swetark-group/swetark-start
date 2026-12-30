@@ -25,6 +25,16 @@ vi.mock('@/services/exam', () => ({
       chapter_title: 'GIFT chapter',
       material_path: 'b.pdf',
     },
+    {
+      programme_id: 'p3',
+      programme_name: 'Banking Basics',
+      chapter_id: 'c3',
+      chapter_sequence: 1,
+      chapter_title: 'Banking Basics',
+      material_path: 'book.pdf',
+      whole_course: true,
+      cover_path: 'book.pdf.cover.jpg',
+    },
   ]),
 }))
 
@@ -58,5 +68,15 @@ describe('StudyMaterialPage', () => {
     await waitFor(() => expect(opened).toHaveBeenCalledWith('c2'))
     expect(tab).toHaveBeenCalled()
     expect(screen.getByRole('link', { name: /All courses/ })).toBeInTheDocument()
+  })
+  it('shows a course without chapters as its name, the cover of its book and Open book', async () => {
+    const tab = vi.spyOn(window, 'open').mockReturnValue(null)
+    show('/participant/study-material')
+    expect(await screen.findByRole('img', { name: 'Cover of Banking Basics' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Banking Basics' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /Banking Basics/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Open book' }))
+    await waitFor(() => expect(opened).toHaveBeenCalledWith('c3'))
+    expect(tab).toHaveBeenCalled()
   })
 })

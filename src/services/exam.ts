@@ -1,3 +1,4 @@
+import { renderPdfCover } from '@/features/course-builder/pdf-cover'
 import { requireSupabase } from '@/lib/supabase'
 import type { ImportQuestion } from '@/features/exam/csv'
 import type { Json } from '@/types/database.types'
@@ -178,7 +179,7 @@ export async function listChapters() {
   const { data, error } = await requireSupabase()
     .from('exam_chapters')
     .select(
-      'id, programme_id, title, sequence, status, material_path, material_name, material_size, material_updated_at',
+      'id, programme_id, title, sequence, status, material_path, material_name, material_size, material_cover_path, material_updated_at',
     )
     .eq('status', 'active')
     .order('programme_id')
@@ -272,6 +273,15 @@ export async function myActivityStreak() {
 export async function startMockTest(chapterIds: string[], count: number) {
   const { data, error } = await requireSupabase().rpc('start_mock_test', {
     p_chapter_ids: chapterIds,
+    p_count: count,
+  })
+  if (error) throw error
+  return data
+}
+/** A mock over every chapter of one course: 30% Basic, 60% Intermediate, 10% Hard. */
+export async function startFullMockTest(programmeId: string, count: number) {
+  const { data, error } = await requireSupabase().rpc('start_full_mock_test', {
+    p_programme_id: programmeId,
     p_count: count,
   })
   if (error) throw error
@@ -399,7 +409,7 @@ export async function withdrawRemedialPlan(id: string) {
 
 // ---- course builder: study material, chapter rename and question replacement (proposed design PD-08.5)
 export const MATERIAL_BUCKET = 'course-materials'
-export const MAX_MATERIAL_BYTES = 25 * 1024 * 1024
+export const MAX_MATERIAL_BYTES = 50 * 1024 * 1024
 
 /** Storage path for a chapter's PDF: <programme>/<chapter>/<timestamp>-<safe name>. A replacement is always a new path. */
 export function buildMaterialPath(
@@ -421,26 +431,43 @@ export function checkMaterialFile(file: File): string | null {
   if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf'))
     return 'Study material must be a PDF.'
   if (file.size === 0) return 'The PDF is empty.'
-  if (file.size > MAX_MATERIAL_BYTES) return 'The PDF is larger than 25 MB.'
+  if (file.size > MAX_MATERIAL_BYTES) return 'The PDF is larger than 50 MB.'
   return null
 }
 
-export async function uploadChapterMaterial(programmeId: string, chapterId: string, file: File) {
+/**
+ * Uploads a chapter's PDF. With `cover`, page 1 is also saved as the picture shown to students (used for the one
+ * book of a course without chapters). Returns whether a cover was saved.
+ */
+export async function uploadChapterMaterial(
+  programmeId: string,
+  chapterId: string,
+  file: File,
+  { cover = false }: { cover?: boolean } = {},
+): Promise<{ coverSaved: boolean }> {
   const problem = checkMaterialFile(file)
   if (problem) throw new Error(problem)
   const sb = requireSupabase()
   const path = buildMaterialPath(programmeId, chapterId, file.name)
-  const { error: upErr } = await sb.storage
-    .from(MATERIAL_BUCKET)
-    .upload(path, file, { upsert: false, contentType: 'application/pdf', cacheControl: 'private, max-age=0' })
-  if (upErr) throw upErr
+  const image = cover ? await renderPdfCover(file) : null
+  const put = async (name: string, body: Blob, contentType: string) => {
+    const { error } = await sb.storage
+      .from(MATERIAL_BUCKET)
+      .upload(name, body, { upsert: false, contentType, cacheControl: 'private, max-age=0' })
+    if (error) throw error
+  }
+  await put(path, file, 'application/pdf')
+  const coverPath = image ? `${path}.cover.jpg` : null
+  if (image && coverPath) await put(coverPath, image, 'image/jpeg')
   const { error } = await sb.rpc('set_chapter_material', {
     p_chapter_id: chapterId,
     p_path: path,
     p_name: file.name.slice(0, 200),
     p_size: file.size,
+    ...(coverPath ? { p_cover_path: coverPath } : {}),
   })
   if (error) throw error
+  return { coverSaved: coverPath !== null }
 }
 
 /** The participant opened this chapter's PDF; it then counts in their progress. */

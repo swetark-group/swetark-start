@@ -106,7 +106,9 @@ export function ParticipantsTab({ programmeId }: { programmeId: string }) {
                             {s.passed
                               ? 'Passed'
                               : s.chapters_total > 0
-                                ? `${s.chapters_opened} of ${s.chapters_total} chapters opened`
+                                ? s.chapters_total === 1
+                                  ? `Study material ${s.chapters_opened ? 'opened' : 'not opened yet'}`
+                                  : `${s.chapters_opened} of ${s.chapters_total} chapters opened`
                                 : 'No chapter PDF yet'}
                           </span>
                         </span>

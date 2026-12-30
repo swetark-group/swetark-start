@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.93.0 — 2026-12-30 — Full mock test; one book with its cover
+
+Asked for by the Project Authority.
+
+- Courses with chapters: a full mock test over all chapters (30% Basic, 60% Intermediate, 10% Hard) beside the chapter-wise mocks.
+- Courses without chapters: one book, shown by course name and the cover from its page 1, and one mock test over the whole syllabus with the same mix. Opening the book shows 50% progress.
+- Study files can be up to 50 MB (was 25 MB).
+- Needs migration 20270163000100.
+
 ## 0.92.1 — 2026-12-27 — Contact address
 
 On the Project Authority's instruction, the Privacy policy and Terms of use give automation@swetark.com as the contact address, replacing the earlier one.
