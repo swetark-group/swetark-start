@@ -4,6 +4,10 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.93.1 — 2026-12-30 — Saving one book for a whole course
+
+Reported by the Project Authority. In Course builder, a course with no chapters yet could not be given its book: the save button under "whole course" stayed greyed out (a fault since 15 Dec). It now saves once a PDF or MCQ file is chosen, and reads "Save book and MCQs".
+
 ## 0.93.0 — 2026-12-30 — Full mock test; one book with its cover
 
 Asked for by the Project Authority.

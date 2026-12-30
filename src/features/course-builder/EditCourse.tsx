@@ -309,7 +309,10 @@ function AddChapter({
           <Input value={title} onChange={(e) => setTitle(e.target.value)} />
         </FormField>
       )}
-      <FormField label="Study material (PDF)" error={fileProblem ?? undefined}>
+      <FormField
+        label={whole ? 'The book (PDF, up to 50 MB)' : 'Study material (PDF)'}
+        error={fileProblem ?? undefined}
+      >
         <input
           type="file"
           accept="application/pdf,.pdf"
@@ -319,11 +322,17 @@ function AddChapter({
       </FormField>
       <QuestionsCsv text={csv} onText={setCsv} />
       <div>
+        {/* The whole-course form has no name box (the course name is used): it needs a book or questions. */}
         <Button
-          disabled={add.isPending || !title.trim() || !!fileProblem || (!!parsed && parsed.errors.length > 0)}
+          disabled={
+            add.isPending ||
+            (whole ? !file && !parsed : !title.trim()) ||
+            !!fileProblem ||
+            (!!parsed && parsed.errors.length > 0)
+          }
           onClick={() => add.mutate()}
         >
-          Add chapter
+          {whole ? 'Save book and MCQs' : 'Add chapter'}
         </Button>
       </div>
     </fieldset>
