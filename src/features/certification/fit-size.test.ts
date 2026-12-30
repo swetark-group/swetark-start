@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fitSize } from './CertificateCanvas'
+import { fitSize } from './fit-size'
 
 describe('fitSize', () => {
   it('leaves short course names alone and shrinks long ones', () => {

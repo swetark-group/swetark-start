@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { fitSize } from './fit-size'
 import type { DesignLayout, FieldKey, FieldLayout } from '@/services/certificate-designs'
 
 export interface CanvasText {
@@ -10,9 +11,6 @@ export interface CanvasText {
 }
 
 const SERIF = '"Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif'
-
-/** A long course name is written smaller so that it stays on one line and clear of the design's own text. */
-export const fitSize = (size: number, text: string) => size * Math.min(1, 52 / Math.max(1, text.length))
 
 function place(f: FieldLayout): CSSProperties {
   return {
