@@ -93,7 +93,7 @@ export function MockTestsPage() {
     <>
       <PageHeader
         title="My exams"
-        description="Practise chapter by chapter (Basic and Intermediate questions) or take a full mock of the whole course (30% Basic, 60% Intermediate, 10% Hard). Mock tests are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
+        description="Practise chapter by chapter or take a full mock of the whole course. Mock tests are open book, unlimited, and never count towards your results. Proposed design PD-08.4."
       />
       <ExamSections />
       <AssignedPractice />
@@ -134,9 +134,6 @@ export function MockTestsPage() {
                     <span>
                       {whole ? 'Mock test: whole syllabus' : 'Full mock test: all chapters'}{' '}
                       <span className="text-muted-foreground">({total} questions)</span>
-                      <span className="block text-xs text-muted-foreground">
-                        30% Basic, 60% Intermediate, 10% Hard
-                      </span>
                     </span>
                   </label>
                   {!whole &&
