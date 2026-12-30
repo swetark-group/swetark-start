@@ -32,6 +32,7 @@ export function Tile({
   label,
   badge,
   title,
+  titleInBand,
   children,
   footer,
   className,
@@ -44,6 +45,8 @@ export function Tile({
   /** Something shown at the right of the band, such as a status badge. */
   badge?: ReactNode
   title: ReactNode
+  /** Put the title in the coloured band, where the label would be, instead of under it. */
+  titleInBand?: boolean
   children?: ReactNode
   footer?: ReactNode
   className?: string
@@ -65,12 +68,16 @@ export function Tile({
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/20 transition-transform duration-300 group-hover/tile:scale-110">
             <Icon className="size-5" aria-hidden />
           </span>
-          {label && <span className="truncate text-sm font-semibold tracking-wide">{label}</span>}
+          {titleInBand ? (
+            <h3 className="text-base leading-snug font-semibold">{title}</h3>
+          ) : (
+            label && <span className="truncate text-sm font-semibold tracking-wide">{label}</span>
+          )}
         </span>
         {badge}
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <h3 className="text-base leading-snug font-semibold">{title}</h3>
+        {!titleInBand && <h3 className="text-base leading-snug font-semibold">{title}</h3>}
         {children && <div className="grid gap-2 text-sm text-muted-foreground">{children}</div>}
       </div>
       {footer && (

@@ -4,6 +4,14 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.95.3 — 2026-12-30 — Certificate tile layout
+
+Asked for by the Project Authority.
+
+- The course name is in the coloured strip, where the certificate number was.
+- "Issued" sits beside "Open certificate", in a rounded box.
+- The certificate number stays printed on the certificate. No database change.
+
 ## 0.95.2 — 2026-12-30 — Star button and Development label removed
 
 Asked for by the Project Authority.

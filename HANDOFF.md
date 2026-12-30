@@ -4,6 +4,8 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
+**30 Dec 2026 — Certificate tile layout (branch `feat/certificate-tile-layout`; NOT live: needs a yes to merge).** CHANGELOG 0.95.3. Course name in the band, status beside "Open certificate"; the number stays on the certificate itself. No database change.
+
 **30 Dec 2026 — Star button and "Development" label removed (#184, merged and published; not tried on the live site).** CHANGELOG 0.95.2. The live site still runs on `stdp-dev`; only the label is gone. No database change.
 
 **30 Dec 2026 — Cursor ring removed (#182, merged and published; not tried on the live site).** CHANGELOG 0.95.1. `CursorEffects.tsx` and its styles deleted; the header button now only switches motion effects. No database change.
