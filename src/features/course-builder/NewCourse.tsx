@@ -183,7 +183,7 @@ export function NewCourse({ onCreated }: { onCreated: (programmeId: string) => v
           <CardTitle>1. Course details</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-2">
-          <FormField label="Programme code" description="Short and unique, e.g. GPFP">
+          <FormField label="Programme code" description="Any code you like, up to 30 characters, e.g. GPFP">
             <Input
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}

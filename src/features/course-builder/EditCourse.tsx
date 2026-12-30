@@ -113,6 +113,7 @@ function Details({
   onSaved: () => void
 }) {
   const [f, setF] = useState({
+    code: programme.code,
     name: programme.name,
     description: programme.description ?? '',
     status: programme.status,
@@ -141,6 +142,7 @@ function Details({
   const save = useMutation({
     mutationFn: async () => {
       await updateProgramme(programme.id, {
+        ...(f.code.trim() !== programme.code ? { code: f.code.trim() } : {}),
         name: f.name.trim(),
         description: f.description.trim() || null,
         status: f.status as 'draft' | 'published' | 'retired',
@@ -178,6 +180,9 @@ function Details({
         </CardTitle>
       </CardHeader>
       <CardContent className="grid gap-3 sm:grid-cols-2">
+        <FormField label="Programme code">
+          <Input value={f.code} maxLength={30} onChange={(e) => setF({ ...f, code: e.target.value })} />
+        </FormField>
         <FormField label="Course name">
           <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
         </FormField>

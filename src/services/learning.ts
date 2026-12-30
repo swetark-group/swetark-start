@@ -11,6 +11,12 @@ export async function listProgrammes() {
 }
 export type Programme = Awaited<ReturnType<typeof listProgrammes>>[number]
 
+/** The code is the only thing about a course that must differ from every other course. */
+const codeTaken = (error: { code?: string; message: string }) =>
+  error.code === '23505' && /code/.test(error.message)
+    ? new Error('Another course already uses that programme code.')
+    : error
+
 export async function createProgramme(i: {
   code: string
   name: string
@@ -22,7 +28,7 @@ export async function createProgramme(i: {
   const { data, error } = await requireSupabase()
     .from('programmes')
     .insert({
-      code: i.code.trim().toUpperCase(),
+      code: i.code.trim(),
       name: i.name.trim(),
       description: i.description?.trim() || null,
       capacity: i.capacity ?? null,
@@ -31,13 +37,14 @@ export async function createProgramme(i: {
     })
     .select('id')
     .single()
-  if (error) throw error
+  if (error) throw codeTaken(error)
   return data.id
 }
 
 export async function updateProgramme(
   id: string,
   patch: {
+    code?: string
     status?: 'draft' | 'published' | 'retired'
     capacity?: number | null
     name?: string
@@ -47,7 +54,7 @@ export async function updateProgramme(
   },
 ) {
   const { error } = await requireSupabase().from('programmes').update(patch).eq('id', id)
-  if (error) throw error
+  if (error) throw codeTaken(error)
 }
 
 export type ProgrammeDeleteImpact = {
