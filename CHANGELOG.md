@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.95.1 — 2026-12-30 — Cursor effect removed
+
+Asked for by the Project Authority.
+
+- The ring that followed the mouse pointer is gone; only the normal pointer shows.
+- The header button now switches motion effects only.
+
 ## 0.95.0 — 2026-12-30 — Certificates shown as pictures
 
 Asked for by the Project Authority (PA-30-08).

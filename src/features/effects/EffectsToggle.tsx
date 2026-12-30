@@ -10,8 +10,8 @@ export function EffectsToggle() {
       variant="ghost"
       size="icon"
       aria-pressed={on}
-      aria-label="Cursor and motion effects"
-      title={on ? 'Turn off cursor and motion effects' : 'Turn on cursor and motion effects'}
+      aria-label="Motion effects"
+      title={on ? 'Turn off motion effects' : 'Turn on motion effects'}
       onClick={() => {
         setEffects(!on)
         setOn(!on)

@@ -1,5 +1,4 @@
 const KEY = 'stdp.effects'
-export const EFFECTS_EVENT = 'stdp:effects'
 
 /** Effects are on by default, except for people whose system asks for reduced motion. A saved choice wins. */
 export function effectsEnabled(): boolean {
@@ -24,5 +23,4 @@ export function setEffects(on: boolean) {
     // choice only lasts for this visit
   }
   applyEffects(on)
-  window.dispatchEvent(new Event(EFFECTS_EVENT))
 }
