@@ -4,7 +4,7 @@
 **Repository:** `swetark-group/swetark-talent-development-programme` (private) · **Working branch:** `feature/phase-02-master-data-config` (Phase 01 is on `main` and `develop`) · **Supabase:** `stdp-dev`
 **Next session starts here.** Read `CLAUDE.md` first.
 
-**30 Dec 2026 — Certificates as pictures (branch `feat/certificate-pictures`; NOT live: needs a yes to merge).** PA-30-08, CHANGELOG 0.95.0. No database change. Checked in a local render with made-up data at desktop and phone width; not tried on the live site. Only GPFP had an issued certificate on stdp-dev (read-only count).
+**30 Dec 2026 — Certificates as pictures (#180, merged and published; not tried on the live site).** PA-30-08, CHANGELOG 0.95.0. No database change. Checked in a local render with made-up data at desktop and phone width; not tried on the live site. Only GPFP had an issued certificate on stdp-dev (read-only count).
 
 **30 Dec 2026 — Question level mix hidden from participants (#178, merged and published; not tried on the live site).** PA-30-07, CHANGELOG 0.94.1. No database change. Read-only count on stdp-dev after the upload: GPFP 1,800 questions in 18 chapters, GIFTIFSC 2,013, DPEO 1,508. Offered, not yet answered: remove the internal "Proposed design PD-…" notes from participant pages.
 
