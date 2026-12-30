@@ -4,6 +4,13 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.94.1 — 2026-12-30 — Question level mix hidden from participants
+
+Asked for by the Project Authority (PA-30-07).
+
+- The Mock tests screen no longer shows the Basic / Intermediate / Hard mix. Papers are built as before; administrators still see the levels.
+- No database change.
+
 ## 0.94.0 — 2026-12-30 — Any course code; no limit on MCQs
 
 Asked for by the Project Authority.
@@ -11,7 +18,7 @@ Asked for by the Project Authority.
 - A programme code can be any text up to 30 characters, and can be changed in Course builder. Two courses cannot share one.
 - A question file of any length is accepted: it is sent to the database 250 questions at a time (before: an error above 1,000).
 - Question counts are correct above 1,000.
-- Needs migration 20270164000100.
+- Migration 20270164000100 applied to stdp-dev; published (#176).
 
 ## 0.93.1 — 2026-12-30 — Saving one book for a whole course
 

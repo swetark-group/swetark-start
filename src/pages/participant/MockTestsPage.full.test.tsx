@@ -52,6 +52,8 @@ describe('MockTestsPage full mock', () => {
     expect(screen.getByRole('checkbox', { name: /First chapter/ })).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: /Mock test: whole syllabus/ })).toBeInTheDocument()
     expect(screen.queryByRole('checkbox', { name: /^One Book/ })).toBeNull()
+    // PA-30-07: the mix of question levels is never shown to participants.
+    expect(document.body).not.toHaveTextContent(/Basic|Intermediate|Hard|\d+%/)
   })
   it('starts a full mock with the chosen number of questions', async () => {
     show()

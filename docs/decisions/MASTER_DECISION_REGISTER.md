@@ -120,6 +120,7 @@ Instructions of 26 Dec 2026 (menus and screens; details in CHANGELOG 0.91.0):
 | PA-30-04 | For a course without chapters, opening the book shows 50% progress; passing the final exam shows 100% (follows PA-26-05).                                                                                                   |
 | PA-30-05 | The administrator can give a course any programme code (up to 30 characters) and change it later; no two courses may share one.                                                                                             |
 | PA-30-06 | There is no limit on the number of MCQs that can be uploaded.                                                                                                                                                               |
+| PA-30-07 | Students and participants are not shown the mix of question levels (Basic, Intermediate, Hard); the papers are built the same way.                                                                                          |
 
 ---
 
