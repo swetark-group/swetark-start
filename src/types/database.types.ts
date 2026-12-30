@@ -2005,6 +2005,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          material_cover_path: string | null
           material_name: string | null
           material_path: string | null
           material_size: number | null
@@ -2019,6 +2020,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          material_cover_path?: string | null
           material_name?: string | null
           material_path?: string | null
           material_size?: number | null
@@ -2032,6 +2034,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          material_cover_path?: string | null
           material_name?: string | null
           material_path?: string | null
           material_size?: number | null
@@ -3106,6 +3109,7 @@ export type Database = {
           duration_minutes: number | null
           expires_at: string | null
           id: string
+          is_full: boolean
           participant_id: string
           programme_id: string
           question_count: number
@@ -3121,6 +3125,7 @@ export type Database = {
           duration_minutes?: number | null
           expires_at?: string | null
           id?: string
+          is_full?: boolean
           participant_id: string
           programme_id: string
           question_count: number
@@ -3135,6 +3140,7 @@ export type Database = {
           duration_minutes?: number | null
           expires_at?: string | null
           id?: string
+          is_full?: boolean
           participant_id?: string
           programme_id?: string
           question_count?: number
@@ -7671,9 +7677,11 @@ export type Database = {
         Returns: {
           chapter_id: string
           chapter_title: string
+          full_count: number
           programme_id: string
           programme_name: string
           question_count: number
+          whole_course: boolean
         }[]
       }
       mock_paper: {
@@ -7795,6 +7803,8 @@ export type Database = {
           duration_minutes: number
           expires_at: string
           id: string
+          is_full: boolean
+          programme_id: string
           programme_name: string
           question_count: number
           raw_score: number
@@ -7879,11 +7889,13 @@ export type Database = {
           chapter_id: string
           chapter_sequence: number
           chapter_title: string
+          cover_path: string
           material_name: string
           material_path: string
           material_size: number
           programme_id: string
           programme_name: string
+          whole_course: boolean
         }[]
       }
       my_study_progress: {
@@ -8629,6 +8641,7 @@ export type Database = {
       set_chapter_material: {
         Args: {
           p_chapter_id: string
+          p_cover_path?: string
           p_name: string
           p_path: string
           p_size: number
@@ -8899,6 +8912,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      start_full_mock_test: {
+        Args: { p_count: number; p_programme_id: string }
+        Returns: string
       }
       start_mock_test: {
         Args: { p_chapter_ids: string[]; p_count: number }

@@ -170,9 +170,9 @@ export function ChapterBank({
               <p className="text-sm text-muted-foreground">
                 Basic <strong>{levelTotal.basic}</strong> · Intermediate{' '}
                 <strong>{levelTotal.intermediate}</strong> · Hard <strong>{levelTotal.hard}</strong>. Mock
-                tests can use {levelTotal.basic + levelTotal.intermediate} (Basic and Intermediate only). The
-                final exam uses only Hard (60%) and Intermediate (40%), never Basic; if one of the two runs
-                short the other fills the gap.
+                tests can use {levelTotal.basic + levelTotal.intermediate} (chapter mocks: Basic and
+                Intermediate only). The final exam uses only Hard (60%) and Intermediate (40%), never Basic;
+                if one of the two runs short the other fills the gap.
               </p>
             )}
             {canManage &&
