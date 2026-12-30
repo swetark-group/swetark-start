@@ -1,6 +1,6 @@
 # SWETARK START — Swetark Talent Advancement, Recruitment & Transformation
 
-*From Potential to Global Professional Excellence.* Renamed on 19 Dec 2026 from "Swetark Talent Development Programme (STDP)". Internal names (database `stdp-dev`, `stdp_id` columns, `STDP-…` identifiers and certificate numbers) are unchanged.
+_From Potential to Global Professional Excellence._ Renamed on 19 Dec 2026 from "Swetark Talent Development Programme (STDP)". Internal names (database `stdp-dev`, `stdp_id` columns, `STDP-…` identifiers and certificate numbers) are unchanged.
 
 A unified, enterprise talent-development platform for **Swetark Group**: professional identity and Digital Skill Passport, verification, competency intelligence, learning, assessment, certification, employment opportunities, faculty and institutional partnerships, commercial operations and management intelligence — delivered as **one web application at one URL** (proposed `https://stdp.swetark.com`).
 
@@ -30,26 +30,26 @@ Local sign-in accounts (synthetic): `participant@stdp.test`, `orgadmin@stdp.test
 
 ### Environment variables
 
-| Variable | Purpose |
-| --- | --- |
-| `VITE_SUPABASE_URL` | Supabase project URL (local: `http://127.0.0.1:54321`) |
+| Variable                 | Purpose                                                             |
+| ------------------------ | ------------------------------------------------------------------- |
+| `VITE_SUPABASE_URL`      | Supabase project URL (local: `http://127.0.0.1:54321`)              |
 | `VITE_SUPABASE_ANON_KEY` | **Anon / publishable** key only — never the service-role/secret key |
-| `VITE_APP_URL` | Public base URL used in auth e-mail links |
-| `VITE_APP_ENV` | `development` \| `preview` \| `production` (shows an environment badge outside production) |
+| `VITE_APP_URL`           | Public base URL used in auth e-mail links                           |
+| `VITE_APP_ENV`           | `development` \| `preview` \| `production` (no on-screen label)     |
 
-Without Supabase configuration the app shows a *Configuration required* screen instead of failing.
+Without Supabase configuration the app shows a _Configuration required_ screen instead of failing.
 
 ## Scripts
 
-| Command | Does |
-| --- | --- |
-| `npm run dev` / `build` / `preview` | Develop, build, serve the build |
-| `npm run verify` | Lint + typecheck + unit tests + build + secret scan |
-| `npm test` | Vitest unit and integration tests |
-| `npm run test:db` | Applies every migration to a clean throwaway PostgreSQL and runs the RLS/security suite |
-| `npm run test:e2e` | Playwright smoke tests (desktop + mobile). `PW_CHANNEL=chrome` uses installed Chrome |
-| `npm run db:types` | Regenerate `src/types/database.types.ts` from the local Supabase schema |
-| `npm run secrets:check` | Scan files for keys, tokens and credentials |
+| Command                             | Does                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------- |
+| `npm run dev` / `build` / `preview` | Develop, build, serve the build                                                         |
+| `npm run verify`                    | Lint + typecheck + unit tests + build + secret scan                                     |
+| `npm test`                          | Vitest unit and integration tests                                                       |
+| `npm run test:db`                   | Applies every migration to a clean throwaway PostgreSQL and runs the RLS/security suite |
+| `npm run test:e2e`                  | Playwright smoke tests (desktop + mobile). `PW_CHANNEL=chrome` uses installed Chrome    |
+| `npm run db:types`                  | Regenerate `src/types/database.types.ts` from the local Supabase schema                 |
+| `npm run secrets:check`             | Scan files for keys, tokens and credentials                                             |
 
 ## Repository structure
 

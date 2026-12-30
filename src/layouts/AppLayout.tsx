@@ -1,9 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { Menu, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { EnvironmentBadge } from '@/components/common/EnvironmentBadge'
 import { Button } from '@/components/ui/button'
-import { EffectsToggle } from '@/features/effects/EffectsToggle'
 import { PartnerDomainClaim } from '@/features/partners/PartnerDomainClaim'
 import { ProfileCompletionDialog } from '@/features/profile/ProfileCompletionDialog'
 import { LiveGuide } from '@/features/tour/LiveGuide'
@@ -113,10 +111,6 @@ export function AppLayout() {
             <Breadcrumbs />
           </div>
           <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
-            <span className="hidden sm:inline-flex">
-              <EnvironmentBadge />
-            </span>
-            <EffectsToggle />
             <WorkspaceSwitcher />
             <NotificationCentre />
             <UserMenu />
