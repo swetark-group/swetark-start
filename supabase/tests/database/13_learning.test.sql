@@ -14,7 +14,9 @@ select tests.lives($$insert into public.courses (programme_id, title, sequence, 
 select tests.lives($$insert into public.courses (programme_id, title, sequence, is_practical) select id, 'Capstone project', 2, true from public.programmes where code = 'PRG-DATA'$$, 'course 2 (practical)');
 select tests.lives(format($$insert into public.programme_skills (programme_id, skill_id, level) select id, '%s', 3 from public.programmes where code = 'PRG-DATA'$$, tests.md_id('Learn skill A')), 'the programme develops skill A to level 3');
 select tests.throws($$insert into public.programme_skills (programme_id, skill_id, level) select id, id, 3 from public.programmes where code = 'PRG-DATA'$$, 'a programme cannot "develop" a non-skill', '23514');
-select tests.throws($$update public.programmes set code = 'X' where code = 'PRG-DATA'$$, 'programme codes are permanent', '42501');
+-- Codes can be changed since 30 Dec 2026 (see 84_free_course_code).
+select tests.lives($$update public.programmes set code = 'PRG-DATA-2' where code = 'PRG-DATA'$$, 'a learning manager changes a code');
+select tests.lives($$update public.programmes set code = 'PRG-DATA' where code = 'PRG-DATA-2'$$, 'and changes it back');
 reset role;
 
 select tests.authenticate_as('participant@stdp.test');

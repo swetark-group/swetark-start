@@ -118,6 +118,8 @@ Instructions of 26 Dec 2026 (menus and screens; details in CHANGELOG 0.91.0):
 | PA-30-02 | A course without chapters has one uploaded book and one mock test over the whole syllabus (same 30/60/10 mix).                                                                                                              |
 | PA-30-03 | Study material of a course without chapters shows the course name and then the book cover, taken from the book itself (page 1), uploaded through the admin screen.                                                          |
 | PA-30-04 | For a course without chapters, opening the book shows 50% progress; passing the final exam shows 100% (follows PA-26-05).                                                                                                   |
+| PA-30-05 | The administrator can give a course any programme code (up to 30 characters) and change it later; no two courses may share one.                                                                                             |
+| PA-30-06 | There is no limit on the number of MCQs that can be uploaded.                                                                                                                                                               |
 
 ---
 

@@ -1,3 +1,4 @@
+import { allRows } from '@/lib/all-rows'
 import { renderPdfCover } from '@/features/course-builder/pdf-cover'
 import { requireSupabase } from '@/lib/supabase'
 import type { ImportQuestion } from '@/features/exam/csv'
@@ -22,11 +23,15 @@ export async function getAnswerKey(assessmentId: string) {
 }
 
 export async function countQuestions(): Promise<Map<string, number>> {
-  const { data, error } = await requireSupabase()
-    .from('assessment_questions')
-    .select('assessment_id')
-    .eq('status', 'active')
-  if (error) throw error
+  // Read page by page: the API returns at most 1,000 rows at a time.
+  const data = await allRows((from, to) =>
+    requireSupabase()
+      .from('assessment_questions')
+      .select('assessment_id')
+      .eq('status', 'active')
+      .order('id')
+      .range(from, to),
+  )
   const m = new Map<string, number>()
   for (const r of data) if (r.assessment_id) m.set(r.assessment_id, (m.get(r.assessment_id) ?? 0) + 1)
   return m
@@ -199,21 +204,39 @@ export async function retireChapter(id: string) {
   const { error } = await requireSupabase().rpc('retire_exam_chapter', { p_chapter_id: id })
   if (error) throw error
 }
+/** Questions sent to the database in one call. A file of any length is sent in several. */
+export const IMPORT_BATCH = 250
+
 export async function importChapterQuestions(chapterId: string, questions: ImportQuestion[]) {
-  const { data, error } = await requireSupabase().rpc('import_chapter_questions', {
-    p_chapter_id: chapterId,
-    p_questions: questions as unknown as Json,
-  })
-  if (error) throw error
-  return data?.[0] ?? { added: 0, skipped: 0, updated: 0 }
+  const total = { added: 0, skipped: 0, updated: 0 }
+  for (let from = 0; from < questions.length; from += IMPORT_BATCH) {
+    const { data, error } = await requireSupabase().rpc('import_chapter_questions', {
+      p_chapter_id: chapterId,
+      p_questions: questions.slice(from, from + IMPORT_BATCH) as unknown as Json,
+    })
+    if (error) {
+      if (from === 0) throw error
+      // Earlier batches are saved; uploading the same file again skips them.
+      throw new Error(
+        `${from} questions were saved, then it stopped (${error.message}). Upload the same file again: saved questions are skipped.`,
+      )
+    }
+    for (const k of ['added', 'skipped', 'updated'] as const) total[k] += data?.[0]?.[k] ?? 0
+  }
+  return total
 }
+
 export async function countBankQuestions(): Promise<Map<string, number>> {
-  const { data, error } = await requireSupabase()
-    .from('assessment_questions')
-    .select('chapter_id')
-    .eq('status', 'active')
-    .not('chapter_id', 'is', null)
-  if (error) throw error
+  // Read page by page: the API returns at most 1,000 rows at a time.
+  const data = await allRows((from, to) =>
+    requireSupabase()
+      .from('assessment_questions')
+      .select('chapter_id')
+      .eq('status', 'active')
+      .not('chapter_id', 'is', null)
+      .order('id')
+      .range(from, to),
+  )
   const m = new Map<string, number>()
   for (const r of data) if (r.chapter_id) m.set(r.chapter_id, (m.get(r.chapter_id) ?? 0) + 1)
   return m

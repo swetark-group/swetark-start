@@ -4,6 +4,15 @@ All notable changes to STDP. Format: [Keep a Changelog](https://keepachangelog.c
 
 <!-- UPI-TRIAL START -->
 
+## 0.94.0 — 2026-12-30 — Any course code; no limit on MCQs
+
+Asked for by the Project Authority.
+
+- A programme code can be any text up to 30 characters, and can be changed in Course builder. Two courses cannot share one.
+- A question file of any length is accepted: it is sent to the database 250 questions at a time (before: an error above 1,000).
+- Question counts are correct above 1,000.
+- Needs migration 20270164000100.
+
 ## 0.93.1 — 2026-12-30 — Saving one book for a whole course
 
 Reported by the Project Authority. In Course builder, a course with no chapters yet could not be given its book: the save button under "whole course" stayed greyed out (a fault since 15 Dec). It now saves once a PDF or MCQ file is chosen, and reads "Save book and MCQs".

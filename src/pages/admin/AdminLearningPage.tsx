@@ -80,10 +80,11 @@ export function AdminLearningPage() {
                   create.mutate()
                 }}
               >
-                <FormField label="Code (capitals, e.g. DATA-ANALYTICS)">
+                <FormField label="Code (up to 30 characters)">
                   <Input
                     value={form.code}
-                    onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
+                    onChange={(e) => setForm({ ...form, code: e.target.value })}
+                    maxLength={30}
                     required
                   />
                 </FormField>
