@@ -216,50 +216,6 @@
   html[data-effects='on'] tbody tr:hover {
     background-color: oklch(0.95 0.02 192 / 0.6);
   }
-
-  /* Cursor accent: one small ring that trails the pointer */
-  .cursor-fx {
-    pointer-events: none;
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    overflow: hidden;
-  }
-  .fx-ring {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1.75rem;
-    height: 1.75rem;
-    margin: -0.875rem 0 0 -0.875rem;
-    border-radius: 9999px;
-    border: 1.5px solid oklch(0.437 0.073 192 / 0.55);
-    opacity: 0;
-    will-change: transform;
-    transition:
-      opacity 200ms ease,
-      width 150ms ease,
-      height 150ms ease,
-      margin 150ms ease,
-      background-color 150ms ease;
-  }
-  .cursor-fx[data-active='true'] > .fx-ring {
-    opacity: 1;
-  }
-  .fx-ring.is-link {
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: -1.25rem 0 0 -1.25rem;
-    background-color: oklch(0.437 0.073 192 / 0.08);
-  }
-  .fx-ring.is-text {
-    opacity: 0 !important;
-  }
-  .fx-ring.is-down {
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: -0.625rem 0 0 -0.625rem;
-  }
 }
 
 /* Opening animation of the home page: the logo assembles, the name follows, then the overlay fades. */
@@ -476,7 +432,6 @@ html[data-effects='off'] .fx-underline,
 html[data-effects='off'] .fx-shimmer {
   animation: none;
 }
-html[data-effects='off'] .cursor-fx,
 html[data-effects='off'] .fx-beacon {
   display: none;
 }
@@ -697,9 +652,6 @@ html[data-effects='off'] .fx-beacon {
 }
 
 @media print {
-  .cursor-fx {
-    display: none !important;
-  }
   body * {
     visibility: hidden;
   }
