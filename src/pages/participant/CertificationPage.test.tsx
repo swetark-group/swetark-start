@@ -22,6 +22,7 @@ vi.mock('@/services/certificate-designs', async (load) => ({
       name: { x: 50, y: 50, size: 3 },
       course: { x: 50, y: 60, size: 2 },
       date: { x: 30, y: 80, size: 1 },
+      number: { x: 30, y: 86, size: 0.8 },
     },
   }),
   designImageUrl: vi.fn().mockResolvedValue('/x.webp'),
@@ -66,5 +67,7 @@ describe('CertificationPage', () => {
       '/participant/certification/c1',
     )
     expect(screen.queryByText('Not passed course')).toBeNull()
+    // The number is on the certificate itself, not repeated in the band above it.
+    expect(screen.getAllByText(/START-TEST-1/)).toHaveLength(1)
   })
 })

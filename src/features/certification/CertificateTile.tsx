@@ -1,10 +1,10 @@
 import { Award } from 'lucide-react'
 import { Link } from 'react-router'
 import { Tile } from '@/components/common/Tile'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { envResult } from '@/lib/env'
+import { cn } from '@/lib/utils'
 import { CertificateView } from './CertificateView'
 import { verifyUrlFor } from './links'
 import { useProgrammeDesign } from './useProgrammeDesign'
@@ -30,19 +30,25 @@ export function CertificateTile({ to, holderName, programmeName, certificate: c 
     <Tile
       seed={c.programme_id}
       icon={Award}
-      label={c.certificate_number}
       title={programmeName}
-      badge={
-        <Badge variant="outline" className="bg-white/90 text-foreground">
-          {c.status}
-        </Badge>
-      }
+      titleInBand
       footer={
-        <Button size="sm" asChild>
-          <Link to={to} aria-label={`Open certificate: ${programmeName}`}>
-            Open certificate
-          </Link>
-        </Button>
+        <>
+          <Button size="sm" asChild>
+            <Link to={to} aria-label={`Open certificate: ${programmeName}`}>
+              Open certificate
+            </Link>
+          </Button>
+          {/* The same rounded shape as the icon in the band. */}
+          <span
+            className={cn(
+              'inline-flex h-9 items-center rounded-lg px-3 text-sm font-semibold capitalize',
+              c.status === 'issued' ? 'bg-primary/10 text-primary' : 'bg-destructive/10 text-destructive',
+            )}
+          >
+            {c.status}
+          </span>
+        </>
       }
     >
       {design.isPending ? (
