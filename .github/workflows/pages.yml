@@ -39,7 +39,7 @@ jobs:
       # Pages answers unknown paths with 404.html; serving the app there makes deep links and the Google
       # sign-in return address work in this single-page app.
       - run: cp dist/index.html dist/404.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
